@@ -1,0 +1,1062 @@
+% !TeX root = BookN.tex
+
+\title{Analysis of Fatigue Crack Growth in Thin Isotropic Plates with Stress Concentrators}
+\titlerunning{Fatigue Crack Growth in Thin Isotropic Plates}
+
+\author{Vladyslav Golub and Alla Plashchynska}
+
+\institute{%
+	Vladyslav Golub 
+	\at \AffIMech
+	\\
+	\email{creep@inmech.kyiv.ua}
+	\and
+	Alla Plashchynska 
+	\at \AffIMech
+	\\
+	\email{plashchynska.alla@gmail.com }
+}
+
+\maketitle
+
+\graphicspath{{A06_Golub/}}
+
+\abstract{	
+	A two-stage model of fatigue crack propagation based on a combination of
+	fracture mechanics and continuous damage mechanics concepts is applied
+	to the analysis of fatigue failure in thin isotropic plates containing
+	stress concentrators. The model allows one to determine both the
+	duration of the incubation stage associated with the accumulation of
+	damage near a stress concentrator and the kinetics of subsequent crack
+	propagation.
+	\newline
+	The approach is used to study plates with central circular holes,
+	central circular holes with two cuts, as well as plates containing
+	central, single-edge, and double-edge cracks under uniaxial symmetric
+	and asymmetric tension--compression loading. Analytical expressions are
+	derived for the number of loading cycles as a function of crack length,
+	taking into account the geometry of the plate and correction functions
+	for the stress intensity factor.
+	\newline
+	The calculations are performed for plates made of 2024-T3 and 7075-T6
+	aluminium alloys widely used in aerospace structures. The theoretical
+	predictions are compared with experimental data reported in the
+	literature. Good agreement between the calculated and experimental
+	results is demonstrated for both the incubation period and the crack
+	propagation stage. The influence of geometric parameters and loading
+	conditions on fatigue life is analyzed, and it is shown that an increase
+	in the hole diameter-to-plate width ratio, the asymmetry of the stress
+	cycle, and the maximum stress significantly reduces the fatigue life of
+	the plate.
+}
+
+
+\section{Introduction}
+
+The long-term failure of materials and structural elements is a problem of considerable theoretical and practical importance. It is particularly relevant under high-frequency cyclic loading, when the phenomenon known as classical fatigue occurs \cite{Golub1,Golub2,Golub3,Golub4}. Such loading conditions are typical for turbine engineering, aerospace and space technology, and various fields of specialised mechanical engineering, including nuclear and rocket engineering.
+
+In modern fatigue fracture mechanics, two principal approaches to analysing fatigue failure can be distinguished. The first approach is macroscopic and phenomenological in nature. Structural materials are treated as continuous media, and the processes leading to failure are described using long-term strength or durability criteria \cite{Golub1,Golub5,Golub6}.
+
+The second approach is based on analysing the processes of fatigue crack initiation and subsequent crack growth in the material of a structural component until final failure occurs. A large number of theoretical and experimental studies have been devoted to this topic. The principal methods for analysing structural failure caused by fatigue crack propagation, together with a detailed discussion of the results obtained in this field, are presented in \cite{Golub7,Golub8,Golub9,Golub10,Golub11,Golub12}. 
+
+Among the available modelling strategies, approaches based on the concept of damage mechanics have proved to be particularly effective for describing the initiation and growth of fatigue cracks in structural elements \cite{Golub13,Golub14,Golub15,Golub16,Golub17,Golub18,Golub19,Golub20,Golub21,Golub22,Golub23,Golub24,Golub25,Golub26}. These approaches make it possible to account for the two-stage character of fatigue fracture and to evaluate the influence of factors such as stress cycle asymmetry and the type of stress state. The material constants required for the corresponding fatigue fracture models are usually determined from standard fatigue tests performed on smooth cylindrical specimens.
+
+In the present study, a two-stage fatigue fracture model based on coupling the force-based fracture mechanics approach with the concepts of continuum damage mechanics is generalised and experimentally validated. The model is applied to analyse the duration of the incubation stage and the kinetics of fatigue crack growth in thin plates containing stress concentrators.
+
+\section{Formulation of the Problem and Governing Equations}
+
+Consider the fatigue fracture of thin isotropic plates of finite dimensions, with height $h$ and width $W$, containing internal stress concentrators. These concentrators may take the form of a central crack, a single-edge crack, double-edge cracks, smooth circular holes, or circular holes with side cuts. The plates are subjected to a uniaxial asymmetric cyclic stress $\tilde{\sigma}$ applied at their edges,
+
+\begin{equation}
+	\begin{aligned}
+		\tilde{\sigma}(n) &= \sigma_m + \sigma_a \sin(2\pi n),\\
+		\sigma_{\max} &= \sigma_m + \sigma_a < \sigma_Y ,
+	\end{aligned}
+	\label{GolubEq1}
+\end{equation}
+
+\noindent
+where $\sigma_m$ is the mean stress in the loading cycle, $\sigma_a$ is the stress amplitude, $\sigma_Y$ is the yield stress, and $n$ is the number of loading cycles, $n=ft$. Here $t$ denotes time and $f$ is the loading frequency. The crack faces and the surfaces of smooth stress concentrators are assumed to be traction-free.
+
+In \eqref{GolubEq1}, the stress amplitude $\sigma_a$ is assumed to be independent of the cycle number $n$ (stationary loading regime). The loading frequency satisfies $f \ge 10$~Hz, and the maximum stress $\sigma_{\max}$ in the cycle does not exceed the yield stress $\sigma_Y$, which corresponds to the regime of high-cycle fatigue. Under these conditions, the deformation of the plate remains linearly elastic and fatigue fracture exhibits a quasi-brittle character.
+
+Using the concept of equivalent stresses \cite{Golub13}, which allows an asymmetric loading cycle to be replaced by an equivalent fully reversed cycle producing the same fatigue life $n_R$, the loading conditions~\eqref{GolubEq1} can be rewritten in the form
+
+\begin{align}
+	\tilde{\sigma}(n) &= \sigma_{a,\mathrm{eqv}} \sin(2\pi n),
+	\label{GolubEq2}
+\\
+	\sigma_{a,\mathrm{eqv}} &=
+	\left[
+	\cos\!\left(\frac{\pi}{2}\frac{\sigma_m}{\sigma_B}\right)
+	\right]^{-\eta}
+	\sigma_a ,
+	\label{GolubEq3}
+\end{align}
+%
+where $\sigma_{a,\mathrm{eqv}}$ is the equivalent cyclic stress amplitude, $\sigma_B$ is the ultimate tensile strength, and $\eta$ is a coefficient characterising the sensitivity of the material to load-cycle asymmetry under uniaxial tension--compression.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.55\textwidth]{GolubFig1.png}
+	\caption{Geometry of thin plates with internal stress concentrators considered in the study.}
+	\label{GolubFig1}
+\end{figure}
+
+Fatigue crack propagation in the plates is assumed to be governed by the accumulation of fatigue damage along the crack path. Damage accumulation is considered at an arbitrary point of the crack line $(x,0)$ at cycle number $n$. The kinetics of this process is described by an evolutionary equation of the Kachanov--Rabotnov type.
+
+The accumulated damage is represented by a scalar function $\omega(x,n)$, which is equal to zero in the initial state and reaches unity at failure.
+
+The fatigue crack is modelled as a narrow sharp-tipped slot (Fig.~\ref{GolubFig1}). Let the initial crack length be denoted by $\ell_{0}$ and the current crack length by $\ell(n)$. A cyclic plastic zone of length $\lambda(\ell(n))$ is formed at the crack tip \cite{Golub27}. The presence and evolution of this cyclic plastic zone are essential for an adequate description of fatigue crack growth, since they directly influence both the stage of stable crack propagation and the conditions leading to final failure. Outside the plastic zone, the material of the plate is assumed to deform in a linearly elastic manner.
+
+It is further assumed that the crack propagates along the $x$-axis and that its centre is located at $x=0$. The initiation and propagation of a fatigue crack occur when the damage function $\omega(x,n)$ within the cyclic plastic zone reaches the critical value $\omega=1$. The crack advances in discrete increments associated with the size of the cyclic plastic zone.
+
+Fatigue failure is considered as a two-stage process that includes an incubation period $0\le n\le n_{*}$ and a crack growth stage $n>n_{*}$. During the incubation stage, macrocracks appear in plates with smooth stress concentrators, and the conditions for crack growth are formed in plates with existing or emerging cracks. During the fatigue crack propagation stage, the crack first grows steadily with an approximately constant rate and then dynamically with an increasing rate. The moment of final fracture of the plate determines its fatigue life.
+
+The problem consists in predicting the duration of the incubation stage, the kinetics of fatigue crack growth, and the durability of thin isotropic plates of finite dimensions with stress concentrators under uniaxial asymmetric tension–compression loading.
+
+The system of governing equations used to solve the problem is derived on the basis of the force-based concept of fracture mechanics and the concept of continuum damage mechanics and can be written in the following form.
+
+\begin{enumerate}
+\item{Equilibrium equations}
+\begin{equation}
+	\begin{aligned}
+		\frac{\partial \sigma_{xx}(x,y,n)}{\partial x}
+		+
+		\frac{\partial \tau_{xy}(x,y,n)}{\partial y}
+		&=0,\\
+		\frac{\partial \tau_{xy}(x,y,n)}{\partial x}
+		+
+		\frac{\partial \sigma_{yy}(x,y,n)}{\partial y}
+		&=0 .
+	\end{aligned}
+	\label{GolubEq4}
+\end{equation}
+
+\item{Compatibility equation}
+\begin{equation}
+	\left(
+	\frac{\partial^{2}}{\partial x^{2}}
+	+
+	\frac{\partial^{2}}{\partial y^{2}}
+	\right)
+	\left(
+	\sigma_{xx}(x,y,n)+\sigma_{yy}(x,y,n)
+	\right)=0 .
+	\label{GolubEq5}
+\end{equation}
+
+\item{Boundary conditions for a rectangular plate with a stress concentrator}
+
+On the lateral boundaries of the plate,
+\begin{equation}
+	\sigma_{xx}(x,y,n)=0,
+	\qquad
+	\tau_{xy}(x,y,n)=0,
+	\qquad
+	x=\pm\frac{W}{2},\;
+	-\frac{h}{2}\le y\le\frac{h}{2}.
+	\label{GolubEq6}
+\end{equation}
+
+On the upper and lower boundaries,
+\begin{multline}
+	\sigma_{yy}(x,y,n)=\sigma_{a,\mathrm{eqv}}\sin(2\pi n),
+	\qquad
+	\tau_{xy}(x,y,n)=0,
+	\\
+	y=\pm\frac{h}{2},\;
+	-\frac{W}{2}\le x\le\frac{W}{2}.
+	\label{GolubEq7}
+\end{multline}
+
+On the crack faces and on the free surfaces of the stress concentrator,
+\begin{equation}
+	\sigma_{ij}n_j=0.
+	\label{GolubEq8}
+\end{equation}
+\item{Evolution equation for the damage function}
+
+\begin{equation}
+	\frac{\partial \omega(x,n)}{\partial n}
+	=
+	D
+	\left[
+	\frac{\sigma_{\mathrm{eqv}}(x,n)}{1-\omega(x,n)}
+	\right]^{q},
+	\label{GolubEq9}
+\end{equation}
+%
+with the initial and critical conditions
+
+\begin{equation}
+	\omega(x,0)=0,
+	\qquad
+	\omega(x,n_{*})=1 .
+	\label{GolubEq10}
+\end{equation}
+
+\item{Local fracture conditions}
+
+\begin{equation}
+	\max\{\omega[d_{0}+\lambda(d_{0})]\}=1,
+	\qquad
+	0\le n\le n_{*},
+	\label{GolubEq11}
+\end{equation}
+
+\begin{equation}
+	\max\{\omega[d(n)+\lambda(d(n))]\}=1,
+	\qquad
+	n\ge n_{*}.
+	\label{GolubEq12}
+\end{equation}
+\end{enumerate}
+%
+Here $\sigma_{xx}$, $\sigma_{yy}$ and $\tau_{xy}$ are the stress components in the plate under loading~\eqref{GolubEq2}; $\omega(x,n)$ is the scalar damage parameter depending on the coordinate $x$ along the crack propagation line and on the number of load cycles $n$; $n_{*}$ is the duration of the incubation stage; $d_{0}$ and $d(n)$ are the initial and current characteristic sizes of the plate with a stress concentrator ($d_{0}=r+\ell_{0}$, $d(n)=r+\ell(n)$); $\ell_{0}$ and $\ell(n)$ are the initial and current fatigue crack lengths; $\lambda(d_{0})$ and $\lambda(d(n))$ are the initial and current lengths of the cyclic plastic zones at the crack tip; $\sigma_{\mathrm{eqv}}(x,n)$ is the equivalent stress acting in the plate with a stress concentrator; and $D$ and $q$ are material parameters characterising the intensity of fatigue damage accumulation.
+
+Applying the problem-solving method from \cite{Golub13} to the system of equations~\eqref{GolubEq4}--\eqref{GolubEq10}, we obtain a two-stage model of fatigue crack propagation in thin plates with stress concentrators:
+
+\begin{align}
+	n_{*}
+	&=
+	\frac{1}{(1+q)D\bigl(\sigma_{\mathrm{eqv}}^{\max}\bigr)^{q}},
+	\label{GolubEq13}
+\\
+	n_{*}
+	&=
+	\frac{1}{(1+q)D}
+	\left(\frac{1}{\sigma_{a,\mathrm{eqv}}}\right)^{q}
+	\left[\frac{2\lambda(d_{0})}{d_{0}}\right]^{\frac{q}{2}}
+	f^{-q}\!\left(\frac{h}{W},\frac{b}{a},\frac{d_{0}}{W}\right),
+	\label{GolubEq14}
+\\
+	\frac{d\ell}{dn}
+	&=
+	\left(1+\frac{1}{q}\right)D
+	\frac{1}{\left[2\lambda(d(n))\right]^{\frac{q}{2}-1}}
+	\left\{
+	\sigma_{a,\mathrm{eqv}}
+	\sqrt{d(n)}
+	\,f\!\left(\frac{h}{W},\frac{b}{a},\frac{d(n)}{W}\right)
+	\right\}^{q},
+	\label{GolubEq15}
+\\
+	n_{R}&=n_{*}+n_{\ell},
+	\label{GolubEq16}
+\end{align}
+%
+which include equations for estimating the duration of the incubation stage in plates with smooth stress concentrators~\eqref{GolubEq13} and with cracks~\eqref{GolubEq14}, an equation for the rate of fatigue crack growth~\eqref{GolubEq15}, and an expression for the fatigue life of the plate with a crack~\eqref{GolubEq16}. Here $f(\cdot)$ is a dimensionless correction function that accounts for the effect of the finite plate dimensions and the geometry of the stress concentrator.
+
+Here $\sigma_{\mathrm{eqv}}^{\max}$ is the maximum equivalent cyclic stress near a smooth stress concentrator; $n_{R}$ is the fatigue life of the plate with a crack; and $n_{\ell}$ is the duration of the fatigue crack propagation stage.
+
+The length of the cyclic plastic zone at the crack tip, $\lambda(d(n))$, is determined according to \cite{Golub27} as
+
+\begin{equation}
+	\lambda(d(n))
+	=
+	\frac{1}{8}
+	\left[
+	\frac{\pi}{2}
+	\frac{\sigma_{a,\mathrm{eqv}}}{\sigma_{Y}}
+	f\!\left(\frac{h}{W},\frac{d(n)}{W}\right)
+	\right]^{2},
+	\label{GolubEq17}
+\end{equation}
+%
+where the correction function $f(\cdot)$ accounts for the effect of the finite plate dimensions on the kinetics of fatigue crack propagation.
+
+\section{Solution of the Problems}
+
+\subsection{Technique for Determining the Functions and Constants}
+
+The two-stage model of fatigue crack propagation in thin isotropic plates of finite size contains two groups of material constants to be determined experimentally, as well as the corrective function $f(\cdot)$ that accounts for the finite dimensions of the plate.
+
+The first group of material constants includes the yield strength $\sigma_Y$ and the ultimate strength $\sigma_B$. The values of $\sigma_Y$ and $\sigma_B$ are determined from the tensile stress–strain curve $\sigma$–$\varepsilon$ obtained from tests on smooth cylindrical specimens under monotonic loading.
+
+The second group of material constants includes the coefficients $D$, $q$, and the exponent $\eta$. The coefficients $D$ and $q$ characterise the resistance of the material to fatigue failure and are determined from fatigue tests on smooth cylindrical specimens under fully reversed cyclic loading. Experimental data are approximated by the equation
+
+\begin{equation}
+	n_R=\frac{1}{(1+q)D(\sigma_a)^q},
+	\label{GolubEq18}
+\end{equation}
+
+\noindent
+which is obtained by integrating the evolutionary damage equation~\eqref{GolubEq9} for the case $\sigma_{\mathrm{eqv}}=\sigma_a$ and $n_{*}=n_R$.
+
+The coefficients $D$ and $q$ are determined by minimising the functional
+
+\begin{equation}
+	\Phi(D,q)=
+	\sum_{j=1}^{s}
+	\left[
+	n_{Rj}(\sigma_{aj})
+	-
+	\left((1+q)D(\sigma_{aj})^q\right)^{-1}
+	\right]^2
+	\rightarrow
+	\min ,
+	\label{GolubEq19}
+\end{equation}
+
+\noindent
+where $\sigma_{aj}$ and $n_{Rj}$ are discrete values of the cyclic stress amplitudes and the corresponding numbers of cycles to failure.
+
+The exponent $\eta$ characterises the sensitivity of the material to the asymmetry of the stress cycle and is determined by processing the results of fatigue tests on smooth cylindrical specimens for different values of the mean stress $\sigma_m$. The value of $\eta$ is obtained by minimising the functional
+
+\begin{equation}
+	\Phi\!\left[\psi\!\left(\frac{\sigma_m}{\sigma_B}\right),\eta\right]
+	=
+	\sum_{i=1}^{k}
+	\left[
+	\psi\!\left(\frac{\sigma_{mi}}{\sigma_B}\right)
+	-
+	\frac{\sigma_{ai}}{\sigma_n}
+	\right]^2
+	\rightarrow
+	\min ,
+	\label{GolubEq20}
+\end{equation}
+
+\noindent
+which provides the best approximation of the experimental data by the linearised limit diagram. Here the function $\psi(\cdot)$ is taken in the form given by \eqref{GolubEq3}.
+
+To determine the exponent $\eta$, a single reference fatigue test on smooth cylindrical specimens subjected to a zero-to-tension stress cycle ($\sigma_m=\sigma_a$) may also be used. In this case, $\eta$ is determined from the relation
+
+\begin{equation}
+	\eta=
+	\frac{\lg \sigma_a^{0}-\lg \sigma_n}
+	{\lg\!\left(
+		\cos\!\left(\frac{\pi}{2}\frac{\sigma_m^{0}}{\sigma_B}\right)
+		\right)},
+	\label{GolubEq21}
+\end{equation}
+
+\noindent
+where $\sigma_a^{0}$ and $\sigma_m^{0}$ are the amplitude and the mean value of the cyclic stress in a zero-to-tension stress cycle, and $\sigma_n$ is the fatigue limit for a fully reversed stress cycle corresponding to the fatigue life $n_R$ under stresses $\sigma_m^{0}$ and $\sigma_a^{0}$.
+
+The corrective function $f(\cdot)$, which accounts for the influence of the finite plate dimensions on the kinetics of fatigue crack growth, is approximated by fourth-order polynomials. In this case, the corrective function for the incubation stage is written as
+
+\begin{equation}
+	f\!\left(\frac{h}{W},\frac{d(n)}{W}\right)
+	=
+	A_0
+	+
+	A_1\frac{d(n)}{W}
+	+
+	A_2\left(\frac{d(n)}{W}\right)^2
+	+
+	A_3\left(\frac{d(n)}{W}\right)^3
+	+
+	A_4\left(\frac{d(n)}{W}\right)^4 ,
+	\label{GolubEq22}
+\end{equation}
+
+\noindent
+where $A_0,A_1,A_2,A_3,$ and $A_4$ are polynomial coefficients that depend on the ratio between the plate height $h$ and width $W$, as well as on the ratio between the characteristic size of the stress concentrator $d$ and the crack length $\ell$.
+
+Table~\ref{GolubTab1} lists the mechanical characteristics and material constants of 2024-T3 and 7075-T6 aluminium alloys determined by processing standard experimental data obtained from tests on smooth cylindrical specimens~\cite{Golub28} using the procedure described in~\cite{Golub13,Golub25}.
+
+\begin{table}[!h]
+	\caption{Mechanical characteristics and material constants of aluminium alloys}
+	\label{GolubTab1}
+	\centering
+	\begin{tabular*}{.8\textwidth}{@{\extracolsep{\fill}}lccccc}
+		\toprule
+		Alloy &
+		$\sigma_Y$, MPa &
+		$\sigma_B$, MPa &
+		$D$, (MPa$^{q}$ cycle)$^{-1}$ &
+		$q$ &
+		$\eta$ \\
+		\midrule
+		2024-T3 & 353 & 489 & $7.45\times10^{-26}$ & 8.28 & 2.37 \\
+		7075-T6 & 523 & 571 & $3.33\times10^{-29}$ & 9.23 & 3.57 \\
+		\bottomrule
+	\end{tabular*}
+\end{table}
+
+Further, we consider the problems of evaluating the duration of the incubation stage, the kinetics of fatigue crack propagation, and the fatigue life of thin isotropic plates of finite dimensions with various stress concentrators under uniaxial asymmetric cyclic loading.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=.3\textwidth]{GolubFig2.png}
+	\caption{Geometry of a thin plate with a circular hole.}
+	\label{GolubFig2}
+\end{figure}
+
+\subsection{Plates with One Smooth Circular Central Hole}
+
+Consider the plate shown in Fig.~\ref{GolubFig2} and determine the duration of the incubation stage and the fatigue crack propagation stage.
+
+\medskip
+\emph{Incubation stage.}
+During the incubation stage, fatigue damage accumulates, leading to the formation of a macroscopic fatigue crack at the point where the maximum normal stress $(\sigma_{\mathrm{eqv}})_{\max}$ acts,
+
+\begin{equation}
+	\begin{aligned}
+		(\sigma_{\mathrm{eqv}})_{\max}
+		&=
+		K_t
+		\left(1-\frac{2r}{W}\right)^{-1}
+		\sigma_{a,\mathrm{eqv}}, \\
+		K_t
+		&=
+		3
+		-
+		3.14\left(\frac{2r}{W}\right)
+		+
+		3.667\left(\frac{2r}{W}\right)^2
+		-
+		1.527\left(\frac{2r}{W}\right)^3 ,
+	\end{aligned}
+	\label{GolubEq23}
+\end{equation}
+
+\noindent
+where $K_t$ is the stress concentration factor for a plate of finite width with a circular hole~\cite{Golub29}.
+
+To determine the duration $n_{*}$ of the incubation stage, we obtain the following relation from Eqs.~\eqref{GolubEq13} and~\eqref{GolubEq23}:
+
+\begin{equation}
+	n_{*}
+	=
+	\frac{
+		\left[
+		\cos\!\left(\frac{\pi}{2}\frac{\sigma_m}{\sigma_B}\right)
+		\right]^{\eta q}
+	}{
+		(1+q)D
+		\left\{
+		\left[
+		3
+		-
+		3.14\left(\frac{2r}{W}\right)
+		+
+		3.667\left(\frac{2r}{W}\right)^2
+		-
+		1.527\left(\frac{2r}{W}\right)^3
+		\right]
+		\sigma_a
+		\right\}^{q}
+	}
+	\left(1-\frac{2r}{W}\right)^{q}.
+	\label{GolubEq24}
+\end{equation}
+%
+Here $n_{*}$ corresponds to the moment of formation of a macroscopic fatigue crack at the point with coordinates $(r,0)$.
+
+Let us analyse the influence of plate geometry, stress-cycle asymmetry, and applied stresses on the duration of the incubation stage in plates made of 2024-T3 aluminium alloy with the characteristics given in Table~\ref{GolubTab1}.
+
+Figure~\ref{GolubFig3a} illustrates the dependence of the incubation stage duration
+$n_{*}$ on the geometric ratio $2r/W$ for different stress ratios $R$.
+The calculations were performed for $\sigma_a = 69$~MPa and three loading
+conditions: $R=-1$ ($\sigma_m=0$), $R=0$ ($\sigma_m=\sigma_a$),
+and $R=0.5$ ($\sigma_m=207$~MPa).
+
+Figure~\ref{GolubFig3b} shows the dependence of the incubation stage duration
+$n_{*}$ on the cyclic stress amplitude $\sigma_a$ for plates with
+$2r/W=0.16$, $0.30$, and $0.50$.
+The results are presented for two loading conditions:
+$R=-1$ ($\sigma_m=0$) and $R=0$ ($\sigma_m=\sigma_a$).
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{GolubFig3a}
+		\caption{$n_{*}$ versus $2r/W$ for different stress ratios $R$.}
+		\label{GolubFig3a}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}{0.5\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{GolubFig3b}
+		\caption{$n_{*}$ versus $\sigma_a$ for different ratios $2r/W$.\newline}
+		\label{GolubFig3b}
+	\end{subfigure}
+	\caption{Dependence of the incubation stage duration $n_{*}$ on plate geometry and loading parameters for a plate with a central circular hole (2024-T3 aluminium alloy).}
+	\label{GolubFig3}
+\end{figure}
+
+\medskip
+\emph{Fatigue crack propagation stage.}
+It is assumed that, at the moment $n=n_{*}$, two fatigue cracks of initial length $\ell_{0}=0.5$~mm each appear at the edge of the hole along the $x$-axis.
+
+To determine the number of cycles $n$ as a function of the fatigue crack length $\ell$, we integrate Eq.~\eqref{GolubEq15} taking into account Eq.~\eqref{GolubEq17}. As a result, we obtain the following system of equations:
+
+\begin{equation}
+	\begin{aligned}
+		n &= 
+		\begin{multlined}[t]
+			n_{*}
+		+\left(\frac{\pi}{4}\right)^{q-2}
+		\frac{\left[\cos\!\left(\frac{\pi}{2}\frac{\sigma_{m}}{\sigma_{B}}\right)\right]^{2\eta}}
+		{\left(1+\frac{1}{q}\right)D(\sigma_{Y})^{q-2}}
+		\\
+		\qquad\times\int_{r+\ell_{0}}^{r+\ell(n)}
+		\frac{d\ell}
+		{\left[\sigma_{a}\,
+			f\!\left(\frac{h}{W},\frac{r}{W},\frac{\ell(n)}{W}\right)\right]^{2}\,\ell(n)},
+		\end{multlined}
+		\\
+		n_{\ell} &= n_{R}-n_{*},
+	\end{aligned}
+	\label{GolubEq25}
+\end{equation}
+%
+where $n_{\ell}$ is the duration of the fatigue crack propagation stage, and $n_{R}$ is the total number of cycles to failure.
+
+The correction functions for plates with $h/W = 2.92$ and $2r/W = 0.25$ are given by
+
+\begin{multline}
+	f\!\left(\frac{h}{W},\frac{r}{W},\frac{\ell(n)}{W}\right)
+	=
+	-4.18
+	+30.61\!\left[\frac{2(r+\ell(n))}{W}\right]
+	\\
+	+55.24\!\left[\frac{2(r+\ell(n))}{W}\right]^2
+	+32.997\!\left[\frac{2(r+\ell(n))}{W}\right]^3 ,
+	\label{GolubEq26}
+\end{multline}
+%
+whereas for plates with $h/W = 2.92$ and $2r/W = 0.50$ the correction function has the form
+
+\begin{multline}
+	f\!\left(\frac{h}{W},\frac{r}{W},\frac{\ell(n)}{W}\right)
+	=
+	-51.6
+	+223.38\!\left[\frac{2(r+\ell(n))}{W}\right]
+	\\
+	+311.41\!\left[\frac{2(r+\ell(n))}{W}\right]^2
+	+145.1\!\left[\frac{2(r+\ell(n))}{W}\right]^3 .
+	\label{GolubEq27}
+\end{multline}
+
+Correction functions for plates of finite dimensions with
+$2r/W = 0.33$ and $2r/W = 0.16$ are given in~\cite{Golub30}.
+
+Figure~\ref{GolubFig4a} shows the dependence of the fatigue crack length
+$\ell$ on the number of loading cycles $n$ for plates made of
+2024-T3 aluminium alloy with $2r/W = 0.33$ for different values
+of the stress ratio $R$.
+
+Figure~\ref{GolubFig4b} shows the dependence of the fatigue crack length
+$\ell$ on the number of loading cycles $n$ for $R=0$
+($\sigma_m=\sigma_a=69$~MPa) and different values of the ratio $2r/W$.
+
+The calculations were performed for the following loading conditions:
+$R=-1$ ($\sigma_m=0$, $\sigma_a=69$~MPa),
+$R=0$ ($\sigma_m=\sigma_a=69$~MPa),
+and $R=0.5$ ($\sigma_m=207$~MPa, $\sigma_a=69$~MPa).
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{GolubFig4a}
+		\caption{$\ell$ versus $n$ for $2r/W=0.33$ and different stress ratios $R$.}
+		\label{GolubFig4a}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{GolubFig4b}
+		\caption{$\ell$ versus $n$ for $R=0$ and different ratios $2r/W$.}
+		\label{GolubFig4b}
+	\end{subfigure}
+	\caption{Fatigue crack growth in a 2024-T3 aluminium plate with a central circular hole.}
+	\label{GolubFig4}
+\end{figure}
+
+Figure~\ref{GolubFig5a} shows the dependence of the duration of the
+fatigue crack propagation stage $n_{\ell}$ on the ratio $2r/W$
+for plates made of 2024-T3 aluminium alloy and different values
+of the stress ratio $R$.
+
+Figure~\ref{GolubFig5b} shows the dependence of the duration of the
+fatigue crack propagation stage $n_{\ell}$ on the stress ratio $R$
+for plates made of 7075-T6 aluminium alloy and different values
+of the ratio $2r/W$.
+
+The calculations were performed for $\sigma_a = 69$~MPa and the following
+loading conditions:
+$R=-1$ ($\sigma_m=0$),
+$R=0$ ($\sigma_m=\sigma_a$),
+and $R=0.5$ ($\sigma_m=207$~MPa).
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{GolubFig5a}
+		\caption{$n_{\ell}$ versus $2r/W$ for 2024-T3 aluminium alloy.}
+		\label{GolubFig5a}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{GolubFig5b}
+		\caption{$n_{\ell}$ versus $R$ for 7075-T6 aluminium alloy.}
+		\label{GolubFig5b}
+	\end{subfigure}
+	\caption{Influence of plate geometry and loading asymmetry on the duration
+		of the fatigue crack propagation stage.}
+	\label{GolubFig5}
+\end{figure}
+
+\medskip
+\emph{Solving the Test Problem.}
+We determine the duration of the incubation stage and the crack propagation stage
+in plates with a smooth circular hole (Fig.~\ref{GolubFig2}) of width
+$W = 0.302$~m, height $h = 0.89$~m, and radius $r = 0.0254$~m made of
+2024-T3 aluminium alloy.
+
+Figure~\ref{GolubFig6a} shows the experimental and calculated
+(using \eqref{GolubEq27}) dependence of the incubation stage duration
+$n_{*}$ on the maximum stress $\sigma_{\max}$ for a symmetric loading cycle
+$R=-1$ and an asymmetric loading cycle $R=0$.
+
+To calculate the dependence of the fatigue crack length $\ell$
+on the number of loading cycles $n$, \eqref{GolubEq25}
+can be written in the form
+
+\begin{equation}
+	\begin{aligned}
+		n &= n_{*}
+		+\frac{\pi^{\,q-1}}
+		{\left(1+\frac{1}{q}\right)D(4\sigma_Y)^{\,q-2}}
+		\int_{\ell_0}^{\ell}
+		\frac{d\ell}{\left(K_{\max,\mathrm{eff}}\right)^2},
+		\\
+		K_{\max,\mathrm{eff}}
+		\!\left(\sigma_{\max}\sqrt{\ell},\frac{\ell}{r}\right)
+		&=
+		17.33
+		+47.764\left(\frac{\ell}{r}\right)
+		-16.445\left(\frac{\ell}{r}\right)^2
+		+1.8951\left(\frac{\ell}{r}\right)^3 .
+	\end{aligned}
+	\label{GolubEq28}
+\end{equation}
+
+Figure~\ref{GolubFig6a} shows the experimental and calculated
+(using \eqref{GolubEq28}) dependence of the incubation stage duration
+$n_{*}$ on the maximum stress $\sigma_{\max}$ for symmetric loading ($R=-1$)
+and asymmetric loading ($R=0$).
+
+Figure~\ref{GolubFig6b} shows the dependence of the fatigue crack length $\ell$
+originating from the edge of the central circular hole on the number of
+loading cycles $n$ for a plate made of 2024-T3 aluminium alloy.
+The calculated results obtained using \eqref{GolubEq28} are shown
+by dashed lines, whereas the experimental data reported in~\cite{Golub31,Golub32}
+are represented by symbols.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{GolubFig6a}
+		\caption{Incubation stage duration $n_{*}$ versus maximum stress $\sigma_{\max}$.}
+		\label{GolubFig6a}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}[t]{0.47\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{GolubFig6b}
+		\caption{Fatigue crack length $\ell$ versus the number of cycles $n$.}
+		\label{GolubFig6b}
+	\end{subfigure}
+	\caption{Comparison of calculated and experimental results for a
+		2024-T3 aluminium plate with a central circular hole.}
+	\label{GolubFig6}
+\end{figure}
+
+\subsection{Plates with a Central Circular Hole and Two Side Cuts}
+
+Let us determine the duration of the incubation stage, the crack growth
+kinetics, and the duration of the fatigue crack propagation stage in
+thin isotropic plates with a central circular hole and two side cuts
+(Fig.~\ref{GolubFig7}).
+
+\medskip
+\emph{Incubation stage.}
+During the incubation stage, fatigue damage accumulates without
+changing the crack length. In this case, the cracks at the edge of
+the hole open but do not propagate.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=.35\textwidth]{GolubFig7.png}
+	\caption{Geometry of a thin plate with a circular hole and two side cuts.}
+	\label{GolubFig7}
+\end{figure}
+
+For the duration of the incubation stage $n_{*}$, regardless of the
+class of material, Eqs.~\eqref{GolubEq14} and \eqref{GolubEq17}
+yield
+
+\begin{equation}
+	n_{*}=\frac{1}{(1+q)D\left(\frac{4\sigma_Y}{\pi}\right)^q}.
+	\label{GolubEq29}
+\end{equation}
+
+Equation~\eqref{GolubEq29} shows that the duration of the incubation
+stage depends only on the mechanical properties of the material.
+
+Table~\ref{GolubTab2} lists the mechanical characteristics of several
+materials and the corresponding values of the incubation-stage duration
+$n_{*}$ calculated using \eqref{GolubEq29}.
+
+\begin{table}[!h]
+	\caption{Mechanical characteristics of materials and calculated incubation-stage duration.}
+	\label{GolubTab2}
+	\centering
+	\begin{tabular*}{.9\textwidth}{@{\extracolsep{\fill}}lcccc}
+		\toprule
+		Material & $\sigma_Y$ (MPa) & $D$ (MPa$^{q}$ cycle)$^{-1}$ & $q$ & $n_{*}$ (cycles) \\
+		\midrule
+		2024-T3 alloy & 353 & $7.45\times10^{-26}$ & 8.28 & $1.56\times10^{2}$ \\
+		7075-T6 alloy & 523 & $3.33\times10^{-29}$ & 9.23 & $2.50\times10^{1}$ \\
+		LC9CS alloy & 514 & $7.20\times10^{-15}$ & 3.58 & $2.51\times10^{3}$ \\
+		EP-718 alloy & 700 & $2.50\times10^{-25}$ & 6.76 & $5.72\times10^{3}$ \\
+		\bottomrule
+	\end{tabular*}
+\end{table}
+
+\medskip
+\emph{Fatigue crack propagation stage.}
+We assume that cracks originating from the edge of the circular hole
+begin to propagate along the $x$-axis at the time $n=n_{*}$ in a thin
+isotropic plate of finite dimensions with $h/W=2.92$,
+$2r/W=1.5\times10^{-3}$, and initial crack length
+$\ell_0 = 0.8\times10^{-3}$~m.
+
+For this plate, the correction function in \eqref{GolubEq25}
+takes the form
+
+\begin{multline}
+	f\!\left(\frac{h}{W},\frac{r}{W},\frac{r+\ell}{W}\right)
+	=
+	0.96
+	+1.18\left[\frac{2(r+\ell)}{W}\right]
+	\\
+	-4.49\left[\frac{2(r+\ell)}{W}\right]^2
+	+5.60\left[\frac{2(r+\ell)}{W}\right]^3 .
+	\label{GolubEq30}
+\end{multline}
+
+The function $f(\cdot)$ was obtained by approximating the discrete
+values of the ratio of stress intensity factors
+$K/K_{\infty}$ reported in~\cite{Golub33}.
+
+Figure~\ref{GolubFig8} shows the calculated and experimental dependence
+of the fatigue crack length $r+\ell$ on the number of loading cycles $n$
+for plates made of aluminium alloys 2024-T3 (Fig.~\ref{GolubFig8a})
+and 7075-T6 (Fig.~\ref{GolubFig8b}).
+
+The calculations are shown by dashed lines, whereas the experimental
+data are represented by symbols. The results correspond to a symmetric
+stress cycle $R=-1$ ($\sigma_m=0$) and different values of the stress
+amplitude $\sigma_a$. The experimental data were taken from~\cite{Golub34}.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.5\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{GolubFig8a}
+		\caption{2024-T3 aluminium alloy.}
+		\label{GolubFig8a}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}[t]{0.46\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{GolubFig8b}
+		\caption{7075-T6 aluminium alloy.}
+		\label{GolubFig8b}
+	\end{subfigure}
+	\caption{Dependence of fatigue crack length $r+\ell$ on the number
+		of loading cycles $n$ for a symmetric stress cycle ($R=-1$).}
+	\label{GolubFig8}
+\end{figure}
+
+Figure~\ref{GolubFig9} shows the calculated and experimental dependences
+of the fatigue crack length $r+\ell$ on the number of loading cycles $n$
+for aluminium alloys 2024-T3 (Fig.~\ref{GolubFig9a}) and 7075-T6
+(Fig.~\ref{GolubFig9b}) under an asymmetric stress cycle $R=0$.
+
+The calculated results are shown by dashed lines, whereas the
+experimental data reported in~\cite{Golub35} are represented by symbols.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.46\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{GolubFig9a}
+		\caption{2024-T3 aluminium alloy.}
+		\label{GolubFig9a}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{GolubFig9b}
+		\caption{7075-T6 aluminium alloy.}
+		\label{GolubFig9b}
+	\end{subfigure}
+	\caption{Dependence of fatigue crack length $r+\ell$ on the number of
+		stress cycles $n$ for an asymmetric stress cycle ($R=0$).}
+	\label{GolubFig9}
+\end{figure}
+
+\subsection{Plates with Cracks}
+
+Let us consider the problem of analysing the kinetics of fatigue crack
+propagation in thin isotropic plates of finite dimensions containing
+central cracks, single-edge cracks, or double-edge cracks
+(Fig.~\ref{GolubFig10}) under uniaxial symmetric and asymmetric
+tension--compression loading.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{GolubFig10a}
+		\caption{Central crack.}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{GolubFig10b}
+		\caption{Single-edge crack.}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{GolubFig10c}
+		\caption{Double-edge cracks.}
+	\end{subfigure}
+	\caption{Geometry of plates with central crack (a), single-edge crack (b),
+		and double-edge cracks (c).}
+	\label{GolubFig10}
+\end{figure}
+
+To determine the number of loading cycles $n$ as a function of the
+fatigue crack length $\ell$, the following equations are used
+
+\begin{equation}
+	\begin{aligned}
+		n &= n_{*}
+		+\left(\frac{\pi}{4}\right)^{q-2}
+		\frac{\left[\cos\!\left(\frac{\pi}{2}\frac{\sigma_m}{\sigma_B}\right)\right]^{2\eta}}
+		{\left(1+\frac{1}{q}\right)D\sigma_Y^{\,q-2}}
+		\int_{\ell_0}^{\ell(n)}
+		\frac{d\ell}
+		{\left(\tilde{\sigma}_a\, f\!\left(\frac{h}{W},\frac{\ell(n)}{W}\right)\right)^2
+			\,\ell(n)}, \\
+		\\
+		n_{*} &= \frac{1}{(1+q)D\left(\frac{4\sigma_Y}{\pi}\right)^q}.
+	\end{aligned}
+	\label{GolubEq31}
+\end{equation}
+
+The geometric parameters of the plates are
+$h = 0.891$~m, $W = 0.305$~m, and $2\ell_0 = 0.005$~m,
+so that $h/W = 2.92$.
+The numerical values of the correction functions were taken from~\cite{Golub30}.
+
+For a plate with a central crack, the correction function takes the form
+
+\begin{multline}
+	f\!\left(\frac{h}{W},\frac{\ell}{W}\right)
+	=
+	1.0106
+	-0.1996\left(\frac{2\ell}{W}\right)
+	\\
+	+1.829\left(\frac{2\ell}{W}\right)^2
+	-3.068\left(\frac{2\ell}{W}\right)^3
+	+3.2197\left(\frac{2\ell}{W}\right)^4 .
+	\label{GolubEq32}
+\end{multline}
+
+For a plate with a single-edge crack,
+
+\begin{equation}
+	f\!\left(\frac{h}{W},\frac{\ell}{W}\right)
+	=
+	1.20
+	-1.20\left(\frac{\ell}{W}\right)
+	+14.45\left(\frac{\ell}{W}\right)^2
+	-26.62\left(\frac{\ell}{W}\right)^3
+	+31.25\left(\frac{\ell}{W}\right)^4 .
+	\label{GolubEq33}
+\end{equation}
+
+For a plate with two symmetric edge cracks,
+
+\begin{equation}
+	f\!\left(\frac{h}{W},\frac{\ell}{W}\right)
+	=
+	1.126
+	+0.497\left(\frac{2\ell}{W}\right)
+	-2.48\left(\frac{2\ell}{W}\right)^2
+	-4.199\left(\frac{2\ell}{W}\right)^3
+	-3.37\left(\frac{2\ell}{W}\right)^4 .
+	\label{GolubEq34}
+\end{equation}
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}{0.46\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{GolubFig11a}
+		\caption{2024-T3 aluminium alloy.}
+		\label{GolubFig11a}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}{0.47\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{GolubFig11b}
+		\caption{7075-T6 aluminium alloy.}
+		\label{GolubFig11b}
+	\end{subfigure}
+	\caption{Comparison of calculated (dashed lines) and experimental
+		($\circ$, $\triangle$, $\bullet$) dependences of the fatigue crack half-length
+		$\ell$ on the number of loading cycles $n$ for aluminium alloys
+		2024-T3 and 7075-T6.}
+	\label{GolubFig11}
+\end{figure}
+
+Figure~\ref{GolubFig11} compares the dependences of the fatigue crack
+length $\ell$ on the number of stress cycles $n$ calculated using
+\eqref{GolubEq31} with experimental data~\cite{Golub36}
+for plates made of aluminium alloys 2024-T3
+(Fig.~\ref{GolubFig11a}) and 7075-T6 (Fig.~\ref{GolubFig11b}).
+
+The calculations were performed for a fixed value of the mean stress
+$\sigma_m$ and different values of the stress amplitude $\sigma_a$,
+corresponding to the stress ratios
+$R=0.7$ (line~1), $R=0.5$ (line~2), and $R=0$ (line~3).
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}{0.46\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{GolubFig12a}
+		\caption{2024-T3 aluminium alloy.}
+		\label{GolubFig12a}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{GolubFig12b}
+		\caption{7075-T6 aluminium alloy.}
+		\label{GolubFig12b}
+	\end{subfigure}
+	\caption{Calculated dependences of crack length $\ell$ on the number of
+		loading cycles $n$ for plates with different crack configurations:
+		central crack (line~1), single-edge crack (line~2), and double-edge
+		cracks (line~3). Experimental data ($\circ$) correspond to a plate
+		with a central crack under asymmetric constant-amplitude loading
+		($R=0.7$).}
+	\label{GolubFig12}
+\end{figure}
+
+Figure~\ref{GolubFig12} presents the calculated dependences of the crack
+length $\ell$ on the number of loading cycles $n$ for the above-described
+plates subjected to asymmetric tension--compression loading ($R=0.7$).
+The calculations are compared with experimental data~\cite{Golub36}
+obtained for plates containing a central crack.
+
+The results demonstrate that plates containing a single-edge crack
+exhibit the most rapid crack growth and reach failure earlier than
+plates with a central crack or with two symmetric edge cracks.
+This behavior is explained by the higher stress concentration
+near the free edge of the plate.
+
+\section{Discussion of Results}
+
+The duration of the incubation stage and the kinetics of fatigue crack
+growth in thin isotropic plates of finite dimensions containing stress
+concentrators under uniaxial symmetric and asymmetric
+tension--compression loading were calculated. Central smooth circular
+holes, central circular holes with two cuts, and plates with central or
+edge cracks were considered as stress concentrators.
+
+The results were obtained for plates made of 2024-T3 and 7075-T6
+aluminium alloys widely used in aircraft and space engineering
+structures. The calculated results obtained using the two-stage fatigue
+crack propagation model were compared with experimental data reported
+in the literature.
+
+For plates with a central smooth circular hole, the duration of the
+incubation stage significantly depends on both the geometry of the plate
+and the asymmetry of the stress cycle (Fig.~\ref{GolubFig3}). In particular, as the
+ratio $2r/w$ increases, the duration of the incubation stage $n_{*}$
+decreases for a fixed asymmetry coefficient $R$. Similarly, for a fixed
+ratio $2r/w$, the duration $n_{*}$ decreases as the asymmetry coefficient
+$R$ increases (Fig.~\ref{GolubFig3a}). An increase in the stress amplitude
+$\sigma_{a}$ leads to a reduction in the incubation period for both
+symmetric and asymmetric loading cycles (Fig.~\ref{GolubFig3b}). For a fixed value of
+$\sigma_{a}$, the duration of the incubation stage also decreases with
+increasing ratio $2r/w$.
+
+Fatigue crack propagation in plates with a central circular hole becomes
+more rapid as the asymmetry coefficient $R$ increases for a fixed ratio
+$2r/w$ (Fig.~\ref{GolubFig4a}). As a consequence, the duration of the fatigue crack
+propagation stage $n_{\ell}$ and the total fatigue life $n_{R}$ decrease
+(Fig.~\ref{GolubFig5a}). A similar tendency is observed when the ratio $2r/w$ increases
+for a fixed value of the asymmetry coefficient $R$ (Fig.~\ref{GolubFig4b}). In this
+case, the duration of the crack propagation stage $n_{\ell}$ and the
+corresponding fatigue life $n_{R}$ also decrease (Fig.~\ref{GolubFig5b}).
+
+The calculated dependence of the incubation stage duration on the
+maximum stress $\sigma_{\max}$ in the loading cycle (Fig.~\ref{GolubFig6a}) is in good
+agreement with the experimental data, with discrepancies generally
+within one order of magnitude. The largest discrepancy occurs for
+$\sigma_{\max}=276$~MPa. This difference may be explained by the
+definition of the end of the incubation stage used in the model and in
+the experiments. In the model, the incubation stage terminates when the
+failure condition is satisfied at the concentrator edge,
+$\omega(r,n_{*})=1$. In contrast, the experimental determination of the
+end of the incubation stage corresponds to the appearance of a crack of
+length $\ell_{0}=0.76\times10^{-3}$~m emerging from the edge of the hole.
+
+For the dependence of fatigue crack length on the number of stress
+cycles (Figs.~\ref{GolubFig6b}, \ref{GolubFig8}, \ref{GolubFig9}, and \ref{GolubFig11}), the discrepancy between the calculated
+and experimental results does not exceed approximately $30\%$.
+
+In plates containing a central circular hole with two side cuts, the
+duration of the incubation stage $n_{*}$, as follows from \eqref{GolubEq29},
+depends only on the mechanical characteristics of the material and does
+not depend on the applied stress or the initial crack length. The plate
+dimensions and the type of stress concentrator also do not influence the
+value of $n_{*}$. This feature of \eqref{GolubEq29} is associated with the
+adopted model of the plastic zone (equation \eqref{GolubEq17}), which makes it possible to
+derive the governing equation of the model analytically.
+
+\section{Conclusions}
+
+The fatigue crack propagation model based on a combination of
+fracture mechanics and continuous damage mechanics concepts has been
+validated using available experimental data.
+
+The durations of the incubation stage and the fatigue crack propagation
+stage were determined for thin plates containing a central circular hole
+or a circular hole with two cuts by varying the geometrical parameters
+of the plate and the asymmetry coefficient of the stress cycle.
+
+It was established that an increase in the ratio of the hole diameter to
+the plate width, the asymmetry coefficient of the loading cycle, and the
+maximum stress of the cycle leads to a reduction in the duration of both
+the incubation stage and the crack propagation stage and, consequently,
+to a decrease in the fatigue life of the plate.
+
+The calculated results for plates made of 2024-T3 and 7075-T6 aluminium
+alloys show satisfactory agreement with the available experimental data.
+
+The material constants of the model were determined by processing
+experimental data obtained from standard tests on smooth cylindrical
+specimens under static tension and fatigue loading for both symmetric
+and asymmetric stress cycles.
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{ChapterA06}

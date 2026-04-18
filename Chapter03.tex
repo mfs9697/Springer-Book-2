@@ -1,0 +1,1441 @@
+% !TeX root = BookN.tex
+
+\title{Damage and the Limit State of Structural Elements}
+\titlerunning{Damage and Limit State}
+
+\author{Mykola Bobyr and Viktor Koval’}
+
+\institute{%
+	Mykola Bobyr \at
+	\AffKPI
+	\\
+	\email{m.bobyr@kpi.ua}
+	\and
+	Viktor Koval’ \at
+	\AffKPI
+	\\
+	\email{vv.koval@kpi.ua}
+}
+
+\maketitle
+
+\abstract{
+    This chapter presents a unified phenomenological framework for
+    quantifying damage initiation and growth in metallic structural
+    materials under combined monotonic and low-cycle fatigue loading.
+    Building on the {additional-stress energy} concept, the model
+    captures micro-crack opening, shear micro-sliding and their partial
+    closure under hydrostatic compression through a single scalar damage
+    variable~$D$ augmented by a healing factor~$h$.
+    A power-law kinetic law, calibrated from standard uniaxial tests,
+    predicts the evolution of~$D$ for arbitrary proportional stress states
+    by means of the Nadai–Lode parameter~$\mu$, the stress-state angle~$\chi$
+    and the stress-ratio function~$R$.
+    Energy-based damage measures derived from modulus degradation and
+    electrical resistivity show close agreement, while a fourth-rank
+    isotropic transformation tensor converts real into effective stresses,
+    allowing extension to tensorial damage descriptions.
+    Closed-form expressions give the critical damage at macro-crack
+    nucleation, and implementation in commercial finite-element software
+    yields spatial damage fields with prediction errors below~5\%.
+    The approach requires only a modest set of material constants, remains
+    compatible with routine laboratory tests and is readily embedded in
+    engineering design and life-assessment workflows.
+}
+
+\section{Introduction}
+
+The deformation of critical structural elements under service loads is accompanied by the initiation and growth of damage at the micro- and meso-scales. {The first part of a component’s life—often 80--90\% of the total service time—is governed by continuum-damage mechanics (CDM)} and ends when the first macro-crack nucleates \cite{Bobyr1,Bobyr2}.
+
+At the {micro-scale}, fracture arises from damage accumulation at grain boundaries, inclusions, crystal-lattice defects, and interatomic bonds. Depending on the loading mode, this may include micro-cracks in elasticity, dislocations in elastic–plastic deformation, micro-voids in creep, and surface micro-cracks in fatigue. {These processes ultimately stem from dislocation motion toward grain boundaries.}
+
+At the {meso-scale}, micro-cracks or voids continue to grow and coalesce, forming a dominant macro-crack that defines the onset of fracture.
+
+Damage-accumulation models fall into two broad classes: {phenomenological} and {micromechanical}. The former dominate engineering practice because they do not require explicit knowledge of the material’s microstructure, which is often unknown or difficult to quantify.
+
+In CDM, damage is treated as a set of irreversible microstructural changes caused by thermomechanical loading. {Scalar, vector, or tensor-valued damage variables} are introduced to characterize the degradation of mechanical properties such as elastic modulus, Poisson’s ratio, plasticity, and residual strength \cite{Bobyr3,Bobyr4,Bobyr5,Bobyr6,Bobyr7,Bobyr8,Bobyr9,Bobyr10}. The effect of micro-defects is captured on a continuum level through volume averaging, typically assuming a representative volume element on the order of a grain size \cite{Bobyr3,Bobyr8,Bobyr11,Bobyr12,Bobyr13}.
+
+For most engineering applications, {a scalar damage parameter~$D$ based on energy considerations is sufficient}. Experimental studies confirm that this approach yields a well-defined critical value~$D_{\text{cr}}$ \cite{Bobyr14}. The framework is grounded in materials science, thermodynamics of irreversible processes, tensor invariants, and classical solid mechanics. {It provides a foundation for practical assessments in plasticity, creep, fatigue, and fracture.}
+
+This chapter focuses on {phenomenological modelling of damage evolution under combined monotonic and low-cycle loading}. In low-cycle fatigue, localized plastic or creep strains form in stress-concentration zones. Life prediction thus requires constitutive equations that reflect the key physical mechanisms and the kinetics of damage evolution \cite{Bobyr2,Bobyr7,Bobyr8,Bobyr11,Bobyr15,Bobyr16,Bobyr17,Bobyr18}. {A macro-crack nucleates when $D$ reaches its critical value $D_{\text{cr}}$}; throughout the service life, we have $0 = D_{\text{th}} < D < D_{\text{cr}}$. Since $D_{\text{cr}}$ is difficult to determine directly, it is often set to $D_{\text{cr}} = 1$ as a conservative assumption.
+
+{Non-destructive diagnostic methods} \cite{Bobyr13} allow structural components to operate close to their design limits without macro-defects. Energy-based CDM models continue to evolve along two main directions: one based on the {specific energy of additional stresses} from plasticity \cite{Bobyr7,Bobyr19,Bobyr20}, and the other derived from {non-equilibrium thermodynamics} \cite{Bobyr1,Bobyr2,Bobyr8}.
+
+The remainder of the chapter elaborates these two approaches and demonstrates their application to complex service conditions involving low-cycle loading.
+
+
+\section{Damage Under Complex Loading}
+
+Under combined axial and torsional loads, damage in structural elements
+is governed, to first order, by two competing failure mechanisms:
+tension‐driven tear-off and shear-driven sliding.  The total damage can
+therefore be decomposed as
+\begin{equation}\label{BobyrEq1}
+    \vec{D}= \vec{i}\,D_{\sigma} + \vec{j}\,D_{\tau},
+\end{equation}
+where the unit vectors $\vec{i}$ and $\vec{j}$ point along the principal
+tensile and shear directions, respectively.
+
+\emph{Additional‐stress energy.}
+According to the concept of the {specific energy of additional
+    stresses}—whose macroscopic footprint is the Bauschinger
+effect—micro-damage accumulation is driven by the kinematic (back-stress)
+component of elastic–plastic hardening
+\cite{Bobyr17,Bobyr19,Bobyr20}.  To capture both scattered-fracture
+mechanisms we define the additional-stress functions
+$\rho_{\sigma}(\varepsilon)$ and $\rho_{\tau}(\gamma)$, which track
+damage evolution with plastic strain within each half-cycle and from
+cycle to cycle under low-cycle loading \cite{Bobyr21,Bobyr22}:
+\begin{equation}\label{BobyrEq2}
+    \rho_{\sigma}(\varepsilon)=
+    \Delta\sigma^{(+)}(\varepsilon)+\Delta\sigma^{(-)}(\varepsilon),
+    \qquad
+    \rho_{\tau}(\gamma)=
+    \Delta\tau^{(+)}(\gamma)+\Delta\tau^{(-)}(\gamma).
+\end{equation}
+
+\emph{Rise of the proportional limit.}
+The increase in proportional limit with elastic–plastic strain is
+\begin{equation}\label{BobyrEq3}
+    \Delta\sigma^{(\pm)}(\varepsilon)=
+    \sigma_T^{(\pm)}(\varepsilon)-\sigma_{0T},\qquad
+    \Delta\tau^{(\pm)}(\gamma)=
+    \tau_T^{(\pm)}(\gamma)-\tau_{0T},
+\end{equation}
+where $\sigma_{0T}$ and $\tau_{0T}$ are the initial proportional limits
+($k=0$) in tension and torsion, whereas
+$\sigma_T^{(\pm)}(\varepsilon)$ and $\tau_T^{(\pm)}(\gamma)$ are their
+current values.  Figure~\ref{BobyrFig1} illustrates the evolution of
+these limits for a repeatedly varying axial load.
+
+\emph{Specific energy of additional stresses.}
+For a static combined load the energy stored in additional stresses is
+\begin{equation}\label{BobyrEq4}
+    \Psi_D
+    =\int_{\varepsilon_T}^{\varepsilon_R}
+    \rho_{\sigma}(\varepsilon)\,d\varepsilon
+    +\int_{\gamma_T}^{\gamma_R}
+    \rho_{\tau}(\gamma)\,d\gamma,
+\end{equation}
+where $\varepsilon_T,\gamma_T$ correspond to the yield (proportional)
+limit and $\varepsilon_R,\gamma_R$ mark macro-crack initiation.
+
+Rewriting \eqref{BobyrEq4} in intensity form gives
+\begin{equation}\label{BobyrEq5}
+    \Psi_D=\int_{0}^{\varepsilon_R}\rho_i(\varepsilon_i)\,d\varepsilon_i,
+\end{equation}
+with
+$\rho_i(\varepsilon_i)=\bigl(\rho_{\sigma}^2+3\rho_{\tau}^2\bigr)^{1/2}$
+and
+$\varepsilon_i=\bigl(\varepsilon^2+\gamma^{2}/3\bigr)^{1/2}$.
+Figure~\ref{BobyrFig1} also shows how $\rho_{\sigma}$ and $\rho_{\tau}$
+are obtained under low-cycle tensile and torsional loading.
+
+\begin{figure}[t]
+    \sidecaption[t]
+    \includegraphics[width=0.45\textwidth]{03_Bobyr/BobyrFig1}
+    \caption{Loading-cycle parameters for a repeatedly varying axial load.
+        The shaded rectangles represent $\Delta\sigma^{(\pm)}$,
+        whose sum forms the additional stress $\rho_{\sigma}$.}
+    \label{BobyrFig1}
+\end{figure}
+
+
+For {low-cycle loading} the specific energy of additional stresses
+accumulated over $N_{R}$ cycles is
+\begin{equation}\label{BobyrEq6}
+    \Psi_{c}
+    =\int_{0}^{N_{R}}
+    \Bigl(
+    \int_{0}^{\Delta\varepsilon} \rho_{\Delta\sigma}\,d\varepsilon
+    +\int_{0}^{\Delta\gamma}    \rho_{\Delta\tau}\,d\gamma
+    \Bigr)\,dN,
+\end{equation}
+where $\Delta\sigma$, $\Delta\tau$, $\Delta\varepsilon$, and
+$\Delta\gamma$ are the stress ranges and loop widths of the stabilised
+tension–compression and torsion cycles, respectively.
+
+\medskip
+\emph{Thermodynamic formulation.}
+A second route adopts the Helmholtz free energy~$\Omega$ as the
+thermodynamic potential \cite{Bobyr8,Bobyr21}.  Assuming convexity in
+all variables, $\Omega$ is decomposed into elastic and plastic parts:
+\begin{equation}\label{BobyrEq7}
+    \Omega
+    =\Omega_{e}\!\bigl(\varepsilon_{i}^{(e)},T,D\bigr)
+    +\Omega_{p}\!\bigl(\varepsilon_{i}^{(p)},T\bigr),
+\end{equation}
+where $\varepsilon_{i}^{(e)}$ and $\varepsilon_{i}^{(p)}$ are the
+elastic and plastic strain intensities and $T$ is temperature.
+
+To link linear elasticity with damage, $\Omega_{e}$ is taken quadratic
+in the elastic strains and linear in~$D$.  With $E_{ijkl}$ the
+fourth-rank elasticity tensor and $\rho$ the density,
+\cite{Bobyr8} gives
+\begin{equation}\label{BobyrEq8}
+    \Omega_{e}
+    =\frac{1}{2\rho}\,E_{ijkl}\,
+    \varepsilon_{ij}^{(e)}\varepsilon_{kl}^{(e)}\,(1-D).
+\end{equation}
+The resulting constitutive law is
+\begin{align}\label{BobyrEq9}
+    \sigma_{ij}
+    &=\rho\,\frac{\partial\Omega_{e}}{\partial\varepsilon_{ij}^{(e)}}
+    =E_{ijkl}\,\varepsilon_{kl}^{(e)}\,(1-D).
+\end{align}
+
+\emph{Energy-release rate.}
+Following \cite{Bobyr8,Bobyr10,Bobyr23}, the damage energy-release rate
+is defined as
+\begin{equation}\label{BobyrEq10}
+    Y
+    =\rho\,\frac{\partial\Omega_{e}}{\partial D}
+    =-\tfrac12\,E_{ijkl}\,\varepsilon_{ij}^{(e)}\varepsilon_{kl}^{(e)}.
+\end{equation}
+
+The incremental elastic-strain energy is
+\begin{equation}\label{BobyrEq11}
+    dW_{e}=\sigma_{ij}\,d\varepsilon_{ij}^{(e)},
+\end{equation}
+which for damaged material becomes
+\begin{equation}\label{BobyrEq12}
+    dW_{e}=E_{ijkl}(1-D)\,
+    \varepsilon_{ij}^{(e)}\varepsilon_{kl}^{(e)}.
+\end{equation}
+Integrating at constant $D$ yields
+\begin{equation}\label{BobyrEq13}
+    W_{e}
+    =\tfrac12\,E_{ijkl}\,
+    \varepsilon_{ij}^{(e)}\varepsilon_{kl}^{(e)}\,(1-D),
+\end{equation}
+and therefore
+\begin{equation}\label{BobyrEq14}
+    Y=\frac{W_{e}}{1-D}.
+\end{equation}
+
+\emph{Elastic-deviator representation.}
+Total strain energy comprises shape-change and volumetric parts.  Using
+the elastic law \cite{Bobyr24},
+\begin{equation}\label{BobyrEq15}
+    \varepsilon_{ij}
+    =\frac{1}{2G}
+    \Bigl[\sigma_{ij}-\delta_{ij}\,\frac{3\mu}{1+\mu}\,\sigma_{0}\Bigr],
+\end{equation}
+with $\sigma_{0}=\tfrac13\delta_{ij}\sigma_{ij}$ (mean stress),
+$G$ the shear modulus, and $\mu$ Poisson’s ratio, the elastic strain
+deviator becomes
+\begin{equation}\label{BobyrEq16}
+    e_{ij}^{(e)}=\frac{1+\mu}{E}\,\frac{S_{ij}}{1-D},
+\end{equation}
+where $S_{ij}=\sigma_{ij}-\delta_{ij}\sigma_{0}$.  Substituting
+\eqref{BobyrEq16} into \eqref{BobyrEq14} gives
+\begin{equation}\label{BobyrEq17}
+    Y
+    =\tfrac12\Bigl[
+    \frac{1+\mu}{E}\,\frac{S_{ij}S_{ij}}{(1-D)^{2}}
+    +\frac{3(1-2\mu)}{E}\,\frac{\sigma_{0}^{2}}{(1-D)^{2}}
+    \Bigr].
+\end{equation}
+
+\emph{Yield surface.}
+From elasto-plastic theory the invariant $S_{ij}S_{ij}$ defines a yield
+surface,
+\begin{equation}\label{BobyrEq18}
+    \Phi(\sigma_{ij})
+    =\tfrac32\,S_{ij}S_{ij}-\bigl[f(q)\bigr]^{2}=0,
+\end{equation}
+where $f(q)=\sigma_{\text{eq}}$ is the equivalent stress.  Using the
+Pisarenko–Lebedev form \cite{Bobyr24},
+\begin{equation}\label{BobyrEq19}
+    \sigma_{\text{eq}}
+    =\chi\,\sigma_{i}+(1-\chi)\,\sigma_{1},
+\end{equation}
+with $\sigma_{i}=(\tfrac32\,S_{ij}S_{ij})^{1/2}$ the stress intensity
+and $\sigma_{1}$ the maximum principal stress.  The parameter
+$0\le\chi\le1$ interpolates between brittle failure
+($\chi\to0$, maximum-normal-stress criterion) and ductile
+plasticity ($\chi\to1$, von Mises criterion) \cite{Bobyr8}.
+
+\medskip
+Typical values of $\chi$ for structural materials are compiled in
+Table~\ref{BobyrTab1}.
+
+\begin{table}[tbp]
+    \caption{Typical values of the plasticity parameter $\chi$}
+    \label{BobyrTab1}
+    \centering
+    \begin{tabular}{@{}p{2.6cm}p{1.4cm}p{4.8cm}p{1.4cm}@{}}
+        \toprule
+        Material & $\chi$ & Material & $\chi$\\
+        \midrule
+        \multicolumn{2}{@{}l@{}}{Cast irons} & &\\
+        \quad High-strength      & 0.20–0.30 & Babbits                       & 0.50–0.80\\
+        \quad Malleable          & 0.70–0.95 & WC/SiC cermets                & 0.10–0.40\\
+        \quad Modified           & 0.40–0.50 & Thermoset plastics            & 0.20–0.50\\
+        \quad Gray               & 0.20–0.40 & Carbon/graphite composites    & 0.20–0.60\\
+        \multicolumn{2}{@{}l@{}}{Steels}     & Glass and silicates         & 0.07–0.20\\
+        \quad Carbon tool        & 0.90–1.00 &                               &\\
+        \quad Heat-treated       & 0.40–0.50 &                               &\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+Substituting \eqref{BobyrEq19} into \eqref{BobyrEq17},
+together with the yield surface~\eqref{BobyrEq18}, gives
+\cite{Bobyr11,Bobyr22,Bobyr25}
+\begin{equation}\label{BobyrEq20}
+    Y=\frac{\sigma_{i}^{2}}{2E(1-D)^{2}}
+    \Bigl\{
+    \tfrac23(1+\mu)\bigl[\chi+(1-\chi)\tfrac{\sigma_{1}}{\sigma_{i}}\bigr]
+    +3(1-2\mu)\bigl(\tfrac{\sigma_{0}}{\sigma_{i}}\bigr)^{2}
+    \Bigr\}.
+\end{equation}
+
+\emph{Perfectly plastic material.}
+If the material shows no hardening,
+\begin{equation}\label{BobyrEq21}
+    Y=\frac{\sigma_{T}^{2}}{2E(1-D)^{2}}
+    \Bigl\{
+    \tfrac23(1+\mu)\bigl[\chi+(1-\chi)\tfrac{\sigma_{1}}{\sigma_{T}}\bigr]
+    +3(1-2\mu)
+    \Bigr\}.
+\end{equation}
+
+\emph{Linear hardening.}
+For linear hardening with modulus~$E_{T}$,
+\begin{equation}\label{BobyrEq22}
+    Y=\frac{E_{T}^{2}\bigl(\varepsilon_{i}^{(p)}\bigr)^{2}}
+    {2E(1-D)^{2}}
+    \Bigl\{
+    \tfrac23(1+\mu)
+    \bigl[\chi+(1-\chi)\tfrac{\sigma_{1}}{\sigma_{T}}\bigr]^{2}
+    +3(1-2\mu)\bigl(\tfrac{\sigma_{0}}{\sigma_{T}}\bigr)^{2}
+    \Bigr\},
+\end{equation}
+where $\sigma_{T}$ is the yield stress.
+
+\emph{Kinetic damage law.}
+Using Lemaitre’s damage potential~\cite{Bobyr8}
+\begin{align}
+    \frac{dD}{dt}&=
+    \frac{\partial F_{D}}{\partial Y}\,(1-D)
+    \frac{d\varepsilon_{i}^{(p)}}{dt},
+    \label{BobyrEq23}\\
+    F_{D}&=
+    \frac{B}{(l+1)(1-D)}
+    \biggl(\frac{Y}{B}\biggr)^{l+1},
+    \label{BobyrEq24}
+\end{align}
+and the power hardening law
+$\sigma_{i}=A\bigl(\varepsilon_{i}^{(p)}\bigr)^{m}$, one finds
+\begin{equation}\label{BobyrEq25}
+    \frac{dD}{dt}=
+    \Bigl\{
+    \frac{A^{2}}{2EB}
+    \bigl[
+    \tfrac23(1+\mu)
+    \bigl(\chi+(1-\chi)\tfrac{\sigma_{1}}{\sigma_{i}}\bigr)^{2}
+    +3(1-2\mu)K^{2}
+    \bigr]
+    \bigl(\varepsilon_{i}^{(p)}\bigr)^{2m}
+    \Bigr\}^{c}
+    \frac{d\varepsilon_{i}^{(p)}}{dt},
+\end{equation}
+where $K=\sigma_{0}/\sigma_{T}$ and $c$ is a material parameter.
+Integrating yields
+\begin{equation}\label{BobyrEq26}
+    D=
+    \Bigl(\frac{A^{2}}{2EB}R\Bigr)^{c}
+    \frac{\bigl(\varepsilon_{i}^{(p)}\bigr)^{n}
+        -\bigl(\varepsilon_{iD}^{(p)}\bigr)^{n}}{n},
+    \qquad n=mc+1,
+\end{equation}
+with the stress-state function
+\begin{equation}\label{BobyrEq27}
+    R=
+    \tfrac23(1+\mu)
+    \bigl[\chi+(1-\chi)\tfrac{\sigma_{1}}{\sigma_{i}}\bigr]^{2}
+    +3(1-2\mu)K^{2}.
+\end{equation}
+
+For the basic tests used to identify material constants:
+\emph{tension} gives $R=1$;
+\emph{compression} yields
+$R=\tfrac13\bigl[2\mu(1-\chi^{2})+2\chi^{2}+1\bigr]$;
+\emph{torsion} gives
+$R=\tfrac29(1+\mu)\bigl(0.73\chi+1\bigr)^{2}$.
+Figure~\ref{BobyrFig2} shows $R(\chi)$ for tension (solid) and torsion
+(dashed), while Fig.~\ref{BobyrFig3} illustrates the effect of the
+stiffness ratio~$K$.
+
+\begin{figure}[t]
+    \sidecaption[t]
+    \includegraphics[width=0.45\textwidth]{03_Bobyr/BobyrFig2}
+    \caption{Stress-state function $R$ versus $\chi$
+        (solid: tension; dashed: torsion).
+        Curves 1 and 2 correspond to $\mu=0.33$ and $\mu=0.25$.}
+    \label{BobyrFig2}
+\end{figure}
+
+\begin{figure}[t]
+    \sidecaption[t]
+    \includegraphics[width=0.64\textwidth]{03_Bobyr/BobyrFig3}
+    \caption{Dependence of $R$ on stiffness ratio
+        $K=\sigma_{0}/\sigma_{T}$ for $\mu=0.33$
+        and $\chi=0.4$–1.0.}
+    \label{BobyrFig3}
+\end{figure}
+
+\medskip
+\emph{Healing under hydrostatic compression.}
+A key feature of damage kinetics is the sign of the first stress
+invariant $I_{1}(\boldsymbol{\sigma})$.  When
+$I_{1}(\boldsymbol{\sigma})<0$ (predominantly compressive), many metals
+experience {micro-crack closure}, or healing.  Partial crack
+closure restores load-bearing area and may recover stiffness.
+Following \cite{Bobyr8,Bobyr22}, a scalar healing factor $h$ is
+introduced: $h=0$ for complete closure, $h=1$ for no closure, and
+$0<h<1$ in most real cases.
+
+The factor $h$ is obtained from tension–compression tests
+($N_{R}\approx200$–1000 cycles) by comparing degraded moduli.  Assuming
+strain equivalence between damaged and virgin states \cite{Bobyr8},
+\begin{equation}\label{BobyrEq28}
+    \frac{\tilde{E}_{c}}{\tilde{E}_{p}}=\frac{1-Dh}{1-D},
+\end{equation}
+so that
+\begin{equation}\label{BobyrEq29}
+    h=\frac{E-\tilde{E}_{c}}{E-\tilde{E}_{p}},
+\end{equation}
+where $E$ is the initial (undamaged) modulus and
+$\tilde{E}_{p},\tilde{E}_{c}$ are the current tension and compression
+moduli.  Alternatively, using energy equivalence gives
+\begin{equation}\label{BobyrEq30}
+    h=\frac{\sqrt{\tilde{E}_{p}E}-\tilde{E}_{c}}
+    {\sqrt{\tilde{E}_{p}E}-\tilde{E}_{p}}.
+\end{equation}
+
+
+\section{Influence of the Stress–Strain State on Damage Kinetics and the Limit State}
+
+\emph{State parameters.}
+At every scale of failure—micro, meso, and macro—the rate of damage
+accumulation is governed by the interplay between tensile and shear
+fracture mechanisms.  Two dimensionless parameters classify a
+{proportional} stress or strain path:
+
+\begin{itemize}
+    \item the {Nadai–Lode parameter}
+    $\mu_{\sigma}$ (or $\mu_{\varepsilon}$);
+    \item the {stress-state angle}
+    $\chi_{\sigma}$ (or $\chi_{\varepsilon}$).
+\end{itemize}
+
+With principal stresses ordered
+$\sigma_{1}\ge\sigma_{2}\ge\sigma_{3}$ and principal strains
+$\varepsilon_{1}\ge\varepsilon_{2}\ge\varepsilon_{3}$
+\cite{Bobyr22,Bobyr27},
+\begin{equation}\label{BobyrEq31}
+    \mu_{\sigma}
+    =\frac{2\sigma_{2}-\sigma_{1}-\sigma_{3}}{\sigma_{1}-\sigma_{3}},
+    \qquad
+    \mu_{\varepsilon}
+    =\frac{2\varepsilon_{2}-\varepsilon_{1}-\varepsilon_{3}}
+    {\varepsilon_{1}-\varepsilon_{3}},
+\end{equation}
+and, using $I_{3}(D_{\sigma})=\tfrac13 S_{ij}S_{jk}S_{kl}$,
+\begin{equation}\label{BobyrEq32}
+    \cos 3\chi_{\sigma}
+    =\frac{27\,I_{3}(D_{\sigma})}{2\,\sigma_{i}^{3}},
+    \qquad
+    \cos 3\chi_{\varepsilon}
+    =\frac{4\,I_{3}(D_{\varepsilon})}{2\,\varepsilon_{i}^{3}},
+\end{equation}
+where $\sigma_{i}=\bigl(\tfrac32 S_{ij}S_{ij}\bigr)^{1/2}$ and
+$\varepsilon_{i}=\bigl(\tfrac23 e_{ij}e_{ij}\bigr)^{1/2}$.
+Thus $-1\le\mu\le1$,
+$0\le\chi_{\sigma},\chi_{\varepsilon}\le\pi/3$, where
+$\mu=-1$ and $\mu=+1$ correspond to axisymmetric tension and compression.
+
+\emph{Davidenkov–Friedman envelopes.}
+The Davidenkov–Friedman concept \cite{Bobyr28} assigns three critical
+damage values:
+$D_{1R}$ for pure tension, $D_{KR}$ for pure shear, and
+$D_{\mu R}$ for mixed loading, linked by
+\begin{equation}\label{BobyrEq33}
+    D_{KR}\le D_{\mu R}\le D_{1R}.
+\end{equation}
+
+Figure~\ref{BobyrFig4} shows experimental trends of
+$D_{\mu R}$ as the loading path moves from pure tension to pure
+compression.  Introducing the stress-state function
+$f(\mu)=\arccos(-\mu)$ for $-1\le\mu\le1$, the data can be bounded by
+three alternative envelope systems:
+
+%--------------------------------------------------------------------
+\begin{equation}\label{BobyrEq34}
+    \textbf{Curve 1:}\;
+    \begin{cases}
+        D_{\mu R}^{I}\le D_{KR}\le D_{1R}, & \mu\le 0,\\
+        D_{\mu R}^{I}\le D_{KR}\le D_{-1R}, & \mu\ge 0,\;D_{KR}\le D_{-1R},\\
+        D_{\mu R}^{I}\ge D_{KR}\ge D_{-1R}, & \mu\ge 0,\;D_{KR}\ge D_{-1R},
+    \end{cases}
+\end{equation}
+
+\begin{equation}\label{BobyrEq35}
+    \textbf{Curve 2:}\;
+    \begin{cases}
+        D_{\mu R}^{II}\le D_{KR}\le D_{1R}, & \mu\le 0,\\
+        D_{\mu R}^{II}\le D_{KR}\le D_{-1R}, & \mu\ge 0,\;D_{KR}\le D_{-1R},\\
+        D_{\mu R}^{II}\ge D_{KR}\ge D_{-1R}, & \mu\ge 0,\;D_{KR}\ge D_{-1R},
+    \end{cases}
+\end{equation}
+
+\begin{equation}\label{BobyrEq36}
+    \textbf{Curve 3:}\;
+    \begin{cases}
+        D_{KR}\le D_{\mu R}^{III}\le D_{1R}, & \mu\le 0,\\
+        D_{KR}\le D_{\mu R}^{III}\le D_{-1R}, & \mu\ge 0,\;D_{KR}\le D_{-1R},\\
+        D_{KR}\ge D_{\mu R}^{III}\ge D_{-1R}, & \mu\ge 0,\;D_{KR}\ge D_{-1R}.
+    \end{cases}
+\end{equation}
+%--------------------------------------------------------------------
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[b]{0.40\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{03_Bobyr/BobyrFig4a}
+		\subcaption{Critical damage $D_{\mu R}$ vs.\ stress state}
+		\label{BobyrFig4a}
+	\end{subfigure}\hfill
+	\begin{subfigure}[b]{0.55\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{03_Bobyr/BobyrFig4b}
+		\subcaption{Damage trajectories for selected $\mu$}
+		\label{BobyrFig4b}
+	\end{subfigure}
+	\caption{Stress-state influence on critical damage and
+		damage-growth path.}
+	\label{BobyrFig4}
+\end{figure}
+
+
+Comparison with the measurements indicates that \textbf{Curve~3} is the
+tightest and most realistic bound.  Approximating that curve by an
+ellipse yields
+\begin{equation}\label{BobyrEq37}
+    D_{\mu R}=
+    \begin{cases}
+        \displaystyle
+        \dfrac{D_{1R}D_{KR}}
+        {\sqrt{D_{KR}^{2}\cos^{2}f(\mu)+D_{1R}^{2}\sin^{2}f(\mu)}},
+        & \mu\le0,\\[10pt]
+        \displaystyle
+        \dfrac{D_{-1R}D_{KR}}
+        {\sqrt{D_{KR}^{2}\cos^{2}f(\mu)+D_{-1R}^{2}\sin^{2}f(\mu)}},
+        & \mu>0,
+    \end{cases}
+\end{equation}
+shown as the solid contour in Fig.~\ref{BobyrFig4b}.
+
+\emph{Geometric interpretation.}
+The first branch of \eqref{BobyrEq37} traces {ellipse A} in
+quadrants II and IV (tension + torsion); the second branch traces
+{ellipse B} in quadrants I and III (compression + torsion).  These
+two halves form contour {C}.
+
+Introducing the healing factor $h$ allows tension ($\mu<0$) and
+compression ($\mu>0$) limits to be written in a single form:
+\begin{equation}\label{BobyrEq38}
+    D_{\pm1R}=D_{1R}
+    \biggl[\frac{\bigl(\tfrac{\mu}{|\mu|}+1\bigr)(h-1)}{2}+1\biggr].
+\end{equation}
+Substituting $D_{\pm1R}$ into the first branch of
+\eqref{BobyrEq37} gives the mixed-mode limit
+\begin{equation}\label{BobyrEq39}
+    D_{\mu R}=
+    \frac{D_{\pm1R}D_{KR}}
+    {\sqrt{D_{KR}^{2}\cos^{2}f(\mu)+D_{\pm1R}^{2}\sin^{2}f(\mu)}},
+\end{equation}
+which reproduces contour~$C$ in Fig.~\ref{BobyrFig4b} and yields the
+critical damage for any proportional stress path, including the sign of
+the hydrostatic component.
+
+\emph{Engineering implication.}
+A conservative estimate sets $D_{R}=D_{1R}$ (pure tension,
+$\mu_{\sigma}=-1$).  Using the true stress–strain curve, the effective
+fracture stress is
+\[
+\tilde{\sigma}_{u}=\frac{\sigma_{u}}{1-D_{-1R}},
+\]
+where $\sigma_{u}$ is the measured ultimate (engineering) stress and
+$D_{-1R}$ the critical damage in uniaxial compression.  At this level
+uniform plastic flow becomes unstable, necking begins, and a macrocrack
+nucleates.  Following \cite{Bobyr8,Bobyr24} we reference the
+{macro-fracture} stress $\sigma_{R}$, so that
+\[
+\tilde{\sigma}_{u}=\frac{S_{K}}{1-D_{-1R}},
+\]
+where $S_{K}$ is the {true} tensile fracture strength.
+
+According to \cite{Bobyr29},
+\begin{equation}\label{BobyrEq40}
+    S_{K}= \frac{F_{R}}{A_{R}}
+    = \gamma\,\frac{\sigma_{u}}{1-\psi_{R}},
+\end{equation}
+with $\gamma=F_{R}/F_{\max}$ the fracture-load factor
+($0.6<\gamma<1$), $F_{\max}$ the load at engineering
+ultimate stress $\sigma_{B}$, and $\psi_{R}$ the reduction of area at
+rupture.  The true logarithmic fracture strain is
+$\varepsilon_{R}= \ln[1/(1-\psi_{R})]$ (constant-volume assumption).
+
+\medskip
+For uniaxial tension the critical damage follows from
+\eqref{BobyrEq26}:
+\begin{equation}\label{BobyrEq41}
+    D_{1R}= \Bigl(\tfrac{A^{2}}{2EB}\Bigr)
+    \frac{\bigl(\varepsilon_{R}^{(p)}\bigr)^{n}
+        -\bigl(\varepsilon_{D}^{(p)}\bigr)^{n}}{n},
+    \qquad n=mc+1.
+\end{equation}
+
+
+\medskip
+For an arbitrary {proportional} stress path the critical damage is
+
+\begin{equation}\label{BobyrEq42}
+    D_{\mu R}=D_{1R}\,R^{\,b}\,\varepsilon^{*},
+    \qquad
+    \varepsilon^{*}=
+    \frac{\bigl(\varepsilon_{iR}^{(p)}\bigr)^{n}
+        -\bigl(\varepsilon_{iD}^{(p)}\bigr)^{n}}
+    {\bigl(\varepsilon_{R}^{(p)}\bigr)^{n}
+        -\bigl(\varepsilon_{D}^{(p)}\bigr)^{n}},
+\end{equation}
+
+\noindent
+where \(R\) is the stress-state function defined in
+\eqref{BobyrEq27}.  The threshold plastic-strain intensity
+\(\varepsilon_{D}^{(p)}\) is set at the yield stress \(\sigma_{T}\) for
+manufacturing analyses and at the fatigue limit \(\sigma_{-1}\) for
+durability predictions.
+
+
+\section{Basic Engineering Methods for Assessing the Damageability of Structural Materials}
+
+Accurate description of scattered-fracture kinetics in metallic
+materials requires baseline experimental data—namely, kinetic diagrams
+taken under simple loading paths.  Although direct measurement of
+micro-defect density is possible, engineering practice generally relies
+on \emph{indirect} methods that infer damage from the degradation of
+mechanical properties such as Young’s modulus $E$, shear modulus $G$,
+Poisson’s ratio $\mu$, and bulk modulus $K$.
+
+\medskip
+\emph{Modulus-degradation methods.}
+Invoking either the {strain-equivalence} postulate
+\cite{Bobyr8,Bobyr22,Bobyr30} or the {energy-equivalence} postulate
+\cite{Bobyr10,Bobyr22,Bobyr26}, one obtains the scalar damage parameter
+from current-to-initial modulus ratios:
+
+\begin{equation}\label{BobyrEq43}
+    \begin{aligned}
+        D_{E} &= 1-\frac{\tilde{E}}{E}, &
+        D_{G} &= 1-\frac{\tilde{G}}{G}, &
+        D_{\mu} &= 1-\frac{\tilde{\mu}}{\mu}, &
+        D_{K} &= 1-\frac{\tilde{K}}{K},\\
+        D_{E} &= 1-\sqrt{\frac{\tilde{E}}{E}}, &
+        D_{G} &= 1-\sqrt{\frac{\tilde{G}}{G}}, &
+        D_{\mu} &= 1-\sqrt{\frac{\tilde{\mu}}{\mu}}, &
+        D_{K} &= 1-\sqrt{\frac{\tilde{K}}{K}}.
+    \end{aligned}
+\end{equation}
+
+\medskip
+\emph{Logarithmic-modulus method.}
+By equating the incremental elastic energies in engineering and true
+stress–strain representations, \cite{Bobyr31} proposes
+
+\begin{equation}\label{BobyrEq44}
+    D=-\tfrac12\ln\!\left(\frac{\tilde{E}}{E}\right).
+\end{equation}
+
+\medskip
+\emph{Electrical-resistivity method.}
+Following \cite{Bobyr32,Bobyr33}, damage can be tracked through the
+specific electrical resistance:
+
+\begin{equation}\label{BobyrEq45}
+    D=1-\frac{U_{i}}{U_{0}},
+\end{equation}
+where $U_{0}$ and $U_{i}$ are the initial and current resistivities,
+respectively.
+
+\medskip
+\emph{Mechanical-work (entropy) method.}
+Davidenkov and co-workers \cite{Bobyr23} correlated damage with the
+mechanical work expended during a tensile test.  Using the shaded areas
+in Fig.~\ref{BobyrFig5a},
+
+\begin{equation}\label{BobyrEq46}
+    D=\frac{S_{i}}{S_{R}}
+    =\frac{F_{i}T}{F_{R}T}
+    =\frac{F_{i}}{F_{R}},
+\end{equation}
+where $F_{i}$ is the current specific work and $F_{R}$ its value at
+fracture; temperature change is negligible and strains remain moderate.
+
+\begin{figure}[b]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{03_Bobyr/BobyrFig5a}
+        \subcaption{Specific mechanical work}\label{BobyrFig5a}
+    \end{subfigure}
+    \hspace{1cm}
+    \begin{subfigure}[b]{0.38\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{03_Bobyr/BobyrFig5b}
+        \subcaption{Specific deformation energy}\label{BobyrFig5b}
+    \end{subfigure}
+    \caption{Experimental determination of the damage parameter during
+        elastic–plastic deformation.}
+    \label{BobyrFig5}
+\end{figure}
+
+\medskip
+\emph{Tangent-modulus method.}
+For uniaxial tension \cite{Bobyr33}, let $E_{0}$ denote the initial
+Young’s modulus, $E_{\rm{tan}}$ the current {tangent} modulus, and
+$E_{c}$ the current {secant} modulus at strain intensity
+$\varepsilon_{1}$.  The authors suggest
+
+\begin{equation}\label{BobyrEq47}
+    E_{\rm{tan}}=E_{0}(1-D)^{2},
+\end{equation}
+together with
+\begin{equation}\label{BobyrEq48}
+    E_{\rm{tan}}=E_{c}
+    +\frac{dE_{c}}{d\varepsilon_{1}}\;\varepsilon_{1}.
+\end{equation}
+Combining gives
+\begin{equation}\label{BobyrEq49}
+    D_{1}=1-\sqrt{\frac{E_{c}}{E_{0}}
+        +\frac{\varepsilon_{1}}{E_{0}}
+        \frac{dE_{c}}{d\varepsilon_{1}}}.
+\end{equation}
+
+\medskip
+\emph{Energy-based form.}
+Relating the secant modulus to plastic strain energy $U_{p}$,
+\begin{equation}\label{BobyrEq50}
+    E_{c}=E_{0}\bigl[1-B(U_{p})^{C}+D(U_{p})\bigr],
+\end{equation}
+leads to \cite{Bobyr33}
+\begin{equation}\label{BobyrEq51}
+    D_{1}=1-\sqrt{%
+        \frac{U_{e}}{U_{s}}
+        +\frac{2\bigl[K(U_{p})-BC(U_{p})^{C}\bigr]}%
+        {1+\tfrac{U_{s}}{U_{e}}(U_{s}-2U_{e})
+            \bigl[BC(U_{p})^{C-1}-K\bigr]}},
+\end{equation}
+where $U_{s}$, $U_{e}$, and $U_{p}$ are the total, elastic, and plastic
+strain energies, and $B$, $C$, $K$ are material constants (see
+Fig.~\ref{BobyrFig5b}).
+
+\medskip
+\emph{Low-cycle fatigue link.}
+For strain-controlled loading in a stabilised cycle
+\cite{Bobyr8,Bobyr11,Bobyr14},
+\begin{equation}\label{BobyrEq52}
+    \Delta\varepsilon_{p}
+    =\left(\frac{\Delta\sigma^{*}}{MC}\right)^{m}
+    =\left(\frac{\Delta\sigma}{C_{1}(1-D)}\right)^{m},
+\end{equation}
+with
+\begin{equation}\label{BobyrEq53}
+    D=1-\frac{\Delta\sigma}{\Delta\sigma^{*}},
+\end{equation}
+where $\Delta\sigma^{*}$ is the stress amplitude at damage initiation
+and $C$, $m$ are material constants.
+
+\medskip
+\emph{Inter-modulus relations.}
+Knowing any two of $D_{E}$, $D_{G}$, $D_{\mu}$, and $D_{K}$, the others
+follow from elasticity and energy equivalence
+\cite{Bobyr10,Bobyr22,Bobyr26}:
+
+\begin{align}
+    D_{G} &= 1-(1-D_{E})
+    \sqrt{\frac{1+\mu}{1+\mu(1-D_{\mu})^{2}}},
+    \label{BobyrEq54}\\
+    D_{\mu} &= 1-\sqrt{\frac{E(1-D_{E})^{2}-2G(1-D_{G})^{2}}
+        {(1-D_{G})^{2}(E-2G)}},
+    \label{BobyrEq55}\\
+    D_{K} &= D_{E}
+    \sqrt{\frac{1-2\mu}{1-2\mu(1-D_{\mu})^{2}}}.
+    \label{BobyrEq56}
+\end{align}
+
+\medskip
+\emph{Representative data.}
+Average mechanical properties and tensile damage parameters for the
+studied alloys are compiled in Table~\ref{BobyrTab2}.
+
+\begingroup
+\setlength{\tabcolsep}{9pt}
+\begin{table}[!h]
+    \caption{Material constants and limit damage in uniaxial tension}
+    \label{BobyrTab2}
+    \centering
+    \begin{tabular}{@{}lccccc@{}}
+        \toprule
+        Alloy (translit) & $\varepsilon_{1R}$ & $\sigma_{R}$ &
+        $\sigma_{u}$ & $E_{0}$ & $D_{1R}$\\
+        & & (MPa) & (MPa) & ($10^{5}$ MPa) &\\
+        \midrule
+        12Kh18N10T & 0.748 & 458 & 620  & 1.84 & 0.475\\
+        30KhGSA    & 0.235 & 459 & 648  & 2.08 & 0.350\\
+        VT22       & 0.054 & 1434& 1434 & 1.06 & 0.060\\
+        D16T       & 0.066 & 521 & 524  & 0.70 & 0.083\\
+        07Kh16N6   & 0.417 & 923 & 923  & 1.77 & 0.140\\
+        18Kh2N4VA  & 0.170 & 765 & 1351 & 1.76 & 0.579\\
+        15KhSND    & 0.353 & 324 & 518  & 1.74 & 0.463\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+\endgroup
+
+
+\medskip
+\emph{Two–mechanism damage kinetics.}
+Analysis of our experimental database shows that damage accumulates
+through two concurrent fracture modes—tear-off and shear.  A linear
+law is adequate for metals whose ultimate elongation does not exceed
+$\delta\!\approx\!10\%$; more ductile alloys require a nonlinear
+formulation.
+
+For initially isotropic metals we take damage as a scalar
+$D\bigl(\Delta\varepsilon_{ip},N\bigr)$, where
+$\Delta\varepsilon_{ip}$ is the plastic-strain range in a cycle and
+$N$ the cycle count.  Following
+\cite{Bobyr1,Bobyr2,Bobyr7,Bobyr8}, the effective stress tensor is
+
+\begin{equation}\label{BobyrEq57}
+    \sigma_{ij}^{(\mathrm{ef})}
+    =\frac{\sigma_{ij}^{(\mathrm{re})}}{1-D_{ij}},
+\end{equation}
+with $\sigma_{ij}^{(\mathrm{re})}$ the true (macroscopic) stresses.
+
+\medskip
+\emph{Additional stresses for combined tension–torsion.}
+Within the additional-stress-energy concept—the macroscopic signature
+of which is the Bauschinger effect—micro-damage growth is governed by
+the kinematic (back-stress) component of elastic–plastic hardening
+\cite{Bobyr17}.  For combined axial–torsional loading we introduce the
+functions $\rho_{\sigma}(\varepsilon)$ and $\rho_{\tau}(\gamma)$
+\cite{Bobyr21}:
+
+\begin{equation}\label{BobyrEq58}
+    \rho_{\sigma}(\varepsilon)=
+    \Delta\sigma^{(+)}(\varepsilon)+\Delta\sigma^{(-)}(\varepsilon),
+    \qquad
+    \rho_{\tau}(\gamma)=
+    \Delta\tau^{(+)}(\gamma)+\Delta\tau^{(-)}(\gamma),
+\end{equation}
+with proportional-limit rises
+\begin{equation}\label{BobyrEq59}
+    \Delta\sigma^{(\pm)}=\sigma_{T}^{(\pm)}-\sigma_{0T},
+    \qquad
+    \Delta\tau^{(\pm)}=\tau_{T}^{(\pm)}-\tau_{0T}.
+\end{equation}
+
+For $N_{R}$ reversals the accumulated additional-stress energy is
+
+\begin{equation}\label{BobyrEq60}
+    \Psi_{F}=
+    \int_{0}^{N_{R}}\!
+    \Bigl(
+    \int_{0}^{\Delta\varepsilon}\rho_{\Delta\sigma} d\varepsilon
+    +\int_{0}^{\Delta\gamma}  \rho_{\Delta\tau} d\gamma
+    \Bigr)dN,
+\end{equation}
+with intensities
+\begin{equation}\label{BobyrEq61}
+    \rho_{i}=\sqrt{\rho_{\sigma}^{2}+3\rho_{\tau}^{2}},
+    \qquad
+    \sigma_{xi}=\sqrt{\sigma_{x}^{2}+3\tau_{xy}^{2}}.
+\end{equation}
+
+\medskip
+\emph{Thermodynamic form of the damage energy.}
+The current scalar damage is also obtainable from the dissipated part
+of the Helmholtz free energy,
+\[
+D(N)=\int_{0}^{N}(d\Omega/\Omega_{D}),
+\]
+where $\Omega_{D}$—the damage-saturation energy—is found from a basic
+test.  Under isothermal conditions the integrated Helmholtz potential
+equals the specific deformation energy.
+
+For uniaxial loading we separate the real and effective
+stress–strain curves; their difference defines an
+{additional stress} \cite{Bobyr21}:
+
+\begin{equation}\label{BobyrEq62}
+    \sigma_{x}=
+    \sigma^{(\text{ef})}-\sigma^{(\text{re})}
+    =\sigma^{(\text{re})}\!\bigl(\varepsilon^{(p)}\bigr)\,
+    \frac{D_{\sigma}(\varepsilon^{(p)})}
+    {1-D_{\sigma}(\varepsilon^{(p)})},
+\end{equation}
+and, analogously, for pure shear,
+\begin{equation}\label{BobyrEq63}
+    \tau_{x}=
+    \tau^{(\text{ef})}-\tau^{(\text{re})}
+    =\tau^{(\text{re})}(\gamma)\,
+    \frac{D_{\tau}(\gamma)}{1-D_{\tau}(\gamma)}.
+\end{equation}
+
+For a proportional path (classification of Il’yushin–Shevchenko) the
+specific damage energy is
+
+\begin{equation}\label{BobyrEq64}
+    \Omega_{D}=
+    \int_{\varepsilon_{D}}^{\varepsilon_{R}}
+    \sigma^{(\mathrm{re})}(\varepsilon)
+    \frac{D_{\sigma}(\varepsilon)}{1-D_{\sigma}(\varepsilon)}
+    d\varepsilon
+    +\int_{\gamma_{D}}^{\gamma_{R}}
+    \tau^{(\mathrm{re})}(\gamma)
+    \frac{D_{\tau}(\gamma)}{1-D_{\tau}(\gamma)}
+    d\gamma.
+\end{equation}
+
+For symmetric low-cycle loading at the stabilised stage
+\cite{Bobyr21},
+\begin{equation}\label{BobyrEq65}
+    \Omega_{D}^{(F)}=
+    (1+h)\int_{\delta_{\sigma}^{(+)}}\!\sigma_{x}^{(+)}d\varepsilon
+    +2\int_{\delta_{\tau}}\tau_{x}d\gamma,
+\end{equation}
+where $h$ (0.56–0.66 for 12Kh18N10T, 0.39–0.48 for VT22,
+0.26–0.36 for D16T) accounts for crack closure under compression.
+Accumulation over $N$ cycles gives
+\begin{equation}\label{BobyrEq66}
+    \Omega_{D}=\int_{0}^{N}\Omega_{D}^{(F)}\,dN.
+\end{equation}
+
+The results of experimental studies performed using
+\eqref{BobyrEq60}, \eqref{BobyrEq61}, and \eqref{BobyrEq65} for the D16T alloy under various
+trajectories of repeated alternating loading, including both
+simple and complex loading paths, showed that the two
+approaches provide a satisfactory description of the same
+process of scattered damage accumulation and its limiting
+values~\cite{Bobyr21}.  
+Thus, the choice of the method is mainly determined by the
+availability of the required experimental data (see Fig.~\ref{BobyrFig6}).
+
+
+\begin{figure}[t]
+    \centering
+    \begin{subfigure}[b]{0.51\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{03_Bobyr/BobyrFig6a}
+        \subcaption{Additional-stress intensity}
+        \label{BobyrFig6a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{03_Bobyr/BobyrFig6b}
+        \subcaption{Specific energy of additional stresses}
+        \label{BobyrFig6b}
+    \end{subfigure}
+    \caption{Dependence of (a) additional-stress intensity and
+        (b) additional-stress specific energy on strain intensity
+        for aluminium alloy D16T at $T=293$ K.
+        Curves:\;
+        1—$\rho_{i}^{(\sigma)}$
+        \includegraphics[height=6ex]{03_Bobyr/BobyrMarker1}\,
+        2—$2\sigma_{x}$
+        \includegraphics[height=6ex]{03_Bobyr/BobyrMarker2}\,
+        3—$\rho_{i}^{(\tau)}$
+        \includegraphics[height=6ex]{03_Bobyr/BobyrMarker3}\,
+        4—$2\sqrt{3}\,\tau_{x}$
+        \includegraphics[height=6ex]{03_Bobyr/BobyrMarker4}\,
+        5—$\rho_{i}^{(\Sigma)}$
+        \includegraphics[height=6ex]{03_Bobyr/BobyrMarker5}\,
+        6—$2\sigma_{xi}^{(\Sigma)}$
+        \includegraphics[height=6ex]{03_Bobyr/BobyrMarker5}}
+    \label{BobyrFig6}
+\end{figure}
+
+
+\medskip
+\emph{Experimental comparison of damage measures.}
+Figure \ref{BobyrFig7} plots damage–accumu\-lation curves for
+(a) aluminium alloy D16T and (b) titanium alloy VT22 obtained by five
+evaluation routes \cite{Bobyr22}.
+Curve 1 uses the electrical-resistivity method
+(Eq.~\eqref{BobyrEq45});
+2—the mechanical-work (entropy) measure
+(Eq.~\eqref{BobyrEq46});
+3—the strain-equivalence line of
+Eq.~\eqref{BobyrEq43};
+4—the logarithmic modulus form
+(Eq.~\eqref{BobyrEq44}); and
+5—the energy-equivalence line of
+Eq.~\eqref{BobyrEq43}.
+
+\begin{figure}[tbp]
+    \centering
+    \subfloat[D16T]{%
+        \includegraphics[width=0.47\textwidth]{03_Bobyr/BobyrFig7a}}
+    \hfill
+    \subfloat[VT22]{%
+        \includegraphics[width=0.47\textwidth]{03_Bobyr/BobyrFig7b}}
+    \caption{Comparison of five damage-evaluation methods:
+        1—Eq.~\eqref{BobyrEq45}; 2—Eq.~\eqref{BobyrEq46};
+        3—strain-equivalence form of Eq.~\eqref{BobyrEq43};
+        4—Eq.~\eqref{BobyrEq44};
+        5—energy-equivalence form of Eq.~\eqref{BobyrEq43}.}
+    \label{BobyrFig7}
+\end{figure}
+
+The curves reveal a strong dependence on the ultimate logarithmic strain
+$\varepsilon_{1R}$.
+Brittle states ($\varepsilon_{1R}<0.1$) exhibit nearly {linear}
+growth, whereas more ductile steels (e.g.\ 12Kh18N10T, 30KhGSA) require
+a {non-linear} description—consistent with the classic conclusions
+of Kachanov and Rabotnov \cite{Bobyr1,Bobyr2}.
+Among the five techniques, the energy-based variants
+(Eqs.~\eqref{BobyrEq43}, \eqref{BobyrEq44}) match the
+electrical-resistivity curve (1) most closely.
+
+\medskip
+\emph{Power-law kinetic model.}
+To capture both regimes, \citeauthor{Bobyr22} proposed
+
+\begin{equation}\label{BobyrEq67}
+    \frac{D_{1}}{D_{1R}}=
+    \biggl(\frac{\varepsilon_{1}}{\varepsilon_{1R}}\biggr)^{\alpha},
+\end{equation}
+
+\noindent where the plasticity index $\alpha$ equals 1 for linear
+behaviour.  Figure \ref{BobyrFig8} illustrates \eqref{BobyrEq67} for
+several $\alpha$ values.
+
+\begin{figure}[b]
+    \sidecaption[b]
+    \includegraphics[width=0.5\textwidth]{03_Bobyr/BobyrFig8}
+    \caption{Normalised damage $D_{1}/D_{1R}$ versus
+        normalised plastic strain $\varepsilon_{1}/\varepsilon_{1R}$
+        for selected $\alpha$.}
+    \label{BobyrFig8}
+\end{figure}
+
+\medskip
+\emph{Critical damage under multiaxial loading.}
+Setting $\varepsilon_{i}^{(p)}=\varepsilon_{iR}^{(p)}$ in
+\eqref{BobyrEq26} gives
+
+\begin{equation}\label{BobyrEq68}
+    D_{R}=D_{1R} R^{c}
+    \frac{(\varepsilon_{iR}^{(p)})^{n}
+        -(\varepsilon_{iD}^{(p)})^{n}}
+    {(\varepsilon_{R}^{(p)})^{n}
+        -(\varepsilon_{D}^{(p)})^{n}},
+\end{equation}
+
+\noindent where $R$ is the stress-state function
+(Eq.~\eqref{BobyrEq27}) and $n=mc+1$.
+
+\medskip
+\emph{Threshold strain and model constants.}
+The threshold plastic strain $\varepsilon_{D}^{(p)}$ is taken as
+$\varepsilon_{T}=0.002$ for technological calculations and at the
+fatigue limit $\sigma_{-1}$ for life predictions \cite{Bobyr14}.
+Representative constants are collected in
+Table~\ref{BobyrTab3}.
+
+\begingroup
+\setlength{\tabcolsep}{9pt}   %–– keep numbers readable
+\begin{table}[t]
+    \caption{Damage–model parameters for several structural alloys}
+    \label{BobyrTab3}
+    \centering
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        Material (translit) & $A$ & $m$ & $B$ & $\tilde{c}$ \\
+        \midrule
+        12Kh18N10T & 1452 & 0.400 & 3.728 & 7.63 \\
+        30KhGSA    & 1126 & 0.231 & 1.112 & 4.41 \\
+        D16T       &  732 & 0.129 & 1.700 & 1.17 \\
+        VT22       & 1895 & 0.097 & 7.200 & 1.00 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+\endgroup
+
+\medskip
+\emph{Limit state and fracture mechanism.}
+Macro-crack initiation corresponds to a crack length of roughly
+$L\!\approx\!0.1$–$1$ mm \cite{Bobyr3,Bobyr21}.
+Figure \ref{BobyrFig9} shows how the accumulation law varies with the
+dominant fracture mode.
+
+\begin{figure}[t]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{03_Bobyr/BobyrFig9a}
+        \subcaption{Steel 12Kh18N10T}
+        \label{BobyrFig9a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{03_Bobyr/BobyrFig9b}
+        \subcaption{Aluminium alloy D16T}
+        \label{BobyrFig9b}
+    \end{subfigure}
+    \caption{Scattered damage versus plastic-strain intensity at
+        $T=293$ K.
+        Curves: 1—tension; 2—torsion;
+        3—proportional tension + torsion.}
+    \label{BobyrFig9}
+\end{figure}
+
+
+The results show that a {single} scalar damage variable may be
+insufficient.  In tensor form the effective stresses are written
+\cite{Bobyr5,Bobyr10}
+
+\begin{equation}\label{BobyrEq69}
+	\tilde{\sigma}_{ij}=M_{ijkl}(D)  \sigma_{kl},
+\end{equation}
+where $M_{ijkl}(D)$ is a fourth-rank transformation (damage) tensor.
+
+A promising expression is \cite{Bobyr10}
+
+\begin{equation}\label{BobyrEq70}
+	M_{ijkl}=\frac{1}{1-D_{\mu}}
+	\biggl[
+	\delta_{ik}\delta_{jl}
+	-\frac{3\bigl(D_{E}-D_{\mu}\bigr) \delta_{ij}\delta_{kl}}
+	{\bigl(9-\tfrac{E}{\nu}\bigr)(1-D_{E})
+		-6(1-D_{\mu})}
+	\biggr],
+\end{equation}
+where $D_{E}$ and $D_{\mu}$ are obtained from a uniaxial basic test.
+
+\medskip
+\emph{Fatigue-limit evidence.}
+Four-probe resistivity measurements show that irreversible
+micro-plasticity starts as soon as the applied stress reaches the
+fatigue limit $\sigma_{-1}$.
+Figure~\ref{BobyrFig10} reproduces the
+initial segment of the engineering stress–strain curve for four
+representative alloys; the damage indicator rises a little {before}
+the proportional limit $\sigma_{\mathrm{pr}}$.
+
+\begin{figure}[tbp]
+    \centering
+    \subfloat[12Kh18N10T]{%
+        \includegraphics[width=0.47\textwidth]{03_Bobyr/BobyrFig10a}}
+    \hfill
+    \subfloat[D16T]{%
+        \includegraphics[width=0.47\textwidth]{03_Bobyr/BobyrFig10b}}\\[-1ex]
+    \subfloat[15KhSND]{%
+        \includegraphics[width=0.47\textwidth]{03_Bobyr/BobyrFig10c}}
+    \hfill
+    \subfloat[07Kh16N6]{%
+        \includegraphics[width=0.47\textwidth]{03_Bobyr/BobyrFig10d}}
+    \caption{Onset of damage detected by the electrical-resistivity
+        method.  Each curve begins to climb slightly ahead of the
+        proportional limit $\sigma_{\mathrm{pr}}$.}
+    \label{BobyrFig10}
+\end{figure}
+
+Table~\ref{BobyrTab4} lists the corresponding micro-plastic strain
+amplitudes at $\sigma_{-1}$ for a wide range of alloys
+\cite{Bobyr34}, confirming that the fatigue limit is a practical
+threshold for the initiation of scattered damage.
+
+
+
+\begin{table}[t]
+	\caption{Micro-plastic strain at the fatigue limit $\sigma_{-1}$ \cite{Bobyr34}}
+	\label{BobyrTab4}
+	\centering
+	\begin{tabularx}{.7\textwidth}{@{}r l c c@{}}
+		\toprule
+		No.\,& Material & $\sigma_{-1}$ (MPa) & $\varepsilon_{\sigma-1}$ ($10^{-5}$)\\
+		\midrule
+		1 & Steel 25                       & 167 &  1.5 \\
+		2 & Steel 30                       & 340 &  0.83\\
+		3 & Steel 45 (I)                   & 230 &  6.7 \\
+		4 & Steel 20Kh                     & 157 &  1.3 \\
+		5 & Steel 40Kh (II)                & 300 &  3.3 \\
+		6 & Steel 1Kh13 (I)                & 283 &  0.23\\
+		7 & Steel 1Kh13 (I) (773 K)        & 140 &  2.3 \\
+		8 & Steel 1Kh13 (II)               & 270 &  2.0 \\
+		9 & Steel 12KhN3                   & 270 &  0.38\\
+		10 & EI-726                         & 147 &  1.1 \\
+		11 & 1Kh17N2Sh                      & 390 &  1.6 \\
+		12 & 15G2AF DPS                     & 260 & 14.0 \\
+		13 & 12Kh18N10T                     & 190 & 16.8 \\
+		14 & Steel 30Kh10G10                & 320 & 11.6 \\
+		15 & 0Kh14AG12M                     & 310 & 14.3 \\
+		16 & EI-612                         & 300 &  0.45\\
+		17 & EI-826                         & 260 &  0.03\\
+		18 & Copper                          & 100 &  0.43\\
+		19 & Brass L62                      & 150 &  0.78\\
+		20 & Bronze BrAZh9-4                & 260 &  0.59\\
+		21 & Alloy D16T (II)                & 120 &  2.4 \\
+		22 & Alloy D20                      &  60 &  2.5 \\
+		23 & Alloy D20 (77 K)               &  80 &  1.2 \\
+		24 & Cast iron SCh21-40             & 100 &  2.8 \\
+		25 & Aluminium                       &  16 &  3.0 \\
+		26 & Copper (annealed)               &  80 &  3.4 \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+
+These findings reinforce the choice of $\sigma_{-1}$ as the practical
+threshold for damage evolution in metallic structural materials.
+
+\medskip
+\emph{Early-stage accumulation and threshold damage.}
+Inserting the initial (pre-yield) damage kinetics into
+\eqref{BobyrEq26} leads to a compact expression for the critical
+damage at fracture,
+\begin{equation}\label{BobyrEq71}
+    D_{R}=D_{T}
+    +\Bigl(\tfrac{A^{2}}{2EB}\Bigr)^{c}
+    \frac{\bigl(\varepsilon^{(p)}\bigr)^{n}}{n},
+    \qquad
+    n=2mc+1,
+\end{equation}
+where $D_{T}$ is the damage already present at the proportional (yield)
+limit $\sigma_{\mathrm{pr}}$.
+
+\medskip
+\emph{Plasticity dependence of $D_{T}$ and $D_{R}$.}
+Figure~\ref{BobyrFig11a} correlates $D_{T}$ with two ultimate-ductility
+indices—elongation $\delta$ and area reduction $\psi_{R}$—whereas
+Fig.~\ref{BobyrFig11b} shows that the critical damage at rupture
+follows a simple linear rule,
+\[
+D_{R}\;\approx\;0.007\,\psi_{R}.
+\]
+
+
+\begin{figure}[tbp]
+    \centering
+    % --- (a)  ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{03_Bobyr/BobyrFig11a}
+        \subcaption{$D_{T}$ versus \(\psi_{R}/\delta\)}
+        \label{BobyrFig11a}
+    \end{subfigure}
+    \hfill
+    % --- (b) ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{03_Bobyr/BobyrFig11b}
+        \subcaption{$D_{R}$ versus \(\psi_{R}\)}
+        \label{BobyrFig11b}
+    \end{subfigure}
+    \caption{Damage at yield ($D_{T}$, left) and at fracture ($D_{R}$,
+        right) as functions of the ultimate ductility indices
+        $\delta$~(elongation) and~$\psi_{R}$~(reduction of area).}
+    \label{BobyrFig11}
+\end{figure}
+
+Regression of the experimental points in
+Fig.~\ref{BobyrFig11a} yields\footnote{%
+    Coefficients were obtained by least squares over the alloys listed in
+    Table~\ref{BobyrTab2}.}
+\begin{equation}\label{BobyrEq72}
+    D_{T}=K_{1}
+    \Bigl(\tfrac{\psi_{R}}{\delta}\Bigr)^{2}
+    +K_{2}\,\tfrac{\psi_{R}}{\delta},
+    \qquad
+    K_{1}=1.9\times10^{-3},\;
+    K_{2}=3.1\times10^{-3},
+\end{equation}
+which implies $D_{T}\approx(0.8$–$0.9)\,D_{R}$ for the materials
+considered.
+
+\medskip
+\emph{Power-law engineering curve.}
+Idealise the engineering stress–strain diagram by
+\begin{equation}\label{BobyrEq73}
+    \bar{\sigma}=
+    \begin{cases}
+        \bar{\varepsilon}^{\bar{m}}, & \sigma>\sigma_{T},\\
+        \bar{\varepsilon},           & \sigma\le\sigma_{T},
+    \end{cases}
+\end{equation}
+with normalised variables
+\(\bar{\sigma}=\sigma/\sigma_{T}\),
+\(\bar{\varepsilon}=\varepsilon/\varepsilon_{T}\),
+and \(\bar{m}\) the hardening exponent.  In the elasto-plastic range we
+have
+\begin{align}
+    \bar{\sigma}_{\text{re}} &=\bar{\varepsilon}^{\bar{m}_{\text{re}}},\label{BobyrEq74}\\
+    \bar{\sigma}_{\text{ef}} &=\bar{\varepsilon}^{\bar{m}_{\text{ef}}}.\label{BobyrEq75}
+\end{align}
+Combining \eqref{BobyrEq57}, \eqref{BobyrEq74} and
+\eqref{BobyrEq75} gives the {effective} hardening exponent
+\begin{equation}\label{BobyrEq76}
+    \bar{m}_{\text{ef}}
+    =\bar{m}_{\text{re}}
+    +\log_{\bar{\varepsilon}}
+    \!\Bigl[\tfrac{1-D_{T}}{1-D(\bar{\varepsilon})}\Bigr].
+\end{equation}
+
+\medskip
+\emph{Improved Neuber–Mahutov rule.}
+For a U-notch the modified Neuber–Mahutov relationship
+\cite{Bobyr35} reads
+\begin{equation}\label{BobyrEq77}
+    \frac{K_{\sigma}K_{\varepsilon}}{\alpha_{\sigma}^{2}}
+    =\frac{1}
+    {\bigl(\alpha_{\sigma}\bar{\sigma}_{n}\bigr)^{n(1-\bar{m}_{\text{ef}})}
+        \!\bigl[\,1-\bigl(\bar{\sigma}_{n}-1/\alpha_{\sigma}\bigr)\bigr]},
+\end{equation}
+where \(\bar{\sigma}_{n}=\sigma_{n}/\sigma_{pc}\),
+\(n\) derives from experiment for the given stress- and strain-
+concentration factors \(\alpha_{\sigma},\alpha_{\varepsilon}\),
+and \(\bar{m}_{\text{ef}}\) is supplied by \eqref{BobyrEq76}.
+
+
+\section{Finite-Element Implementation}
+
+Coupling the kinetic law in \eqref{BobyrEq25} with the early-stage
+threshold term in \eqref{BobyrEq71} makes it straightforward to
+compute spatial damage fields in commercial FE codes (the authors used
+an \texttt{ANSYS} user sub-routine).  As an illustration,
+Fig.~\ref{BobyrFig12} presents results for titanium alloy~VT22 plates
+containing circular holes of progressively larger diameter
+($\sigma_{\infty}=200$ MPa in uniform tension).  As the hole enlarges,
+both the peak damage and the size of the damaged zone grow markedly.
+
+\begin{figure}[b]
+    \centering
+    % ----------  top row ----------
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{03_Bobyr/BobyrFig12a}
+        \subcaption{$2R = 3\,$mm}
+        \label{BobyrFig12a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{03_Bobyr/BobyrFig12b}
+        \subcaption{$2R = 5\,$mm}
+        \label{BobyrFig12b}
+    \end{subfigure}
+
+    \vspace{6pt} % vertical spacing
+
+    % ---------- bottom row ----------
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{03_Bobyr/BobyrFig12c}
+        \subcaption{$2R = 10\,$mm}
+        \label{BobyrFig12c}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{03_Bobyr/BobyrFig12d}
+        \subcaption{$2R = 15\,$mm}
+        \label{BobyrFig12d}
+    \end{subfigure}
+
+    \caption{Predicted contours of the scalar damage variable~$D$ around
+        holes of increasing diameter in a VT22 plate loaded in uniform
+        tension ($\sigma_{\infty}=200$ MPa).  The colour scale runs from
+        $D=0$ (undamaged) to $D=1$ (critical).}
+    \label{BobyrFig12}
+\end{figure}
+
+The FE procedure refines both the stress–strain field and the residual-life
+estimate; validation against laboratory tests shows prediction errors
+below~5~\%.
+
+\section{Conclusions}
+
+The chapter has developed a consistent\,—\,yet engineering-friendly\,—\,
+framework for predicting damage initiation and growth in metallic
+structural elements subjected to monotonic and low-cycle service
+loading.
+
+\begin{itemize}
+    \item A compact {additional-stress} concept has been shown to link
+    micro-level back-stress evolution to macro-level damage through
+    the specific energy $\Psi_D$.  The formulation naturally captures
+    the Bauschinger effect and, via the healing factor~$h$, the
+    partial closure of micro-cracks under hydrostatic compression.
+
+    \item The scalar kinetic law \eqref{BobyrEq25}–\eqref{BobyrEq27}
+    reproduces measured damage curves over a wide range of ductility
+    provided the stress-state function~$R(\chi,\mu,K)$ is used to
+    scale the uniaxial threshold $D_{1R}$.  For higher-accuracy
+    analyses an isotropic fourth-rank transformation tensor
+    \eqref{BobyrEq70} converts {real} into {effective}
+    stresses, thus accommodating the anisotropy that develops during
+    service.
+
+    \item Practical damage measures derived from electrical resistivity,
+    modulus degradation, logarithmic energy and mechanical work were
+    compared experimentally.  Energy-based definitions
+    (Eqs.~\eqref{BobyrEq43}, \eqref{BobyrEq44}) track the direct
+    resistivity method most closely and are therefore recommended for
+    routine laboratory characterisation.
+
+    \item A power-law model \eqref{BobyrEq67} captures both linear (brittle)
+    and nonlinear (ductile) early-stage kinetics with a single
+    plasticity index~$\alpha$, while \eqref{BobyrEq71} embeds the
+    threshold damage~$D_T$ at the proportional limit.
+
+    \item Closed-form expressions for the critical damage under arbitrary
+    proportional loading, Eqs.~\eqref{BobyrEq37}–\eqref{BobyrEq39}
+    and~\eqref{BobyrEq68}, provide conservative yet accurate limit
+    states using only uniaxial test data.
+
+    \item Implementation of the model in commercial finite-element codes
+    (Fig.~\ref{BobyrFig12}) enables spatial mapping of the damage
+    variable~$D$ and yields residual-life predictions within
+    $\pm5\%$ of experiment for the alloys investigated.
+\end{itemize}
+
+Overall, the proposed methodology offers:
+
+\begin{enumerate}
+    \item a minimal set of material constants with clear physical meaning;
+    \item compatibility with standard tensile, torsion and low-cycle fatigue
+    tests;
+    \item straightforward extension to multiaxial stress states via the
+    variables $\mu$ and~$\chi$; and
+    \item seamless integration into finite-element workflows for component
+    assessment and design optimisation.
+\end{enumerate}
+
+Future work will focus on extending the framework to
+time-dependent creep–fatigue interaction, incorporating
+mean-stress effects, and validating the tensor damage formulation under
+non-proportional loading paths.
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{Chapter03}

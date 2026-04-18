@@ -1,0 +1,510 @@
+% !TeX root = BookN.tex
+\title{Influence of Hydrogen Embrittlement on the Fracture Resistance of Gas Transit Pipeline Steel Considering In-Service Degradation}
+\titlerunning{Hydrogen Embrittlement and Fracture Resistance of Pipeline Steel}
+
+\author{Olha Zvirko, Zinoviy Nazarchuk, Hryhoriy Nykyforchyn, Oleksandra Student, Oleksandr Tsyrulnyk, and Dmytro Demianchuk}
+\authorrunning{Olha Zvirko et al.}
+
+
+\institute{%
+	Olha Zvirko \at \AffKarpenko \\
+	\email{olha.zvirko@gmail.com}
+	\and
+	Zinoviy Nazarchuk \at \AffKarpenko \\
+	\email{zinoviy.nazarchuk@gmail.com}
+	\and
+	Hryhoriy Nykyforchyn \at \AffKarpenko \\
+	\email{hnykyforchyn@gmail.com}
+	\and
+	Oleksandra Student \at \AffKarpenko \\
+	\email{oleksandrastudent1@gmail.com}
+	\and
+	Oleksandr Tsyrulnyk \at \AffKarpenko \\
+	\email{otsyrulnyk@gmail.com}
+	\and
+	Dmytro Demianchuk \at \AffKarpenko \\
+	\email{dima.dem.fl@gmail.com}
+}
+
+\maketitle
+
+\abstract{ Repurposing gas pipelines in Ukraine for hydrogen transport poses significant challenges due to the risk of hydrogen embrittlement of pipeline steels, which is further facilitated by in-service degradation during long-term operation. This study provides a comprehensive analysis of the effect of hydrogen on the fracture toughness and fracture behavior of pipeline steel, considering its operational condition. API 5L X67-grade gas pipeline steel in both as-delivered (reserved) and post-operated states was investigated through mechanical testing and fractographic analysis. The fracture toughness of hydrogen-charged steel was determined using single-edge notched bend (SENB) specimens and the $J$-integral method of nonlinear fracture mechanics. A strong influence of displacement rate on fracture toughness and fracture mechanisms under hydrogen exposure was identified. The observed fractographic features of different fracture mechanisms were correlated with distinct mechanisms of hydrogen diffusion.
+}
+
+\section{Introduction}
+
+The transition to a low-carbon energy system has positioned hydrogen as a key energy carrier across various sectors~\cite{ZvirkoRef1}. Globally, governments are adopting ambitious hydrogen strategies to accelerate this transition. The large-scale deployment of hydrogen requires the development of infrastructure capable of transporting it safely and efficiently. One of the most promising and cost-effective solutions, identified by the European Hydrogen Backbone initiative, is the repurposing of existing natural gas pipelines~\cite{ZvirkoRef2}. 
+
+With one of the largest natural gas transmission systems in Europe—directly interconnected with the European Union—and substantial renewable energy potential, Ukraine is well positioned to contribute to the development of the European hydrogen economy~\cite{ZvirkoRef3}.
+
+However, repurposing natural gas pipelines for hydrogen transport presents technical challenges~\cite{ZvirkoRef4,ZvirkoRef5,ZvirkoRef6,ZvirkoRef7,ZvirkoRef8}, particularly related to structural integrity. These challenges are primarily associated with the degradation of pipeline steels due to long-term service and their susceptibility to hydrogen embrittlement.
+
+Significant deterioration in the physical and mechanical properties of pipeline steels—which previously ensured the safe operation of natural gas pipelines—must be accounted for when evaluating their suitability for hydrogen transport~\cite{ZvirkoRef9,ZvirkoRef10,ZvirkoRef11,ZvirkoRef12,ZvirkoRef13,ZvirkoRef14,ZvirkoRef15}. Operational degradation alters the structural and mechanical state of these steels, notably reducing their resistance to brittle fracture~\cite{ZvirkoRef9,ZvirkoRef10,ZvirkoRef11,ZvirkoRef12,ZvirkoRef13}. This reduction is linked to the accumulation of damage in the steel microstructure during long-term service~\cite{ZvirkoRef9,ZvirkoRef12,ZvirkoRef13}.
+
+Hydrogen embrittlement of as-delivered pipeline steels has been widely studied, revealing a reduction in plasticity~\cite{ZvirkoRef4,ZvirkoRef16,ZvirkoRef17,ZvirkoRef18,ZvirkoRef19,ZvirkoRef20,ZvirkoRef21}, fracture toughness~\cite{ZvirkoRef4,ZvirkoRef19,ZvirkoRef20,ZvirkoRef22,ZvirkoRef23,ZvirkoRef24,ZvirkoRef25,ZvirkoRef26,ZvirkoRef27,ZvirkoRef28,ZvirkoRef29,ZvirkoRef30}, fatigue resistance~\cite{ZvirkoRef4,ZvirkoRef17,ZvirkoRef19,ZvirkoRef31,ZvirkoRef32,ZvirkoRef33}, and a transition toward brittle fracture modes~\cite{ZvirkoRef5,ZvirkoRef16,ZvirkoRef18,ZvirkoRef19,ZvirkoRef20,ZvirkoRef25,ZvirkoRef33}. Pipelines are manufactured from carbon and low-alloy steels of various grades and microstructures. While higher-strength grades are generally more susceptible to hydrogen embrittlement, this trend is not always consistent.
+
+Various experimental methods are employed to evaluate the susceptibility of pipeline steels to hydrogen embrittlement, including slow-strain rate tensile testing, fatigue crack growth measurements, and fracture toughness evaluations~\cite{ZvirkoRef4,ZvirkoRef5,ZvirkoRef16,ZvirkoRef17,ZvirkoRef18,ZvirkoRef19,ZvirkoRef20,ZvirkoRef21,ZvirkoRef22,ZvirkoRef23,ZvirkoRef24,ZvirkoRef25,ZvirkoRef26,ZvirkoRef27,ZvirkoRef28,ZvirkoRef29,ZvirkoRef30,ZvirkoRef31,ZvirkoRef32,ZvirkoRef33}. Among them, tensile testing with ex-situ or in-situ hydrogen charging~\cite{ZvirkoRef4,ZvirkoRef16,ZvirkoRef17,ZvirkoRef18,ZvirkoRef19,ZvirkoRef21} is widely used to determine the reduction in ductility. Although more complex to conduct, fracture toughness testing~\cite{ZvirkoRef4,ZvirkoRef19,ZvirkoRef20,ZvirkoRef21,ZvirkoRef22,ZvirkoRef23,ZvirkoRef24,ZvirkoRef25,ZvirkoRef26,ZvirkoRef27,ZvirkoRef28,ZvirkoRef29,ZvirkoRef30,ZvirkoRef34} offers a critical advantage: its results can be directly applied in structural integrity and service life assessments of pipelines containing crack-like defects.
+
+Given the high plasticity of most pipeline steels, nonlinear fracture mechanics methods are preferred for evaluating their fracture toughness. Among these, the $J$-integral method is widely used~\cite{ZvirkoRef21,ZvirkoRef24,ZvirkoRef27,ZvirkoRef34}.
+
+This study presents a comprehensive analysis of hydrogen’s effect on the fracture toughness and corresponding fracture behavior of pipeline steel, accounting for its in-service degradation. The material under investigation is API 5L X67-grade gas pipeline steel in two states: as-reserved and after 34 years of operation.
+
+\section{Materials and Methods}
+
+\subsection{Materials}
+
+The low-alloyed API 5L X67 pipeline steel was investigated. Two pipe sections, each with an outer diameter of 1420~mm and a wall thickness of 18.7~mm, were analyzed: a reserve pipe and one that had been in service for 34 years in a natural gas transmission pipeline in Ukraine.
+
+The chemical composition of the steel in the as-delivered and operated states is presented in Table~\ref{ZvirkoTab1}, as reported in the supply certificate.
+
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\begin{table}[htbp]
+	\centering
+	\caption{Chemical composition of the steel from pipes in different states (wt.~\%).}
+	\label{ZvirkoTab1}
+	\begin{tabular}{lcccccccccc}
+		\toprule
+		Steel state & C & Si & Mn & P & S & Al & Cu & Cr & Ni & Fe \\
+		\midrule
+		As-delivered (reserve pipe) & 0.12 & 0.40 & 1.54 & 0.014 & 0.002 & 0.045 & 0.10 & 0.04 & 0.03 & balance \\
+		Operated for 34 years       & 0.11 & 0.39 & 1.53 & 0.017 & 0.002 & 0.029 & 0.02 & 0.05 & 0.03 & balance \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+The steel exhibited a banded ferrite-pearlite microstructure (Fig.~\ref{ZvirkoFig1}).
+
+\begin{figure}[b]
+	\centering
+	\begin{subfigure}[t]{0.38\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig1a.png}
+		\caption{As-delivered state.}
+		\label{ZvirkoFig1a}
+	\end{subfigure}
+	\hspace{1cm}
+	\begin{subfigure}[t]{0.40\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig1b.png}
+		\caption{After 34 years of operation.}
+		\label{ZvirkoFig1b}
+	\end{subfigure}
+	\caption{Banded microstructure of the steel.}
+	\label{ZvirkoFig1}
+\end{figure}
+
+
+\subsection{Experimental Testing}
+
+The mechanical behavior of the steel in different states (as-delivered and operated) was investigated through tensile, impact, and fracture toughness tests, along with the evaluation of resistance to hydrogen embrittlement. The specimens were cut from the pipe sections in the transverse direction relative to the pipe axis. Transverse specimens are typically characterized by lower resistance to brittle fracture compared to longitudinal specimens, and the influence of delaminations formed during service is more pronounced in transverse specimens~\cite{ZvirkoRef35}.
+
+Strength and plasticity characteristics (yield strength $\sigma_{\mathrm{YS}}$, ultimate tensile strength $\sigma_{\mathrm{UTS}}$, elongation at break, and reduction in area $\rm RA$) were determined by tensile testing in accordance with standard~\cite{ZvirkoRef36}. Cylindrical tensile specimens with a diameter of 5~mm and a gauge length of 25~mm were used. The strain rate for determining tensile properties was $3\times10^{-3}$~s$^{-1}$.
+
+Slow strain rate tensile (SSRT) tests were performed to evaluate the resistance to hydrogen embrittlement at a strain rate of $3.3\times10^{-6}$~s$^{-1}$ at room temperature. Hydrogen was introduced into the cylindrical tensile specimens (5~mm diameter, 25~mm gauge length) by electrochemical pre-charging in an H$_2$SO$_4$ solution (pH~1) containing 10~g/l of thiourea (NH$_2$)$_2$CS as a hydrogen recombination poison, at a current density of 0.05~mA/cm$^2$ for 100~h at room temperature. Resistance to hydrogen embrittlement was quantified by the index $\rm HE$ using:
+\begin{equation}
+	\rm HE = \left( 1 - \frac{{ RA}^{H}}{{RA}} \right) \times 100\%, 
+	\label{eq:HE}
+\end{equation}
+where $\rm RA^{H}$ and $\rm RA$ are the reductions in area of hydrogen pre-charged and uncharged specimens tested in air, respectively.
+
+The resistance to brittle fracture was evaluated by Charpy impact toughness and fracture toughness testing using the $J$-integral method. Impact tests of Charpy specimens were performed in accordance with standard~\cite{ZvirkoRef37}. Standard V-notch specimens of size 10~mm $\times$ 10~mm $\times$ 55~mm, with a working cross-section of 10~mm $\times$ 8~mm, were used, with the notch oriented along the pipe wall thickness.
+
+Fracture toughness tests followed ASTM~E~1820~\cite{ZvirkoRef38}. Single-edge notched bending (SENB) specimens (height $W=18$~mm, thickness $t=10$~mm) were used for three-point bending (Fig.~\ref{ZvirkoFig2}). Fracture toughness was defined as the critical value of the $J$-integral, $J_{\mathrm{cr}}$, for a crack extension $\Delta a = 0.2$~mm. The notch was machined in two steps along its width to improve hydrogen charging conditions and ensure uniform hydrogen distribution.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=0.75\textwidth]{42_Zvirko/ZvirkoFig2.png}
+	\caption{Geometry of the SENB specimen used for fracture toughness tests.}
+	\label{ZvirkoFig2}
+\end{figure}
+
+A fatigue crack was grown from the notch so that its total length, together with the notch, reached approximately 10.5~mm. This corresponds to about 0.6 of the specimen height ($W = 18$~mm), which meets the requirements of the standard~\cite{ZvirkoRef38}. To determine the fracture toughness of the steels, SENB specimens with pre-grown fatigue cracks were loaded in three-point bending under displacement control. The span between the supports was set to four times the specimen height, that is, 72~mm. 
+
+During the tests, load–displacement diagrams were recorded, and the area under each curve was used to determine the $J$-integral value. For each steel state, a series of 6–7 specimens were tested, each loaded to different deflections to obtain multiple load–displacement diagrams. For every fractured specimen, the static crack extension $\Delta a$ from the fatigue pre-crack front was measured. Thermal shading at a temperature of 300$^{\circ}$C for 1~hour was applied to facilitate this measurement. Based on the determined $J$ and $\Delta a$ values, $J$–$\Delta a$ curves were constructed, allowing the critical $J$-integral value for a crack growth of 0.2~mm to be identified as the fracture toughness $J_{\mathrm{cr}}$ of the material.
+
+The susceptibility of the steel to hydrogen embrittlement during fracture toughness tests was evaluated by pre-charging specimens with hydrogen, using the same charging mode as for the SSRT experiments. 
+
+Macro- and microfractographic features of the fracture surfaces of specimens after tensile, impact, and fracture toughness tests were analyzed using a ZEISS EVO~40XVP scanning electron microscope.
+
+\section{Test Results and Discussion}
+\subsection{The Influence of Operational Degradation of Pipeline Steel on Tensile Mechanical Properties}
+
+
+
+The average strength and plasticity characteristics of the steels, determined on transverse specimens, are presented in Table~\ref{ZvirkoTab2}. No significant differences were found between the mechanical behavior of the as-delivered and operated steels under tensile testing. Only minor changes were observed in the yield strength and plasticity parameters.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Mechanical properties of the X67 steel in different states.}
+	\label{ZvirkoTab2}
+	\begin{tabular}{lcccc}
+		\hline
+		Steel state & $\sigma_{Y}$ (MPa) & $\sigma_{\mathrm{UTS}}$ (MPa) & $\rm RA$ (\%) & Elongation at break (\%) \\
+		\hline
+		As-delivered & 482.0 & 577.0 & 73.0 & 23.1 \\
+		Operated     & 510.0 & 576.0 & 71.0 & 22.0 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+On the macro-scale, the fracture surfaces of both steels exhibited the typical oval cup-and-cone shape (Fig.~\ref{ZvirkoFig3}). However, the fracture area of the operated steel was noticeably reduced, reflecting its lower ductility as indicated by the $\rm RA$ parameter. Rare delaminations were observed on the fracture surface of the unoperated steel (Fig.~\ref{ZvirkoFig3a}), whereas the operated steel showed a greater number and length of delaminations, with smaller edge openings (Fig.~\ref{ZvirkoFig3b}). These delaminations, elongated along the rolling direction, divided the cross-section of the operated steel into narrow layers. As a result, a sandwich-like structure formed on the fracture surface, consisting of solid metal layers separated by delaminated surfaces. Thus, the degradation of the steel at the macro-scale is evidenced by the increased number of delaminations along the rolling direction of the pipe and by the anisotropic plastic deformation behavior of the metal (along vs. across the rolling direction).
+
+\begin{figure}[b]
+	\centering
+	\begin{subfigure}[t]{0.48\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig3a.png}
+		\caption{As-delivered steel.}
+		\label{ZvirkoFig3a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.48\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig3b.png}
+		\caption{Steel after 34 years of operation.}
+		\label{ZvirkoFig3b}
+	\end{subfigure}
+	\caption{Fracture surfaces of tensile specimens.}
+	\label{ZvirkoFig3}
+\end{figure}
+
+Microfractographic analysis of the fracture surfaces of specimens revealed flat delaminations with parabolic-shaped dimples on an overall ductile fracture surface, indicating the role of shear in their formation (Figs.~\ref{ZvirkoFig4a} and \ref{ZvirkoFig4b}). If these flat micro-delaminations are treated as internal elliptical microcracks, the dimples formed by the shear mechanism correspond to mode~II ($K_{\mathrm{II}}$). This interpretation aligns with the observed lips of material drawn in during the fracture of ligaments between adjacent delaminations at the macro-scale. Parallel concentric rows of slip bands along the perimeter of these ellipsoidal delaminations were interpreted as zones of localized elongation at their tips, resulting from normal opening applied to the delamination edges, also treating them as ellipsoidal microcracks.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}[t]{0.48\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig4a.png}
+		\caption{As-delivered steel (central area).}
+			\label{ZvirkoFig4a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.48\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig4b.png}
+		\caption{Operated steel (central area).}
+			\label{ZvirkoFig4b}
+	\end{subfigure}
+	
+	\vspace{1em}
+	
+	\begin{subfigure}[t]{0.48\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig4c.png}
+		\caption{As-delivered steel (non-metallic inclusions).}
+			\label{ZvirkoFig4c}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.48\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig4d.png}
+		\caption{Operated steel (non-metallic inclusions).}
+			\label{ZvirkoFig4d}
+	\end{subfigure}
+	\caption{Fracture micromechanisms in tensile specimens: (a, c) as-delivered state and (b, d) after 34 years of operation, observed in the central normally oriented part of the fracture surfaces.}
+	\label{ZvirkoFig4}
+\end{figure}
+
+Additionally, large and deep dimples initiated by large non-metallic inclusions were observed on the fracture surfaces of both steels (Figs.~\ref{ZvirkoFig4c} and \ref{ZvirkoFig4d}). On the operated steel surface, concentric slip-band traces were visible on the dimple walls, indicating decohesion of inclusions from the matrix. In contrast, for the as-delivered steel, such traces appeared only during the final stage of coalescence between a large void and the surrounding matrix. Therefore, it was concluded that, in the operated steel, these dimples had already formed prior to tensile testing, whereas in the as-delivered steel they developed during testing. Thus, decohesion of non-metallic inclusions from the ferrite matrix, along with delaminations, were identified as signs of steel degradation induced during long-term service in the gas pipeline.
+
+\subsection{Resistance to Hydrogen Embrittlement of Pipeline Steel Considering Its In-Service Degradation}
+
+The reduction in area ($\rm RA$) values of uncharged and hydrogen pre-charged specimens for the steel in different states, determined by tensile testing, are presented in Fig.~\ref{ZvirkoFig5}. The effect of hydrogen on plasticity was more pronounced for the steel after long-term service.
+
+The resistance to hydrogen embrittlement, expressed as the index $\rm HE$, was approximately 10\% for the as-delivered steel and 15.2\% for the operated steel. Therefore, long-term operation increased the susceptibility of the pipeline steel to hydrogen embrittlement.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.4\textwidth]{42_Zvirko/ZvirkoFig5.png}
+	\caption{Reduction in area (RA) for (1) uncharged and (2) hydrogen pre-charged specimens of the X67 steel in different states: (I) as-delivered state and (II) after 34 years of operation. }
+	\label{ZvirkoFig5}
+\end{figure}
+
+\subsection{Effect of Operational Degradation of Pipeline Steel on Impact Toughness}
+
+Impact toughness evaluation for the investigated steel showed generally high $K_{CV}$ values, determined using transverse specimens: 196 and 154~J/cm$^{2}$ for the as-delivered and operated states, respectively. Thus, the operated steel exhibited a 21\% reduction in impact toughness compared to the as-delivered state.
+
+Despite this decrease, the impact toughness of the operated steel remained relatively high. The fracture surfaces of specimens from both steel states exhibited typical features of ductile fracture, with shear lips originating from both the lateral surfaces and macro-delaminations along the pipe rolling direction (Fig.~\ref{ZvirkoFig6}). Near the notch tip, small areas of ductile fracture were observed on both steel states. The ductile fracture area was larger for the as-delivered steel (Fig.~\ref{ZvirkoFig6a}) than for the operated steel (Fig.~\ref{ZvirkoFig6b}), which correlated with their differences in impact toughness.
+
+The number of delaminations was higher and the width of the shear lips smaller for the operated steel, which was considered a sign of operational degradation at the macro-scale. These delaminations divided the specimen thickness (corresponding to the pipe wall thickness) into narrower layers. It can be assumed that the delaminations separated the working cross-section into thinner segments, each fracturing independently with the formation of shear lips that defined the opening of the delamination edges. In general, the opening was smaller for the operated steel than for the as-delivered steel, consistent with its lower plasticity (Fig.~\ref{ZvirkoFig6c}).
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}[t]{0.3\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig6a.png}
+		\caption{As-delivered steel.}
+		\label{ZvirkoFig6a}
+	\end{subfigure}
+	\hspace{1cm}
+	\begin{subfigure}[t]{0.31\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig6b.png}
+		\caption{Operated steel.}
+		\label{ZvirkoFig6b}
+	\end{subfigure}
+	\vspace{6pt}
+
+	\begin{subfigure}[t]{0.5\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig6c.png}
+		\caption{Tips of macro-delaminations on the notch surface (operated steel).}
+		\label{ZvirkoFig6c}
+	\end{subfigure}
+	
+	\caption{Fracture surfaces of impact toughness specimens (notches positioned at the top and bottom).}
+	\label{ZvirkoFig6}
+\end{figure}
+
+Zones with parabolic-shaped dimples, typical of the shear mechanism, were observed at the initial stage of fracture, starting from the notch tip. These dimples formed on non-metallic inclusions or cementite particles within pearlitic grains (Fig.~\ref{ZvirkoFig7}). The parabolic dimples in the operated steel were larger (Fig.~\ref{ZvirkoFig7b}) compared to those observed on the fracture surface of the as-delivered steel (Fig.~\ref{ZvirkoFig7a}). This indicates that cavities around cementite particles or non-metallic inclusions had formed during long-term service, i.e., before the impact toughness tests. Therefore, under dynamic loading, the cavities in the operated steel continued to enlarge due to the deformation of the bridges between them, reaching a larger size at the moment of fracture.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}[t]{0.46\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig7a.png}
+		\caption{As-delivered steel (near notch tip).}
+		\label{ZvirkoFig7a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.46\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig7b.png}
+		\caption{Operated steel (near notch tip).}
+		\label{ZvirkoFig7b}
+	\end{subfigure}
+	
+	\vspace{1em}
+	
+	\begin{subfigure}[t]{0.46\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig7c.png}
+		\caption{As-delivered steel (interior region).}
+		\label{ZvirkoFig7c}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.46\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig7d.png}
+		\caption{Operated steel (interior region).}
+		\label{ZvirkoFig7d}
+	\end{subfigure}
+	\caption{Fracture micromechanisms in impact toughness specimens of X67 steel: (a, c) as-delivered state and (b, d) after 34 years of operation. (a, b) Typical microrelief of shear fracture near the notch tip; (c, d) ductile fracture features in the specimen interior.}
+	\label{ZvirkoFig7}
+\end{figure}
+
+In the interior regions of the fracture surfaces of specimens from both steel states, the relief became more pronounced and was associated with an increasing contribution of the opening mode mechanism (Figs.~\ref{ZvirkoFig7c} and \ref{ZvirkoFig7d}). As a result, a significant number of deep dimples appeared, occasionally containing non-metallic inclusions at the bottom. Although the sizes of non-metallic inclusions remained unchanged during steel operation, the dimples surrounding them were significantly larger on the fracture surfaces of the operated steel, and inclusions were less frequently observed at the dimple bottoms compared to the as-delivered steel. 
+
+This observation was interpreted as evidence that these dimples had formed during service, prior to impact testing. Only if such dimples were already present in the material before testing could they further enlarge compared to those in the non-operated steel. Additionally, the halo of concentric slip-band traces on the surfaces of dimples around large non-metallic inclusions (Fig.~\ref{ZvirkoFig7d}) was considered direct evidence of decohesion of non-metallic inclusions from the matrix in the operated steel due to degradation before testing. This is because slip bands caused by plastic deformation leave visible traces only upon reaching a free surface. 
+
+As a result of long-term operation, not only large non-metallic inclusions but also cementite particles detached from the ferrite matrix, leaving traces in the form of small dimples on the fracture surface (Figs.~\ref{ZvirkoFig7b} and \ref{ZvirkoFig7d}).
+
+A detailed analysis of the fracture features in the areas of longitudinally oriented delaminations in both steel states (Fig.~\ref{ZvirkoFig8}) confirmed the involvement of pearlitic grain bands, oriented along the axis of the non-operated pipe, in the formation of flat delaminations on the fracture surface (Fig.~\ref{ZvirkoFig8a}). Moreover, this analysis enabled the identification of distinct stages in the propagation of deep delaminations on the fracture surface of the operated steel (Figs.~\ref{ZvirkoFig8b}–\ref{ZvirkoFig8d}). 
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.46\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig8a.png}
+		\caption{As-delivered steel: longitudinal delamination.}
+		\label{ZvirkoFig8a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.46\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig8b.png}
+		\caption{Operated steel: longitudinal delamination.}
+		\label{ZvirkoFig8b}
+	\end{subfigure}
+	
+	\vspace{1em}
+	
+	\begin{subfigure}[t]{0.46\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig8c.png}
+		\caption{Stepwise delamination growth traces.}
+		\label{ZvirkoFig8c}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.46\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig8d.png}
+		\caption{Coalescence of defects at the delamination front.}
+		\label{ZvirkoFig8d}
+	\end{subfigure}
+	\caption{Fracture micromechanisms in impact toughness specimens: (a) as-delivered steel and (b–d) operated steel, showing detailed views of longitudinal delaminations.}
+	\label{ZvirkoFig8}
+\end{figure}
+
+
+The low-relief, nearly parallel traces observed at the bottom of the longitudinal delamination were interpreted as signs of its stepwise growth in the axial direction under the action of circumferential stresses caused by natural gas pressure and hydrogen uptake during long-term service (Fig.~\ref{ZvirkoFig8c}). Rows of fine ridges, aligned parallel to the delamination axis and formed by the emergence of slip bands on its surface, indicate that this stage of formation occurred during the impact testing.
+
+Further propagation of the delamination proceeded with increasingly higher energy consumption, as evidenced by the pronounced relief of the fracture surface (Fig.~\ref{ZvirkoFig8d}). This stage was interpreted as being associated with the coalescence of small defects ahead of the delamination front in the axial direction, which required additional energy input.
+
+
+
+
+\subsection{Effect of Hydrogen Pre-Charging on Fracture Toughness of Pipeline Steel Depending on Operational Degradation}
+
+Figure~\ref{ZvirkoFig9} shows the $J$–$\Delta a$ curves for steel specimens in the as-delivered state and after 34 years of operation, tested at various displacement rates and with different conditions of hydrogen pre-charging. The measured fracture toughness values $J_{\mathrm{cr}}$, determined from the $J$–$R$ curves at a crack extension of $\Delta a = 0.2$~mm, as a function of steel state, displacement rate, and hydrogen pre-charging, are presented in Table~\ref{ZvirkoTab3}.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.48\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig9a.png}
+		\caption{As-delivered steel.}
+		\label{ZvirkoFig9a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.48\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig9b.png}
+		\caption{Operated steel.}
+		\label{ZvirkoFig9b}
+	\end{subfigure}
+	\caption{$J$–$\Delta a$ curves for uncharged (1) and hydrogen pre-charged (2–4) specimens of X67 steel. Displacement rates: 0.5~mm/min (1, 2), 0.05~mm/min (3), and 0.005~mm/min (4).}
+	\label{ZvirkoFig9}
+\end{figure}
+
+\begin{table}[b]
+	\centering
+	\caption{Fracture toughness $J_{\mathrm{cr}}$ (N/mm) of X67 steel as a function of steel state, displacement rate, and hydrogen pre-charging.}
+	\label{ZvirkoTab3}
+	\begin{tabular}{l l c c}
+		\toprule
+		Steel state   & Test condition             & Displacement rate (mm/min) & $J_{\mathrm{cr}}$ (N/mm) \\
+		\midrule
+		As-delivered  & Without hydrogen charging  & 0.5   & 331 \\
+		As-delivered  & Hydrogen pre-charged       & 0.5   & 162 \\
+		As-delivered  & Hydrogen pre-charged       & 0.05  & 123 \\
+		As-delivered  & Hydrogen pre-charged       & 0.005 & 53  \\
+		Operated      & Without hydrogen charging  & 0.5   & 319 \\
+		Operated      & Hydrogen pre-charged       & 0.5   & 159 \\
+		Operated      & Hydrogen pre-charged       & 0.05  & 120 \\
+		Operated      & Hydrogen pre-charged       & 0.005 & 38  \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+%Analysis of the influence of hydrogen pre-charging on fracture toughness reveals a significant decrease in $J_{\mathrm{cr}}$ for both steel states when hydrogen is present (Table~\ref{ZvirkoTab3}). At displacement rates of 0.5 and 0.05~mm/min, the $J_{\mathrm{cr}}$ values for as-delivered and operated steels showed no noticeable difference. However, at the lowest displacement rate of 0.005~mm/min, a clear difference emerged: $J_{\mathrm{cr}}$ was 53~N/mm for the as-delivered steel and 38~N/mm for the operated steel under hydrogen pre-charging.
+
+%The measured fracture toughness values of the steel in the as-delivered and operated states at a displacement rate of 0.5~mm/min were 331~N/mm and 319~N/mm, respectively. These results indicate that long-term operation had an insignificant effect on the crack growth resistance of the steel. This finding contrasts with the impact toughness tests, which revealed a noticeably lower ($\sim$21\%) impact toughness ($K_{CV}$) for the operated steel compared to the as-delivered one.
+
+At a displacement rate of 0.5~mm/min, the fracture-toughness values were 331 N/mm for the as-delivered steel and 319 N/mm for the steel after 34 years of service, showing that long-term operation scarcely reduced crack-growth resistance. In contrast, Charpy tests revealed a clear drop in impact toughness: the operated steel’s \(K_{CV}\) was about 21 \% lower than that of the as-delivered steel.
+
+
+The influence of hydrogen pre-charging on fracture toughness values is evident, as $J_{\mathrm{cr}}$ decreased significantly for both steel states when hydrogen was present (Table~\ref{ZvirkoTab3}). At displacement rates of 0.5 and 0.05~mm/min, the $J_{\mathrm{cr}}$ values showed no substantial sensitivity to the steel state. However, at the lowest displacement rate of 0.005~mm/min, a distinct difference was observed: $J_{\mathrm{cr}}$ was 53~N/mm for the as-delivered steel and 38~N/mm for the operated steel under hydrogen pre-charging.
+
+Fractographic analysis of specimens tested for fracture toughness revealed clear differences between the as-delivered and operated steels (Fig.~\ref{ZvirkoFig10}). Multiple delaminations along the rolling direction of the pipe were a characteristic feature of the fracture surface for the operated steel, which, as in the case of impact toughness tests, was attributed to operational degradation. 
+
+However, in the zone of ductile crack growth—starting directly from the fatigue crack front—such macro-delaminations were almost absent. Moreover, a delamination extending to the intersection with the fatigue crack front retarded static crack growth during fracture toughness testing (Fig.~\ref{ZvirkoFig10b}). Thus, in the operated steel, delaminations located near the fatigue crack front (i.e., at the initial stage of static crack growth) contributed to stress relaxation. This occurred even though the inhibiting delamination was positioned approximately at the mid-thickness of the specimen cross-section, where conditions for initiating static crack growth are usually the most favorable. 
+
+Therefore, it was concluded that this feature is responsible for the absence of a noticeable effect of in-service degradation of the steel on its fracture toughness $J_{\mathrm{cr}}$.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.3\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig10a.png}
+		\caption{As-delivered steel.}
+		\label{ZvirkoFig10a}
+	\end{subfigure}
+	\hspace{1cm}
+	\begin{subfigure}[t]{0.28\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig10b.png}
+		\caption{Operated steel.}
+		\label{ZvirkoFig10b}
+	\end{subfigure}
+	\caption{Fracture surfaces of steel specimens, tested for fracture toughness at a displacement rate of 0.5~mm/min.}
+	\label{ZvirkoFig10}
+\end{figure}
+
+The absence of noticeable differences in the fracture toughness of the steel in the as-delivered and operated states was also observed for specimens tested after cathodic hydrogen charging, but this effect was evident only at higher displacement rates (0.5 and 0.05~mm/min, Table~\ref{ZvirkoTab3}). Therefore, the previously proposed explanation can be extended to these test conditions. At the lowest displacement rate of 0.005~mm/min, however, differences in fracture toughness became apparent: $J_{\mathrm{cr}}$ for hydrogen pre-charged specimens of the operated steel was lower compared to that of the as-delivered steel. In this case, hydrogen embrittlement was the dominant factor influencing the operated steel. 
+
+It was assumed that the displacement rate during fracture toughness testing affects the susceptibility to hydrogen embrittlement due to the diffusion of hydrogen into the pre-fracture zone. At higher displacement rates, the time available for hydrogen diffusion is insufficient for the negative effects to manifest. This highlights the importance of considering the displacement rate when evaluating the influence of absorbed hydrogen on the fracture toughness of steels.
+
+Microfractographic analysis was performed on specimens where the combined effects of operational degradation, hydrogen charging, and displacement rate were most pronounced in the regions of ductile, static crack growth initiated from the fatigue crack tip during fracture toughness tests (Figs.~\ref{ZvirkoFig11} and \ref{ZvirkoFig12}). The fracture features of both steel states, influenced by the displacement rate, were examined using specimens tested at 0.5~mm/min and 0.005~mm/min. The influence of absorbed hydrogen was analyzed at the lowest rate (0.005~mm/min) to maximize the diffusion time of hydrogen into the pre-fracture zone near the fatigue crack tip.
+
+In the static crack growth zone of both non-hydrogenated steels, ductile fracture was the dominant mechanism. It was characterized by the nucleation and growth of cavities on large non-metallic inclusions and cementite particles in pearlite grains, followed by the fracture of bridges between them and the formation of a ductile dimpled relief (Figs.~\ref{ZvirkoFig11a} and \ref{ZvirkoFig11b}). More pronounced signs of pearlite destruction were observed in the operated steel (Fig.~\ref{ZvirkoFig11b}), which resulted in deeper dimples and fewer cementite particles at their bottoms compared to the as-delivered steel. Both fractographic features have previously been associated with steel degradation~\cite{ZvirkoRef39}. However, such microstructural differences had almost no effect on the fracture toughness of the steel after long-term operation.
+
+Signs of ductile fracture were only partially preserved on the fracture surfaces of hydrogen pre-charged specimens, and these were mainly observed at the transitions between areas displaying features of hydrogen embrittlement (Figs.~\ref{ZvirkoFig11c} and \ref{ZvirkoFig11d}). For the as-delivered steel, the negative impact of hydrogen was primarily manifested as grain-boundary embrittlement, whereas in the operated steel, it affected grain interiors. Consequently, intergranular fracture dominated in the as-delivered steel (Fig.~\ref{ZvirkoFig11c}), while transgranular fracture prevailed in the operated steel (Fig.~\ref{ZvirkoFig11d}). 
+
+Notably, signs of hydrogen embrittlement were evident in both steel states even at the highest loading rate (0.5~mm/min). These findings are consistent with the two-fold reduction in $J_{\mathrm{cr}}$ values after hydrogen charging. However, it remains unclear why the energy consumption for intergranular and transgranular crack propagation differs so little (see Table~\ref{ZvirkoTab3}).
+
+The relationship between loading rate and the intensity of hydrogen transport by mobile dislocations is known to be complex~\cite{ZvirkoRef40}. Both the dislocation structure and hydrogen transport via these dislocations play critical roles in defining local conditions that promote failure. At high loading rates, this process is limited, and hydrogen is primarily transported along grain boundaries. It is assumed that a specimen displacement rate of 0.5~mm/min corresponds to such conditions, where hydrogen embrittlement in the as-delivered steel (Fig.~\ref{ZvirkoFig11c}) occurred mainly along grain boundaries and interphase boundaries (between non-metallic inclusions and the matrix, or between cementite particles and ferrite in pearlite grains). In contrast, operational degradation altered the dominant hydrogen transport pathways in the steel, enhancing hydrogen enrichment in the pre-fracture zone through dislocation movement. As a result, individual grains fractured via a transgranular cleavage mechanism were visible on the fracture surface (Fig.~\ref{ZvirkoFig11d}).
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.46\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig11a.png}
+		\caption{As-delivered steel, 0.5~mm/min, uncharged.}
+		\label{ZvirkoFig11a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.46\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig11b.png}
+		\caption{Operated steel, 0.5~mm/min, uncharged.}
+		\label{ZvirkoFig11b}
+	\end{subfigure}
+	
+	\vspace{1em}
+	
+	\begin{subfigure}[t]{0.46\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig11c.png}
+		\caption{As-delivered steel, 0.005~mm/min, hydrogen-charged.}
+		\label{ZvirkoFig11c}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.46\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig11d.png}
+		\caption{Operated steel, 0.005~mm/min, hydrogen-charged.}
+		\label{ZvirkoFig11d}
+	\end{subfigure}
+	\caption{Fracture micromechanisms in the static crack growth zone of fracture toughness specimens: (a, c) as-delivered state and (b, d) operated state. Displacement rates: (a, b) 0.5~mm/min (uncharged), (c, d) 0.005~mm/min (after hydrogen charging).}
+	\label{ZvirkoFig11}
+\end{figure}
+
+Loading the specimens at the lowest rate (0.005~mm/min) activated hydrogen embrittlement of the metal not only along grain boundaries but also within the grains themselves. This behavior is attributed to the creation of favorable conditions for hydrogen transport by dislocations into the pre-fracture zone near the crack tip.
+
+Testing both steel states after hydrogen pre-charging at this lowest displacement rate (0.005~mm/min) reduced the fracture toughness by approximately a factor of three for the as-delivered steel and by a factor of four for the operated steel. It also significantly altered the fracture mechanism under hydrogen influence. Ductile fracture features almost completely disappeared from the fracture surfaces of both steels, with static crack propagation occurring predominantly via a transgranular mechanism (Fig.~\ref{ZvirkoFig12}).
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.46\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig12a.png}
+		\caption{As-delivered steel.}
+		\label{ZvirkoFig12a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.46\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig12b.png}
+		\caption{Operated steel.}
+		\label{ZvirkoFig12b}
+	\end{subfigure}
+	
+	\vspace{1em}
+	
+	\begin{subfigure}[t]{0.46\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig12c.png}
+		\caption{As-delivered steel (magnified view).}
+		\label{ZvirkoFig12c}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.46\textwidth}
+		\includegraphics[width=\textwidth]{42_Zvirko/ZvirkoFig12d.png}
+		\caption{Operated steel (magnified view).}
+		\label{ZvirkoFig12d}
+	\end{subfigure}
+	\caption{Fracture micromechanisms in the static crack growth zone of fracture toughness specimens for X67 steel: (a, c) as-delivered state and (b, d) operated state, tested at a displacement rate of 0.005~mm/min after hydrogen charging.}
+	\label{ZvirkoFig12}
+\end{figure}
+
+Moreover, hydrogen embrittlement in the as-delivered steel manifested as transgranular cleavage that propagated from grain to grain, with secondary cracking occurring along grain boundaries, particularly when their orientation aligned with the texture direction (Figs.~\ref{ZvirkoFig12a} and \ref{ZvirkoFig12c}). In contrast, in the operated steel, hydrogen embrittlement affected not only individual grains but also extended over areas comparable in size to grain conglomerates (Figs.~\ref{ZvirkoFig12b} and \ref{ZvirkoFig12d}). As a result, the fracture surface became nearly flat, consisting of large regions of transgranular cleavage propagating across the boundaries of adjacent grains, which differs markedly from the morphology of the as-delivered steel. 
+
+A significant number of deep longitudinal secondary cracks were observed along grain boundaries on the fracture surface of the operated steel, similar to those in the as-delivered steel. However, on the fracture surface of the as-delivered steel, the crack lips were widely opened, indicating that their formation was accompanied by substantial plastic deformation. In contrast, in the operated steel, the main fracture front propagated through these cracks without any visible signs of additional energy consumption for their opening. This suggests that these cracks were not formed during the fracture toughness tests, but were pre-existing defects that developed during long-term operation.
+
+Such large areas of uninterrupted fracture front propagation—without obstruction or arrest at grain boundaries—resulted in a significantly lower fracture resistance of the operated steel. This is consistent with the noticeably lower (approximately 28\%) fracture toughness value for the operated steel compared to the as-delivered steel.
+
+\section{Conclusions}
+
+The effect of long-term operation and hydrogen pre-charging on the mechanical behavior and fracture mechanisms of low-alloyed API 5L X67 pipeline steel was thoroughly investigated. The influence of absorbed hydrogen on fracture toughness was studied using single-edge notched bend (SENB) specimens, which were electrolytically hydrogen pre-charged and tested at various displacement rates. The main findings are as follows:
+
+\begin{enumerate}
+	\item After 34 years of service in a natural gas transmission pipeline, the steel exhibited a significantly lower impact toughness $K_{CV}$ (by approximately 21\%) compared to its as-delivered state. No remarkable differences were found in the mechanical behavior of the as-delivered and operated steels under tensile testing. Only minor changes were observed in the yield strength and plasticity characteristics. On the fracture surfaces of specimens subjected to tensile and impact tests, delaminations elongated in the rolling direction were observed, forming a sandwich-like macrostructure, while decohesion of non-metallic inclusions and cementite particles from the ferrite matrix was evident at the micro-scale.
+	
+	\item Long-term operation reduced the resistance to hydrogen embrittlement, as reflected by a decrease in the plasticity of hydrogen pre-charged specimens during slow strain rate tensile testing, compared to uncharged specimens.
+	
+	\item Long-term operation had an insignificant effect on fracture toughness: $J_{\mathrm{cr}}$ was 331~N/mm for the as-delivered steel and 319~N/mm for the operated steel.
+	
+	\item In the presence of internal hydrogen, the fracture toughness was significantly reduced for both steel states. Hydrogen embrittlement increased with decreasing displacement rate in fracture toughness tests (0.5, 0.05, and 0.005~mm/min). At the lowest displacement rate of 0.005~mm/min, $J_{\mathrm{cr}}$ decreased approximately threefold for the as-delivered steel and fourfold for the operated steel due to hydrogen pre-charging.
+	
+	\item Although long-term operation had only a minor influence on the fracture toughness, fractographic features showed decohesion of non-metallic inclusions and cementite particles from the matrix. Moreover, internal hydrogen modified the fracture micromechanism: intergranular fracture dominated in the as-delivered steel, whereas transgranular fracture was predominant in the operated steel.
+\end{enumerate}
+
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{Chapter42}

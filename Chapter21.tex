@@ -1,0 +1,410 @@
+% !TeX root = BookN.tex
+
+\title{Energy Characteristics of Fracture and Crack Propagation Velocities in Heat-Resistant Nuclear Power Plant Steels}
+\titlerunning{Fracture and Crack Propagation in NPP Steels}
+
+\author{
+	Ievgen Kondryakov,
+	Valeriy Kharchenko,
+	Andrii Kravchuk, and
+	Volodymyr~Zhmaka
+}
+
+\institute{
+	Ievgen Kondryakov
+	\at
+	\AffPisarenko
+	\\
+	\email{kondryakov@ipp.kiev.ua}
+	\and
+	Valeriy Kharchenko
+	\at
+	\AffPisarenko
+	\\
+	\email{ipp.kharchenko@gmail.com}
+	\and
+	Andrii Kravchuk
+	\at
+	\AffPisarenko
+	\\
+	\email{avdenago11@gmail.com}
+	\and
+	Volodymyr Zhmaka
+	\at
+	\AffPisarenko
+	\\
+	\email{zhmvldnik@gmail.com}
+}
+
+\maketitle
+
+\abstract{
+	This chapter summarizes an extensive experimental programme on the fracture–energy behaviour of three heat-resistant steels—15Kh2NMFA, 10GN2MFA, and 22K—widely used in the primary-circuit hardware of nuclear power plants.  Charpy V-notch impact tests were performed over a broad temperature interval on an instrumented vertical drop-weight machine fitted with a bespoke high-speed (20 MHz) data-acquisition system, yielding \emph{force–time} traces of far greater resolution than in standard testing.
+		In addition to conventional specimens, the study employed sub-size and side-grooved Charpy specimens to reveal scale and stress-concentrator effects.  Results show that specimen orientation (S–L, S–T, L–S, T–L), scale factor, and the development of cross-sectional shrinkage all exert a strong influence on fracture energy.  High-resolution load diagrams allowed the total deformation-and-fracture energy to be decomposed into crack-initiation, ductile-growth, brittle-jump, and final rupture components.  Quantitative fractography then linked each diagram segment to its corresponding fracture-surface zone, providing specific (per-area) energies and enabling the first measurement of temperature-dependent average crack-propagation velocities in these steels.	
+	Key findings include:  
+	(i) S–L specimens deliver the highest upper-shelf energies and the lowest critical brittle temperatures, underscoring their superior resistance to brittle fracture;  
+	(ii) crack-propagation speed decreases monotonically with temperature—from 500–650~m/s in fully brittle fracture to below 3.5~m/s in fully ductile rupture—yet rises to 23--816~m/s in side-grooved 15Kh2NMFA specimens owing to elevated stress concentration; and  
+	(iii) despite differing chemistries and microstructures, all three steels display similar orientation-driven trends, highlighting the governing role of manufacturing-induced heterogeneity in service-life assessments of reactor pressure vessels and other critical components.
+}
+
+
+\graphicspath{{21_Kondryakov/}}
+
+\section{Introduction}
+
+In the current stage of energy sector development, where nuclear energy holds strategic importance, ensuring the reliable and safe operation of nuclear power plants (NPPs) remains a key priority. The materials used in manufacturing critical components of the NPP primary circuit—such as reactor pressure vessels (RPVs), steam generators, and pipelines—are subjected to prolonged exposure to high temperatures, intense neutron irradiation, and mechanical loads. These factors lead to the gradual degradation of mechanical properties. Consequently, the development of scientifically grounded approaches for assessing residual strength and predicting the service life of materials in critical equipment of the NPP primary circuit is highly relevant.
+
+One of the principal tools for monitoring material degradation is the surveillance specimen (SS) program, which enables the assessment of reactor steel property changes under conditions closely replicating actual operation. Mechanical testing of SS specimens allows for the construction of temperature dependencies of fracture toughness, the determination of critical brittleness temperature ($T_k$), and the evaluation of radiation embrittlement. However, with the extension of reactor service life, the amount of available irradiated material decreases, complicating full-scale testing and requiring new approaches aimed at increasing the informativeness of tests and optimizing the use of available specimens~\cite{KondryakovRef1,KondryakovRef2,KondryakovRef3,KondryakovRef4}.
+
+Charpy impact testing is a standardized method for assessing a material's resistance to brittle fracture under dynamic loading, based on measuring the energy absorbed by a specimen during fracture~\cite{KondryakovRef5,KondryakovRef6,KondryakovRef7}. This method is particularly significant for structural steels used in critical NPP components, where resistance to brittle fracture is a crucial safety parameter. Standard Charpy specimen tests, typically performed with pendulum impact machines, provide only the total fracture energy. In contrast, instrumented impact testers~\cite{KondryakovRef8,KondryakovRef9} enable more detailed insights into material behavior by recording force--displacement curves during impact loading.
+
+RPV steels and other primary circuit materials exhibit notable anisotropy in mechanical and energy characteristics due to manufacturing processes~\cite{KondryakovRef10,KondryakovRef11}. This anisotropy complicates the prediction of material performance under operational conditions, where loading may occur in different planes. Therefore, accounting for anisotropic energy characteristics is essential when planning tests and evaluating the service life of NPP components.
+
+In recent years, Charpy specimens with side grooves have been increasingly employed to obtain more accurate deformation and fracture energy data by minimizing the influence of lateral contraction and transverse expansion, thereby enhancing the reliability of results~\cite{KondryakovRef12,KondryakovRef13,KondryakovRef14}. Furthermore, due to the limited availability of irradiated material, sub-sized specimen testing methods are actively being developed and calibrated to correlate with data from standard Charpy tests~\cite{KondryakovRef15,KondryakovRef16}.
+
+In this study, a set of modern experimental methods, including instrumented impact testing and quantitative fractography, was applied to analyze deformation and fracture mechanisms of 15Kh2NMFA-A, 10GN2MFA, and 22K steels used in NPP primary circuit components. Tests were conducted on standard Charpy specimens, side-grooved specimens, and sub-sized specimens cut in various directions. Based on the experimental data, the total deformation and fracture energies and their components—crack initiation energy, brittle fracture energy, and ductile fracture energy—were determined. Fractographic analyses provided additional parameters, such as specific fracture energies, critical brittleness temperatures, and crack propagation rates.
+
+\section{Materials and Specimens}
+
+Standard Charpy V-notch specimens manufactured in accordance with GOST~9454-78~\cite{KondryakovRef19} were used for impact testing of all investigated steels (Fig.~\ref{KondryakovFig1a}). For the 15Kh2NMFA-A steel, to study the scale factor effect and to reduce the influence of lateral contractions, sub-sized specimens (Fig.~\ref{KondryakovFig1b}) and specimens with side grooves (Fig.~\ref{KondryakovFig1c}) were used.
+
+Heat-resistant high-alloy steel 10GN2MFA is used for manufacturing steam generators, pressure compensators, main circulation pipeline (MCP) and other components of the NPP primary circuit operating under high-temperature conditions and pressure. Charpy specimens from steel 10GN2MFA were manufactured from a metal template cut from the allowance of a control welded joint of the MCP section ø990×70 mm in the as-received condition. To investigate the peculiarities of crack propagation in different orientations, specimens were cut in two directions — longitudinal (S–L) and transverse (S-T), according to the scheme shown in Fig.~\ref{KondryakovFig2a}.
+
+Heat-resistant carbon steel 22K is used for manufacturing pipelines, flanges, nozzles, and vessels of emergency reactor shutdown systems of VVER-1000, as well as pressure compensators and steam generators of VVER-440 power units, and other equipment components operating in the temperature range from $-40$ to $450^{\circ}$C under pressure. Charpy specimens from steel 22K were cut from a pipeline ø160×16 mm. To investigate crack propagation processes in different orientation directions, specimens were manufactured in three directions: longitudinal (S–L, T–L) and transverse (S–T), according to the scheme in Fig.~\ref{KondryakovFig2b}. Stress concentrators were applied on the specimen surface corresponding to the inner side of the pipe.
+
+Heat-resistant high-alloy steel 15Kh2NMFA-A is used for manufacturing forgings, plates, sheets, and stamped blanks for vessels, covers, and other components of reactor systems and power engineering equipment. Charpy specimens from steel 15Kh2NMFA-A were manufactured from a forging with dimensions 240×140×2000 mm. The direction corresponding to the length of the forging was conventionally taken as the L axis (S–L), the horizontal axis as T (S–T), and the vertical axis as S (L–S) (Fig.~\ref{KondryakovFig2c}). The specimen orientation ensured investigation of the crack propagation process perpendicular to the cutting direction, which allows evaluation of the influence of material structure anisotropy on fracture mechanisms.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[b]{0.48\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig1a.jpg}
+		\caption{Standard specimen}
+		\label{KondryakovFig1a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.48\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig1b.jpg}
+		\caption{Sub-sized specimen}
+		\label{KondryakovFig1b}
+	\end{subfigure}
+	
+	
+	\begin{subfigure}[b]{0.48\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig1c.jpg}
+		\caption{Side-grooved specimen}
+		\label{KondryakovFig1c}
+	\end{subfigure}
+	\caption{Specimens for impact testing.}
+	\label{KondryakovFig1}
+\end{figure}
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[b]{0.35\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig2a.jpg}
+		\caption{10GN2MFA steel}
+		\label{KondryakovFig2a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.35\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig2b.jpg}
+		\caption{22K steel}
+		\label{KondryakovFig2b}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.26\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig2c.jpg}
+		\caption{15Kh2NMFA-A steel}
+		\label{KondryakovFig2c}
+	\end{subfigure}
+	\caption{Specimen extraction scheme.}
+	\label{KondryakovFig2}
+\end{figure}
+
+\section{Metallographic Analysis}
+
+Microsections for metallographic studies were prepared on an ``Alpha \& Beta'' unit (manufactured by BUEHLER) according to a standard methodology ensuring the avoidance of work hardening and overheating of the material during preparation. To reveal the microstructure, chemical etching in a 4\% solution of nitric acid in ethanol was applied. Metallographic studies were conducted on an optical inverted microscope ``AXIOVERT 40 MAT'' with ZEN core v3.1 software, and microstructure images were recorded using an AXIOCAM 305 digital camera at magnifications in the range of 50×–500×. Microhardness HV0.1 measurements were performed on a PMT-3 microhardness tester in accordance with the requirements of GOST 9450-76~\cite{KondryakovRef17} and DSTU ISO 6507-1:2007~\cite{KondryakovRef18}.
+
+The investigated steel 10GN2MFA is characterized by a fine-grained heterogeneous microstructure and consists of bainitic and ferrite-carbide (FCS) structural components that chaotically alternate in different ratios. The bainitic structure provides the steel with high strength but less ductility than the ferrite-carbide structure (Fig.~\ref{KondryakovFig3a}). Depending on the steel structure (including the ratio of structural elements), its mechanical properties vary accordingly.
+
+\begin{figure}[b]
+	\centering
+	\begin{subfigure}[b]{0.32\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig3a.JPG}
+		\caption{10GN2MFA}
+		\label{KondryakovFig3a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig3b.JPG}
+		\caption{22K}
+		\label{KondryakovFig3b}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig3c.JPG}
+		\caption{15Kh2NMFA-A}
+		\label{KondryakovFig3c}
+	\end{subfigure}
+	\caption{Microstructure of the steels in three mutually orthogonal sections.}
+	\label{KondryakovFig3}
+\end{figure}
+
+The investigated steel 22K is characterized by a ferrite-pearlite microstructure. The structure is heterogeneous, banded in the longitudinal section (plane (SOL)) in the $\vec{L}$ direction and with slight, barely visible banding in the transverse section (plane (SOT)) at an angle of approximately 15–17° to the $\vec{T}$ direction, which can be observed only at certain magnifications (Fig.~\ref{KondryakovFig3b}). The banding of the rolled product affects the anisotropy of mechanical properties.
+
+The investigated steel 15Kh2NMFA-A is characterized by multi-scale structural heterogeneity, which manifests at both macro- and micro-levels. Figure~\ref{KondryakovFig3c} shows a schematic representation of grain orientation in the central sections of Charpy specimens in three mutually orthogonal directions. The grain orientation and shape differ depending on the specimen cutting direction, which in turn affects the mechanisms of crack initiation and propagation. Different macrostructural heterogeneity is found on the grinds after pickling in orthogonal sections. Thus, in the direction of the $L$-axis, correspondingly in sections (LOS) and (LOT), at low magnifications, a characteristic heterogeneous fibrous structure is observed, which forms in the direction of metal flow during hot thermomechanical treatment (forging) of the cast billet (Fig.~\ref{KondryakovFig3c}). The fibrous structure of the metal is characterized by liquefaction heterogeneity, which manifests even within a single cross-section.
+
+
+
+\section{Methods}
+
+Impact tests were carried out in the temperature range from $-75$ to $150^{\circ}$C at an impact velocity of $V_0 = 5 \, \mathrm{m/s}$ on an instrumented vertical drop-weight impact testing machine~\cite{KondryakovRef20}, equipped with a multi-channel high-speed force and deformation recording system (sampling rate 20~MHz), as well as a specimen heating and cooling system for conducting tests over a wide temperature range~\cite{KondryakovRef21}.
+
+The fracture behavior of specimens changes depending on the test temperature and strain rate. The high sensitivity of the recording system allows separating the loading diagram into characteristic sections and calculating the values of total deformation and fracture energy $E_t$ and its components: crack initiation energy $E_{init}$, ductile crack growth energy $E_d$, brittle crack jump energy $E_b$, and crack rupture energy $E_r$ (Fig.~\ref{KondryakovFig4})~\cite{KondryakovRef22}. It is assumed that crack initiation corresponds to the moment of reaching the maximum load $P=P_{\max}$. The determination of total deformation and fracture energy, as well as its components, was carried out in accordance with the requirements of ISO 14556~\cite{KondryakovRef23}, which provides for the transformation of the load-time diagram $P(t)$ into the load-displacement diagram $P(s)$.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.64\textwidth]{KondryakovFig4.JPG}
+	\caption{Separation of the load-time diagram $P(t)$ into characteristic segments.}
+	\label{KondryakovFig4}
+\end{figure}
+
+To determine specific deformation and fracture energies, fractographic analysis of specimen fracture surfaces is carried out and compared with loading diagrams. Based on the determined area of the characteristic fracture zone corresponding to a specific section of the loading diagram $P(s)$, the specific fracture energy in this section can be calculated using the following formula:
+\begin{equation}
+	w_i = \frac{E_i}{S_i},
+	\label{KondryakovEq1}
+\end{equation}
+where $E_i$ is the fracture energy for the given section (area under the curve in the characteristic section of the diagram), and $S_i$ is the area of the corresponding fracture zone.
+
+
+
+\section{Results}
+\subsection{Fracture Energy Characteristics}
+
+The fracture energy vs. temperature diagram for the tested specimens has a characteristic sigmoidal shape, which is typical for metallic materials with a body-centered cubic crystal lattice~\cite{KondryakovRef10}. Analysis of the obtained results showed that for all investigated steels, the fracture energy values on the lower shelf are practically identical, which indicates the dominance of the brittle fracture mechanism in this temperature range regardless of the specimen cutting direction. With increasing test temperature, a transition to ductile fracture behavior is observed, while the influence of specimen cutting direction becomes more pronounced. The fracture energy values on the upper shelf (at temperatures when the material demonstrates predominantly ductile fracture) for specimens with S–L cutting orientation are significantly higher compared to S–T orientation. Specifically, for steel 10GN2MFA the energy increase is about 80\% (Fig.~\ref{KondryakovFig5a}), for steel 22K — 98\% (Fig.~\ref{KondryakovFig5b}), for steel 15Kh2NMFA-A — 95\% for standard Charpy specimens, 94\% for specimens with side grooves, and 55\% for sub-sized specimens (Fig.~\ref{KondryakovFig5c}–\ref{KondryakovFig5e}). These results confirm the presence of significant anisotropy of fracture energy characteristics for all investigated steels, caused by the microstructural features of the materials, even in the absence of lateral contractions.
+
+\begin{figure}[h!]
+	\centering
+	\begin{subfigure}[b]{0.32\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig5a.jpg}
+		\caption{10GN2MFA}
+		\label{KondryakovFig5a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig5b.jpg}
+		\caption{22K}
+		\label{KondryakovFig5b}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig5c.jpg}
+		\caption{15Kh2NMFA-A (standard)}
+		\label{KondryakovFig5c}
+	\end{subfigure}
+	
+	\begin{subfigure}[b]{0.35\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig5d.jpg}
+		\caption{15Kh2NMFA-A (side grooves)}
+		\label{KondryakovFig5d}
+	\end{subfigure}
+	\hspace{1cm}
+	\begin{subfigure}[b]{0.35\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig5e.jpg}
+		\caption{15Kh2NMFA-A (sub-sized)}
+		\label{KondryakovFig5e}
+	\end{subfigure}
+	\caption{Temperature dependences of the total deformation and fracture energy of Charpy specimens.}
+	\label{KondryakovFig5}
+\end{figure}
+
+\subsection{Fractographic Study Results}
+
+Based on the results of fractographic studies of fracture surfaces, the areas of characteristic fracture zones were determined, and the values of total specific deformation energy and its components were calculated. Comparative analysis of the results for the three investigated steels revealed common patterns and characteristic differences in fracture energy characteristics. All three steels demonstrate pronounced anisotropy of specific fracture energy (KCV) depending on specimen cutting orientation. The most significant differences are observed between the S–L and S–T directions.
+
+For steel 10GN2MFA, the difference between S–L and S–T orientations is 40\% on the lower shelf (12.5 vs 7.5 J/cm$^{2}$) and 78\% on the upper shelf (340 vs 190 J/cm$^{2}$) (Fig.~\ref{KondryakovFig6a}). Steel 22K shows a similar trend with a 48\% difference on the lower shelf (5.8 vs 3.0 J/cm$^{2}$) and significant differences on the upper shelf: 172 J/cm$^{2}$ (S–L), 160 J/cm$^{2}$ (T–L), and 74 J/cm$^{2}$ (S–T) (Fig.~\ref{KondryakovFig6b}). Steel 15Kh2NMFA-A also confirms this pattern with a 127\% difference for standard Charpy specimens on the upper shelf (214 vs 95 J/cm$^{2}$) (Fig.~\ref{KondryakovFig6c}–\ref{KondryakovFig6e}). The highest specific energy values on the upper shelf are demonstrated by steel 10GN2MFA (340 J/cm$^{2}$ for S–L orientation), which is 1.6 times higher than steel 15Kh2NMFA-A (214 J/cm$^{2}$) and 2.0 times higher than steel 22K (172 J/cm$^{2}$). On the lower shelf, the difference between steels is less pronounced: 12.5 J/cm$^{2}$ (10GN2MFA), 5.8 J/cm$^{2}$ (22K), and approximately 8–10 J/cm$^{2}$ (15Kh2NMFA-A).
+
+The investigation of 15Kh2NMFA-A steel using different types of specimens showed a significant influence of the scale factor and the presence of side grooves. Sub-sized specimens demonstrate a reduction in specific energy by 51–67\% compared to standard Charpy specimens, while specimens with side grooves show a decrease of 67–73\%. These results highlight the importance of considering geometric factors when evaluating energy characteristics.
+
+The correlation of energy characteristics of individual sections of the loading diagram with the areas of characteristic fracture zones allows for quantitative assessment of the specific energy of crack propagation in each zone. In particular, the specific energies of ductile crack initiation, unstable brittle fracture, and ductile rupture have been determined. The use of a high-speed recording system made it possible to determine the specific energy of unstable brittle fracture with high accuracy for the studied steels for the first time (Fig.~\ref{KondryakovFig7}). It was established that on the lower shelf, the specific energy of brittle fracture for all steels is approximately $0.6 \pm 0.15$ J/cm$^{2}$. With increasing temperature, a gradual increase in specific energy is observed, as well as an increase in result scatter, which is caused by the development of lateral contraction and the transition to mixed or predominantly ductile fracture mechanisms.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[b]{0.32\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig6a.jpg}
+		\caption{10GN2MFA}
+		\label{KondryakovFig6a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig6b.jpg}
+		\caption{22K}
+		\label{KondryakovFig6b}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig6c.jpg}
+		\caption{15Kh2NMFA-A (standard)}
+		\label{KondryakovFig6c}
+	\end{subfigure}
+	
+	\begin{subfigure}[b]{0.35\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig6d.jpg}
+		\caption{15Kh2NMFA-A (side grooves)}
+		\label{KondryakovFig6d}
+	\end{subfigure}
+	\hspace{1cm}
+	\begin{subfigure}[b]{0.35\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig6e.jpg}
+		\caption{15Kh2NMFA-A (sub-sized)}
+		\label{KondryakovFig6e}
+	\end{subfigure}
+	\caption{Temperature dependences of the specific energy of deformation and fracture of Charpy specimens.}
+	\label{KondryakovFig6}
+\end{figure}
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[b]{0.32\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig7a.jpg}
+		\caption{10GN2MFA}
+		\label{KondryakovFig7a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig7b.jpg}
+		\caption{22K}
+		\label{KondryakovFig7b}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig7c.jpg}
+		\caption{15Kh2NMFA-A (standard)}
+		\label{KondryakovFig7c}
+	\end{subfigure}
+	
+	\begin{subfigure}[b]{0.35\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig7d.jpg}
+		\caption{15Kh2NMFA-A (side grooves)}
+		\label{KondryakovFig7d}
+	\end{subfigure}
+	\hspace{1cm}
+	\begin{subfigure}[b]{0.35\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig7e.jpg}
+		\caption{15Kh2NMFA-A (sub-sized)}
+		\label{KondryakovFig7e}
+	\end{subfigure}
+	\caption{Temperature dependences of the specific energy of brittle fracture of Charpy specimens.}
+	\label{KondryakovFig7}
+\end{figure}
+
+\subsection{Critical Brittleness Temperature}
+
+The fraction of the ductile component was evaluated based on the fractographic analysis of fracture surfaces. Using diagrams of the fraction of the ductile component of the fracture versus test temperature, as well as temperature dependences of the total fracture energy, the first critical brittle temperature ($T_{50\%}$) was determined, at which the area of the ductile component is 50\% of the total fracture area $T_k = T_{50\%}$~\cite{KondryakovRef11}.
+
+The analysis of the results showed that for all three steels, the value of $T_{50\%}$ significantly depends on both the cutting direction and the type of specimen (for 15H2NMFA-A steel) (Fig.~\ref{KondryakovFig8}). The lowest values of the critical brittle temperature are observed for specimens with S–L orientation, which indicates a higher resistance to brittle fracture compared to other cutting directions.
+
+\begin{figure}[b]
+	\centering
+	\begin{subfigure}[b]{0.32\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig8a.jpg}
+		\caption{10GN2MFA}
+		\label{KondryakovFig8a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig8b.jpg}
+		\caption{22K}
+		\label{KondryakovFig8b}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig8c.jpg}
+		\caption{15Kh2NMFA-A (S–T)}
+		\label{KondryakovFig8c}
+	\end{subfigure}
+	
+	\begin{subfigure}[b]{0.32\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig8d.jpg}
+		\caption{15Kh2NMFA-A (S–L)}
+		\label{KondryakovFig8d}
+	\end{subfigure}
+	\hspace{1cm}
+	\begin{subfigure}[b]{0.32\textwidth}
+		\includegraphics[width=\textwidth]{KondryakovFig8e.jpg}
+		\caption{15Kh2NMFA-A (L–S)}
+		\label{KondryakovFig8e}
+	\end{subfigure}
+	\caption{Temperature dependences of ductile fracture fraction for Charpy specimens.}
+	\label{KondryakovFig8}
+\end{figure}
+
+
+For steel 10GN2MFA: $T_{50\%} = -40.4^{\circ}$C (S–L), $T_{50\%} = -31.2^{\circ}$C (S–T).  
+For steel 22K: $T_{50\%} = 21.6^{\circ}$C (S–L), $T_{50\%} = 29.5^{\circ}$C (S–T), $T_{50\%} = 32.5^{\circ}$C (T–L).  
+For steel 15H2NMFA-A: $T_{50\%} = 49^{\circ}$C (S–T), $T_{50\%} = 22^{\circ}$C (S–L), $T_{50\%} = 47^{\circ}$C (L–S).
+
+For 15H2NMFA-A steel specimens, the lowest $T_{50\%}$ values were found for sub-sized specimens, and the highest for specimens with side grooves, regardless of the cutting direction. The degree of influence of the cutting direction on the critical brittle temperature significantly depends on the type of specimen. For sub-sized specimens, the critical brittle temperature depends significantly on the cutting direction: $T_{50\%} = 31^{\circ}$C (S–T), $T_{50\%} = 12^{\circ}$C (S–L), $T_{50\%} = 14^{\circ}$C (L–S). In contrast, for specimens with side grooves, the notch orientation has little effect: $T_{50\%}$ values are 67°C (S–T), 69°C (S–L), and 70°C (L–S). Thus, both sub-sized and standard Charpy specimens with S–L orientation show lower $T_{50\%}$ values compared to other orientations, while also exhibiting significantly higher upper-shelf energy values. This may be attributed to differences in ductile fracture mechanisms activated in the regions of lateral contraction and the ductile rupture zone.
+
+Apparently, the mechanism of lateral constraint formation in the S–L direction differs from that in other orientations, which may be attributed to the material’s structural anisotropy and the orientation of microstructural constituents (ferrite and bainite) relative to the direction of deformation. Thus, the direction of specimen cutting affects the mechanism of lateral contraction formation in both standard Charpy specimens and sub-sized specimens.
+
+
+\subsection{Crack Propagation Velocity}
+
+Through the application of modern experimental research methods, temperature dependencies of the average crack propagation velocity in Charpy specimens under impact loading conditions, as well as brittle and ductile crack propagation velocities, were obtained for the first time for structural steels 22K, 10GN2MFA, and 15Kh2NMFA-A.
+
+For each characteristic fracture zone, the average crack propagation velocity was calculated using the formula:
+\begin{equation}
+	V = \frac{L_{i}}{t_{i}},
+	\label{eq:Kondryakov2}
+\end{equation}
+where $L_{i}$ is the length of the characteristic zone on the specimen fracture surface (ductile crack initiation zone, brittle fracture zone, ductile rupture zone, total fracture zone), and $t_{i}$ is the crack propagation time for the corresponding section of the diagram.
+
+The obtained data demonstrate that the average crack propagation velocity has the form of a decreasing function that decreases with increasing temperature. At temperatures below $-50^{\circ}$C, it reaches values of $500 \div 650$~m/s, which is typical of the brittle fracture mechanism, while during ductile fracture it does not exceed $3.5$~m/s for all three steels. However, for specimens with side grooves made of 15Kh2NMFA-A steel, it is significantly higher for all directions and varies in the range of $3.5 \div 23$~m/s. This confirms that the presence of side grooves significantly affects fracture mechanisms, promoting deformation localization and accelerating crack propagation. At the same time, in the upper shelf region, the crack propagation velocity is practically independent of the scale factor, which indicates the secondary role of specimen dimensions compared to the influence of stress concentrators.
+
+The maximum crack velocity during brittle fracture (Fig.~\ref{KondryakovFig9}) is $400 \div 550$~m/s for 22K steel; $550 \div 650$~m/s for 10GN2MFA steel, and $400 \div 650$~m/s for 15Kh2NMFA-A steel. At the same time, the crack propagation velocity in specimens with S–L notch orientation is significantly lower compared to other directions during quasi-brittle and ductile fracture by $20 \div 65$\% for all investigated steels. The crack propagation velocity during ductile fracture is $2 \div 3.5$~m/s for 22K steel; $1.3 \div 2.2$~m/s for 10GN2MFA steel, and $1.5 \div 3.5$~m/s for 15Kh2NMFA-A steel. For specimens with side grooves made of 15Kh2NMFA-A steel, the brittle crack propagation velocity is significantly higher compared to other specimen types and varies in the range of $182 \div 816$~m/s.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}{0.32\textwidth}
+		\includegraphics[width=\linewidth]{KondryakovFig9a.jpg}
+		\caption{}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\includegraphics[width=\linewidth]{KondryakovFig9b.jpg}
+		\caption{}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\includegraphics[width=\linewidth]{KondryakovFig9c.jpg}
+		\caption{}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\includegraphics[width=\linewidth]{KondryakovFig9d.jpg}
+		\caption{}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\includegraphics[width=\linewidth]{KondryakovFig9e.jpg}
+		\caption{}
+	\end{subfigure}
+	\caption{Temperature dependences of brittle crack propagation velocity for Charpy specimens.}
+	\label{KondryakovFig9}
+\end{figure}
+
+\section{Conclusions}
+
+\begin{enumerate}
+	\item Comprehensive experimental studies were performed to determine the energy characteristics of fracture during crack initiation and propagation in Charpy specimens made of 15Kh2NMFA-A, 10GN2MFA, and 22K steels—materials used for manufacturing primary-circuit components of nuclear power plants. Tests were carried out on an instrumented vertical drop-weight impact machine equipped with a high-speed force–displacement recording system.
+	
+	\item The specimen cutting direction has a pronounced effect on fracture energy. For all three steels, specimens cut in the S–L orientation exhibit the highest upper-shelf energies (55–98 \% higher than S–T) and the lowest critical brittleness temperatures ($T_{50\%}$), indicating greater resistance to brittle fracture in this direction.
+	
+	\item Temperature dependencies of average crack-propagation velocity in Charpy specimens were obtained for the first time for 22K, 10GN2MFA, and 15Kh2NMFA-A steels. Below \mbox{$-50^{\circ}$C}, crack velocity reaches \mbox{$500\!-\!650$ m/s}, characteristic of brittle fracture, whereas during ductile fracture it does not exceed \mbox{3.5 m/s}. In 15Kh2NMFA-A specimens with side grooves, velocities increase up to \mbox{23 m/s} (ductile) and \mbox{816 m/s} (brittle), underscoring the influence of stress concentrators on fracture kinetics.
+	
+	\item For 15Kh2NMFA-A steel, notch orientation affects the formation of lateral contraction in both standard and sub-sized specimens. Deformation- and fracture-energy values are governed by ductile‐fracture mechanisms active in the lateral-contraction and final-rupture zones.
+	
+	\item Despite differences in chemical composition and microstructure, all investigated steels show similar orientation-dependent trends in energy characteristics. This commonality—rooted in structural heterogeneity introduced during manufacturing—should be considered to improve service-life predictions for reactor pressure vessels and other primary-circuit equipment, especially under heightened nuclear-safety requirements.
+\end{enumerate}
+
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{Chapter21}

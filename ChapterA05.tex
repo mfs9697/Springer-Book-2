@@ -1,0 +1,839 @@
+% !TeX root = BookN.tex
+\title{Modeling Crack Propagation in Power Machine Units by Finite and Boundary Element Techniques}
+\titlerunning{Modeling Crack Propagation in Power Machine Units}
+
+\author{Elena Strelnikova, Kirill Degtyarev, Roman Rusanov, and Marina Chugay}
+
+\institute{
+	Elena Strelnikova \at
+	\AffIEMS \\
+	\email{elena15@gmx.com}
+	\and
+	Kirill Degtyarev \at
+	\AffIEMS \\
+	\email{kdegt89@gmail.com}
+	\and
+	Roman Rusanov \at
+	\AffIEMS \\
+	\email{russol1991@gmail.com}
+	\and
+	Marina Chugay \at
+	\AffIEMS
+	\\
+	\email{chugay.marina@gmail.com}
+}
+
+\maketitle
+
+\graphicspath{{A05_Strelnikova/}}
+
+\abstract{This study presents a methodology for predicting the fatigue life of structural elements subjected to cyclic tension--compression loading, with particular emphasis on components containing stress concentrators such as cracks. The stress--strain state is evaluated using a combination of the finite element method and the boundary element method in order to identify critical regions of maximum stress where model cracks are introduced. 
+	\newline
+	Crack propagation is analyzed by computing stress intensity factors using a hypersingular integral equation formulation. As part of the validation process, benchmark problems involving flat cracks of circular (penny-shaped) and rectangular geometry are considered to verify the accuracy and applicability of the proposed approach. 
+	\newline
+	The novelty of the work lies in the application of hypersingular integral equations to both idealized benchmark problems and practical fatigue assessment problems, including a horizontal fuel tank subjected to cyclic loading during transportation and a steam turbine blade. 
+	\newline
+	The results show that crack-free structures exhibit high fatigue resistance under cyclic loading. However, the presence of cracks in critical stress regions leads to a significant reduction in the number of cycles to failure. Critical fatigue lives are estimated for both the cracked fuel tank and the turbine blade, providing a practical framework for evaluating the residual life of structural components operating under cyclic loading conditions.}
+
+\section{Introduction}
+
+Structural materials inevitably contain microdefects that arise during manufacturing or accumulate in service. Although often initially insignificant, such imperfections can markedly affect the reliability and service life of critical engineering structures. In particular, fatigue crack propagation remains one of the main causes of catastrophic failure in railway vehicles, turbo- and hydrogenerators, oil storage facilities, and aerospace structures. In hydro- and gas-turbine power units, fatigue cracks often initiate near bearing surfaces, where stress concentrations naturally occur.
+
+At the early stage of damage evolution, such cracks are frequently too small to be detected even by advanced non-destructive testing techniques. Nevertheless, under repeated mechanical loading, including loading within nominal design limits, microcracks may grow gradually. Once a crack reaches a critical size, rapid fracture may occur because of abrupt energy release, which can lead to complete failure of the structural component.
+
+A considerable part of Ukraine's energy infrastructure has either exceeded its design service life or sustained severe war-related damage. Therefore, the development and application of advanced diagnostic tools and predictive computational frameworks are essential for maintaining the structural integrity and operational safety of aging and damaged systems.
+
+Experimental investigation of dynamic processes in structural components is often limited by high material costs, safety requirements, and insufficient spatial and temporal resolution. These limitations become especially pronounced in the analysis of crack initiation and propagation. For this reason, computational methods play a central role in durability assessment and failure prediction.
+
+Modern non-classical problems of fracture mechanics and corresponding solution approaches are discussed in \cite{Strelnikova1}. A wide range of numerical methods has been developed for evaluating stress intensity factors (SIFs), which are key parameters in fracture mechanics. These methods include the Galerkin free element method \cite{Strelnikova2}, finite element approaches for cracked structural elements \cite{Strelnikova3}, smoothed finite element techniques for three-dimensional bodies \cite{Strelnikova4}, the extended finite element method \cite{Strelnikova5}, the p-version finite element method combined with contour integral techniques \cite{Strelnikova6}, and boundary element formulations for two- and three-dimensional cracked domains \cite{Strelnikova7,Strelnikova8}.
+
+Fatigue life prediction for cracked structures is commonly formulated as the determination of the number of loading cycles required for a crack to grow from an initial, often undetectable, size to a critical size associated with failure. Since the geometry and location of defects are usually not known in advance, it is important to investigate the influence of cracks of different shapes and sizes on structural integrity. Identifying the most critical crack configurations makes it possible to obtain conservative estimates of the minimum time to failure and thus to support residual life assessment and maintenance planning.
+
+The presence of cracks substantially complicates both numerical simulation and experimental evaluation \cite{Strelnikova9,Strelnikova10}. Recent advances in the analysis of interacting cracks, crack clusters, and crack chains \cite{Strelnikova11} have contributed to the development of modern fatigue-life prediction methodologies. A broad body of theoretical and experimental research has addressed crack growth under cyclic loading. Representative examples include fatigue crack growth models for metallic materials \cite{Strelnikova12}, three-dimensional crack propagation analysis in welded steel beams \cite{Strelnikova13}, and improved numerical methods for two- and three-dimensional cracked bodies \cite{Strelnikova14}. Related studies have also considered friction and wear reduction \cite{Strelnikova15}, stress intensity factor evaluation in functionally graded materials by means of the boundary element method \cite{Strelnikova8}, and the use of hypersingular integral equations for high-accuracy fracture analysis \cite{Strelnikova16}, which has also proved effective in predicting the fatigue performance of damaged structures \cite{Strelnikova17}.
+
+The available literature shows that the problem of crack propagation is still far from being fully resolved and requires the further development of numerical methods capable of accurately describing crack growth in real structural components.
+
+In this chapter, an approach is proposed for estimating the number of cycles to failure of structural elements under cyclic loading by combining the boundary element method and the finite element method. First, the stress--strain state of an initially defect-free structural element under prescribed loading is analyzed to identify regions of maximum stress concentration. Then, the approximate number of cycles to microcrack initiation in these critical zones is estimated, followed by the prediction of the number of cycles to final failure in the presence of a crack.
+
+\section{Mathematical Formulation and Computational Methods}
+
+\subsection{Governing Equations for Stress Analysis in Cracked Bodies}
+
+Stress concentrations in structural elements may lead to crack initiation in the most highly loaded regions. To investigate the influence of such stress concentrations, a two-stage computational procedure is employed.
+
+At the first stage, the stress--strain state of the body is evaluated without considering cracks in order to identify regions of maximum stress concentration. At the second stage, cracks of different geometric shapes (for example, circular or rectangular) are introduced into these critical zones. Equivalent boundary conditions are then applied on the crack faces in terms of stresses obtained from the solution of the boundary-value problem for the undamaged body. This approach allows one to analyze the influence of local defects on the strength and stability of the structure.
+
+The stress--strain state of an elastic body is governed by a system of second-order elliptic differential equations for the displacement vector $\mathbf{U}$, known as the Lamé equations of linear elasticity:
+\begin{equation}
+	\mu \Delta U_j + (\lambda + \mu)\frac{\partial \vartheta}{\partial x_j}=0,
+	\qquad
+	\Delta = \frac{\partial^2}{\partial x_1^2}
+	+ \frac{\partial^2}{\partial x_2^2}
+	+ \frac{\partial^2}{\partial x_3^2},
+	\qquad
+	\vartheta = \operatorname{div}\mathbf{U},
+	\label{StrelnikovaEq1}
+\end{equation}
+where $\lambda$ and $\mu$ are the Lamé constants.
+
+Using Hooke's law, which relates stresses and strains, together with the Cauchy strain--displacement relations, the differential surface traction operator of classical elasticity can be written in the form \cite{Strelnikova18}
+\begin{equation}
+	T^{\mathbf{n}}\mathbf{U}
+	=
+	2\mu \frac{\partial \mathbf{U}}{\partial n}
+	+
+	\lambda \mathbf{n},\operatorname{div}\mathbf{U}
+	+
+	\mu \left(\mathbf{n}\times \operatorname{rot}\mathbf{U}\right),
+	\label{StrelnikovaEq2}
+\end{equation}
+where $\mathbf{n}$ is the outward unit normal vector to the boundary.
+
+We consider the following boundary-value problem of elasticity for an arbitrary three-dimensional body bounded by the surface $\Omega$ and weakened by a system of cracks $S_i$, where $i=1,\ldots,n$. Let kinematic boundary conditions corresponding to the first boundary-value problem be prescribed on a part $\Omega_1$ of the boundary, where $\Omega = \Omega_1 \cup \Omega_2$:
+\begin{equation}
+	U_i(\mathbf{x}) = u_{i1}(\mathbf{x}),
+	\qquad \mathbf{x}\in\Omega_1, \qquad i=1,2,3.
+	\label{StrelnikovaEq3}
+\end{equation}
+%
+On the remaining part $\Omega_2$, static boundary conditions corresponding to the second boundary-value problem of elasticity are specified:
+\begin{equation}
+	X_i(\mathbf{x})
+	=
+	\sigma_{i1} n_1(\mathbf{x})
+	+
+	\sigma_{i2} n_2(\mathbf{x})
+	+
+	\sigma_{i3} n_3(\mathbf{x}),
+	\qquad \mathbf{x}\in\Omega_2, \qquad i=1,2,3.
+	\label{StrelnikovaEq4}
+\end{equation}
+%
+Here $n_i(\mathbf{x})=\cos(\mathbf{n},\mathbf{e}_i)$ are the direction cosines of the outward unit normal vector $\mathbf{n}(\mathbf{x})$ to the surface $\Omega$ at the point $\mathbf{x}$, where $\mathbf{e}_i$ denote the Cartesian basis vectors.
+
+In the subsequent analysis, a well-established approach described in \cite{Strelnikova19} is employed.
+
+First, the stress--strain state of the structural element without cracks is analyzed under the action of a prescribed external load. In this case, stresses $\boldsymbol{\sigma}$ arise in the vicinity of the prospective crack location.
+
+Next, it is assumed that tractions $-\boldsymbol{\sigma}$ act on the faces of the introduced cut, while the outer boundary of the element is considered traction-free. The stress--strain state of the cracked element under these conditions is then determined.
+
+The total stress--strain state of the structural element containing a crack under the given loading is obtained by superposition of the solutions of the two problems described above. Thus, the solution of the boundary-value problem \eqref{StrelnikovaEq1}--\eqref{StrelnikovaEq4} can be represented as the sum of the vector functions
+\begin{equation}
+	\mathbf{U}(\mathbf{x})=\mathbf{u}_0(\mathbf{x})+\mathbf{u}(\mathbf{x}),
+	\label{StrelnikovaEq5}
+\end{equation}
+where $\mathbf{u}_0(\mathbf{x})$ denotes the displacement field that would arise in a continuous (crack-free) body under the same surface loads. These displacements are obtained from the following boundary-value problem:
+\begin{equation}
+	\begin{aligned}
+		\mu \Delta u_{j0} + (\lambda + \mu)\frac{\partial \vartheta}{\partial x_j} &= 0, \\
+		\mathbf{u}_0(\mathbf{x}) &= \mathbf{u}_1(\mathbf{x}), \qquad \mathbf{x}\in\Omega_1, \\
+		T^{\mathbf n(\mathbf{x})}\mathbf{u}_0(\mathbf{x}) &= \mathbf{X}(\mathbf{x}),
+		\qquad \mathbf{x}\in\Omega_2 .
+	\end{aligned}
+	\label{StrelnikovaEq6}
+\end{equation}
+
+The boundary-value problem \eqref{StrelnikovaEq6} can be solved using various numerical techniques. In particular, the finite element method (FEM) \cite{Strelnikova20,Strelnikova21} and the boundary element method (BEM) \cite{Strelnikova22,Strelnikova23} are widely employed. Both approaches are based on the method of weighted residuals \cite{Strelnikova24}.
+
+In these methods, the unknown functions are approximated by finite series expansions over a set of basis functions, and the same functions are typically used as test functions $\{\psi_n\}\big|_{n=1}^{N_1}$ within the Galerkin framework.
+
+If the vector function $\mathbf{u}_0(\mathbf{x})$ is sought in the form of a generalized elastic single-layer potential \cite{Strelnikova19} distributed over the surface $\Omega$, then
+\begin{equation}
+	\mathbf{u}_0(\mathbf{x})
+	=
+	\int_{\Omega}
+	\Gamma(\mathbf{x}-\boldsymbol{\xi})
+	\,\mathbf{p}_0(\boldsymbol{\xi})
+	\, d\Omega_{\xi},
+	\label{StrelnikovaEq7}
+\end{equation}
+where $\mathbf{p}_0(\boldsymbol{\xi})$ is an unknown density function.
+
+Substituting representation \eqref{StrelnikovaEq7} into the boundary conditions yields the following system of boundary integral equations:
+\begin{equation}
+	\begin{aligned}
+		\int_{\Omega}
+		\Gamma(\mathbf{x}-\boldsymbol{\xi})
+		\,\mathbf{p}_0(\boldsymbol{\xi})
+		\, d\Omega_{\xi}
+		&=
+		\mathbf{u}_1(\mathbf{x}),
+		\qquad \mathbf{x}\in\Omega_1,\\
+		\mathbf{p}_0(\mathbf{x})
+		+
+		\int_{\Omega}
+		\Gamma_1(\mathbf{x}-\boldsymbol{\xi})
+		\,\mathbf{p}_0(\boldsymbol{\xi})
+		\, d\Omega_{\xi}
+		&=
+		\mathbf{X}(\mathbf{x}),
+		\qquad \mathbf{x}\in\Omega_2 .
+	\end{aligned}
+	\label{StrelnikovaEq8}
+\end{equation}
+%
+Here the kernel $\Gamma_{ij}$ is given by
+\begin{equation*}
+	\Gamma_{ij}(\mathbf{x}-\boldsymbol{\xi})
+	=
+	\frac{\lambda+\mu}{8\pi\mu(\lambda+2\mu)}
+	\left[
+	\frac{\lambda+3\mu}{\lambda+\mu}
+	\frac{\delta_{ij}}{|\mathbf{x}-\boldsymbol{\xi}|}
+	+
+	\frac{(x_i-\xi_i)(x_j-\xi_j)}
+	{|\mathbf{x}-\boldsymbol{\xi}|^{3}}
+	\right],
+\end{equation*}
+and
+\begin{equation*}
+	\Gamma_{1,ij}(\mathbf{x}-\boldsymbol{\xi})
+	=
+	T^{\mathbf n(\boldsymbol{\xi})}
+	\Gamma_{ij}(\boldsymbol{\xi}-\mathbf{x}).
+\end{equation*}
+
+The finite element formulation of problem \eqref{StrelnikovaEq6} is also considered. 
+The displacement field is approximated by the standard finite element interpolation
+\[
+\mathbf{u}_0(\mathbf{x}) = \mathbf{N}^u(\mathbf{x})\, \mathbf{u}_s,
+\]
+where $\mathbf{N}^u(\mathbf{x})$ is the matrix of shape functions for displacements and 
+$\mathbf{u}_s$ is the vector of nodal displacement values. Substituting this approximation 
+into the governing equations and applying the standard finite element procedure, namely 
+integrating over the domain and transforming the corresponding volume integrals into 
+surface integrals where appropriate, one obtains the finite element system corresponding 
+to problem \eqref{StrelnikovaEq6} in the form
+\[
+\mathbf{K}_s \mathbf{u}_s=\mathbf{f}_s,
+\]
+where $\mathbf{K}_s$ is the global stiffness matrix and $\mathbf{f}_s$ is the vector of 
+equivalent nodal forces caused by the applied surface tractions.
+
+The finite element method has been successfully applied for strength assessment of structural 
+components in power machinery and systems in \cite{Strelnikova25,Strelnikova26}.
+
+Let us now turn to the problem of determining the displacements 
+$\mathbf{u}(\mathbf{x})$ appearing in \eqref{StrelnikovaEq5}. 
+These displacements are sought as a sum of generalized elastic 
+double-layer and single-layer potentials \cite{Strelnikova19}. 
+The double-layer potential
+is distributed over the set of crack surfaces $S$, while the single-layer
+potential is distributed over the body surface $\Omega$,
+%
+\begin{equation}
+	\mathbf{u}(\mathbf{x})=
+	\iint_{S}\Gamma_{2}(\boldsymbol{\xi}-\mathbf{x})
+	\boldsymbol{\alpha}(\boldsymbol{\xi})\,dS_{\xi}
+	+
+	\iint_{\Omega}\Gamma(\mathbf{x}-\boldsymbol{\xi})
+	\mathbf{p}(\boldsymbol{\xi})\,d\Omega_{\xi}.
+	\label{StrelnikovaEq9}
+\end{equation}
+
+Owing to the properties of the generalized single-layer and double-layer
+potentials, the vector function $\mathbf{u}(\mathbf{x})$ satisfies the
+equilibrium equations in terms of displacements. By applying the boundary
+conditions that the function $\mathbf{u}(\mathbf{x})$ must satisfy,
+we derive the following system of integral equations:
+%
+\begin{equation}
+	\begin{aligned}
+		\begin{multlined}[b]
+			\iint_{S}
+			\Gamma_{2}(\boldsymbol{\xi}-\mathbf{x})
+			\boldsymbol{\alpha}(\boldsymbol{\xi})\,dS_{\xi}
+			\\
+			+
+			\iint_{\Omega}
+			\Gamma(\mathbf{x}-\boldsymbol{\xi})
+			\mathbf{p}(\boldsymbol{\xi})\,d\Omega_{\xi}
+		\end{multlined}
+		&=0,
+		\qquad
+		\mathbf{x}\in\Omega_{1},
+		\\
+		\begin{multlined}[b]
+			\iint_{S}
+			T^{\mathbf n(\mathbf{x})}
+			\Gamma_{2}(\boldsymbol{\xi}-\mathbf{x})
+			\boldsymbol{\alpha}(\boldsymbol{\xi})\,dS_{\xi}
+			-
+			\mathbf{p}(\mathbf{x})
+			-
+			\\
+			\iint_{\Omega}
+			\Gamma_{1}(\mathbf{x}-\boldsymbol{\xi})
+			\mathbf{p}(\boldsymbol{\xi})\,d\Omega_{\xi}
+		\end{multlined}
+		&=0,
+		\qquad
+		\mathbf{x}\in\Omega_{2}.
+	\end{aligned}
+	\label{StrelnikovaEq10}
+\end{equation}
+
+On the crack surfaces, the normal and tangential stress components are
+assumed to be known, for instance, obtained from the solution of the
+boundary-value problem \eqref{StrelnikovaEq6} as
+%
+\begin{equation}
+	\begin{aligned}
+		\begin{multlined}[b]
+			\left(
+			T^{\mathbf n(\mathbf{x})}
+			\iint_{S}
+			\Gamma_{2}(\boldsymbol{\xi}-\mathbf{x})
+			\boldsymbol{\alpha}(\boldsymbol{\xi})\,dS_{\xi}
+			\cdot \mathbf{n}(\mathbf{x})
+			\right)
+			\\
+			+
+			\left(
+			\iint_{\Omega}
+			\Gamma_{1}(\mathbf{x}-\boldsymbol{\xi})
+			\mathbf{p}(\boldsymbol{\xi})\,d\Omega_{\xi}
+			\cdot \mathbf{n}(\mathbf{x})
+			\right)
+		\end{multlined}
+		&=
+		N_{3i},
+		\\
+		\begin{multlined}[b]
+			\left(
+			T^{\mathbf n(\mathbf{x})}
+			\iint_{S}
+			\Gamma_{2}(\boldsymbol{\xi}-\mathbf{x})
+			\boldsymbol{\alpha}(\boldsymbol{\xi})\,dS_{\xi}
+			\cdot \boldsymbol{\tau}_{k}(\mathbf{x})
+			\right)
+			\\
+			+
+			\left(
+			\iint_{\Omega}
+			\Gamma_{1}(\mathbf{x}-\boldsymbol{\xi})
+			\mathbf{p}(\boldsymbol{\xi})\,d\Omega_{\xi}
+			\cdot \boldsymbol{\tau}_{k}(\mathbf{x})
+			\right)
+		\end{multlined}
+		&=
+		N_{ki},
+	\end{aligned}
+	\label{StrelnikovaEq11}
+\end{equation}
+where
+\begin{multline*}
+	\begin{aligned}
+		N_{3i}
+		&=
+		-
+		\bigl(T^{\mathbf n(\mathbf{x})}\mathbf{u}_{0}(\mathbf{x})
+		\cdot \mathbf{n}(\mathbf{x})\bigr)
+		=
+		\big(\mathbf{X}(\mathbf{x})\cdot \mathbf{n}(\mathbf{x})\big),
+		\\
+		N_{ki}
+		&=
+		-
+		\bigl(T^{\mathbf n(\mathbf{x})}\mathbf{u}_{0}(\mathbf{x})
+		\cdot \boldsymbol{\tau}_{k}(\mathbf{x})\bigr)
+		=
+		\big(\mathbf{X}(\mathbf{x})\cdot \boldsymbol{\tau}_{k}(\mathbf{x})\big),\qquad \mathbf{x}\in S_i,
+	\end{aligned}
+	\\
+	i=1,2,\ldots,n,
+	\quad
+	k=1,2.
+\end{multline*}
+%
+Here $\boldsymbol{\tau}_{1}(\mathbf{x})$ and
+$\boldsymbol{\tau}_{2}(\mathbf{x})$ form an orthonormal basis of the
+tangent plane to the surface $S$.
+
+It should be noted that for
+$\mathbf{x}\in\bigcup_{i=1}^{n}S_i$
+the order of differentiation and integration cannot be interchanged.
+Such integrals are hypersingular \cite{Strelnikova27,Strelnikova28}.
+
+\subsection{Hypersingular Integral Equations}
+
+\noindent In the case of an unbounded body, the displacement field $\mathbf{u}(\mathbf{x})$ is represented as follows
+\begin{equation}
+	\mathbf{u}(\mathbf{x})
+	=
+	\iint_S
+	\Gamma_{1}(\mathbf{x}-\boldsymbol{\xi})
+	\boldsymbol{\alpha}(\boldsymbol{\xi})\,dS_{\xi}.
+	\label{StrelnikovaEq12}
+\end{equation}
+%
+This representation leads to a hypersingular integral equation and the boundary-value problem can be written as
+\begin{equation}
+	T^{\mathbf n(\mathbf x)}\mathbf U(\mathbf x)
+	=
+	\frac{1}{4\pi}
+	T^{\mathbf n(\mathbf x)}
+	\iint_S
+	\Gamma_{1}(\mathbf{x}-\boldsymbol{\xi})
+	\boldsymbol{\alpha}(\boldsymbol{\xi})\,dS_{\xi}
+	=
+	\mathbf X(\mathbf x),
+	\qquad
+	\mathbf x\in S .
+	\label{StrelnikovaEq13}
+\end{equation}
+%
+Here $\boldsymbol{\alpha}(\boldsymbol{\xi})$ is the unknown density characterizing the discontinuity of the displacement across the crack surface.
+
+It should be noted that in the theory of elasticity the surface traction operator plays a role analogous to that of the normal derivative in potential theory. The application of the traction operator to the double-layer potential introduces second-order normal derivatives of the fundamental solution, which results in a hypersingular kernel. The integral in the equation above therefore exists only in the Hadamard sense.
+
+When the region $S$ represents a planar isolated crack with normal separation, the traction operator $T^{\mathbf n(\mathbf x)}$ reduces to differentiation with respect to the normal to the surface, and equation \eqref{StrelnikovaEq13} takes the form
+\begin{equation}
+	\iint_S
+	\alpha_3(\boldsymbol{\xi})
+	\frac{\partial^2}{\partial n_{\mathbf x}\partial n_{\boldsymbol{\xi}}}
+	\frac{1}{|\mathbf x-\boldsymbol{\xi}|}
+	\,dS_{\xi}
+	=
+	X_3(\mathbf x).
+	\label{StrelnikovaEq14}
+\end{equation}
+%
+For a planar crack with normal opening the mixed normal derivatives of the fundamental solution reduce, up to a constant factor, to a kernel proportional to $|\mathbf x-\boldsymbol{\xi}|^{-3}$. Consequently, equation \eqref{StrelnikovaEq14} can be rewritten in the form commonly used in fracture mechanics \cite{Strelnikova26,Strelnikova27}
+\begin{equation}
+	\frac{1}{4\pi}
+	\iint_S
+	\frac{\alpha_3(\boldsymbol{\xi})}
+	{|\mathbf x-\boldsymbol{\xi}|^3}
+	\,dS_{\xi}
+	=
+	M q(\mathbf x),
+	\qquad
+	M=\frac{1-\nu}{\mu},
+	\label{StrelnikovaEq15}
+\end{equation}
+where $\nu$ is the Poisson ratio and the function $q(\mathbf x)$ describes the applied normal load on the crack surface.
+
+\noindent The integrals in equations \eqref{StrelnikovaEq14} and \eqref{StrelnikovaEq15} are interpreted in the sense of the following limit \cite{Strelnikova27}
+\[
+\lim_{\varepsilon\to0}
+\iint_S
+\alpha_3(\boldsymbol{\xi})
+\frac{\partial^2}{\partial n_{\mathbf x}\partial n_{\boldsymbol{\xi}}}
+\frac{1}{|\mathbf x'-\boldsymbol{\xi}|}
+\,dS_{\xi},
+\]
+where $\mathbf x'=\mathbf x+\varepsilon \mathbf n$.
+
+In fracture mechanics problems the most important parameters are the stress intensity factors (SIFs). These parameters characterize the stress and displacement fields near the crack tip and are widely used for predicting crack propagation and structural failure. 
+
+For mode I (opening mode) cracks only the stress intensity factor $K_1$ is relevant. Its evaluation reduces to determining the displacement discontinuity $u_3(\mathbf y)$ according to
+\begin{equation}
+	K_1(\mathbf x)
+	=
+	\lim_{r\to0}
+	\sqrt{\frac{\pi}{2r}}
+	\frac{\mu}{1-\nu}
+	u_3(\mathbf y),
+	\qquad
+	\mathbf y\in S,
+	\label{StrelnikovaEq16}
+\end{equation}
+where $r=|\mathbf x-\mathbf y|$ is the distance between the point $\mathbf y$ near the crack and the point $\mathbf x$ on the crack contour.
+
+In the boundary element implementation,
+\begin{equation}
+	\lim_{\mathbf y\to\mathbf x} u_3(\mathbf y)
+	=
+	\frac{\alpha_3(\mathbf x)}{2},
+	\label{StrelnikovaEq17}
+\end{equation}
+which follows from the jump relations of the double-layer potential. Here $\alpha_3(\mathbf x)$ is the solution of equation \eqref{StrelnikovaEq15}.
+
+If the crack surface $S$ in equation \eqref{StrelnikovaEq14} is circular, the two-dimensional hypersingular integral equation can be reduced to a one-dimensional form \cite{Strelnikova27}. A cylindrical coordinate system is introduced
+\[
+x=\rho\cos\theta,\qquad
+y=\rho\sin\theta,\qquad
+x_0=\rho_0\cos\theta_0,\qquad
+y_0=\rho_0\sin\theta_0 .
+\]
+
+Introducing the auxiliary quantities
+\[
+a=\rho^2+\rho_0^2+(z-z_0)^2,
+\qquad
+b=2\rho\rho_0,
+\]
+one obtains the following one-dimensional hypersingular integral equation
+\begin{equation}
+	\frac{1}{4\pi}
+	\int_0^R
+	\alpha_3(\rho)
+	\frac{\rho\,E(k)\,d\rho}
+	{(\rho+\rho_0)(\rho-\rho_0)^2}
+	=
+	\frac{1-\nu}{\mu}q(\rho_0),
+	\label{StrelnikovaEq18}
+\end{equation}
+where $E(k)$ is the complete elliptic integral of the second kind with
+\[
+k^2=\frac{2b}{a+b}.
+\]
+
+Equations \eqref{StrelnikovaEq15} and \eqref{StrelnikovaEq18} will be further used to test numerical methods based on the boundary and finite element methods. A comparison of the results obtained using BEM and FEM for benchmark problems involving the evaluation of stress intensity factors makes it possible to estimate the number of finite elements required to achieve a prescribed level of computational accuracy.
+
+\section{Numerical Results and Discussion}
+
+\subsection{Benchmark Tests}
+
+After identifying the zones of highest stress concentration through the analysis of the stress--strain state of the structural element, model cracks are introduced into these regions. In \cite{Strelnikova30}, a database was developed for cracks arising in structural components that can be described within a two-dimensional formulation. In the present study, spatial (three-dimensional) elements of power equipment structures are considered. Therefore, planar cracks in the form of circular (penny-shaped) and rectangular shapes are selected as representative model cracks.
+
+To test numerical methods, we consider a circular crack in an infinite elastic body subjected to a uniform tensile stress $\sigma$. The main focus is on analyzing such a crack using boundary element and finite element methods for the evaluation of stress intensity factors.
+
+A circular crack of radius $R$ under uniaxial tensile stress $\sigma$ is investigated. For the numerical estimation of the stress intensity factors, both BEM and FEM are applied. In particular, within the framework of BEM, the crack is modeled as a circle of radius $R$ in an infinite domain. The one-dimensional equation \eqref{StrelnikovaEq18} and the two-dimensional hypersingular integral equation \eqref{StrelnikovaEq15} are used in this case.
+
+Figure~\ref{StrelnikovaFig1} illustrates the geometric model of a circular crack in an unbounded domain and in a rectangular body with its finite element discretization used for numerical analysis.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}{0.3\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{StrelnikovaFig1a}
+		\caption{Circular crack in an infinite domain used in the boundary element formulation.}
+			\label{StrelnikovaFig1a}
+	\end{subfigure}
+	\hspace{0.05\textwidth}
+	\begin{subfigure}{0.5\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{StrelnikovaFig1b}
+		\caption{Finite element discretization of a body containing a circular crack.}
+	\end{subfigure}
+	\caption{Discretization of the computational domains for a circular crack using (a) the boundary element method and (b) the finite element method.}
+	\label{StrelnikovaFig1}
+\end{figure}
+
+Both hypersingular equations \eqref{StrelnikovaEq15} and \eqref{StrelnikovaEq18} are further considered for the evaluation of stress intensity factors (SIFs). The finite element method is also employed. In the FEM analysis, the crack is modeled in a prismatic specimen with a characteristic dimension $L$, with the ratio $R/L=0.005$. In addition, analytical solutions of equations \eqref{StrelnikovaEq15} and \eqref{StrelnikovaEq18} are used for comparison and validation of the numerical results. 
+
+The analytical solution of equation \eqref{StrelnikovaEq18} with the right-hand side 
+\[
+Mq(\rho)=-\dfrac{1-\nu}{\mu}\sigma
+\] 
+is given in \cite{Strelnikova30} in the form
+\begin{equation}
+	\alpha_3(\rho)
+	=
+	\frac{4(1-\nu)}{\mu}\sigma
+	\sqrt{R^2-\rho^{2}}.
+	\label{StrelnikovaEq19}
+\end{equation}
+
+Substituting expressions \eqref{StrelnikovaEq17} and \eqref{StrelnikovaEq19} into \eqref{StrelnikovaEq16}, we obtain the SIF in the form
+\[
+K_{\mathrm{I}}=2\sigma\sqrt{\frac{R}{\pi}}.
+\]
+
+Thus, we obtain an analytical expression for the SIF for a penny-shaped crack. The use of hypersingular integral equations \eqref{StrelnikovaEq15} and \eqref{StrelnikovaEq18} for computing the displacement jump enables highly accurate evaluation of SIFs. However, such equations will be employed only for assessing the durability of structural elements using the Paris criterion in the presence of very small cracks, where the body can be considered infinite. 
+
+The results of the SIF calculations using hypersingular integral equations will be compared with those obtained by the finite element method in order to determine the required number of finite elements needed to achieve the desired computational accuracy.
+
+In the numerical simulations, we assume $R=0.005\,\text{m}$ and $\sigma=1\,\text{MPa}$. To implement the finite element method, a penny-shaped crack is considered in a rectangular specimen, as shown in Fig.~\ref{StrelnikovaFig1}. One half of the finite element mesh contains 43984 elements, whereas the boundary mesh for the numerical solution of \eqref{StrelnikovaEq15}, using a constant density approximation, consists of 9238 elements. The SIF is computed at various points along the crack front based on the angular coordinate, as illustrated in Fig.~\ref{StrelnikovaFig1a}. 
+
+For comparison, a one-dimensional hypersingular integral equation is also solved. In this case, the integration domain is the interval $[0,R]$, which is discretized into $N_1=120$ one-dimensional boundary elements with a constant density approximation. All these solutions are used to evaluate the SIFs. The considered problem serves as a benchmark example and can be used to determine the required number of boundary and finite elements needed to achieve the desired computational accuracy.
+
+Table~\ref{StrelnikovaTab1} presents the numerical results for the dimensionless coefficient
+\[
+\frac{K_1\sqrt{R}}{2\sigma},
+\]
+obtained using both the analytical solution \eqref{StrelnikovaEq19} of the hypersingular integral equations and the numerical solutions of equations \eqref{StrelnikovaEq15} and \eqref{StrelnikovaEq18}, along with a comparison to the numerical solution obtained by the finite element method \cite{Strelnikova6}.
+
+\begin{table}[!h]
+	\caption{Comparison of numerical estimates of the dimensionless coefficient $K_1\sqrt{R}/(2\sigma)$.}
+	\label{StrelnikovaTab1}
+	\centering
+	\begin{tabular*}{.8\textwidth}{@{\extracolsep{\fill}}ccccc}
+		\toprule
+		& \multicolumn{4}{c}{Method} \\
+		\cmidrule(lr){2-5}
+		Angle $\varphi$ & Analytical & BEM (2D HIE) & BEM (1D HIE) & FEM \\
+		& value & Eq.~\eqref{StrelnikovaEq15} & Eq.~\eqref{StrelnikovaEq18} & \\
+		\midrule
+		10 & 0.5641896 & 0.5642036 & 0.5641996 & 0.5651636 \\
+		30 & 0.5641896 & 0.5641999 & 0.5641991 & 0.5642976 \\
+		50 & 0.5641896 & 0.5641899 & 0.5641899 & 0.5643899 \\
+		70 & 0.5641896 & 0.5641899 & 0.5641899 & 0.5641899 \\
+		90 & 0.5641896 & 0.5642027 & 0.5641998 & 0.5650086 \\
+		\bottomrule
+	\end{tabular*}
+\end{table}
+The most accurate results were obtained using the one-dimensional hypersingular integral equation, which ensures high precision in problems involving stress concentration. The main limitation of this method lies in its applicability, which is primarily restricted to cases with circular or elliptical integration domains. Nevertheless, the obtained results have significant practical relevance: they enable the estimation and justification of the required number of finite elements as well as the optimal mesh density for one-dimensional and two-dimensional boundary element discretizations. This, in turn, improves the efficiency of the numerical implementation of the model and provides an appropriate balance between computational cost and solution accuracy.
+
+Next, let us consider an infinite body weakened by a flat crack in the shape of a square region $S$ (Fig.~\ref{StrelnikovaFig2a}). As shown above, the problem of determining the SIF is reduced to solving the hypersingular integral equation \eqref{StrelnikovaEq15}. It should be noted that this problem was solved in \cite{Strelnikova32}, where an affine mapping of the domain $S$ onto the interior of the unit circle was employed. A crack in the form of a square was considered, defined as
+\[
+S=\{0\le x_1\le 1,\; 0\le x_2\le 1\}.
+\]
+It was assumed that
+\[
+Mq(\rho)=-\frac{1-\nu}{\mu}\sigma .
+\]
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}{0.42\textwidth}
+		\centering
+		\includegraphics[width=\textwidth,trim=0.80in 0in 1.34in 0in,clip]{StrelnikovaFig2a}
+		\caption{Geometry of the elastic body containing a square crack.}
+			\label{StrelnikovaFig2a}
+	\end{subfigure}
+	\hspace{0.05\textwidth}
+	\begin{subfigure}{0.5\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{StrelnikovaFig2b}
+		\caption{Comparison of the stress intensity factor $K_1(\mathbf{x})$ with the results reported in \cite{Strelnikova31}.}
+			\label{StrelnikovaFig2b}
+	\end{subfigure}
+	\caption{Elastic body with a flat rectangular crack.}
+	\label{StrelnikovaFig2}
+\end{figure}
+
+Figure~\ref{StrelnikovaFig2b} presents the values of $K_1(\mathbf{x})$ calculated using the specified boundary element method with the rectangular domain $S$ discretized into 9216 boundary elements employing a constant density approximation. This number of boundary elements was chosen based on the results obtained for a penny-shaped crack. The solid line represents the results of the $K_1(\mathbf{x})$ computations performed in \cite{Strelnikova32}. The data points indicate the values obtained using the proposed BEM.
+
+For ease of comparison with the data from \cite{Strelnikova32}, Fig.~\ref{StrelnikovaFig2b} shows the values of the angular coordinate $\varphi$ $(0<\varphi<\pi/2)$ for the point $\mathbf{x}=(0,x_2)$. It can be observed that the results obtained by the two approaches are in close agreement. A slight discrepancy is noticeable at the corners of the square domain $S$, which can be attributed to the change in the behavior of the density function as the observation point approaches a corner. This variation is not accounted for in the current version of the numerical method used to solve the hypersingular equation \eqref{StrelnikovaEq15}.
+
+A significant advantage of the boundary element method lies in its ability to model cracks of arbitrary three-dimensional shape. In contrast to the method of conformal mappings, which is limited to problems involving planar cracks, the boundary element method allows the investigation of spatial cracks with complex geometries without substantial restrictions on their shape or orientation. This greatly expands its applicability in the structural integrity assessment of engineering components.
+
+An analysis of the SIFs for two types of cracks (penny-shaped and rectangular) under uniform loading demonstrated that the maximum dimensionless SIF for the rectangular crack is $0.5487$, as shown in Fig.~\ref{StrelnikovaFig2b}, while the SIF varies along the crack front. In contrast, for the penny-shaped crack, the SIF is constant and equal to $0.5642$ at all points. This indicates that the penny-shaped crack is more critical in terms of fracture risk. Therefore, in the subsequent assessment of the number of cycles to failure of the structural element, penny-shaped cracks will be considered.
+
+\subsection{Crack Propagation in Power Machine Units}
+
+The stress--strain state and residual life of a steam turbine blade are analyzed. The blade operates at a rotational speed of 3500~rpm and is subjected to significant centrifugal forces. It is securely mounted to a disk with a radius of $1\,\text{m}$ using a locking mechanism, as illustrated in Fig.~\ref{StrelnikovaFig3a}.
+
+Figure~\ref{StrelnikovaFig3a} shows a simplified model of the turbine blade, including the locking mechanism and a fillet at the junction where the blade connects to the disk rim. The blade is made of 12X13 steel, which has the following mechanical properties: density $7720\,\text{kg/m}^3$, Young's modulus $210\,\text{GPa}$, Poisson's ratio $0.3$, yield strength $580\,\text{MPa}$, and ultimate tensile strength $750\,\text{MPa}$.
+
+\begin{figure}[b]
+	\centering
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{StrelnikovaFig3a}
+		\caption{Geometric model of the steam turbine blade with the locking mechanism.}
+		\label{StrelnikovaFig3a}
+	\end{subfigure}
+	\hspace{0.03\textwidth}
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{StrelnikovaFig3b}
+		\caption{Loading amplitude distribution adopted for the fatigue analysis.}
+		\label{StrelnikovaFig3b}
+	\end{subfigure}
+	\caption{Steam turbine blade model used in the analysis.}
+	\label{StrelnikovaFig3}
+\end{figure}
+
+The blade has the following geometric dimensions: height $120\,\text{mm}$, length $50\,\text{mm}$, and maximum thickness $10\,\text{mm}$. When the locking mechanism is included, the total height increases to $175\,\text{mm}$.
+
+During operation, the blade is subjected to stationary cyclic loading resulting from pressure pulsations, changes in operating conditions, shutdowns, and other factors. In reality, the loading is nonstationary and typically follows a ``falling rain'' distribution. However, such a distribution can only be determined experimentally. Therefore, for the purposes of the present analysis, a simplified stationary cyclic load distribution, shown in Fig.~\ref{StrelnikovaFig3b}, is adopted as an analogue.
+
+As it was proposed above, an initial stress--strain analysis was performed for a defect-free structural element using the equations of the boundary-value problem \eqref{StrelnikovaEq6}. These equations were solved using the finite element method following the approach described in \cite{Strelnikova4,Strelnikova30}.
+
+A tetrahedral finite element mesh with variable element sizes, comprising approximately $124\,500$ elements, was generated for the strength analysis. A portion of the mesh is shown in Fig.~\ref{StrelnikovaFig4a}. The simulation without a crack revealed the stress distribution throughout the blade. The maximum stress, equal to $206\,\text{MPa}$, was located at the blade root, specifically at the transition between the fillet radius and the blade body (Fig.~\ref{StrelnikovaFig4b}).
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}{0.43\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{StrelnikovaFig4a}
+		\caption{Fragment of the tetrahedral finite element mesh.}
+		\label{StrelnikovaFig4a}
+	\end{subfigure}
+	\hspace{0.03\textwidth}
+	\begin{subfigure}{0.51\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{StrelnikovaFig4b}
+		\caption{Equivalent stress distribution in the turbine blade.}
+		\label{StrelnikovaFig4b}
+	\end{subfigure}
+	\caption{Finite element model and stress distribution in the turbine blade.}
+	\label{StrelnikovaFig4}
+\end{figure}
+
+The maximum stress values remain well below the yield strength of the material, confirming that the blade has sufficient strength and is expected to exhibit long-term durability. Fatigue analysis under fully reversed cyclic loading (with a stress ratio $R=-1$) \cite{Strelnikova33,Strelnikova34} indicated a high fatigue life exceeding $10^{6}$ cycles.
+
+To verify the reliability of the results, a model crack in the form of a flat circular flaw with a radius of $0.0001\,\mathrm{mm}$ is introduced in the region of maximum stress. This leads to the boundary-value problem described by equations \eqref{StrelnikovaEq11}, that is, the analysis of a crack in an infinite body. The two-dimensional hypersingular integral equation \eqref{StrelnikovaEq15} is then employed, with the right-hand side defined as $q(\mathbf{x})=206.0$.
+
+After determining the SIFs, Paris' law is used to calculate the number of cycles to failure:
+\begin{equation}
+	dN=\frac{1}{C}\left(\Delta K-\Delta K_{th}\right)^{-n} dR,
+	\qquad
+	\Delta K_{th}<\Delta K<K_{IC}.
+	\label{StrelnikovaEq20}
+\end{equation}
+%
+Here
+\[
+\Delta K = 2\max K_1(\mathbf{x}),
+\]
+and the material constants are taken as follows \cite{Strelnikova35}:
+\[
+C=3.2\times10^{-11}, \quad
+n=3.09, \quad
+K_{IC}=31\,\mathrm{MPa}\sqrt{\mathrm{m}}, \quad
+\Delta K_{th}=7.4\,\mathrm{MPa}\sqrt{\mathrm{m}}.
+\]
+
+Equation \eqref{StrelnikovaEq20} is integrated from the initial crack radius $R=0.0001\,\mathrm{mm}$ to the final value $R=3\,\mathrm{mm}$, which is considered unacceptable according to standard inspection criteria \cite{Strelnikova35}. As a result, the number of cycles to failure is obtained as
+\[
+N=5\times10^{6}.
+\]
+
+However, it is also necessary to analyze the situation when a crack initiates at the point of maximum stress in the blade. For this purpose, a finite element analysis is performed for the blade containing a circular crack with radius $R=3\,\mathrm{mm}$ introduced into the region of near-maximum loading within the current finite element model, as illustrated in Fig.~\ref{StrelnikovaFig5a}.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}{0.43\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{StrelnikovaFig5a}
+		\caption{Finite element mesh of the turbine blade containing a penny-shaped crack.}
+		\label{StrelnikovaFig5a}
+	\end{subfigure}
+	\hspace{0.03\textwidth}
+	\begin{subfigure}{0.51\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{StrelnikovaFig5b}
+		\caption{Von Mises equivalent stress distribution in the cracked blade.}
+		\label{StrelnikovaFig5b}
+	\end{subfigure}
+	\caption{Finite element model of the turbine blade with a penny-shaped crack.}
+	\label{StrelnikovaFig5}
+\end{figure}
+
+The resulting von Mises equivalent stress distribution in the structure closely resembles that of the crack-free model. However, a pronounced local increase in stress is observed near the crack, reaching a maximum value of $896\,\mathrm{MPa}$. Meanwhile, both the magnitude and the location of the minimum stress remain unchanged (Fig.~\ref{StrelnikovaFig5b}). A detailed view of the region surrounding the crack is presented in Fig.~\ref{StrelnikovaFig6}.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\textwidth]{StrelnikovaFig6}
+	\caption{Equivalent stress distribution in the region of the crack in the turbine blade.}
+	\label{StrelnikovaFig6}
+\end{figure}
+
+It is important to emphasize that the stress concentrations originate at the contact zone between the crack front and the blade surface. The global maximum stress, reaching $896\,\mathrm{MPa}$, is located approximately at the midpoint of the crack front, as illustrated in Fig.~\ref{StrelnikovaFig7}.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.64\textwidth]{StrelnikovaFig7}
+	\caption{Distribution of equivalent stresses along the crack front.}
+	\label{StrelnikovaFig7}
+\end{figure}
+
+It can be concluded that, under cyclic loading with an amplitude range from $-1$ to $1$, the blade material demonstrates a high fatigue life in regions unaffected by the crack, exceeding $10^{6}$ cycles. In contrast, a pronounced reduction in service life is observed near the crack front, indicating a critical zone for potential failure (see Fig.~\ref{StrelnikovaFig8}).
+
+\begin{figure}[!h]
+	\centering
+	\begin{subfigure}{0.25\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{StrelnikovaFig8a}
+		\caption{Entire blade.}
+			\label{StrelnikovaFig8a}
+	\end{subfigure}
+	\hspace{0.05\textwidth}
+	\begin{subfigure}{0.5\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{StrelnikovaFig8b}
+		\caption{Vicinity of the crack.}
+			\label{StrelnikovaFig8b}
+	\end{subfigure}
+	\caption{Distribution of the expected number of cycles to failure across the blade.}
+	\label{StrelnikovaFig8}
+\end{figure}
+
+As shown in Fig.~\ref{StrelnikovaFig8}, the number of cycles to failure is lowest in the highly stressed regions along the crack growth front, reaching as few as $315$ cycles. Although the applied loading was uniform and cyclic, ranging from $1$ to $-1$, real-world nonstationary loading conditions can have a much more pronounced effect on the residual strength and fatigue life of the structure. A single instance of overload may cause significant degradation, whereas careful operation under realistic conditions may help preserve structural integrity, given that load fluctuations in stationary operating modes are typically of much lower amplitude than those considered in this analysis.
+
+\subsection{Fuel Tank Fatigue Assessment}
+
+The second example concerns the determination of the number of loading cycles to failure of a fuel tank. Let us consider the problem of estimating the fatigue life of a structure. Specifically, we examine a horizontal fuel tank fully filled with oxidizer. A simplified three-dimensional model of the tank is represented as a cylinder with two end caps, each formed by circular sectors of varying radii. In addition, the model includes two attachment rings positioned symmetrically at equal distances from the cylinder ends. The geometric model of the fuel tank is shown in Fig.~\ref{StrelnikovaFig9a}.
+
+\begin{figure}[b]
+	\centering
+	\begin{subfigure}{0.7\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{StrelnikovaFig9a}
+		\caption{Geometric model of the fuel tank.}
+		\label{StrelnikovaFig9a}
+		\vspace{1em}
+	\end{subfigure}
+	
+	\begin{subfigure}{0.78\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{StrelnikovaFig9b}
+		\caption{Equivalent stress distribution in the tank structure.}
+		\label{StrelnikovaFig9b}
+	\end{subfigure}
+	\caption{Fuel tank model and stress distribution.}
+	\label{StrelnikovaFig9}
+\end{figure}
+
+The geometric parameters of the fuel tank are as follows: the diameter of the cylindrical section is $1354\,\mathrm{mm}$, the length of the cylindrical section is $4564\,\mathrm{mm}$, the tank wall thickness is $1.5\,\mathrm{mm}$, and the total length of the model is $5874\,\mathrm{mm}$. The cross-section of the attachment rings is rectangular, with dimensions $150\times30\,\mathrm{mm}$.
+
+The tank material is aluminum alloy 7075-T6, which has the following mechanical properties: density $2810\,\mathrm{kg/m^3}$, Young's modulus $71.7\,\mathrm{GPa}$, Poisson's ratio $0.33$, yield strength $503\,\mathrm{MPa}$, and ultimate tensile strength $572\,\mathrm{MPa}$.
+
+The tank structure is relatively thin-walled; therefore, to ensure reliable mounting, two rings made of the same material as the tank are rigidly attached along the perimeter. During transportation, stationary cyclic loads arise due to variations in motion speed and the quality of the railway track. Since experimental determination of the loading spectrum is not available, a simplified stationary cyclic loading distribution, similar to that shown in Fig.~\ref{StrelnikovaFig3b}, is adopted as an approximation. The completely filled state of the tank eliminates sloshing effects.
+
+The finite element method was applied to determine the stress--strain state of the crack-free structure. A tetrahedral finite element mesh consisting of approximately $465\,000$ elements was generated. The resulting distribution of von Mises equivalent stresses in the structure showed a maximum value of $19.3\,\mathrm{MPa}$ located near the stress concentrator close to the attachment points (Fig.~\ref{StrelnikovaFig9b}).
+
+Fatigue analysis of the crack-free structure was carried out under fully reversed cyclic loading with the stress ratio $R=-1$ \cite{Strelnikova33,Strelnikova34}. The results indicated a high fatigue life exceeding $10^{8}$ cycles.
+
+Thus, the defect-free structure demonstrates high fatigue resistance. Nevertheless, most engineering structures in practice contain welded joints, which often exhibit mechanical properties different from those of the base material. The complexity of the problem increases substantially when a transverse weld not only intersects regions of maximum stress but also contains a flaw resembling a crack.
+
+To assess the sensitivity of the structure to initial defects, a penny-shaped crack was introduced at the location of maximum equivalent stress. The analysis was repeated for cracks with radii ranging from $0.001\,\mathrm{mm}$ to $3\,\mathrm{mm}$. The boundary-value problem was formulated using the classical model of a crack embedded in an infinite body governed by equations \eqref{StrelnikovaEq11}. For this case, the two-dimensional hypersingular integral equation \eqref{StrelnikovaEq15} was applied, with the prescribed right-hand side $q(\mathbf{x})=19.3$.
+
+After determining the solution of the hypersingular integral equation \eqref{StrelnikovaEq15}, equation \eqref{StrelnikovaEq20} was integrated over the crack growth interval from the initial crack radius $R=0.0001\,\mathrm{mm}$ to the final value $R=3\,\mathrm{mm}$, which exceeds the allowable limit defined by standard inspection criteria \cite{Strelnikova35}.
+
+
+
+The material constants in \eqref{StrelnikovaEq20} were chosen as follows \cite{Strelnikova35}:
+\[
+C=2\times10^{-11}, \qquad
+n=3.3, \qquad
+K_{IC}=28\,\mathrm{MPa}\sqrt{\mathrm{m}}, \qquad
+\Delta K_{th}=4\,\mathrm{MPa}\sqrt{\mathrm{m}}.
+\]
+
+This yields a predicted fatigue life of
+\[
+N=9\times10^{7}\ \text{cycles}.
+\]
+
+Subsequently, a finite element analysis \cite{Strelnikova30} was performed for the tank containing a penny-shaped crack with radius $R=3\,\mathrm{mm}$. The distribution of von Mises equivalent stresses obtained in this case is shown in Fig.~\ref{StrelnikovaFig10a}.
+
+\begin{figure}[!h]
+	\centering
+	\begin{subfigure}{0.78\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{StrelnikovaFig10a}
+		\caption{Von Mises equivalent stress distribution.}
+		\label{StrelnikovaFig10a}
+		\vspace{1em}
+	\end{subfigure}
+	\hspace{0.03\textwidth}
+	\begin{subfigure}{0.7\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{StrelnikovaFig10b}
+		\caption{Distribution of the number of cycles to failure.}
+		\label{StrelnikovaFig10b}
+	\end{subfigure}
+	\caption{Stress distribution and fatigue life of the cracked fuel tank.}
+	\label{StrelnikovaFig10}
+\end{figure}
+
+The resulting stress field closely resembles that of the crack-free configuration in terms of overall distribution. However, a pronounced local stress concentration arises in the vicinity of the crack, with a peak value reaching $217.82\,\mathrm{MPa}$.
+
+Figure~\ref{StrelnikovaFig10b} clearly indicates that the lowest number of cycles to failure occurs at the most highly stressed segments along the crack front, amounting to approximately $1.84\times10^{4}$ cycles. While this may be sufficient for short-distance transportation, prolonged transport could initiate cascade-like crack propagation within the shell, ultimately leading to depressurization and structural failure.
+
+\section{Conclusions}
+
+A comprehensive methodology for predicting the fatigue life of structural components containing stress concentrators has been developed. Benchmark simulations involving flat cracks of various shapes were performed to verify the accuracy of the proposed approach. These test cases made it possible to determine an appropriate number of finite and boundary elements required to achieve a prescribed level of accuracy in stress intensity factor calculations.
+
+The number of cycles to failure was evaluated for both intact and cracked structural elements, including a fuel tank and a turbine blade. The obtained results demonstrated a substantial reduction in fatigue life in the presence of cracks located in highly stressed regions.
+
+Future work will focus on extending the proposed methodology to other structural components and on investigating additional crack configurations and geometries, thereby expanding the applicability of the approach to more complex engineering systems.
+
+\bibliographystyle{unsrtnat}
+\bibliography{ChapterA05}

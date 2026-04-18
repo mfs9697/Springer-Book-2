@@ -1,0 +1,685 @@
+% !TeX root = Book.tex
+
+\title{Prediction of Parameters of Destructive Pulse Electromagnetic Loading During the Manufacture and Operation of Plate Structural Elements}
+\titlerunning{Prediction of Parameters of Destructive Pulse Electromagnetic Loading}
+
+\author{Oleksandr Hachkevych, Roman Musii, and Nataliia Melnyk}
+
+\institute{%
+	Oleksandr Hachkevych
+	\at \AffPidstryhach
+	\\
+	\email{dept13@iapmm.lviv.ua}
+	\and
+	Roman Musii
+	\at \AffLvivPoly
+	\\
+	\email{musiy@polynet.lviv.ua}
+	\and
+	Nataliia Melnyk
+	\at \AffLvivPoly
+	\\
+	\email{nataliia.b.melnyk@lpnu.ua}
+}
+
+\maketitle
+
+\abstract{
+	A methodology has been developed for predicting the parameters of destructive 
+	pulsed electromagnetic loading with amplitude modulation during the manufacture 
+	and operation of plate structural elements subjected to technological or operational 
+	electromagnetic actions.
+		A computational model is proposed to evaluate the coupled electromagnetic, thermal, 
+	and dynamic mechanical fields induced by such loads. These fields arise from two 
+	principal effects of the electromagnetic field: Joule heating and ponderomotive forces.
+		Special determinant functions are introduced, including the tangential component of 
+	the magnetic field intensity vector at the plate surfaces, the temperature field, and 
+	the normal component of the dynamic stress tensor. Solutions for these determinant 
+	functions are obtained using polynomial approximations along the plate thickness 
+	coordinate; for layered plates, polynomial approximations are applied within each 
+	individual layer.
+		Fracture initiation is defined as the point at which the maximum stress intensity 
+	reaches its allowable limit. For a homogeneous body, this corresponds to the elastic 
+	strength limit of the material. For a layered plate, assuming perfect continuity of all 
+	physical field characteristics across layer interfaces, fracture initiation occurs when 
+	the maximum permissible stress intensity is reached in any constituent layer.
+		The critical parameters—magnetic field intensity at the surfaces, frequencies, 
+	characteristic amplitude values, and modulating pulse durations—were determined 
+	and analyzed for plate elements under pulsed electromagnetic fields with amplitude 
+	modulation. The influence of electromagnetic-field resonant frequencies on fracture 
+	parameters was also investigated.
+}
+
+
+\graphicspath{{15_Hachkevych/}}
+
+\section{Introduction}
+
+The failure of materials under mechanical, thermal, and temperature loads is a critical challenge in engineering, particularly in the energy, aerospace, construction, and mechanical industries, where components often experience significant temperature fluctuations. Such conditions induce stresses that may result in crack formation, deformation, material fatigue, and other degradation mechanisms.
+
+The fundamentals of fracture mechanics are detailed in numerous monographs and textbooks. Notable works \cite{HachkevychRef6,HachkevychRef7,HachkevychRef25,HachkevychRef15} address a broad range of topics related to material fracture under mechanical loading.  
+Theoretical and practical aspects of fracture under thermal and temperature loads are examined in \cite{HachkevychRef4,HachkevychRef19,HachkevychRef13}.
+
+Fracture caused by electromagnetic fields (EMFs) is a complex phenomenon that depends on the interaction of mechanical, electrical, magnetic, and thermal fields. Understanding these coupled effects is essential for designing reliable materials and structures in high-technology applications. The governing principles of such failure are discussed, for example, in \cite{HachkevychRef21,HachkevychRef27,HachkevychRef10}.
+
+In service, materials are rarely subjected solely to static loading; cyclic loads are more common and lead to progressive damage accumulation and eventual fatigue failure. This type of failure is among the most frequent causes of accidents in automobiles, aircraft, bridges, turbines, and other engineering structures.  
+Cyclic loading initiates microcracks that propagate gradually with each cycle until a critical length is reached, after which sudden failure occurs. The cyclic strength of a material is typically expressed as the relationship between stress amplitude and the number of cycles to failure. For some materials, such as steel, there exists an endurance limit— a stress amplitude below which fracture does not occur, even after $10^{6}$–$10^{7}$ cycles. General aspects of fatigue under cyclic mechanical loading are discussed in \cite{HachkevychRef29,HachkevychRef30}.
+
+Cyclic thermal loading, caused by repeated heating and cooling, produces alternating compressive and tensile deformations in different regions of a component due to temperature gradients \cite{HachkevychRef22}.
+
+With advances in high-frequency electronics, microsystems technology, laser and microwave devices, and electromagnetic processing systems for conductive materials, it has become increasingly important to investigate material behavior under alternating (cyclic) EMFs. Such fields induce eddy currents in conductive bodies, leading to localized heating and the generation of volumetric electromagnetic forces, which in turn produce thermomechanical stresses, deformations, and progressive damage.
+
+Cyclic electromagnetic loads involve the combined action of thermal, electrical, and mechanical effects. Induced currents generate local heating and temperature gradients, causing thermal stresses; simultaneously, electromagnetic forces induce vibrations that promote crack initiation. Repeated exposure causes cumulative damage and, ultimately, fatigue failure \cite{HachkevychRef1,HachkevychRef26}.
+
+These cyclic EM loads are generated not by external mechanical forces but by volumetric sources of Joule heat and ponderomotive forces. Metals, conductive-composite materials, and microelectronic substrates are especially susceptible to this type of loading, where high-frequency, high-power, or pulsed EMFs can be a dominant cause of fatigue and thermomechanical failure.
+
+The development of modern manufacturing technologies for metallic structural elements increasingly relies on electromagnetic processing. For the rational design of conductive components subjected to pulsed EMFs during fabrication or service, a detailed understanding of the associated physical processes is essential. Of particular interest are strong and ultra-strong pulsed EMFs \cite{HachkevychRef17,HachkevychRef12}.
+
+The interaction of strong pulsed magnetic fields with conductive bodies is of both theoretical interest—advancing the theory of EMF–continuum interaction—and practical relevance, including methods of delivering such fields and protecting against them. This is especially important in magnetic-pulse processing of materials \cite{HachkevychRef28} and in designing current-carrying and field-forming structural elements \cite{HachkevychRef2,HachkevychRef1}.
+
+In these applications, the conductive element must maintain load-bearing capacity while being subjected to strong or ultra-strong pulsed magnetic fields. In practice, such fields are generated by capacitor–solenoid systems, either reusable or single-use \cite{HachkevychRef12,HachkevychRef26}. Experimental studies have shown that the action of pulsed EMFs on conductive bodies manifests through two main volumetric, highly nonstationary physical effects: Joule heat $Q$ and ponderomotive force $\vec{F}$. Moreover, the adiabatic nature of heating and deformation under pulsed EMFs has been experimentally confirmed.
+
+The work \cite{HachkevychRef11} analyzed electromagnetic, thermal, and thermomechanical processes in a conductive plate under magnetic shock and EM pulses of micro- and nanosecond duration. However, the dynamic processes in conductive plates induced by pulsed EMFs with amplitude modulation—capable of causing failure—remain insufficiently studied.
+
+The objective of this chapter is to develop a physical and mathematical model to predict the parameters of destructive pulsed electromagnetic loading, accounting for its cyclic nature.
+
+\section{Initial Positions of the Physical and Mathematical Model}
+
+\textbf{Features of deformation under pulse–modulated electromagnetic loading.}  
+The deformation of an electrically conductive body under electromagnetic action in the regime with a pulse–modulating signal (RIMS) is characterized by the following features:
+\begin{enumerate}
+	\item Pulsed dynamic loading.
+	\item Cyclic electromagnetic loading with variable amplitude.
+	\item Action governed by two physical factors: Joule heat and the ponderomotive force.
+	\item The force component of electromagnetic action manifests as alternating ``compression–stretching'' during each oscillation period.
+	\item The thermal component manifests as a series of volumetric thermal pulses.
+\end{enumerate}
+
+It is known that when a material is subjected to a periodically varying load (e.g., sinusoidal), its strength decreases with an increase in the number of cycles, i.e., the material experiences fatigue \cite{HachkevychRef16}. For structural steel, such a decrease in strength is observed for
+\[
+N = (2..5)\times 10^{6} \ \text{cycles}.
+\]
+The ability of a material to operate under cyclic loading is characterized by the \emph{endurance limit}—the maximum absolute value of the cyclic stress at which fatigue failure does not occur for a specified number of cycles. This number of cycles is referred to as the \emph{test base} $N_{0}$. Fatigue resistance also depends on the frequency of the applied load. In the case of RIMS operating at radio–band frequencies, repeated loading leads to fatigue due to the combined effect of the ponderomotive force and short–duration pulses of Joule heat.
+
+Thus, the electromagnetic action in RIMS subjects a conductive body to simultaneous mechanical and thermal fatigue. This accelerates the onset of material failure, which occurs after a certain duration $t_{i}$ of RIMS action and a corresponding number $N$ of oscillation periods
+\[
+T = \frac{2\pi}{\omega}
+\]
+for an electromagnetic oscillation frequency $\omega$.
+
+\textbf{Electromagnetic loading in the model.}  
+We consider an isotropic non–ferromag\-netic conductive body occupying a region $V \in \mathbb{R}^{3}$ bounded by the surface $S$. The body is subjected to a pulsed EMF in RIMS, which is described by the magnetic field intensity vector $\vec{H}(\vec{r},t)$ on the surface $\vec{r} = \vec{r}_{0}$ of the conductive body in the form:
+\begin{equation}
+	\vec{H}(\vec{r}_{0}, t) = \vec{H}_{0}(\vec{r}_{0}, t) \equiv \vec{H}^{0}(\vec{r}_{0}, t) \cos \omega t,
+	\label{HachkevychEq1}
+\end{equation}
+where $\vec{H}^{0}(\vec{r}_{0}, t) = H_{*}(t)\,\vec{H}_{0}^{*}(\vec{r}_{0})$ is the modulated amplitude; $\vec{H}_{0}^{*}(\vec{r}_{0})$ is the amplitude of the carrier signal; $H_{*}(t)$ is a function characterizing the temporal evolution of the modulating signal, satisfying
+\[
+H_{*}(t) \le 1, \quad t \in [0,t_{i}], \quad H_{*}(0) = 0, \quad H_{*}(t_{i}) = 0.
+\]
+Here, $t_{i}$ is the total duration of the electromagnetic action, and $\vec{r}$ and $\vec{r}_{0}$ are the radius vectors of points in the volume and on the surface of the conductive body, respectively.
+
+We assume that the parameters $\vec{H}_{0}^{*}(\vec{r}_{0})$, $H_{*}(t)$, $\omega$, and $t_{i}$ are such that the pulsed EMF in RIMS belongs to the class of ``non–destructive'' EMFs. Such fields are generated by high–frequency electromagnetic oscillators, with the maximum magnetic field strength satisfying
+\[
+H_{\max} \le 10^{5} \ \mathrm{A/m}.
+\]
+In this case, the pulse duration satisfies $t_{i} < 0.1 \ \mathrm{s}$. Under these conditions, the resulting stresses, strains, and their rates are sufficiently small to ensure that the assumptions of linear elasticity hold, and the influence of the medium’s motion on the EMF characteristics can be neglected.
+
+\medskip\emph{Material behavior under dynamic and pulse–modulated loading.}  
+It has been experimentally established \cite{HachkevychRef24} that the yield strength $\sigma_{m}$ of various materials increases with increasing strain rate $\dot{\varepsilon}$ at normal temperature, both in tension and compression. Therefore, under dynamic force loads, most metals and their alloys have diagrams of stress intensity $\sigma_{i}$ versus strain intensity $\varepsilon_{i}$ that differ from static ones. Figure~\ref{HachkevychFig1} shows static and dynamic diagrams typical for many metals and their alloys, and Fig.~\ref{HachkevychFig2} shows typical dependences of dynamic diagrams on the strain rate of a body.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.55\textwidth]{HachkevychFig1.png}
+	\caption{Typical static and dynamic stress–strain diagrams.}
+	\label{HachkevychFig1}
+\end{figure}
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.55\textwidth]{HachkevychFig2.png}
+	\caption{Effect of strain rate on the stress–strain diagram.}
+	\label{HachkevychFig2}
+\end{figure}
+
+The shape of the diagram $\sigma_{i} - \varepsilon_{i}$ (Fig.~\ref{HachkevychFig1}) is determined by the strain rate $\dot{\varepsilon}$ and material properties. Figure~\ref{HachkevychFig2} shows that for a higher strain rate $\dot{\varepsilon}$, the plastic section of the diagram is located higher. Accordingly, the relationship between $\sigma_{i}$ and $\varepsilon_{i}$ is described by Hooke's law over a longer linear interval of the diagram. With an increase of $\varepsilon_{i}$, the plastic section of the diagram decreases and the material hardens (becomes more brittle).
+
+An increase in temperature leads to an increase in the effect of the strain rate on the material's resistance to deformation \cite{HachkevychRef14}. It is known \cite{HachkevychRef5} that for copper and aluminum, the values of yield strength $\sigma_{m}$ and tensile strength $\sigma_{M}$ at all temperatures increase with the strain rate (the higher the temperature). The influence of temperature on the nature of the change in the elastic characteristics of the material is insignificant; the dynamic modulus of elasticity of metals does not change compared to the static one. Experimental studies have also shown that these diagram patterns $\sigma_{i} - \varepsilon_{i}$ have the same character regardless of the method of metal processing: pressure, rolling, torsion, stretching, pressing, cone forming, drawing, and scissor cutting. Similar regularities of the diagram $\sigma_{i} - \varepsilon_{i}$ have also been established for metals during their magnetic pulse processing \cite{HachkevychRef3}.
+
+In this regard, we assume that the process of deformation of an electroconductive body under the influence of pulsed EMFs is dynamic in nature, which is characterized by the noted features of the mechanical behavior of deformable bodies under dynamic and pulsed power and thermal loads (the value of the dynamic elastic strain limit $\sigma_{d}$ can increase several times compared to the static elastic strain limit $\sigma_{s}$ and has been determined experimentally for different materials depending on the strain rate).
+
+\medskip\emph{Electromagnetic–thermomechanical coupling and failure criteria.}  
+We consider widespread isotropic homogeneous non–dielectric non–ferromagnetic bodies for which electromechanical and thermoelectric effects are insignificant and the induction vectors $\vec{D}$ and $\vec{B}$ are parallel to the electric $\vec{E}$ and magnetic $\vec{H}$ field strength vectors, and the conduction current $\vec{j}$ is parallel to $\vec{E}$. In this case, we assume that the material equations of electrodynamics are of the form:
+\[
+\vec{D} = \varepsilon \vec{E}, \quad \vec{B} = \mu \vec{H}, \quad \vec{j} = \sigma_{0} \vec{E}.
+\]
+Here, $\varepsilon = \varepsilon_{0} \varepsilon_{*}$, $\mu = \mu_{0} \mu_{*}$; $\varepsilon_{*}$, $\mu_{*}$ are relative electrical and magnetic permeability; $\sigma_{0}$ is electrical conductivity (values determined experimentally or theoretically for specific electrically conductive bodies); $\varepsilon_{0}$, $\mu_{0}$ are the electric and magnetic constants, respectively.
+
+The effect of a pulsed EMF with amplitude modulation on the processes of thermal conductivity and deformation in an electroconductive body, as in the known models for quasi–steady–state EMFs, is taken into account through the Joule heat
+\[
+Q = \sigma_{0} \vec{E} \cdot \vec{E}
+\]
+and ponderomotive forces
+\[
+\vec{F} = \sigma_{0} \mu \, (\vec{E} \times \vec{H}),
+\]
+caused by this field. These factors cause the emergence of nonstationary temperature and mechanical fields. The ponderomotive moments 
+\[
+\vec{M}^{*} = \vec{M}_{E}^{*} + \vec{M}_{M}^{*},
+\]
+where $\vec{M}_{E}^{*} = \vec{P} \times \vec{E}$ are electric moments and $\vec{M}_{M}^{*} = \vec{M} \times \vec{B}$ are magnetic moments, with $\vec{P} = \vec{D} - \varepsilon \vec{E}$ and $\vec{M} = \vec{B}/\mu_{0} - \vec{H}$ being polarization and magnetization vectors, respectively, are equal to zero due to the parallelism of the induction vectors $\vec{B}$ and $\vec{D}$ and the intensities of the electric $\vec{E}$ and magnetic $\vec{H}$ fields.
+
+Under the assumptions made and at constant material characteristics (equal to the average values in the considered temperature change interval), the initial relations for the quantitative description of the parameters characterizing electromagnetic, thermal, and mechanical processes in bodies under electromagnetic action in RIMS are formulated in three stages:
+\begin{enumerate}
+	\item Write down the equations for determining the EMF parameters and expressions for Joule heat production and ponderomotive forces as functions of electromagnetic parameters.
+	\item Formulate the dependencies describing the mechanical and thermal parameters at the given initial and boundary conditions on the temperature $T$ and components $\sigma_{ij}$ of the stress tensor $\hat{\sigma}$, in which the heat sources and volumetric forces are the Joule heat and ponderomotive forces found in the first stage.
+	\item Given the known temperature and components of the stress tensor $\hat{\sigma}$, determine the stress intensity $\sigma_{i}$ using the formula \cite{HachkevychRef32}:
+	\begin{equation}
+		\sigma_{i} = \sqrt{\tfrac{3}{2}I_{2}(\hat{\sigma}) - \tfrac{1}{2}I_{1}^{2}(\hat{\sigma})},
+		\label{HachkevychEq2}
+	\end{equation}
+	where $I_{j}(\hat{\sigma})$, $j=1,2$ are the invariants of the stress tensor $\hat{\sigma}$.
+\end{enumerate}
+
+For the homogeneous electroconductive body, according to the Huber–Mises condition:
+\begin{equation}
+	\sigma_{i} \ge \sigma_{M},
+	\label{HachkevychEq3}
+\end{equation}
+we determine the threshold values of the pulsed EMF parameters at which the destruction of the electroconductive body may begin. Here $\sigma_{M}$ is the strength limit of the material.
+
+For a multilayer conductive plate consisting of $n$ component layers, the destruction process may begin when the stress intensity $\sigma_{i}{}^{(j)}$ in the $j$-th component layer exceeds the tensile strength $\sigma_{M}{}^{(j)}$ of the material, i.e.,
+\[
+\sigma_{i}^{(j)} > \sigma_{M}^{(j)},
+\]
+or when
+\[
+\sigma_{i}^{(j)*} > \sigma_{M}^{(j)*},
+\]
+where $\sigma_{i}{}^{(j)*}$ is the intensity of stresses on the contact surface between the $j$-th and $(j+1)$-th layers of the plate, and $\sigma_{M}{}^{(j)*}$ is the tensile strength of the contact joint of these component layers.
+
+\section{Thermodynamic Principles of the Theory of Thermomechanical Processes in an Electroconductive Body Under the Action of Pulsed EMFs} 
+
+For an in-depth study of strongly nonstationary physical processes in conductive bodies under the action of pulsed EMFs with amplitude modulation, it is necessary to consider the regularities of changes in time and in the volume of the conductive body of temperature fields and mechanical stresses to study their thermomechanical behavior. This can be realized using a thermodynamic approach. Based on the methods of classical thermodynamics of irreversible processes in the case of nonstationary physical actions, expressions of the rate of change of the volumetric density of internal energy are obtained \cite{HachkevychRef18,HachkevychRef11}:
+\begin{equation}
+	\dot{U}=\sigma_{ij} \dot{\varepsilon}_{ij} -q_{i,j} +w,                                                          
+	\label{HachkevychEq4}
+\end{equation}
+where $U$ is internal energy density; $\sigma_{ij}$, $\varepsilon_{ij}$ are components of stress and strain tensors; $w$ is the amount of energy received by the system from the outside; $q_{i}$ is the $i$-th component of the vector $\vec{q}$ (heat flux density directed to the outside of the body). 
+
+The second law of thermodynamics for a locally reversible process is
+\begin{equation}
+	T\dot{S}=\dot{Q}=-q_{i,j} +w,      
+	\label{HachkevychEq5}
+\end{equation}
+where $T$ is the temperature, $S$ is the entropy density, and $Q$ is the heat received per unit volume of a body.
+
+From Eqs.~\eqref{HachkevychEq4} and \eqref{HachkevychEq5} for nonmagnetic materials, we obtain the expression for the total internal entropy density differential:
+\begin{equation}
+	dU=TdS+\sigma_{ij} d\varepsilon_{ij}.
+	\label{HachkevychEq6}
+\end{equation}
+
+Let us introduce a new thermodynamic state function, the free energy density $F=U-TS$. Calculating its total differential using \eqref{HachkevychEq6} gives
+\begin{equation}
+	dF=\sigma_{ij} d\varepsilon_{ij} -S\,dT.
+	\label{HachkevychEq7}
+\end{equation}
+
+From \eqref{HachkevychEq7} we write:
+\begin{equation}
+	\sigma_{ij} =\frac{\partial F}{\partial \varepsilon_{ij}},
+	\label{HachkevychEq8}
+\end{equation}
+\begin{equation}
+	S=-\frac{\partial F}{\partial T}.
+	\label{HachkevychEq9}
+\end{equation}
+
+Equations~\eqref{HachkevychEq5} and \eqref{HachkevychEq8}, obtained by classical thermodynamics of irreversible processes, are the defining ones for a thermoelastic body. Equation~\eqref{HachkevychEq8} expresses the relationship between stresses and strains, and \eqref{HachkevychEq9} defines the entropy density.
+
+Taking into account $q_{i} =\lambda T_{,i}$, which determines the intensity of the heat flux, and using \eqref{HachkevychEq5}, we obtain the heat conduction equation \cite{HachkevychRef18,HachkevychRef11}:
+\begin{equation}
+	(\lambda_{q} T_{,i} )_{,i} +w=T\dot{S},
+	\label{HachkevychEq10}
+\end{equation}
+where the function $S$ is determined from \eqref{HachkevychEq9} and is given by
+\begin{equation}
+	S=-\frac{1}{2} \frac{\partial \lambda}{\partial T} \varepsilon_{\kappa \kappa }^{2}
+	-\frac{\partial \mu}{\partial T} \varepsilon_{ij} \varepsilon_{ij}
+	+\frac{\partial}{\partial T} \left[\left(3\lambda_{*} +2\mu_{*} \right)\alpha \theta \right]\varepsilon_{\kappa \kappa}
+	+\int_{T_{0}}^{T}\frac{c_{\varepsilon =0}}{T} \, dT.
+	\label{HachkevychEq11}
+\end{equation}
+Here, $\theta =T-T_{0}$ is the temperature deviation from the initial value $T_{0}$; $\lambda_{*}$, $\mu_{*}$ are isothermal Lamé coefficients; $\alpha$ is the coefficient of linear thermal expansion; $c_{\varepsilon=0}$ is the specific heat capacity under conditions without deformation.
+
+For small thermal disturbances, when $\theta/T_{0} \ll 1$, the elastic Lamé coefficients $\lambda_{*}$, $\mu_{*}$, the thermal coefficients $\alpha$ and $\lambda_{q}$, and the specific heat capacities $c_{\varepsilon=0}$ and $c_{\sigma=0}$ can be considered independent of temperature. Instead of $c_{\varepsilon=0}$ and $c_{\sigma=0}$, we can consider the heat capacity $c_{\varepsilon}$ at constant strain tensor and the heat capacity $c_{\sigma}$ at constant stress tensor. In this case, the expression for the entropy density~\eqref{HachkevychEq11}, the thermal conductivity equation~\eqref{HachkevychEq10}, and the formula for the difference $c_{\sigma} - c_{\varepsilon}$ take the form:
+\begin{equation}
+	S=\left(3\lambda_{*} +2\mu_{*} \right)\alpha \varepsilon_{\kappa \kappa} +\frac{c_{\varepsilon} \theta}{T_{0}},                                                         
+	\label{HachkevychEq12}
+\end{equation}
+\begin{equation}
+	\lambda_{q} T_{,ii} +w=c_{\varepsilon} \dot{T}+\left(3\lambda_{*} +2\mu_{*} \right)\alpha T_{0} \dot{\varepsilon}_{\kappa \kappa},     
+	\label{HachkevychEq13}
+\end{equation}
+\begin{equation}
+	c_{\sigma} -c_{\varepsilon} =\frac{3E\alpha^{2} T}{1-2\nu} =3\left(3\lambda_{*} +2\mu_{*} \right)\alpha^{2} T.
+	\label{HachkevychEq14}
+\end{equation}
+Here, $\nu$ is Poisson's ratio; $E$ is Young's modulus. In obtaining the second term on the right-hand side of \eqref{HachkevychEq13}, linearization was used, assuming $T \approx T_{0}$. In deriving \eqref{HachkevychEq14}, the approximation
+\begin{equation}
+	\ln \frac{T}{T_{0}} =\ln \left(1+\frac{\theta}{T_{0}} \right)\approx \frac{\theta}{T_{0}}
+	\label{HachkevychEq15}
+\end{equation}
+was applied.
+
+Unlike the classical heat conduction equation, \eqref{HachkevychEq13} contains a term accounting for the effect of volumetric expansion of the body material.
+
+In the case of adiabatic deformation ($S=\mathrm{const}$), from \eqref{HachkevychEq12} and the condition $S=0$ at $\varepsilon_{\kappa \kappa} =0$ and $\theta =0$, we obtain \cite{HachkevychRef18}:
+\begin{equation}
+	\theta =-\frac{\left(3\lambda_{*} +2\mu_{*} \right)\alpha T_{0} \varepsilon_{\kappa \kappa}}{c_{\varepsilon}}.
+	\label{HachkevychEq16}
+\end{equation}
+
+The stress–strain relation from thermodynamics is:
+\begin{equation}
+	\sigma_{ij} =2\mu_{*} \varepsilon_{ij} +\left[\lambda_{*} \varepsilon_{\kappa \kappa} -\left(3\lambda_{*} +2\mu_{*} \right) \alpha \theta \right]\delta_{ij}.
+	\label{HachkevychEq17}
+\end{equation}
+
+Substituting \eqref{HachkevychEq16} into \eqref{HachkevychEq17} gives Hooke's law for adiabatic deformation \cite{HachkevychRef18,HachkevychRef9}:
+\begin{equation}
+	\sigma_{ij} =2\mu_{*} \varepsilon_{ij} +\lambda_{S} \varepsilon_{\kappa \kappa} \delta_{ij},
+	\label{HachkevychEq18}
+\end{equation}
+where $\lambda_{S}$ is the adiabatic Lamé coefficient related to the isothermal coefficients $\lambda_{*}$ and $\mu_{*}$ by:
+\begin{equation}
+	\lambda_{S} =\lambda_{*} +\frac{\left(3\lambda_{*} +2\mu_{*} \right)^{2} \alpha^{2} T_{0}}{c_{\varepsilon}}.
+	\label{HachkevychEq19}
+\end{equation}
+It is known that the second Lamé coefficient $\mu_{*}$ does not change under adiabatic deformation.
+
+\section{Thermoelastic Processes in an Electroconductive Body Under Electromagnetic Action In RIMS}
+
+According to the established factors $Q$ and $\vec{F}$, the effect of a pulsed EMF on an electroconductive body results in temperature $T$ and components $\sigma_{ik}$ of the dynamic stress tensor $\hat{\sigma}$ being represented as the sum of two components \cite{HachkevychRef9}:
+\begin{equation} \label{HachkevychEq20}
+	T = T^{Q} + T^{F}, \quad \sigma_{ik} = \sigma_{ik}^{Q} + \sigma_{ik}^{F}.
+\end{equation}
+Here, $T^{Q}$, $\sigma_{ik}{}^{Q}$ and $T^{F}$, $\sigma_{ik}{}^{F}$ are the components caused by Joule heating and ponderomotive forces, respectively.
+
+\medskip\emph{Temperature and stresses due to Joule heating.}  
+Experimental studies \cite{HachkevychRef17,HachkevychRef12,HachkevychRef28} have shown that during the action of pulsed ``non–destructive'' EMFs, heating of the body occurs adiabatically. This means that the temperature at a given point is determined solely by the amount of EMF energy irreversibly absorbed in the corresponding elementary volume (Joule heat).  
+
+Under these conditions, the temperature field $T^{Q}$ is governed by \cite{HachkevychRef17,HachkevychRef12}:
+\begin{equation} \label{HachkevychEq21}
+	\frac{\partial T^{Q}}{\partial t} = \frac{\kappa}{\lambda} Q,
+\end{equation}
+where $\kappa$ and $\lambda$ are the coefficients of temperature conductivity and thermal conductivity of the body material, respectively, and $t$ is time. Integration gives:
+\begin{equation} \label{HachkevychEq22}
+	T^{Q}(\vec{r},t) = \frac{\kappa}{\lambda} \int_{0}^{t} Q(\vec{r},\tau) \, d\tau.
+\end{equation}
+
+Assuming the body is free of surface force loads, the invariant form of the dynamic thermoelasticity equations with respect to $\sigma_{kj}{}^{Q}$ is \cite{HachkevychRef9}:
+\begin{equation} \label{HachkevychEq23}
+	\frac{\partial^{2} \sigma_{k\alpha}^{Q}}{\partial x_{j} \partial x_{\alpha}} 
+	+ \frac{\partial^{2} \sigma_{j\alpha}^{Q}}{\partial x_{k} \partial x_{\alpha}}
+	- 2\rho \frac{\partial^{2}}{\partial t^{2}} 
+	\left[ \frac{1}{2G} \sigma_{kj}^{Q} + \left( \alpha T^{Q} - \frac{\nu}{E} \sigma_{\alpha\alpha}^{Q} \right) \delta_{kj} \right] = 0,
+\end{equation}
+with $k,j,\alpha = 1,2,3$, $\rho$ being the density, $G$ the shear modulus, and $\delta_{kj}$ the Kronecker delta.
+
+The initial conditions are:
+\begin{equation} \label{HachkevychEq24}
+	\begin{array}{ll}
+		\sigma_{kj}^{Q}(\vec{r},0) = 0,\quad \dfrac{\partial \sigma_{kj}^{Q}(\vec{r},0)}{\partial t} = 0, &\quad  j \neq k, 
+		\\[4pt]
+		\dfrac{\partial \sigma_{kj}^{Q}(\vec{r},0)}{\partial t} = -\dfrac{\alpha E}{1 - 2\nu} \, \dfrac{\partial T^{Q}(\vec{r},0)}{\partial t}, &\quad j = k.
+	\end{array}
+\end{equation}
+and the boundary conditions are:
+\begin{equation} \label{HachkevychEq25}
+	\sigma_{kj}^{Q} n_{j} = 0, \quad \vec{r} = \vec{r}_{0},
+\end{equation}
+where $n_{j}$ are the components of the surface normal vector.
+
+\medskip\emph{Temperature and stresses due to ponderomotive forces.}  
+The thermal disturbance caused by the ponderomotive force $\vec{F}$ arises from deformation under this impulsive mechanical action. Under dynamic loading, the process is considered adiabatic, and for small thermal perturbations the temperature rise $T^{F}$ is given by \cite{HachkevychRef18,HachkevychRef23}:
+\begin{equation} \label{HachkevychEq26}
+	T^{F} = -\frac{(3\lambda_{*} + 2\mu_{*}) \alpha \kappa T_{0} \, \varepsilon_{pp}^{F}}{\lambda},
+\end{equation}
+where $\varepsilon_{pp}^{F}$ is the first invariant of the strain tensor $\hat{\varepsilon}^{F}$, and $\lambda_{*}$, $\mu_{*} \equiv G$ are the isothermal Lamé coefficients.
+
+For adiabatic deformation, Hooke’s law (Eq.~\ref{HachkevychEq16}) gives the volumetric strain \cite{HachkevychRef18,HachkevychRef23,HachkevychRef9}:
+\begin{equation} \label{HachkevychEq27}
+	\varepsilon_{pp}^{F} = \frac{\sigma_{pp}^{F}}{3\lambda_{S} + 2\mu_{*}}.
+\end{equation}
+Substituting into \eqref{HachkevychEq26} yields:
+\begin{equation} \label{HachkevychEq28}
+	T^{F} = -\frac{(3\lambda_{*} + 2\mu_{*}) \alpha \kappa T_{0} \, \sigma_{pp}^{F}}{\lambda \, (3\lambda_{S} + 2\mu_{*})}.
+\end{equation}
+
+The stress tensor components $\sigma_{kj}^{F}$ satisfy:
+\begin{equation} \label{HachkevychEq29}
+	\frac{\partial^{2} \sigma_{k\alpha}^{F}}{\partial x_{j} \partial x_{\alpha}}
+	+ \frac{\partial^{2} \sigma_{j\alpha}^{F}}{\partial x_{k} \partial x_{\alpha}}
+	- 2\rho \frac{\partial^{2}}{\partial t^{2}} 
+	\left( \frac{1}{2G} \sigma_{kj}^{F} - \frac{\nu \nu_{*}}{E} \sigma_{\alpha\alpha}^{F} \delta_{kj} \right)
+	= \frac{\partial F_{k}}{\partial x_{j}} + \frac{\partial F_{j}}{\partial x_{k}},
+\end{equation}
+with $k,j,\alpha = 1,2,3$. Here:
+\[
+\nu_{*} = 1 + \dfrac{(1 - \nu)(1 - 2\nu) \, \varepsilon_{*}}{\nu (1 + \nu) \left[ 1 + \frac{3\varepsilon_{*}(1 - \nu)}{1 + \nu} \right]},
+\quad
+\varepsilon_{*} = \dfrac{\alpha^{2} \kappa E T_{0} (1 + \nu)}{(1 - \nu)(1 - 2\nu) \lambda_{q}}
+\]
+are parameters describing the coupling between strain and temperature fields.
+
+The initial conditions are:
+\begin{equation} \label{HachkevychEq30}
+	\sigma_{kj}^{F}(\vec{r},0) = 0, \quad \frac{\partial \sigma_{kj}^{F}(\vec{r},0)}{\partial t} = 0,
+\end{equation}
+and the boundary conditions for $t > 0$ in the absence of surface loads are:
+\begin{equation} \label{HachkevychEq31}
+	\sigma_{kj}^{F} n_{j} = 0.
+\end{equation}
+
+\section{Determination of the Thermally Stressed State of an Electroconductive Plate under Action in RIMS}
+
+We consider an electroconductive plate in a Cartesian coordinate system $(x,y,z)$, infinite in $x$ and $y$ directions, with constant thickness $2h$ in the $z$ direction. The median surface $z=0$ coincides with the $XOY$ plane. The material is homogeneous, isotropic, and nonferromagnetic, with constant physical and mechanical properties. The plate is subjected to an external pulsed EMF defined by the tangential component $H_{y}(z,t)$ of the magnetic field intensity vector 
+\[
+\vec{H} = \{0,\,H_{y},\,0\}
+\]
+specified on the surfaces $z = \pm h$.
+
+According to the physical and mathematical model described above, the governing system of equations for the thermomechanics problem consists of sequentially coupled initial–boundary value problems for the electromagnetic field, temperature field, and stress field.
+
+The component $H_{y}$, the Joule heat $Q$, and the $z$-component of the ponderomotive force $\vec{F} = \{0,0,F_{z}\}$ are determined from \cite{HachkevychRef11}:
+\begin{equation} \label{HachkevychEq32}
+	\frac{\partial^{2} H_{y}}{\partial z^{2}} - \sigma_{0} \mu_{0} \frac{\partial H_{y}}{\partial t} = 0,
+\end{equation}
+\begin{equation} \label{HachkevychEq33}
+	Q = \frac{1}{\sigma_{0}} \left( \frac{\partial H_{y}}{\partial z} \right)^{2}, 
+	\quad
+	F_{z} = -\mu_{0} \frac{\partial H_{y}}{\partial z} \, H_{y}.
+\end{equation}
+
+Equation~\eqref{HachkevychEq32} is solved under the boundary conditions
+\begin{equation} \label{HachkevychEq34}
+	H_{y}(-h,t) = H_{y}^{-}(t), 
+	\quad 
+	H_{y}(h,t) = H_{y}^{+}(t),
+\end{equation}
+on $z = \pm h$, with the zero initial condition
+\begin{equation} \label{HachkevychEq35}
+	H_{y}(z,0) = 0,
+\end{equation}
+where $H_{y}^{\pm}(t)$ are prescribed functions of time.
+
+The temperature component $T^{Q}$ and the corresponding normal stress component $\sigma_{zz}^{Q}$ are determined as \cite{HachkevychRef11}:
+\begin{equation} \label{HachkevychEq36}
+	T^{Q}(z,t) = \frac{\kappa}{\lambda} \int_{0}^{t} Q(z,\tau) \, d\tau,
+\end{equation}
+\begin{equation} \label{HachkevychEq37}
+	\frac{\partial^{2} \sigma_{zz}^{Q}}{\partial z^{2}} 
+	- \frac{1}{c_{1}^{2}} \frac{\partial^{2} \sigma_{zz}^{Q}}{\partial t^{2}}
+	= \alpha \rho \frac{1 + \nu}{1 - \nu} 
+	\frac{\partial^{2} T^{Q}}{\partial t^{2}},
+\end{equation}
+where $c_{1}$ is the velocity of an elastic expansion wave under isothermal deformation.
+
+For adiabatic deformation, the temperature $T^{F}$ and the normal stress $\sigma_{zz}^{F}$ due to the ponderomotive force are determined from \cite{HachkevychRef11}:
+\begin{equation} \label{HachkevychEq38}
+	T^{F} = T_{0} - 
+	\frac{\varepsilon_{*} (1 + \nu)^{2} (1 - 2\nu)}
+	{\alpha E (1 - \nu) \left[ \nu + \varepsilon_{*}(1 - \nu) \right]}
+	\, \sigma_{zz}^{F},
+\end{equation}
+\begin{equation} \label{HachkevychEq39}
+	\frac{\partial^{2} \sigma_{zz}^{F}}{\partial z^{2}}
+	- \frac{1}{1 + \varepsilon_{*}} \frac{1}{c_{1}^{2}} \frac{\partial^{2} \sigma_{zz}^{F}}{\partial t^{2}}
+	= -\frac{\partial F_{z}}{\partial z}.
+\end{equation}
+
+Finally, the in-plane stress components $\sigma_{xx}$ and $\sigma_{yy}$ are determined from $\sigma_{zz}^{Q,F}$ and $T^{Q}$ as:
+\begin{equation} \label{HachkevychEq40}
+	\begin{array}{l}
+		\sigma_{xx}^{Q} = \sigma_{yy}^{Q} 
+		= \dfrac{\nu}{1 - \nu} \sigma_{zz}^{Q} 
+		- \dfrac{\alpha E T^{Q}}{1 - 2\nu}, 
+		\\[8pt]
+		\sigma_{xx}^{F} = \sigma_{yy}^{F} 
+		= \dfrac{\nu}{1 - \nu} \sigma_{zz}^{F}.
+	\end{array}
+\end{equation}
+
+\section{Numerical Studies under Electromagnetic Action in RIMS}
+
+\medskip\emph{Problem setup.}
+In accordance with condition~(\ref{HachkevychEq1}), the functions $H_{y}^{\pm}(t)$ are given by~\cite{HachkevychRef20}:
+\begin{equation} \label{HachkevychEq41}
+	H_{y}^{\pm}(t) = k H_{0} \left( {\rm e}^{-\beta_{1} t} - {\rm e}^{-\beta_{2} t} \right) \cos \omega t,
+\end{equation}
+where $k$ is a normalization factor; $H_{0}$ is the magnetic field strength on the plate surfaces corresponding to the amplitude of the carrier electromagnetic oscillations of frequency $\omega$; and $\beta_{1}$, $\beta_{2}$ are parameters describing the rise and fall times of the modulating pulse.
+
+Substituting (\ref{HachkevychEq41}) into relations (\ref{HachkevychEq32})--(\ref{HachkevychEq40}) yields expressions for the temperature components $T^{Q}$, $T^{F}$, the stress components $\sigma_{jj}{}^{Q}$, $\sigma_{jj}{}^{F}$ ($j = x, y, z$), and the stress intensity $\sigma_{i}$ according to (\ref{HachkevychEq2}).
+
+\medskip\emph{Material data.}
+Numerical analysis was performed for electroconductive plates of thickness $2h = 2\times 10^{-3}\,\mathrm{m}$ made of:
+\begin{itemize}
+	\item stainless steel (18\% Cr, 9\% Ni, 1\% Ti),
+	\item copper (Cu),
+	\item aluminum (Al).
+\end{itemize}
+Material properties were taken from~\cite{HachkevychRef31}.  
+The adopted dynamic strength limits were:
+\[
+\sigma_{d} = 300~\mathrm{MPa} \quad \text{(steel)}, \quad
+\sigma_{d} = 70~\mathrm{MPa} \quad \text{(copper)}, \quad
+\sigma_{d} = 30~\mathrm{MPa} \quad \text{(aluminum)}.
+\]
+
+\medskip\emph{Parameter ranges.}
+The modulating pulse duration was varied in:
+\[
+t_{i} \in [10^{-4}, 10^{-1}] \ \mathrm{s}.
+\]
+Two carrier frequencies were considered:
+\[
+\begin{array}{ll}
+	\omega = 6.28 \times 10^{5} \ \mathrm{s^{-1}} &\quad \text{(non-resonant)},
+\\
+\omega = \omega_{r1} \approx 4.8 \times 10^{6} \ \mathrm{s^{-1}} &\quad \text{(first resonance)}.
+\end{array}
+\]
+Here $\omega_{rs} \approx \omega_{s}/2$, where $\omega_{s}$ are the natural mechanical frequencies of the plate.
+
+For $t_{i} = 10^{-4}~\mathrm{s}$, the excitation~(\ref{HachkevychEq41}) produces:
+\begin{itemize}
+	\item $10$ periods of oscillations at $\omega = 6.28 \times 10^{5} \ \mathrm{s^{-1}}$,
+	\item $\approx 78$ periods at $\omega = \omega_{r1}$.
+\end{itemize}
+
+For clarity of interpretation, Figs.~\ref{HachkevychFig3}--\ref{HachkevychFig6} present representative numerical results obtained for a modulating pulse duration of $t_{i} = 10^{-4}~\mathrm{s}$. 
+The calculations illustrate the time evolution of the temperature--driven ($\sigma_{jj}{}^{Q}$) and force--driven ($\sigma_{jj}{}^{F}$) stress components for $j = x, z$, corresponding to the normal stresses $\sigma_{zz}$ and $\sigma_{xx}$, as well as the resulting stress intensity $\sigma_{i}$, for the excitation frequency $\omega = 6.28 \times 10^{5}~\mathrm{s^{-1}}$. 
+
+
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.64\textwidth]{HachkevychFig3.png}
+	\caption{Time variation of stresses $\sigma_{zz}$ at $\omega = 6.28 \times 10^{5} \ \mathrm{s^{-1}}$ at $z=0$.}
+	\label{HachkevychFig3}
+\end{figure}
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\textwidth]{HachkevychFig4.png}
+	\caption{Time variation of stresses $\sigma_{xx}$ at $\omega = 6.28 \times 10^{5} \ \mathrm{s^{-1}}$ 
+		($\sigma_{xx}^{F}$ at $z=0$, $\sigma_{xx}^{Q}$ at $z=h$).}
+	\label{HachkevychFig4}
+\end{figure}
+
+It follows from Figs.~\ref{HachkevychFig3} and~\ref{HachkevychFig4} that the stress components $\sigma_{zz}{}^{Q}$ and $\sigma_{zz}{}^{F}$ exhibit a pronounced oscillatory character. 
+The peak compressive values of $\sigma_{zz}^{F}$ are approximately an order of magnitude greater than the corresponding peak values of $\sigma_{zz}{}^{Q}$. 
+In contrast, the peak compressive values of $\sigma_{xx}{}^{Q}$ are about thirty times higher than the respective values of $\sigma_{zz}{}^{F}$.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\textwidth]{HachkevychFig5.png}
+	\caption{Time variation of stress intensity $\sigma_{i}$ at 
+		$\omega = 6.28 \times 10^{5}~\text{s}^{-1}$: 
+		$z = h$ (curve~1), $z = 0.5h$ (curve~2), $z = 0$ (curve~3).}
+	\label{HachkevychFig5}
+\end{figure}
+
+Figure~\ref{HachkevychFig5} illustrates the time variation of the stress intensity 
+$\sigma_{i}$ at the frequency $\omega = 6.28 \times 10^{5}~\text{s}^{-1}$. 
+Curves~1–3 correspond to $\sigma_{i}$ values at $z = h$, $z = 0.5h$, and $z = 0$, respectively. The maximum values of 
+$\sigma_{i}$ are attained at the base $z = \pm h$ of the plate, 
+while the minimum values occur on the middle surface $z = 0$.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\textwidth]{HachkevychFig6.png}
+	\caption{Dependence of the maximum stress intensity 
+		$\sigma_{i}^{\max}$ on the magnetic field intensity $H_{0}$ 
+		for pulse durations $t_{i} = 10^{-2}~\text{s}$ (thin lines) and 
+		$t_{i} = 10^{-1}~\text{s}$ (thick lines) at the frequency 
+		$\omega = 6.28 \times 10^{5}~\text{s}^{-1}$.}
+	\label{HachkevychFig6}
+\end{figure}
+
+From Fig.~\ref{HachkevychFig6}, it follows that for a stainless steel plate, 
+the tensile strength $\sigma_{M} = 300~\text{MPa}$ is reached at 
+$H_{0} = 2 \times 10^{4}$~A/m for a pulse duration 
+$t_{i} = 10^{-1}$~s, and at $H_{0} = 7 \times 10^{4}$~A/m 
+for $t_{i} = 10^{-2}~\text{s}$.  
+Based on the same figure, the corresponding $H_{0}$ and $t_{i}$ values at which 
+the tensile strength limits are reached for copper 
+($\sigma_{M} = 70$~MPa) and aluminum 
+($\sigma_{M} = 30$~MPa) plates can also be determined.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\textwidth]{HachkevychFig7.png}
+	\caption{Time variation of the stress component $\sigma_{zz}^{F}$ of $\sigma_{zz}$
+		at the first resonant frequency 
+		$\omega = \omega_{r1} \approx 4.8 \times 10^{6}~\text{s}^{-1}$.}
+	\label{HachkevychFig7}
+\end{figure}
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\textwidth]{HachkevychFig8.png}
+	\caption{Time variation of the stress component $\sigma_{xx}^{Q}$ of $\sigma_{xx}$
+		at the first resonant frequency 
+		$\omega = \omega_{r1} \approx 4.8 \times 10^{6}~\text{s}^{-1}$.
+		Curves~1--3 correspond to positions $z = h$, $z = 0.5h$, and $z = 0$, respectively.}
+	\label{HachkevychFig8}
+\end{figure}
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\textwidth]{HachkevychFig9.png}
+	\caption{Time variation of the stress intensity $\sigma_{i}$ at the first resonant frequency 
+		$\omega = \omega_{r1} \approx 4.8 \times 10^{6}~\text{s}^{-1}$.
+		Curves~1 and~2 correspond to positions $z = h$ and $z = 0.5h$, respectively.}
+	\label{HachkevychFig9}
+\end{figure}
+
+Figures~\ref{HachkevychFig7}--\ref{HachkevychFig9} present the time variation of selected 
+stress components and the stress intensity in the plate at the first resonant frequency 
+$\omega = \omega_{r1} \approx 4.8 \times 10^{6}~\text{s}^{-1}$. 
+Specifically, Fig.~\ref{HachkevychFig7} shows the evolution of the 
+$\sigma_{zz}{}^{F}$ component of the normal stress $\sigma_{zz}$, 
+while Fig.~\ref{HachkevychFig8} depicts the $\sigma_{xx}{}^{Q}$ component of 
+$\sigma_{xx}$. 
+In Fig.~\ref{HachkevychFig8}, Curves~1--3 correspond to positions 
+$z = h$, $z = 0.5h$, and $z = 0$ along the plate thickness, respectively.  
+Figure~\ref{HachkevychFig9} illustrates the time variation of the stress intensity $\sigma_{i}$, 
+with Curves~1 and~2 representing $z = h$ and $z = 0.5h$, respectively.
+
+
+It is found that at the first resonant frequency 
+$\omega = \omega_{r1} \approx 4.8 \times 10^{6}~\text{s}^{-1}$, 
+the stress component $\sigma_{zz}{}^{Q}$ of $\sigma_{zz}$ exhibits a time dependence 
+similar to that of $\sigma_{zz}^{F}$ but attains maximum values approximately three times smaller. 
+The maximum values of the stress component $\sigma_{xx}^{Q}$ of $\sigma_{xx}$ 
+are approximately equal to the maximum values of $\sigma_{zz}^{F}$ of $\sigma_{zz}$.  
+
+Figure~\ref{HachkevychFig10} presents the dependence of the maximum stress intensity 
+$\sigma_{i}^{\max}$ in stainless steel, copper, and aluminum plates on the maximum value 
+$H_{0}$ of the magnetic field intensity (MFI) applied to the plate surface at the first 
+resonant frequency $\omega = \omega_{r1} \approx 4.8 \times 10^{6}~\text{s}^{-1}$.  
+Results are shown for two pulse durations: $t_{i} = 10^{-3}~\text{s}$ (thin lines) and 
+$t_{i} = 10^{-2}~\text{s}$ (thick lines).
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\textwidth]{HachkevychFig10.png}
+	\caption{Dependence of $\sigma_{i}^{\max}$ on $H_{0}$ for pulse durations 
+		$t_{i} = 10^{-3}~\text{s}$ (thin lines) and $t_{i} = 10^{-2}~\text{s}$ (thick lines) 
+		at $\omega = \omega_{r1} \approx 4.8 \times 10^{6}~\text{s}^{-1}$.}
+	\label{HachkevychFig10}
+\end{figure}
+
+It has been established that for the stainless steel plate at $H_{0} = 10^{5}~\text{A/m}$, 
+the accepted strength limit $\sigma_{M} = 300~\text{MPa}$ is reached at $t_{i} = 0.6~\text{s}$ 
+for a frequency $\omega = 6.28 \times 10^{5}~\text{s}^{-1}$ (outside the vicinity of resonances), 
+and at $t_{i} \approx 0.075~\text{s}$ for the first resonant frequency 
+$\omega = \omega_{r1} \approx 4.8 \times 10^{6}~\text{s}^{-1}$.
+
+The relationship between the exposure duration $t_{i}$, the number of cycles $N$, and the 
+carrier frequency $\omega$ for $H_{0} = 10^{5}~\text{A/m}$ in achieving the accepted strength 
+limit $\sigma_{M} = 300~\text{MPa}$ for the stainless steel plate is given in 
+Table~\ref{HachkevychTab1}.
+
+\begin{table}[h!]
+	\centering
+	\begingroup
+	\setlength{\tabcolsep}{9pt}% slightly wider column spacing (default ≈ 6pt)	
+	\begin{tabular}{cccc}
+		\toprule
+		$\omega$ [s$^{-1}$] & $H_{0}$ [A/m] & $t_{i}$ [s] & $N$ \\
+		\midrule
+		$6.28 \times 10^{5}$ & $10^{5}$ & $0.6$   & $6 \times 10^{4}$ \\
+		$6.28 \times 10^{6}$ & $10^{5}$ & $0.06$  & $6 \times 10^{4}$ \\
+		$6.28 \times 10^{7}$ & $10^{5}$ & $0.006$ & $6 \times 10^{4}$ \\
+		\bottomrule
+	\end{tabular}
+	\endgroup
+	\caption{Duration $t_{i}$ and number of cycles $N$ required to reach 
+		$\sigma_{M} = 300~\text{MPa}$ for various carrier frequencies $\omega$ 
+		at $H_{0} = 10^{5}$~A/m (stainless steel plate).}
+	\label{HachkevychTab1}
+\end{table}
+
+These results show that with increasing $\omega$ at $H_{0} = 10^{5}$~A/m, the required 
+exposure duration $t_{i}$ to reach $\sigma_{M} = 300$~MPa decreases significantly.  
+However, the corresponding number of cycles $N$ of the cyclic load with variable amplitude 
+remains constant.
+
+\section{Conclusions}
+
+A physical and mathematical model has been developed to describe the 
+thermomechanical behavior of an electroconductive body subjected to electromagnetic 
+action in RIMS. The model enables prediction of the parameters of destructive pulsed 
+electromagnetic loading during both the manufacture and operation of electroconductive 
+plate structural elements.
+
+The study has shown that, in the vicinity of the resonant frequencies of the EMF, 
+critical strength parameters are attained at substantially lower values of the amplitude 
+$H_{0}$ of the applied magnetic field. 
+
+For fixed EMF frequencies outside the resonance region, the time $t_{i}$ required to 
+reach the critical strength parameters---and thus the number $N$ of available cyclic 
+load periods---increases as the magnitude of $H_{0}$ decreases.
+
+The qualitative and quantitative regularities identified in this work provide a 
+theoretical foundation for establishing rational regimes of magnetic pulse treatment 
+for electroconductive materials.
+
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{Chapter15}

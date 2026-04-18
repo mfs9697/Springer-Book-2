@@ -1,0 +1,659 @@
+% !TeX root = BookN.tex
+
+\title{Mechanics of Rock-Bolt Arch Formation in Roadways with Large Cross-Section}
+\titlerunning{Rock‐Bolt Arch Formation in Large Roadways}
+
+\author{Oleksandr Krukovskyi, Viktoriia Krukovska, Yurii Bulich, and Yuliia Zemliana}
+
+\institute{%
+	Oleksandr Krukovskyi \at
+	\AffGeoMech \\
+	\email{igtm@ukr.net}
+	\and
+	Viktoriia Krukovska \at
+	\AffGeoMech \\
+	\email{vikakrukk@gmail.com}
+	\and
+	Yurii Bulich \at
+	\AffGeoMech \\
+	\email{bulicurij@gmail.com}
+	\and
+	Yuliia Zemliana \at
+	\AffGeoMech \\
+	\email{zemlanaaulia19@gmail.com}
+}
+
+\maketitle
+
+\abstract{%
+	Constructing large-section underground roadways is inherently challenging, particularly in weak or tectonically disturbed rock masses, where most failures can be attributed to support systems that fail to mobilize a sufficiently load-bearing structure.  
+	This study quantifies how key mining, geological and technological variables influence the formation of the reinforced rock-bolt arch that underpins roadway stability.  
+	A parametric suite of finite-element models was run in which mining depth (400–1200~m), host-rock strength (20–60~MPa), roof-bolt density (1.0–1.67~bolts\,m$^{-1}$) and bolt length (2.4–3.0~m) were varied systematically.  
+	Results show that rock bolts preserve the pre-existing compressive stress state in the surrounding rock mass, thereby forming a stabilized support zone.
+    When these zones are sufficiently large and intersect, they develop into a continuous, reinforced structure—rock–bolt arch. 
+    Increasing depth or decreasing rock strength expands the inelastic deformation zone and can lead to arch fragmentation, whereas a higher bolt density or the use of longer bolts significantly enlarges the reinforced volume and effectively restores the load-bearing capacity of the arch.   
+	The findings demonstrate that, through targeted adjustment of bolt length and spacing, a rock-bolt arch that remains in compression can be engineered even under adverse conditions, thereby raising the safety margin of large roadways.  
+	Rigorous numerical simulation of candidate schemes offers a practical route to selecting the most reliable support configuration for any given set of mining and geological parameters.}
+
+\section{Introduction}
+
+In underground mining, roadways typically have a cross-sectional area between \(10\ \text{m}^{2}\) and \(22\ \text{m}^{2}\) \cite{Krukovskyi1}.  Openings of \(16\text{–}22\ \text{m}^{2}\) are classified as \emph{large}, those of \(12\text{–}16\ \text{m}^{2}\) as \emph{medium}, and anything below \(12\ \text{m}^{2}\) as \emph{small}.  The final cross-sectional shape and dimensions are determined by the roadway’s intended function, the equipment envelope, the track layout, personnel transit requirements, statutory safety clearances, and the permissible airflow velocity.  Depending on geological and operational constraints, the cross-section may be rectangular, trapezoidal, arched, or circular \cite{Krukovskyi2}.  Large cross-sections are typically used for main haulage and ventilation drifts, as they accommodate large-scale mining equipment, support uninterrupted bidirectional traffic, and provide greater ventilation throughput.
+
+Constructing such large underground structures is intrinsically challenging, especially in weak or water-bearing rocks \cite{Krukovskyi3,Krukovskyi4,Krukovskyi43}, compound roofs, fault zones \cite{Krukovskyi44,Krukovskyi5}, or areas prone to dynamic loading and seismicity \cite{Krukovskyi6,Krukovskyi7,Krukovskyi8,Krukovskyi9,Krukovskyi10}. Inadequately supported openings experience excessive convergence, leading to roof falls, local collapses, water ingress, rock bursts, distortion of primary steel arches, cracking of secondary linings, and other failures (Fig.~\ref{KrukovskyiFig1}) \cite{Krukovskyi11,Krukovskyi12}.
+
+\begin{figure}[htb]
+	\centering
+	%---------------------------- 1st row ----------------------------
+	\begin{subfigure}[b]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig1a.jpg}
+		\caption{Local collapse}
+		\label{KrukovskyiFig1a}
+	\end{subfigure}\hfill
+	\begin{subfigure}[b]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig1b.jpg}
+		\caption{Roof fall}
+		\label{KrukovskyiFig1b}
+	\end{subfigure}
+
+	\vspace{0.75em} % vertical gap between rows
+
+	%---------------------------- 2nd row ----------------------------
+	\begin{subfigure}[b]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig1c.jpg}
+		\caption{Arch distortion of primary steel set}
+		\label{KrukovskyiFig1c}
+	\end{subfigure}\hfill
+	\begin{subfigure}[b]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig1d.jpg}
+		\caption{Cracking of secondary lining}
+		\label{KrukovskyiFig1d}
+	\end{subfigure}
+
+	\caption{Typical instability and support damage in large-section roadways}
+	\label{KrukovskyiFig1}
+\end{figure}
+
+Major underground failures typically stem from unsuitable roadway designs and, consequently, inadequate support systems \cite{Krukovskyi13}.  Large roadways are now predominantly stabilised by fully grouted rock bolts and cable bolts \cite{Krukovskyi14}. When installed in boreholes with resin or polymer grout, bolts form a rock–bolt interaction zone that provides structural stability. The load-bearing capacity of such systems depends on the steel strength of the bolts, their embedment length, the quality of the grout, the in-situ rock strength at the time of installation, and the level of pre-tensioning applied \cite{Krukovskyi15,Krukovskyi16,Krukovskyi17}.  Rock bolts may be used as primary support, in combination with steel frames, as reinforcement for existing sets, or supplemented with deep-seated cable bolts under particularly challenging geological conditions \cite{Krukovskyi18}.  Under difficult conditions, bolts are angled towards the portal and face, and their length is recommended to be at least 40~\%—preferably \(\approx 0.5\) of the roadway width—to ensure that the anchorage zone extends well beyond potential failure planes \cite{Krukovskyi1,Krukovskyi18}.
+
+Extensive experimental and analytical studies have improved our understanding of deep-level rock behaviour \cite{Krukovskyi19,Krukovskyi20,Krukovskyi21,Krukovskyi22,Krukovskyi23} and led to optimised support technologies for complex ground \cite{Krukovskyi6,Krukovskyi7,Krukovskyi11,Krukovskyi24,Krukovskyi25,Krukovskyi26}.  Ukrainian researchers, in particular, have advanced rock-bolting practice for domestic coal mines \cite{Krukovskyi27,Krukovskyi42,Krukovskyi28,Krukovskyi29,Krukovskyi30,Krukovskyi31}.  At the M.\,S.\ Poliakov Institute of Geotechnical Mechanics, bespoke support schemes have been designed for numerous challenging sites—e.g. the ventilation and haulage drifts (cross-sections 17–22~m\(^2\)) in Krasnolymanskaya, Samarskaya, and Pokrovske mines—using combinations of polymer-fixed cable bolts, injection bolts, and shotcrete linings.
+
+International case studies echo these solutions: for instance, a long–short cable scheme stabilised the inclined No.~5103 gate in Beixinyao Mine, China \cite{Krukovskyi6}; numerical back-analysis guided support selection for the soft-rock main roadway in Qianyingzi Coal Mine \cite{Krukovskyi9}.
+
+Thus, a large mining roadway is not merely a structure of considerable dimensions, but a complex engineering system that must meet stringent requirements for safety, operational reliability, and production efficiency.
+Assessing the effectiveness of its support is often challenging, as it depends on the load-bearing capacity and geometry of the reinforced zones surrounding each individual support element, as well as their mutual interaction \cite{Krukovskyi32}. This chapter investigates how key geological and technological factors influence the formation of a reinforced \emph{rock-bolt arch}.
+
+\emph{Objective:} To quantify how mining depth, host-rock strength, bolt density, and bolt length affect the shape and load-bearing capacity of the rock-bolt arch in large-section roadways.
+
+\emph{Scope of Work:} The study (i) evaluates how greater depths change the geomechanical state of the surrounding rock and the axial forces in bolts; (ii) examines how variations in host-rock strength influence stress redistribution around framed and bolted roadways; (iii) assesses the impact of roof-bolt density on the extent and integrity of the reinforcing zone; and (iv) determines how bolt length modifies the size of the reinforced arch within the roadway roof.
+
+
+
+%--------------------------------------------------
+\section{Methods}
+
+Two--dimensional elastic–plastic finite-element (FE) simulations were performed to evaluate the stability of a large arched roadway under varying geological and support conditions \cite{Krukovskyi33,Krukovskyi34,Krukovskyi35,Krukovskyi36,Krukovskyi37}. The in-house FE code from the M.S. Poliakov Institute of Geotechnical Mechanics employs a Mohr–Coulomb yield function with strain softening \cite{Krukovskyi38,Krukovskyi39}, and its accuracy has been confirmed against analytical solutions for circular openings and against measured convergence in working mine roadways \cite{Krukovskyi40}.  Fully grouted rock bolts were idealized as one-dimensional rod elements governed by an elastic–plastic steel law with a 650\,MPa ultimate strength \cite{Krukovskyi41}.  Bolt loads arise from roadway convergence, while the resisting forces in the bolts counteract further rock displacement, and the model captures the coupled deformation of both the bolts and the surrounding rock near the excavation boundary \cite{Krukovskyi32}.  Steel frames were represented by elements placed directly on the excavation boundary.
+
+A model domain measuring 60~m $\,\times\,$ 60~m removed boundary effects; horizontal displacements were fixed on the vertical faces and vertical displacements on the top and bottom faces. Initial stresses were geostatic, \(\sigma_{v}=\gamma H\) and \(\sigma_{h}=k\sigma_{v}\), where \(\gamma\) is the unit weight of overburden and \(H\) is the depth of cover.
+
+To analyse the stress state of the rock mass, two dimensionless parameters were used: \(Q^{*}\), which represents the relative principal stress differential, and \(P^{*}\), which is unloading index:
+\[
+Q^{*}= \frac{\sigma_{1}-\sigma_{3}}{\gamma H},
+\qquad
+P^{*}= \frac{\sigma_{3}}{\gamma H},
+\]
+where \(\sigma_{1}\) and \(\sigma_{3}\) are the major and minor principal stresses (Pa), \(\gamma\) is the average unit weight of overlying rocks (N$\cdot$m\(^{-3}\)), and \(H\) is the mining depth (m).
+
+The reference opening is an arched roadway of 20.2~m\(^2\) (6.0~m span, 3.7~m height).  Three practical support layouts were analysed, see Fig.~\ref{KrukovskyiFig2}: Scheme 1 has nine 2.4~m or 3.0~m roof bolts, three 1.5~m wall bolts on each side, and five 1.2~m floor bolts; Scheme 2 has twelve 2.4~m or 3.0~m roof bolts with the same wall and floor bolts; Scheme 3 has fifteen 2.4~m or 3.0~m roof bolts with the same wall and floor bolts.  Unless stated otherwise, the host-rock uniaxial compressive strength was 30\,MPa, the bolt diameter 22~mm, and the bolt ultimate tensile strength 650 MPa.
+
+For each layout the study varied the mining depth (400, 600, 800, 1000, and 1200~m), host-rock strength (15, 30, and 45 MPa), roof-bolt spacing (0.6, 0.8, and 1.0~m), and bolt length (2.4 and 3.0~m).  Distributions of \(Q^{*}\), \(P^{*}\), zones of inelastic deformations, and axial bolt stress were mapped, allowing the reinforced rock-bolt arch to be delineated and the governing variables for design optimization to be identified.
+
+\newlength{\KrukovskyiSubfigWidth}
+\setlength{\KrukovskyiSubfigWidth}{0.28\linewidth}  % <-- change the factor here once
+
+
+\begin{figure}[t]
+	\centering
+	%---------------------------- 1st row ----------------------------
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig2a.jpg}
+		\caption{Scheme 1}
+		\label{KrukovskyiFig2a}
+	\end{subfigure}
+    \hfill
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig2b.jpg}
+		\caption{Scheme 2}
+		\label{KrukovskyiFig2b}
+	\end{subfigure}
+	\hfill
+	%---------------------------- 2nd row ----------------------------
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig2c.jpg}
+		\caption{Scheme 3}
+		\label{KrukovskyiFig2c}
+	\end{subfigure}\hfill
+	\caption{Supporting layouts analysed in this study}
+	\label{KrukovskyiFig2}
+\end{figure}
+
+\section{Influence of Mining Depth on Geomechanical Parameters and Bolt Loading in Large Roadways}
+
+The geomechanical response of a large arched roadway evolves markedly as mining advances to greater depth.  
+To isolate this effect, three cover levels—\(H=400\ \text{m},\ 800\ \text{m},\) and \(1200\ \text{m}\)—were analysed with the same support layout (Scheme 1: nine 2.4~m roof bolts plus wall and floor bolts).  
+Figure \ref{KrukovskyiFig3} compares, for each depth, the contours of increased differential stress \((Q^{*}>0.4)\), the associated inelastic deformation zone (ZID), and the unloading index \(P^{*}\).
+
+\begin{figure}[t]
+	\centering
+	%--------- row 1 ---------
+	\begin{subfigure}[b]{0.09\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig3scale.jpg}
+		\caption*{}
+	\end{subfigure}
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig3a.jpg}
+		\caption{$H=400$~m, $Q^{*}$ and ZID}
+		\label{KrukovskyiFig3a}
+	\end{subfigure}\hspace{1cm}
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig3a1.jpg}
+		\caption{$H=400$~m, $P^{*}$}
+		\label{KrukovskyiFig3a1}
+	\end{subfigure}
+	
+	\hspace{0.09\linewidth}
+	%--------- row 2 ---------
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig3b.jpg}
+		\caption{$H=800$~m, $Q^{*}$ and ZID}
+	\end{subfigure}\hspace{1cm}
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig3b1.jpg}
+		\caption{$H=800$~m, $P^{*}$}
+	\end{subfigure}
+	
+	\hspace{0.09\linewidth}
+	%--------- row 3 ---------
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig3c.jpg}
+		\caption{$H=1200$~m, $Q^{*}$, ZID}
+	\end{subfigure}\hspace{1cm}
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig3c1.jpg}
+		\caption{$H=1200$~m, $P^{*}$}
+	\end{subfigure}
+	
+	\caption{Depth influence on stress indicators and inelastic zones (support Scheme 1)}
+	\label{KrukovskyiFig3}
+\end{figure}
+
+At 400~m the ZID is thin and confined, and a continuous dark‐grey band where \(P^{*}>0.8\) ties bolts RB2–RB8 into a single reinforced arch.  
+By 800~m the ZID widens noticeably and the high‐pressure arch fragments into isolated cores around individual bolts; by 1200~m the arch disappears altogether, leaving an extensive shell of yielded and unloaded rock.
+
+To quantify these trends, the roof areas of (i) ZID, (ii) unloading zone \((P^{*}<0.4)\), and (iii) high differential stress zone \((Q^{*}>0.8)\) were extracted and plotted in Fig.\,\ref{KrukovskyiFig4}.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\linewidth]{22_Krukovskyi/KrukovskyiFig4.jpg}
+	\caption{Areas of inelastic zone, unloading zone \((P^{*}<0.4)\) and high differential stress zone \((Q^{*}>0.8)\) versus depth}
+	\label{KrukovskyiFig4}
+\end{figure}
+
+Figure \ref{KrukovskyiFig4} shows that between 400~m and 1200~m the ZID roof area increases 3.4-fold, while the unloading zone and the high differential stress zone each grow by roughly a factor of two.
+
+The effect on the reinforced arch is the inverse: its plan area shrinks steadily with depth, as illustrated in Fig.\,\ref{KrukovskyiFig5}.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.52\linewidth]{22_Krukovskyi/KrukovskyiFig5.jpg}
+	\caption{Variation of reinforced rock-bolt arch area with depth}
+	\label{KrukovskyiFig5}
+\end{figure}
+
+Loss of arching is accompanied by progressive over-loading of the roof bolts.  
+Figure \ref{KrukovskyiFig6} plots axial-stress profiles for the five distinct bolts RB5–RB9 (RB1–RB4 are symmetric).  
+At 400~m all bolts remain elastic; at 800–1200~m the three central members (RB4–RB6) exceed the 650 MPa yield strength along substantial lengths, driving plastic elongation and roof convergence, whereas peripheral bolts yield only at mid-span.
+
+\begin{figure}[htb]
+	\centering
+	\begin{subfigure}[b]{0.4\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig6a.jpg}
+		\caption{Bolt RB5}
+	\end{subfigure}\hspace{1cm}
+	\begin{subfigure}[b]{0.4\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig6b.jpg}
+		\caption{Bolt RB6}
+	\end{subfigure}
+	
+	\begin{subfigure}[b]{0.4\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig6c.jpg}
+		\caption{Bolt RB7}
+	\end{subfigure}\hspace{1cm}
+	\begin{subfigure}[b]{0.4\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig6d.jpg}
+		\caption{Bolt RB8}
+	\end{subfigure}
+	
+	\vspace{0.5em}
+	
+	\begin{subfigure}[b]{0.4\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig6e.jpg}
+		\caption{Bolt RB9}
+	\end{subfigure}
+	
+	\caption{Axial stress profiles in roof bolts RB5–RB9 (symmetrical bolts RB1–RB4 not shown)}
+	\label{KrukovskyiFig6}
+\end{figure}
+
+\medskip
+\emph{Depth-driven design implications.}  
+Scheme 1 ensures the formation of a stable rock–bolt roof arch, maintaining fully elastic bolt performance down to depths of about 400~m.  
+Below that depth, the rock–bolt roof arch deteriorates and central bolts enter the plastic range, indicating the need for increased bolt length, reduced spacing, or supplementary support to preserve the integrity of the arch at greater depths.
+
+%============================================================
+\section{Influence of Host–Rock Strength on the Stress Field Around Framed and Bolted Roadways}
+
+The bearing capacity of the surrounding rock is another key factor in the evolution of the near‐contour stress field.  
+To quantify its influence, the uniaxial compressive strength was varied from \(\sigma_{c}=20\ \text{MPa}\) (very weak mudstone) to \(\sigma_{c}=60\ \text{MPa}\) (moderately strong sandstone) while the depth was held at \(H=800\ \text{m}\).  
+For each strength class two support options were compared: a frame‐only drift and the same drift reinforced by Scheme 1 (nine 2.4~m roof bolts, wall and floor bolts).  
+Figure~\ref{KrukovskyiFig7} contrasts the distributions of differential stress \((Q^{*})\) and the inelastic zone (ZID) for the two supports.
+
+\begin{figure}[b]
+	\centering
+	%---------------- 1st row ----------------
+	\begin{subfigure}[b]{0.09\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig7scale.jpg}
+		\caption*{}
+	\end{subfigure}
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig7a.jpg}
+		\caption{\(\sigma_{c}=20\) MPa, frame only}
+	\end{subfigure}\hspace{1cm}
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig7a1.jpg}
+		\caption{\(\sigma_{c}=20\) MPa, Scheme 1}
+	\end{subfigure}
+	
+	%---------------- 2nd row ----------------
+    \hspace{0.09\linewidth}
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig7b.jpg}
+		\caption{\(\sigma_{c}=40\) MPa, frame only}
+	\end{subfigure}\hspace{1cm}
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig7b1.jpg}
+		\caption{\(\sigma_{c}=40\) MPa, Scheme 1}
+	\end{subfigure}
+	
+	%---------------- 3rd row ----------------
+    \hspace{0.09\linewidth}
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig7c.jpg}
+		\caption{ \(\sigma_{c}=60\) MPa, frame only}
+	\end{subfigure}\hspace{1cm}
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig7c1.jpg}
+		\caption{\(\sigma_{c}=60\) MPa, Scheme 1}
+	\end{subfigure}
+	
+	\caption{Distributions of \(Q^{*}\) and inelastic zones: frame‐only roadways (left column) versus Scheme 1 roadways (right column) at \(H=800\ \text{m}\)}
+	\label{KrukovskyiFig7}
+\end{figure}
+
+In the weakest rock the frame‐only roadway develops a ZID 3.2~m deep and \(38.6\ \text{m}^{2}\) in roof area; most of the roof also experiences \(Q^{*}>0.8\), indicating high differential stress.  
+As \(\sigma_{c}\) increases to 60 MPa the inelastic zone decreases to less than 0.5~m, and its area reduces to \(1.1\ \text{m}^{2}\), ensuring roadway stability.
+Consequently, a frame-supported roadway excavated in rock with \(\sigma_{c}=60\ \text{MPa}\) at a depth of 800~m does not require augmentation with rock-bolts.  
+Rock-bolt reinforcement further suppresses differential stress and plasticity at every strength: Scheme 1 cuts the ZID by up to a factor of five and prunes the zone where \(Q^{*}>0.8\) by roughly 1.8×.
+
+Distributions of the unloading index \(P^{*}\) are plotted in Fig.~\ref{KrukovskyiFig8}.  
+At 20 MPa a 2.8~m layer of near-contour rock is unloaded to \(P^{*}<0.4\), confirming its disintegration.  
+Both the thickness and extent of this layer diminish rapidly with strength, and bolting accelerates the improvement by a factor of 2.8–6.5.
+Moreover, as the strength of the host-rock increases, a rock–bolt arch begins to form in the roof zone within the bolted region, where \(P^{*}>0.8\).
+
+\begin{figure}[b]
+	\centering
+	%---------------- 1st row ----------------
+        \begin{subfigure}[b]{0.09\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig14scale.jpg}
+		\caption*{}
+	\end{subfigure}
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig8a.jpg}
+		\caption{\(\sigma_{c}=20\) MPa, frame only}
+	\end{subfigure}\hspace{1cm}
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig8a1.jpg}
+		\caption{\(\sigma_{c}=20\) MPa, Scheme 1}
+	\end{subfigure}
+	
+	%---------------- 2nd row ----------------
+        \hspace{0.09\linewidth}
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig8b.jpg}
+		\caption{\(\sigma_{c}=40\) MPa, frame only}
+	\end{subfigure}\hspace{1cm}
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig8b1.jpg}
+		\caption{\(\sigma_{c}=40\) MPa, Scheme 1}
+	\end{subfigure}
+	
+	\vspace{0.4em}
+	
+	%---------------- 3rd row ----------------
+        \hspace{0.09\linewidth}
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig8c.jpg}
+		\caption{\(\sigma_{c}=60\) MPa, frame only}
+	\end{subfigure}\hspace{1cm}
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig8c1.jpg}
+		\caption{\(\sigma_{c}=60\) MPa, Scheme 1}
+	\end{subfigure}
+	
+	\caption{Distributions of \(P^{*}\): frame‐only roadways (left column) versus Scheme 1 roadways (right column) at \(H=800\ \text{m}\)}
+	\label{KrukovskyiFig8}
+\end{figure}
+
+Figure~\ref{KrukovskyiFig9} condenses the areal data: between 20 MPa and 60 MPa the frame‐only ZID shrinks 36-fold, the unloading zone 3.4-fold, and the high differential stress 1.6-fold.  
+With Scheme 1 installed the same indicators drop by factors of 6.6, 1.5, and 1.6, respectively, confirming that weaker rock requires reinforcement of the support scheme.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\linewidth]{22_Krukovskyi/KrukovskyiFig9.jpg}
+	\caption{Roof areas of adverse indicators versus host–rock strength: inelastic zone (ZID), unloading \((P^{*}<0.4)\) and high differential stress \((Q^{*}>0.8)\)}
+	\label{KrukovskyiFig9}
+\end{figure}
+
+Figure~\ref{KrukovskyiFig10} shows that the area of the reinforced rock–bolt arch grows 4.4-fold (for Scheme 1) across the investigated strength range, thereby enhancing roadway stability.
+
+\begin{figure}[htb]
+	\sidecaption[t]
+	\includegraphics[width=0.55\linewidth]{22_Krukovskyi/KrukovskyiFig10.jpg}
+	\caption{Growth of the reinforced rock‐bolt arch area with increasing host–rock strength (Scheme 1)}
+	\label{KrukovskyiFig10}
+\end{figure}
+
+\medskip
+\emph{Strength‐based design implications.}  
+In very weak rock (\(\sigma_{c}\le 30\ \text{MPa}\)) frames alone are insufficient; bolting is essential to curtail inelastic deformation and unloading.  
+Once \(\sigma_{c}\ge 60\ \text{MPa}\) framing alone may suffice under the conditions considered, but installing bolts still pays dividends by locking an intact arch into the roof and minimising damage.
+
+%============================================================
+\section{Influence of Bolting Density on Rock-Bolt Arch Formation in Large-Section Roadways}
+
+Bolting density also affects the formation of the rock–bolt arch in the roof of a large roadway. 
+Three supporting schemes were analysed at \(H = 800\ \text{m}\):
+\[
+\text{Scheme 1: } 1.00\ \text{bolt m}^{-1},\quad
+\text{Scheme 2: } 1.22\ \text{bolts m}^{-1},\quad
+\text{Scheme 3: } 1.67\ \text{bolts m}^{-1}.
+\]
+
+Figure~\ref{KrukovskyiFig11} compares, for each layout, the distributions of high differential stress and inelastic deformation (left sub-panels) with the unloading index \(P^{*}\) (right sub-panels).
+
+\begin{figure}[h]
+	\centering
+	%---------------- row 1 ----------------
+	\begin{subfigure}[b]{0.09\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig3scale.jpg}
+		\caption*{}
+	\end{subfigure}
+    \begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig11a.jpg}
+		\caption{Scheme 1, \(Q^{*}\) and ZID}
+		\label{KrukovskyiFig11a}
+	\end{subfigure}\hspace{1cm}
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig11a1.jpg}
+		\caption{Scheme 1, \(P^{*}\)}
+			\label{KrukovskyiFig11b}
+	\end{subfigure}
+	
+	%---------------- row 2 ----------------
+        \hspace{0.09\linewidth}
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig11b.jpg}
+		\caption{Scheme 2, \(Q^{*}\) and ZID}
+			\label{KrukovskyiFig11c}
+	\end{subfigure}\hspace{1cm}
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig11b1.jpg}
+		\caption{Scheme 2, \(P^{*}\)}
+			\label{KrukovskyiFig11d}
+	\end{subfigure}
+	
+	%---------------- row 3 ----------------
+        \hspace{0.09\linewidth}
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig11c.jpg}
+		\caption{Scheme 3, \(Q^{*}\) and ZID}
+			\label{KrukovskyiFig11e}
+	\end{subfigure}\hspace{1cm}
+	\begin{subfigure}[b]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig11c1.jpg}
+		\caption{Scheme 3, \(P^{*}\)}
+			\label{KrukovskyiFig11f}
+	\end{subfigure}
+	
+	\caption{Effect of bolting density on stress indicators and inelastic zones at \(H = 800\ \text{m}\)}
+	\label{KrukovskyiFig11}
+\end{figure}
+
+Scheme 1 (lowest density) produces the least favourable stress field.  
+The inelastic zone and the high differential stress \((Q^{*}>0.8)\) are largest, while the unloading index shows only isolated zones of \(P^{*}>0.8\) around each bolt—no continuous arch develops.  
+Increasing the bolt count to Scheme 2 noticeably shrinks all adverse zones; the \(P^{*}>0.8\) zones around the bolts interconnect and form the rock–bolt arch. 
+Under Scheme 3, every roof bolt is linked by a continuous band of intact rock remaining under in-situ stress, forming a single monolithic arch that braces the entire bolted area.
+
+The quantitative evolution of these indicators is plotted in Fig.~\ref{KrukovskyiFig12}.  
+Areas of ZID, unloading \((P^{*}<0.4)\), and high differential stress \((Q^{*}>0.8)\) all decline systematically as bolt density rises, while the area of the reinforced arch expands rapidly.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\linewidth]{22_Krukovskyi/KrukovskyiFig12.jpg}
+	\caption{Roof areas of ZID, unloading \((P^{*}<0.4)\), high differential stress \((Q^{*}>0.8)\),
+		and the reinforced arch versus bolting density}
+	\label{KrukovskyiFig12}
+\end{figure}
+
+\medskip
+\emph{Design implication.}  
+At 1.0 bolt m\(^{-1}\) the roof remains vulnerable; at 1.25 bolts m\(^{-1}\) stability improves but gaps remain in the arch; at 1.67 bolts m\(^{-1}\) a continuous, load-sharing arch forms, ensuring reliable support at \(H = 800\ \text{m}\) in 30 MPa rock.  
+Thus, density optimisation via numerical simulation provides a rational basis for choosing the most economical yet dependable bolting layout in given geological conditions.
+
+\section{Influence of Rock-Bolt Length on the Area of the Rock-Bolt Arch}
+
+Design rules recommend that roof-bolt length be at least 40 \%—preferably one-half—of the roadway width \cite{Krukovskyi1}.  
+With a span of 5.7~m, both 2.4~m and 3.0~m bolts satisfy that guideline.  
+To identify any practical benefit of the longer rods, Scheme 2 was re-analysed at depths of 400~m, 800~m, and 1200~m using bolts of \(L_{\mathrm{rb}}=2.4\ \text{m}\) and \(L_{\mathrm{rb}}=3.0\ \text{m}\).  
+Figure~\ref{KrukovskyiFig13} compares, for each depth, the distributions of high differential stress \((Q^{*})\) and the associated inelastic zone (left panels) obtained with the two bolt lengths.
+
+\begin{figure}[b]
+	\centering
+	\begin{subfigure}[t]{0.09\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig7scale.jpg}
+		\caption*{}
+	\end{subfigure}
+	\begin{subfigure}[t]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig13a.jpg}
+		\caption{$H=400$~m, $L_{\mathrm{rb}}=2.4$~m}
+	\end{subfigure}\hspace{1cm}
+	\begin{subfigure}[t]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig13a1.jpg}
+		\caption{$H=400$~m, $L_{\mathrm{rb}}=3.0$~m}
+	\end{subfigure}
+	
+ 	\hspace{0.09\linewidth}
+	\begin{subfigure}[t]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig13b.jpg}
+		\caption{$H=800$~m, $L_{\mathrm{rb}}=2.4$~m}
+	\end{subfigure}\hspace{1cm}
+	\begin{subfigure}[t]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig13b1.jpg}
+		\caption{$H=800$~m, $L_{\mathrm{rb}}=3.0$~m}
+	\end{subfigure}
+	
+	\hspace{0.09\linewidth}
+	\begin{subfigure}[t]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig13c.jpg}
+		\caption{$H=1200$~m, $L_{\mathrm{rb}}=2.4$~m}
+	\end{subfigure}\hspace{1cm}
+	\begin{subfigure}[t]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig13c1.jpg}
+		\caption{$H=1200$~m, $L_{\mathrm{rb}}=3.0$~m}
+	\end{subfigure}
+	
+	\caption{Distributions of \(Q^{*}\) and inelastic deformation zones for Scheme 2 with
+		2.4~m (left) and 3.0~m (right) roof bolts}
+	\label{KrukovskyiFig13}
+\end{figure}
+
+Within 1.5–1.8~m of the excavation surface, the two bolt lengths yield nearly identical results, confirming that both provide satisfactory control of the near-contour inelastic deformation zone.
+Beyond that radius, however, the longer bolts suppress the early micro-crack zone \((0.4<Q^{*}<0.8)\) and even create patches of \emph{uniform compression} \((Q^{*}<0.4)\) around their heads—especially at 400~m depth—thereby increasing the load-bearing capacity of the rock–bolt arch.
+
+Figure~\ref{KrukovskyiFig14} presents the distributions of unloading index \((P^{*})\).  
+Near the surface, the two cases again match closely, but deeper into the rock mass the 3~m bolts generate a larger continuous arch of \(P^{*}>0.8\); the 2.4~m bolts lose that connectivity at 1200~m where the arch fragments into isolated zones.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.09\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig14scale.jpg}
+		\caption*{}
+	\end{subfigure}
+	\begin{subfigure}[t]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig14a.jpg}
+		\caption{$H=400$~m, $L_{\mathrm{rb}}=2.4$~m}
+	\end{subfigure}\hspace{1cm}
+	\begin{subfigure}[t]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig14a1.jpg}
+		\caption{$H=400$~m, $L_{\mathrm{rb}}=3.0$~m}
+	\end{subfigure}
+		
+	\hspace{0.09\linewidth}
+	\begin{subfigure}[t]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig14b.jpg}
+		\caption{$H=800$~m, $L_{\mathrm{rb}}=2.4$~m}
+	\end{subfigure}\hspace{1cm}
+	\begin{subfigure}[t]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig14b1.jpg}
+		\caption{$H=800$~m, $L_{\mathrm{rb}}=3.0$~m}
+	\end{subfigure}
+	
+	\hspace{0.09\linewidth}
+	\begin{subfigure}[t]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig14c.jpg}
+		\caption{$H=1200$~m, $L_{\mathrm{rb}}=2.4$~m}
+	\end{subfigure}\hspace{1cm}
+	\begin{subfigure}[t]{\KrukovskyiSubfigWidth}
+		\centering
+		\includegraphics[width=\linewidth]{22_Krukovskyi/KrukovskyiFig14c1.jpg}
+		\caption{$H=1200$~m, $L_{\mathrm{rb}}=3.0$~m}
+	\end{subfigure}
+	
+	\caption{Distributions of \(P^{*}\) for Scheme 2 with 2.4~m (left) and 3.0~m (right) roof bolts}
+	\label{KrukovskyiFig14}
+\end{figure}
+
+Figure~\ref{KrukovskyiFig15} quantifies the plan area of the reinforced arch for all three support schemes.  
+Replacing 2.4~m bolts with 3.0~m bolts enlarges the arch by 2.0–2.8 times in Scheme 1, 1.8–3.2 times in Scheme 2, and 1.5–1.9 × in Scheme 3.  
+Although the arch area shrinks with depth in every case, only the longer bolts preserve a \emph{continuous} rock–bolt arch at 1200~m.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.72\linewidth]{22_Krukovskyi/KrukovskyiFig15.jpg}
+	\caption{Plan area of the reinforced rock-bolt arch versus bolt length for all support schemes}
+	\label{KrukovskyiFig15}
+\end{figure}
+
+\medskip
+\emph{Practical outcome.}  
+Extending bolt length from 2.4~m to 3.0~m significantly increases the volume of rock mobilised into the arch, enhances bolt interaction, and maintains arch integrity to greater depth.  
+Therefore, the longer bolts offer a clear stability advantage for large-section roadways.
+
+%============================================================
+\section{Conclusions}
+
+The construction of underground facilities with large cross-sections poses significant challenges, particularly under complex geological and mining conditions. Accidents in such excavations most often arise from inadequate support systems that are not adapted to these conditions.  
+The numerical study conducted here examined how four key factors—mining depth, host–rock strength, bolting density, and bolt length—govern formation of the reinforced rock-bolt arch that underpins roadway stability.  
+The principal findings are:
+
+\begin{enumerate}
+	\item \emph{Mining depth.}  
+	Increasing excavation depth enlarges the zones of high differential stress \((Q^{*}>0.8)\) and inelastic deformation (ZID), resulting in failure of thicker near-contour layers.
+    Poorly designed bolting subjects the bolts to excessive axial loading, drives them into the plastic range, and allows roof displacement proportional to bolt elongation. 
+    With a properly designed support system, however, reinforced bolt zones interact to form a stable rock–bolt arch, maintaining roadway stability.
+	
+	\item \emph{Host–rock strength.}  
+	Increasing the uniaxial compressive strength from 20 MPa to 60 MPa reduces the ZID roof area by 6.6×, the unloading zone \((P^{*}<0.4)\) by 1.5×, and the high differential stress \((Q^{*}>0.8)\) by 1.6×.  
+	Over the same range, the rock-bolt arch expands 4.4× (Scheme 1), confirming that stronger ground lessens support demand and enhances bolt interaction.
+	
+	\item \emph{Bolting density.}  
+	At 1.0 bolt m\(^{-1}\) the reinforced rock around neighbouring bolts remain isolated and no arch forms.  
+	Raising density to 1.25 bolts m\(^{-1}\) shrinks adverse zones but still leaves gaps.  
+	At 1.67 bolts m\(^{-1}\) a single monolithic arch that braces the entire bolted area, providing reliable confinement in weak rock at 800~m depth.
+	
+	\item \emph{Bolt length.}  
+	Replacing 2.4~m roof bolts with 3.0~m bolts leaves the near-contour stress field unchanged.
+    However, at distances greater than 1.8~m, around each 3.0~m roof bolt, a zone of triaxially compressed rock is preserved, which increases the load-bearing capacity of the reinforced rock–bolt arch and substantially enlarges its area.   
+	Across the three support schemes studied, the arch area grows by 1.5–3.2×, and only the longer bolts preserve arch continuity at 1200~m.
+	
+\end{enumerate}
+
+\noindent
+\emph{Practical implication.}  
+Careful selection of bolt length, density, and pattern is critical for forming a continuous rock–bolt arch that maintains the surrounding rock in a compressed state and ensures roadway stability. 
+Numerical modelling of candidate schemes under site-specific geological conditions enables engineers to identify the most reliable and cost-effective support solutions for large-span underground excavations.
+
+\bibliographystyle{unsrtnat}
+\bibliography{Chapter22}

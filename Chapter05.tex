@@ -1,0 +1,660 @@
+% !TeX root = BookT.tex
+
+\title{Loss of Stability of a Thin Film on a Semibounded Substrate under Compression along Interfacial Defects}
+\titlerunning{Stability Loss of Thin Film on Substrate under Compression}
+
+\author{Viacheslav Bogdanov, Volodymyr Nazarenko, and Alexander Kipnis}
+
+\institute{%
+	Viacheslav Bogdanov
+	\at 
+	\AffIMech
+	\\
+	\email{bogdanov@nas.gov.ua}
+	\and
+	Volodymyr Nazarenko
+	\at 
+	\AffIMech
+	\\
+	\email{nazvm1@gmail.com}
+	\and
+	Alexander Kipnis
+	\at 
+	\AffIMech
+	\\
+	\email{a.l.kipnis@gmail.com}
+}
+
+\maketitle
+
+\abstract{Mechanical loss of stability under compression can serve as a failure criterion for bodies covered by a thin rigid film. Two surface-instability mechanisms are relevant: (i) wrinkling of a defect-free substrate/film system and (ii) buckle-delamination (“buckling”) of a film region above an interfacial defect. The interaction between these mechanisms remains insufficiently understood. 	
+	Within a semi-analytical framework based on the linearized stability theory, we study plane-strain compression of a piecewise-homogeneous half-plane (bilayer) containing either an interfacial crack with traction-free faces or a frictionless sliding zone that models the weakest interfacial coupling. The substrate and film are treated as hyperelastic materials with elastic potentials of arbitrary structure. Using representations of the general solutions to the linearized equilibrium equations, the exact boundary-value problems are reduced to nonlinear eigenvalue problems in the pre-critical stretch \(\lambda_{1}\) (equivalently, the relative contraction \(\varepsilon_{1}=1-\lambda_{1}\)) for Fredholm integral equations of the first kind—a coupled system for the crack case and a single equation for the sliding-zone case.
+		Numerical results are presented for several representative combinations of elastic potentials. The corresponding critical relative contractions are determined, and their dependence on the elastic constants and on a key geometric parameter (film-thickness/defect-half-length ratio) is quantified. The study reveals how the structure of the elastic potentials and the interfacial/contact conditions influence the instability thresholds and delineates parameter ranges in which wrinkling–buckling interaction controls the onset of failure.
+}
+
+\graphicspath{{05_BogdanovNazarenko/}}
+
+\section{Introduction}
+
+One of the key failure mechanisms in heterogeneous structural materials—such as layered composites, fiber-reinforced systems, and coated bodies—subjected to compression is the loss of stability. This may manifest as local micro-instabilities near defects or microbuckling of reinforcing fibers~\cite{BogdanovNazarenko1,BogdanovNazarenko2,BogdanovNazarenko3}. In such cases, the compressive strength of the material is often significantly lower than its tensile strength~\cite{BogdanovNazarenko4,BogdanovNazarenko5}.
+
+Bilayer structures, consisting of a relatively thick substrate covered by a thinner film, are widely used in engineering applications~\cite{BogdanovNazarenko6,BogdanovNazarenko7,BogdanovNazarenko8,BogdanovNazarenko9}. In many practical scenarios, the substrate is sufficiently thick relative to the film that the system can be modeled as a piecewise-homogeneous body, with a semi-infinite substrate and a finite-thickness coating. Compression along the film–substrate interface is a common loading condition, which may also arise in natural systems—such as biological bilayer tissues—due to growth-induced stress mismatches~\cite{BogdanovNazarenko10,BogdanovNazarenko11}.
+
+When the applied compressive load reaches a critical value, mechanical instability can occur at the surface of the bilayer in the form of blistering~\cite{BogdanovNazarenko12,BogdanovNazarenko13}. Two primary blistering mechanisms have been identified, depending on the bonding conditions: wrinkling~\cite{BogdanovNazarenko13,BogdanovNazarenko14,BogdanovNazarenko15,BogdanovNazarenko16} and buckling~\cite{BogdanovNazarenko12,BogdanovNazarenko17,BogdanovNazarenko18,BogdanovNazarenko19}.
+
+\begin{figure}[b]
+	\centering
+	\begin{subfigure}[b]{0.47\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BogdanovNazarenkoFig1a}
+		\caption{Wrinkling}
+		\label{BogdanovNazarenkoFig1a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.47\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BogdanovNazarenkoFig1b}
+		\caption{Buckling}
+		\label{BogdanovNazarenkoFig1b}
+	\end{subfigure}
+	\caption{Two blistering mechanisms: (a) wrinkling, (b) buckling.}
+	\label{BogdanovNazarenkoFig1}
+\end{figure}
+
+
+Wrinkling involves the formation of a periodic surface pattern when the compressive strain exceeds a critical threshold~\cite{BogdanovNazarenko18} (see Fig.~\ref{BogdanovNazarenkoFig1a}). This phenomenon is exploited in various applications, including flexible electronics~\cite{BogdanovNazarenko6}, soft robotics~\cite{BogdanovNazarenko19}, solar energy devices~\cite{BogdanovNazarenko8}, and biomedical systems~\cite{BogdanovNazarenko10,BogdanovNazarenko11}. Wrinkling is typically observed in bilayers without interfacial defects and has been extensively studied, particularly for linear elastic films bonded to compliant, incompressible substrates~\cite{BogdanovNazarenko17,BogdanovNazarenko18,BogdanovNazarenko19,BogdanovNazarenko20}. For such systems, analytical estimates of the critical strain are available~\cite{BogdanovNazarenko2,BogdanovNazarenko12,BogdanovNazarenko13} and are frequently used to benchmark numerical simulations~\cite{BogdanovNazarenko13,BogdanovNazarenko15}. A more general analytical formulation applicable to arbitrary hyperelastic materials is proposed in~\cite{BogdanovNazarenko20}, where the critical strain is determined from a transcendental equation.
+
+In contrast, if interfacial adhesion is degraded, the film may partially delaminate, creating a traction-free interfacial crack. The critical strain in this case is lower than that in an equivalent defect-free system~\cite{BogdanovNazarenko3}. For sufficiently long delaminations, a single pronounced blister forms above the crack, as shown in Fig.~\ref{BogdanovNazarenkoFig1b}. This instability is referred to as buckling. Engineering estimates of critical buckling strain can be obtained using the so-called beam approximation, where the delaminated film is modeled as a beam with various end conditions~\cite{BogdanovNazarenko17,BogdanovNazarenko18,BogdanovNazarenko22}.
+
+However, the beam approximation is valid primarily for long delaminations (small critical strains) and neglects the influence of other mechanisms. Recent experiments~\cite{BogdanovNazarenko23} and simulations~\cite{BogdanovNazarenko12} have revealed that for intermediate crack lengths, instability may occur via a mixed wrinkling–buckling mode. The interaction between these mechanisms remains poorly understood.
+
+A widely used modeling approach~\cite{BogdanovNazarenko12,BogdanovNazarenko18} assumes that for short cracks, their influence on the critical strain is negligible, so the wrinkling strain is used. For long cracks, buckling dominates. At a certain critical crack length, both estimates coincide, forming a transition point. However, this approach does not capture the interaction of the two mechanisms, and thus the predicted critical strains may be overestimated.
+
+Moreover, other types of interfacial defects and bonding conditions remain underexplored in the literature. A key challenge in these problems lies in the limited applicability of classical failure criteria for compression-dominated geometries~\cite{BogdanovNazarenko3,BogdanovNazarenko22,BogdanovNazarenko24,BogdanovNazarenko25}.
+
+This chapter presents a semi-analytical method based on the linearized theory of stability for deformable solids, incorporating appropriate failure criteria~\cite{BogdanovNazarenko22,BogdanovNazarenko25}. Three model problems are considered: (i) compression of a bilayer with perfectly bonded components along an interfacial crack~\cite{BogdanovNazarenko26,BogdanovNazarenko27}; (ii) compression along a frictionless sliding zone~\cite{BogdanovNazarenko28}; and (iii) compression of a bilayer with frictionless sliding components and an interfacial crack~\cite{BogdanovNazarenko29}. Perfect bonding and frictionless sliding represent, respectively, the strongest and weakest interfacial adhesion conditions~\cite{BogdanovNazarenko3}.
+
+The boundary-value problems are formulated in terms of harmonic potential functions and reduced to eigenvalue problems with respect to the critical relative contraction—a quantity analogous to critical strain in linear elasticity. These eigenvalue problems, expressed via Fredholm integral equations of the first kind, are derived in general form for arbitrary hyperelastic material combinations and solved numerically.
+
+\section{Formulation of Problems in the Linearized Stability Theory}
+
+Consider a plane strain formulation for a piecewise-homogeneous elastic body (bilayer), consisting of a semi-infinite substrate occupying the half-space $x_2 \le 0$ and a thin film of thickness $h$ bonded above it. Both components are assumed to be homogeneous, isotropic, and hyperelastic, with arbitrary elastic potential functions.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth, trim=0 0.13in 0 0]{BogdanovNazarenkoFig2a}
+		\caption{Perfect bonding, interface crack}
+		\label{BogdanovNazarenkoFig2a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth, trim=0 0.13in 0 0]{BogdanovNazarenkoFig2b}
+		\caption{Perfect bonding, sliding zone}
+		\label{BogdanovNazarenkoFig2b}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth, trim=0 0.13in 0 0]{BogdanovNazarenkoFig2c}
+		\caption{Frictionless sliding, interface crack}
+		\label{BogdanovNazarenkoFig2c}
+	\end{subfigure}
+	\caption{Bilayer under compression: (a) perfectly bonded components with interface crack; (b) perfectly bonded components with interface frictionless sliding zone; (c) frictionless sliding components with interface crack.}
+	\label{BogdanovNazarenkoFig2}
+\end{figure}
+
+The top surface of the film ($x_2 = h$) is traction-free. Two types of interaction at the interface ($x_2 = 0$) are considered: perfect bonding, which ensures continuity of both displacements and stresses; and frictionless sliding, which allows tangential displacement discontinuity while maintaining zero shear stress.
+
+The interface may contain a defect of length $2a$, either as a traction-free crack (delamination) or a frictionless sliding zone.
+
+At infinity, the bilayer is subjected to uniform compressive loading such that both materials contract equally:
+\[
+\lambda_{1}^{(1)} = \lambda_{1}^{(2)} = \lambda_1 = \text{const}, \quad \lambda_1 < 1,
+\]
+where $\lambda_1$ is the contraction ratio along the $x_1$ axis. The superscripts $(1)$ and $(2)$ refer to quantities associated with the substrate and the film, respectively.
+
+The relative contraction is given by
+\[
+\varepsilon_1 = 1 - \lambda_1.
+\]
+
+The pre-critical stress–strain state in each subdomain is homogeneous and statically determinate. This enables the application of the general solution of the linearized equilibrium equations, as developed in~\cite{BogdanovNazarenko25,BogdanovNazarenko30} and used in~\cite{BogdanovNazarenko31,BogdanovNazarenko32}.
+
+Three distinct problems are formulated:
+
+\begin{itemize}
+	\item \textit{Problem I}: compression of a bilayer with perfectly bonded components and an interfacial crack (Fig.~\ref{BogdanovNazarenkoFig2a}).
+	\item \textit{Problem II}: compression of a bilayer with perfectly bonded components and a frictionless sliding zone (Fig.~\ref{BogdanovNazarenkoFig2b}).
+	\item \textit{Problem III}: compression of a bilayer with frictionless sliding components and an interfacial crack (Fig.~\ref{BogdanovNazarenkoFig2c}).
+\end{itemize}
+
+The boundary conditions for \textit{Problem I} are:
+
+\begin{equation}\label{BogdanovNazarenkoEq1}
+	\begin{array}{lllll}
+		t_{22}^{(2)} &= 0, &\quad t_{21}^{(2)} = 0 && (x_2 = h, \; \forall x_1)
+		\\[4pt]
+	t_{22}^{(1)} &= t_{22}^{(2)}, &\quad t_{21}^{(1)} = t_{21}^{(2)} && (x_2 = 0, \; \forall x_1)
+	\\[4pt]
+	t_{21}^{(2)} &= 0, &\quad t_{22}^{(2)} = 0 && (x_2 = 0, \; |x_1| \le a)
+	\\[4pt]
+	u_{1}^{(1)} &= u_{1}^{(2)}, &\quad u_{2}^{(1)} = u_{2}^{(2)} && (x_2 = 0, \; |x_1| > a)
+	\end{array}
+\end{equation}
+
+
+For \textit{Problem II}, the conditions are:
+\begin{equation}\label{BogdanovNazarenkoEq2}
+	\begin{array}{lllll}
+		t_{22}^{(2)} &= 0, &\quad t_{21}^{(2)} = 0 && (x_2 = h, \; \forall x_1)
+		\\[4pt]
+		t_{22}^{(1)} &= t_{22}^{(2)}, &\quad t_{21}^{(1)} = t_{21}^{(2)}, \quad u_{2}^{(1)} = u_{2}^{(2)} && (x_2 = 0, \; \forall x_1)
+		\\[4pt]
+		t_{21}^{(2)} &= 0 &&& (x_2 = 0, \; |x_1| \le a)
+		\\[4pt]
+		u_{1}^{(1)} &= u_{1}^{(2)} &&& (x_2 = 0, \; |x_1| > a)
+	\end{array}
+\end{equation}
+
+
+For \textit{Problem III}, the conditions are:
+\begin{equation}\label{BogdanovNazarenkoEq3}
+	\begin{array}{lllll}
+		t_{22}^{(2)} &= 0, &\quad t_{21}^{(2)} = 0 && (x_2 = h, \; \forall x_1)
+		\\[4pt]
+		t_{22}^{(1)} &= t_{22}^{(2)}, &\quad t_{21}^{(1)} = 0, \quad t_{21}^{(2)} = 0 && (x_2 = 0, \; \forall x_1)
+		\\[4pt]
+		t_{22}^{(2)} &= 0 &&& (x_2 = 0, \; |x_1| \le a)
+		\\[4pt]
+		u_{2}^{(1)} &= u_{2}^{(2)} &&& (x_2 = 0, \; |x_1| > a)
+	\end{array}
+\end{equation}
+In \eqref{BogdanovNazarenkoEq1}--\eqref{BogdanovNazarenkoEq3}, the quantities $t_{kl}^{(i)}$ denote the perturbations of the components of the asymmetric Piola–Kirchhoff stress tensor $\tilde{\bm{\mathrm{t}}}{}^{(i)}$, and $\vec{u}^{(i)}$ is the displacement perturbation vector in layer $i$.
+
+A comprehensive treatment of the linearization of the constitutive relations of nonlinear elasticity, as well as the derivation and application of the linearized stability theory, is provided in~\cite{BogdanovNazarenko25}.
+
+\section{Integral Equations of the Problems}
+
+The linearized constitutive relations for compressible bodies are given by:
+\[
+t_{kl}^{(i)} = \upomega_{klmn}^{V} \frac{\partial u_{m}^{(i)}}{\partial x_{n}} \quad (i = 1,2; \quad k,l,m,n = 1,2)
+\]
+and for incompressible bodies by:
+\[
+t_{kl}^{(i)} = \upvarkappa_{klmn}^{V} \frac{\partial u_{m}^{(i)}}{\partial x_{n}} + q_{kl}^{(i)} p^{(i)}, \quad q_{kl}^{(i)} = \delta_{kl} \big(\lambda_l^{(i)}\big)^{-1}.
+\]
+Here, \( p^{(i)} \) is a scalar function related to hydrostatic pressure. The fourth-rank tensors
+\( \bm{\upomega}^{(V)} = \upomega_{klmn}^{V}(\lambda_1) \)
+and
+\( \bm{\upvarkappa}^{(V)} = \upvarkappa_{klmn}^{V}(\lambda_1) \)
+represent material models specified by elastic potentials for compressible and incompressible bodies, respectively. The precise form of these tensors is determined by the selected constitutive law, introduced only at the final stage of analysis. Until then, the formulation remains general and valid for a broad class of hyperelastic materials.
+
+General solutions of the linearized equilibrium equations for each layer can be expressed through a potential function \( \chi^{(i)} \). For compressible bodies:
+\begin{multline*}
+	\Bigg[
+	\left( \upomega_{1111}^{(i)} \frac{\partial^2}{\partial x_1^2} + \upomega_{2112}^{(i)} \frac{\partial^2}{\partial x_2^2} \right)
+	\left( \upomega_{1221}^{(i)} \frac{\partial^2}{\partial x_1^2} + \upomega_{2222}^{(i)} \frac{\partial^2}{\partial x_2^2} \right) \\
+	- \left( \upomega_{1122}^{(i)} + \upomega_{1212}^{(i)} \right)^2 \frac{\partial^4}{\partial x_1^2 \partial x_2^2}
+	\Bigg] \chi^{(i)} = 0,
+\end{multline*}
+and for incompressible bodies:
+\begin{multline*}
+	\Bigg\{
+	\upvarkappa_{1221}^{(i)} \frac{\partial^4}{\partial x_1^4}
+	+ \left[
+	\upvarkappa_{2222}^{(i)} + (q^{(i)})^2 \upvarkappa_{1111}^{(i)} - 2 q^{(i)} (\upvarkappa_{1122}^{(i)} + \upvarkappa_{1212}^{(i)})
+	\right] \frac{\partial^4}{\partial x_1^2 \partial x_2^2} \\
+	+ (q^{(i)})^2 \upvarkappa_{2112}^{(i)} \frac{\partial^4}{\partial x_2^4}
+	\Bigg\} \chi^{(i)} = 0,
+	\quad q^{(i)} = \frac{\lambda_1^{(i)}}{\lambda_2^{(i)}} \quad (i = 1,2).
+\end{multline*}
+
+The characteristic roots \( n_{1}{}^{(i)} \) and \( n_{2}{}^{(i)} \) are defined by the type of material potential. For compressible materials:
+\[
+n_{1,2}^{(i)} = c \pm \sqrt{c^2 - \frac{\upomega_{2222}^{(i)} \upomega_{2112}^{(i)}}{\upomega_{1111}^{(i)} \upomega_{1221}^{(i)}}}, \quad
+2c = \frac{\upomega_{2222}^{(i)}}{\upomega_{1221}^{(i)}} + \frac{\upomega_{2112}^{(i)}}{\upomega_{1111}^{(i)}} - \frac{(\upomega_{1122}^{(i)} + \upomega_{1212}^{(i)})^2}{\upomega_{1111}^{(i)} \upomega_{1221}^{(i)}}.
+\]
+For incompressible materials:
+\[
+n_{1,2}^{(i)} = c \pm \sqrt{c^2 - (q^{(i)})^2 \frac{\upvarkappa_{2112}^{(i)}}{\upvarkappa_{1221}^{(i)}}}, \quad
+2c = \frac{\upvarkappa_{2222}^{(i)}}{\upvarkappa_{1221}^{(i)}} + (q^{(i)})^2 \frac{\upvarkappa_{1111}^{(i)}}{\upvarkappa_{1221}^{(i)}} - 2 q^{(i)} \frac{\upvarkappa_{1122}^{(i)} + \upvarkappa_{1212}^{(i)}}{\upvarkappa_{1221}^{(i)}}.
+\]
+
+If the characteristic roots are equal (\( n_1{}^{(i)} = n_2{}^{(i)} = n{}^{(i)} \)), the displacement and stress fields take the form:
+\begin{equation}\label{BogdanovNazarenkoEq4}
+\begin{array}{ll}
+	u_1^{(i)} &= -\dfrac{\partial \varphi^{(i)}}{\partial x_1} - z_i \dfrac{\partial F^{(i)}}{\partial x_1}, \\
+	u_2^{(i)} &= p_1^{(i)} F^{(i)} + p_2^{(i)} \Phi^{(i)} + p_2^{(i)} z_i \dfrac{\partial F^{(i)}}{\partial z_i}, \\
+	t_{21}^{(i)} &= \dfrac{\partial}{\partial x_1} \left[ k_1^{(i)} F^{(i)} + k_2^{(i)} \Phi^{(i)} + k_2^{(i)} z_i \dfrac{\partial F^{(i)}}{\partial z_i} \right], \\
+	t_{22}^{(i)} &= k_4^{(i)} \dfrac{\partial F^{(i)}}{\partial z_i} + k_5^{(i)} \dfrac{\partial \Phi^{(i)}}{\partial z_i} + k_5^{(i)} z_i \dfrac{\partial^2 F^{(i)}}{\partial z_i^2},
+\end{array}
+\end{equation}
+where $z_i = -{x_2}/{\sqrt{n^{(i)}}}$.
+
+If the roots are distinct (\( n_1^{(i)} \ne n_2^{(i)} \)):
+\begin{equation}
+\label{BogdanovNazarenkoEq5}
+\begin{array}{ll}
+	u_1^{(i)} &= \dfrac{\partial}{\partial x_1} (\varphi_1^{(i)} + \varphi_2^{(i)}), \\
+	u_2^{(i)} &= p_1^{(i)} \dfrac{\partial \varphi_1^{(i)}}{\partial z_1^{(i)}} + p_2^{(i)} \dfrac{\partial \varphi_2^{(i)}}{\partial z_2^{(i)}}, \\
+	t_{21}^{(i)} &= k_1^{(i)} \dfrac{\partial^2 \varphi_1^{(i)}}{\partial x_1 \partial z_1^{(i)}} + k_2^{(i)} \dfrac{\partial^2 \varphi_2^{(i)}}{\partial x_1 \partial z_2^{(i)}}, \\
+	t_{22}^{(i)} &= k_4^{(i)} \dfrac{\partial^2 \varphi_1^{(i)}}{\partial (z_1^{(i)})^2} + k_5^{(i)} \dfrac{\partial^2 \varphi_2^{(i)}}{\partial (z_2^{(i)})^2}
+\end{array}
+\end{equation}
+with
+\begin{equation*}
+	z_j^{(i)} = -\frac{x_2}{\sqrt{n_j^{(i)}}}, \quad i = 1,2, \quad j = 1,2.
+\end{equation*}
+
+In expressions~\eqref{BogdanovNazarenkoEq4}--\eqref{BogdanovNazarenkoEq5}, the functions \( F^{(i)}, \varphi^{(i)}, \Phi^{(i)}, \varphi_j{}^{(i)} \) are harmonic, and the coefficients \( p_{1,2}{}^{(i)} \), \( k_{1,2,4,5}{}^{(i)} \) depend on the components of \( \bm{\upomega}^{(V)} \) (for compressible materials) or \( \bm{\upvarkappa}^{(V)} \) (for incompressible materials). The coefficient forms vary depending on whether the roots are equal or not.
+
+Restricting our analysis to elastic materials, four possible combinations of characteristic root multiplicities—determined by the structure of the elastic potentials—are considered:
+
+\[
+\begin{array}{lll}
+	\text{(i)}&\quad n_1^{(1)} = n_2^{(1)}, &\quad n_1^{(2)} = n_2^{(2)}  \\[4pt]
+	\text{(ii)}&\quad n_1^{(1)} \ne n_2^{(1)}, &\quad n_1^{(2)} \ne n_2^{(2)}  \\[4pt]
+	\text{(iii)}&\quad n_1^{(1)} = n_2^{(1)}, &\quad n_1^{(2)} \ne n_2^{(2)}  \\[4pt]
+	\text{(iv)}&\quad n_1^{(1)} \ne n_2^{(1)}, &\quad n_1^{(2)} = n_2^{(2)}
+\end{array}
+\]
+Each of these cases is treated separately in the analysis.
+
+By substituting the boundary conditions~\eqref{BogdanovNazarenkoEq1}--\eqref{BogdanovNazarenkoEq3} into the solution representations~\eqref{BogdanovNazarenkoEq4} and~\eqref{BogdanovNazarenkoEq5}, and expressing the harmonic potentials using Fourier integrals, the problems reduce to eigenvalue formulations with respect to the contraction parameter \( \lambda_1 \).
+
+For \textit{Problem I} (with boundary conditions~\eqref{BogdanovNazarenkoEq1}), we obtain a system of Fredholm integral equations of the first kind in dimensionless variables \( \xi, \eta \in [0,1] \)~\cite{BogdanovNazarenko26,BogdanovNazarenko27}:
+\begin{equation}\label{BogdanovNazarenkoEq6}
+    \begin{aligned}
+        \int_0^1 \left[\int_0^\infty P_{1j}(\lambda) \frac{(\cos \lambda \eta - \cos \lambda)\cos \lambda \xi}{\lambda} \, \mathrm{d}\lambda \right] f(\eta) \, \mathrm{d}\eta \qquad & \\
+        + \int_0^1 \left[\int_0^\infty P_{2j}(\lambda) \frac{(\cos \lambda \eta - \cos \lambda)\cos \lambda \xi}{\lambda^2} \, \mathrm{d}\lambda \right] g(\eta) \, \mathrm{d}\eta &= 0, \\
+        \int_0^1 \left[\int_0^\infty Q_{1j}(\lambda) \frac{(\cos \lambda \eta - \cos \lambda)\cos \lambda \xi}{\lambda^2} \, \mathrm{d}\lambda \right] f(\eta) \, \mathrm{d}\eta \qquad & \\
+        + \int_0^1 \left[\int_0^\infty Q_{2j}(\lambda) \frac{(\cos \lambda \eta - \cos \lambda)\cos \lambda \xi}{\lambda^3} \, \mathrm{d}\lambda \right] g(\eta) \, \mathrm{d}\eta - \text{const} &= 0.
+    \end{aligned}
+\end{equation}
+The unknowns are the dimensionless functions \( f(\xi) \), \( g(\xi) \), and a scalar constant, which is determined from the normalization condition:
+\begin{equation}\label{BogdanovNazarenkoEq7}
+    \int_0^1 g(\eta)\big(1 - \eta^2\big) \, \mathrm{d}\eta = 0.
+\end{equation}
+
+For \textit{Problem II} (with boundary conditions~\eqref{BogdanovNazarenkoEq2}), the eigenvalue problem reduces to a single Fredholm integral equation in \( g(\eta) \)~\cite{BogdanovNazarenko28}:
+\begin{equation}\label{BogdanovNazarenkoEq8}
+    \int_0^1 \left[\int_0^\infty H_j(\lambda) \frac{(\cos \lambda \eta - \cos \lambda)\cos \lambda \xi}{\lambda^3} \, \mathrm{d}\lambda \right] g(\eta) \, \mathrm{d}\eta - \text{const} = 0.
+\end{equation}
+This equation is accompanied by the same constraint~\eqref{BogdanovNazarenkoEq7}.
+
+For \textit{Problem III} (with boundary conditions~\eqref{BogdanovNazarenkoEq3}), we obtain:
+\begin{equation}\label{BogdanovNazarenkoEq9}
+    \int_0^1 \left[\int_0^\infty L_j(\lambda) \frac{(\cos \lambda \eta - \cos \lambda)\cos \lambda \xi}{\lambda} \, \mathrm{d}\lambda \right] f(\eta) \, \mathrm{d}\eta = 0.
+\end{equation}
+
+In \eqref{BogdanovNazarenkoEq6}--\eqref{BogdanovNazarenkoEq9}, the functions \( P_{1j}, P_{2j}, Q_{1j}, Q_{2j}, H_j, L_j \) are known and depend on the specific elastic potential structure through the index \( j = 1,2,3,4 \), corresponding to the four combinations of root multiplicities listed above.
+
+The eigenvalue parameter is the pre-critical stretch \( \lambda_{1} \) (equivalently, the relative contraction \( \varepsilon_{1}=1-\lambda_{1} \)).
+It enters the kernels of the integral equations \eqref{BogdanovNazarenkoEq6}–\eqref{BogdanovNazarenkoEq9}
+through the material tensors \( \bm{\upomega}^{(V)}(\lambda_{1}) \) and \( \bm{\upvarkappa}^{(V)}(\lambda_{1}) \), and does so nonlinearly.
+We seek the smallest \( \lambda_{1}<1 \) (decreasing from \( \lambda_{1}=1 \)) at which \eqref{BogdanovNazarenkoEq6} together with \eqref{BogdanovNazarenkoEq7} (Problem~I),
+\eqref{BogdanovNazarenkoEq8} with \eqref{BogdanovNazarenkoEq7} (Problem~II), or
+ \eqref{BogdanovNazarenkoEq9} (Problem~III)
+admits a nontrivial solution; this value defines the critical relative contraction.
+
+Continuity properties of the kernels and numerical strategies for solving these eigenvalue problems
+are discussed in detail in~\cite{BogdanovNazarenko26,BogdanovNazarenko27,
+	BogdanovNazarenko28,BogdanovNazarenko29}.
+
+\section{Analysis and Discussion of Results}
+
+This section presents numerical results for the eigenvalue problems
+\eqref{BogdanovNazarenkoEq6}–\eqref{BogdanovNazarenkoEq9} for several
+simple yet representative elastic potentials describing the hyperelastic
+bilayer components. For compressible bodies we consider the harmonic
+potential~\cite{BogdanovNazarenko34} (equal roots) and the quadratic
+potential~\cite{BogdanovNazarenko25} (unequal roots under small-strain
+simplification). For incompressible bodies we use the Treloar
+(neo-Hookean) potential~\cite{BogdanovNazarenko35} (unequal roots) and
+the Bartenev–Khazanovich potential~\cite{BogdanovNazarenko36} (equal
+roots).
+
+The two-parameter (harmonic, quadratic) models are characterized by the
+elastic constants \(\mu_1,\nu_1\) (substrate) and \(\mu_2,\nu_2\) (film).
+The single-parameter (Treloar, Bartenev–Khazanovich) models use \(\mu_1\)
+and \(\mu_2\) only. In the small-strain limit these potentials recover
+isotropic linear elasticity, so \(\mu_i\) and \(\nu_i\) play the roles of
+the shear modulus and Poisson’s ratio, respectively; the Young’s modulus
+analogue is
+\[
+E_i = 2\,\mu_i(1+\nu_i).
+\]
+Explicit expressions for the components of the material tensors
+\(\bm{\upomega}^{(V)}\) (compressible) and \(\bm{\upvarkappa}^{(V)}\)
+(incompressible) in plane strain can be found in
+\cite{BogdanovNazarenko25}.
+
+For single-parameter potentials, the integral kernels
+\(P_{1j},P_{2j},Q_{1j},Q_{2j},H_j,L_j\) depend on the stiffness ratio
+\(g=\mu_2/\mu_1\) only (not on \(\mu_1,\mu_2\) separately). For
+two-parameter potentials they depend on \(g=\mu_2/\mu_1\) and the
+Poisson’s ratios \(\nu_1,\nu_2\). Most results below focus on the
+practically important case of a stiffer film on a softer substrate
+(\(g>1\)); for differences between \(g>1\) and \(g\le 1\), see
+\cite{BogdanovNazarenko26,BogdanovNazarenko27}.
+
+\subsection{Critical Relative Contractions and Limiting Transitions (Defect-Free Bilayers)}
+
+A typical dependence of the critical relative contraction
+\(\varepsilon_1\) on the relative film thickness
+\(\beta = h/a\) for \textit{Problems I–III} is shown in
+Fig.~\ref{BogdanovNazarenkoFig3a} for harmonic-type materials. The
+mechanical parameters are
+\begin{equation}\label{BogdanovNazarenkoEq10}
+	g=\frac{\mu_2}{\mu_1}=2, \qquad \nu_1=\nu_2=0.3 .
+\end{equation}
+As \(\beta=h/a\) increases (i.e., as the interfacial defect shortens for
+fixed \(h\)), the values of \(\varepsilon_1\) in all three problems
+approach limiting values.
+
+In \textit{Problems I} and \textit{II}, the limit coincides with
+\(\varepsilon_1^{r}\)—the critical relative contraction for near-surface
+instability (wrinkling of the film) in the corresponding defect-free,
+perfectly bonded bilayer under compression
+\cite{BogdanovNazarenko20,BogdanovNazarenko27,BogdanovNazarenko28}
+(shown as a dash–dotted line in Fig.~\ref{BogdanovNazarenkoFig3a}).
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BogdanovNazarenkoFig3a}
+		\caption{\(\varepsilon_1(\beta)\) for harmonic materials at \(g=2\), \(\nu_1=\nu_2=0.3\), in \textit{Problem I} (curve “1”), \textit{Problem II} (curve “2”), \textit{Problem III} (curve “3”).}
+		\label{BogdanovNazarenkoFig3a}
+	\end{subfigure}\hspace{1em}
+	\begin{subfigure}[t]{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BogdanovNazarenkoFig3b}
+		\caption{\(\varepsilon_1^{r}(g)\) (curve “1”) and \(\varepsilon_1^{s}(g)\) (curve “2”) for Treloar materials.}
+		\label{BogdanovNazarenkoFig3b}
+	\end{subfigure}
+	\caption{Critical relative contraction results for harmonic and Treloar materials.}
+	\label{BogdanovNazarenkoFig3}
+\end{figure}
+
+
+In \textit{Problem III}, the limit equals \(\varepsilon_1^{s}\)—the
+critical contraction for surface instability in a bilayer with
+frictionless sliding components and no interfacial defect
+\cite{BogdanovNazarenko20,BogdanovNazarenko28}. The same limit applies
+to \textit{Problem II} in the case \(\beta\to 0\) (an infinitely long
+sliding zone). This value is indicated by the dashed line in
+Fig.~\ref{BogdanovNazarenkoFig3a}. For the parameters in
+\eqref{BogdanovNazarenkoEq10} we obtain
+\[
+\varepsilon_1^{r}=0.3577, \qquad \varepsilon_1^{s}=0.2196 .
+\]
+
+An engineering estimate of \(\varepsilon_1^{r}\) for a thin film
+perfectly bonded to a semi-infinite substrate can be obtained from the
+well-known approximate formula~\cite{BogdanovNazarenko12}:
+\begin{equation}\label{BogdanovNazarenkoEq11}
+	\varepsilon_1^{*}=\frac{1}{4}
+	\left(\frac{3E_{1}(1-\nu_{2}^{2})}{E_{2}(1-\nu_{1}^{2})}\right)^{\!2/3}
+	\left[1-\frac{1}{4}\left(\frac{1-2\nu_{1}}{1-\nu_{1}}\right)^{\!2}\right]^{-2/3},
+\end{equation}
+which in the present case yields \(\varepsilon_1^{*}=0.3467\).
+A detailed discussion of the applicability of beam-type approximations
+like \eqref{BogdanovNazarenkoEq11} (derived for linearly elastic plates)
+to wrinkling of thin films on thick substrates is given in
+\cite{BogdanovNazarenko20}.
+
+The trends \(\varepsilon_1^{r}(g)\) (curve “1”) and
+\(\varepsilon_1^{s}(g)\) (curve “2”) for Treloar materials are
+illustrated in Fig.~\ref{BogdanovNazarenkoFig3b}. Since
+frictionless sliding represents the weakest interface, degradation of
+bonding in an initially perfectly bonded bilayer can create sliding
+zones (cf. Fig.~\ref{BogdanovNazarenkoFig2c}). In such cases, the
+near-surface critical values \(\varepsilon_1\) should fall between the
+two curves. Related observations for multilayer composites can be found
+in~\cite{BogdanovNazarenko37}. As an example, the dashed curve in
+Fig.~\ref{BogdanovNazarenkoFig3b} shows \textit{Problem II} for a
+sliding-zone length four times the film thickness
+(\(\beta=h/a=0.5\)) with Treloar materials.
+
+Overall, the influence of interfacial sliding zones on the wrinkling
+threshold diminishes as the film becomes stiffer relative to the
+substrate. However, for modest stiffness ratios
+\(g=\mu_{2}/\mu_{1}\), weakening the interface can markedly reduce the
+compressive strength.
+
+\subsection{``Wrinkling'' and ``Buckling'' Effects: Interaction of Instability Mechanisms}
+
+We examine the interaction between the two instability mechanisms in \textit{Problem~I}. As a representative example, consider a bilayer with harmonic-type materials and the parameters from \eqref{BogdanovNazarenkoEq10}.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=\textwidth]{BogdanovNazarenkoFig5}
+	\caption{Critical parameters for \textit{Problem~I}: \(\varepsilon_{1}\) from the eigenvalue problem (solid curve), the wrinkling threshold \(\varepsilon_{1}{}^{r}\) for the defect-free, perfectly bonded bilayer (dash–dotted line), and the beam-approximation buckling estimate \(\varepsilon_{1}{}^{0}\) (dashed curve). Case: harmonic materials, \(g=2\), \(\nu_{1}=\nu_{2}=0.3\).}
+	\label{BogdanovNazarenkoFig5}
+\end{figure}
+
+We explore a wide range of relative film thickness \(\beta=h/a\). The dependence of the critical parameter \(\varepsilon_{1}\) on \(\log_{10}\beta\), computed from the eigenvalue problem \eqref{BogdanovNazarenkoEq6} together with \eqref{BogdanovNazarenkoEq7}, is shown in Fig.~\ref{BogdanovNazarenkoFig5} (solid curve). The dash–dotted line indicates the defect-free wrinkling threshold, \(\varepsilon_{1}^{r}=0.3577\).
+
+Overall, when the film is stiffer than the substrate (\(g>1\)), the wrinkling-onset contraction in the cracked bilayer exceeds that of the defect-free bilayer by no more than \(3\%\) provided the crack length is shorter than about \(0.2\) of the film thickness (i.e., \(\beta>10\)). Thus, for \emph{short delaminations}, wrinkling (see Fig.~\ref{BogdanovNazarenkoFig1a}) is the dominant surface-instability mechanism.
+
+For \emph{long delaminations}, the buckled portion of the film may be modeled by a clamped–clamped beam, neglecting substrate deformation, yielding the classical estimate \cite{BogdanovNazarenko17,BogdanovNazarenko18}
+\begin{equation}\label{BogdanovNazarenkoEq12}
+	\varepsilon_{1}^{0} = \frac{\pi^{2}}{12}\,\beta^{2},\qquad \beta=\frac{h}{a},
+\end{equation}
+which is independent of the elastic constants and is accurate for \(g\lesssim 3\) \cite{BogdanovNazarenko17}. The dashed curve in Fig.~\ref{BogdanovNazarenkoFig5} shows \(\varepsilon_{1}^{0}\) from \eqref{BogdanovNazarenkoEq12}. For \(\beta<0.1\) the eigenvalue results (Eqs.~\eqref{BogdanovNazarenkoEq6}--\eqref{BogdanovNazarenkoEq7}) differ from \eqref{BogdanovNazarenkoEq12} by no more than \(10\%\), and for \(\beta<0.01\) the difference falls below \(1\%\), consistent with \cite{BogdanovNazarenko38}. Hence, for \emph{long delaminations}, buckling (Fig.~\ref{BogdanovNazarenkoFig1b}) dominates.
+
+For \emph{intermediate} lengths, neither the wrinkling estimate \eqref{BogdanovNazarenkoEq11} nor the beam approximation \eqref{BogdanovNazarenkoEq12} is sufficiently accurate. In the case \eqref{BogdanovNazarenkoEq10} (see Fig.~\ref{BogdanovNazarenkoFig5}), this range corresponds roughly to \(0.1 \le \beta \le 5\). Instability in this regime results from a mixed wrinkling–buckling interaction, as reported in \cite{BogdanovNazarenko12,BogdanovNazarenko23}.
+
+A more refined buckling estimate that accounts for substrate compliance is obtained from the nonlinear von Kármán plate theory \cite{BogdanovNazarenko17,BogdanovNazarenko18}, leading to the transcendental equation
+\begin{equation}\label{BogdanovNazarenkoEq13}
+	\sqrt{\frac{\varepsilon_{1}^{0}}{\varepsilon_{b}}}\,
+	\tan\left(\pi \sqrt{\frac{\varepsilon_{b}}{\varepsilon_{1}^{0}}}\right)
+	= \frac{\pi}{12}\,\beta\left(\frac{A_{12}^{2}}{A_{11}+1}-A_{22}\right),
+\end{equation}
+where \(\varepsilon_{1}^{0}\) is given by \eqref{BogdanovNazarenkoEq12}, and \(A_{11},A_{12},A_{22}\) depend on the elastic mismatch via Dundurs-type parameters \cite{BogdanovNazarenko17,BogdanovNazarenko18}. One convenient form is
+\begin{align*}
+\alpha_D&=\frac{\overline{E}_2-\overline{E}_1}{\overline{E}_2+\overline{E}_1},\\
+\beta_D&=\frac{\,\overline{E}_2(1-\nu_2)(1-2\nu_1)-\overline{E}_1(1-\nu_1)(1-2\nu_2)\,}
+{2\left[\overline{E}_2(1-\nu_2)(1-2\nu_1)+\overline{E}_1(1-\nu_1)(1-2\nu_2)\right]},
+\quad \overline{E}_i=\frac{E_i}{1-\nu_i^2},
+\end{align*}
+with the geometric parameter \(\beta=h/a\).
+
+Following \cite{BogdanovNazarenko18}, a commonly used theoretical approach in the presence of an interfacial crack is to compute \(\varepsilon_b(\beta)\) from \eqref{BogdanovNazarenkoEq13} for sufficiently long delaminations and to switch to the wrinkling threshold \eqref{BogdanovNazarenkoEq11} when the two meet at a transition \(\beta=\beta_T\):
+\begin{equation}\label{BogdanovNazarenkoEq14}
+	\varepsilon_b(\beta_T)=\varepsilon_{1}^{*}.
+\end{equation}
+For shorter delaminations (\(\beta>\beta_T\)), one then uses \(\varepsilon_{1}^{*}\).
+
+This strategy was illustrated in \cite{BogdanovNazarenko18} for
+\(\alpha_D=0.5\), \(\beta_D=0\), which correspond to the harmonic-type parameters
+\begin{equation}\label{BogdanovNazarenkoEq15}
+	g=\frac{\mu_2}{\mu_1}=3,\qquad \nu_1=\nu_2=0.5 .
+\end{equation}
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.48\textwidth]{BogdanovNazarenkoFig6}
+	\caption{Critical parameters vs \(1/\beta\): 
+		\\
+		line “1” — wrinkling estimate \(\varepsilon_{1}^{*}\) from \eqref{BogdanovNazarenkoEq11}; 
+		\\
+		curve “2” — buckling \(\varepsilon_b\) from \eqref{BogdanovNazarenkoEq13}; 
+		\\
+		curve “3” — eigenvalue result for \textit{Problem~I}; 
+		\\
+		dashed — beam estimate \(\varepsilon_{1}^{0}\) from \eqref{BogdanovNazarenkoEq12}.
+		\\
+		 Case: harmonic materials, \(g=3\), \(\nu_{1}=\nu_{2}=0.5\).}
+	\label{BogdanovNazarenkoFig6}
+\end{figure}
+
+The trends in Fig.~\ref{BogdanovNazarenkoFig6} show that the “switching” approach \eqref{BogdanovNazarenkoEq14} does not accurately capture the intermediate range where wrinkling and buckling interact. For example, at \(\beta=1\) (delamination length equal to twice the film thickness), the critical contraction obtained from the eigenvalue problem \eqref{BogdanovNazarenkoEq6}, \eqref{BogdanovNazarenkoEq7} is about \(33\%\) lower than the value predicted by the switching strategy. At the same time, for sufficiently \emph{long} delaminations, \eqref{BogdanovNazarenkoEq13} provides a much better estimate than the beam formula \eqref{BogdanovNazarenkoEq12}.
+
+\subsection{Influence of the Structure of the Elastic Potentials of Bilayer Materials on the Values of Critical Relative Contraction}
+
+We investigate how the structure of the elastic potentials of the bilayer materials affects the critical relative contraction, using a composition of two different incompressible materials. The stiffness ratio is defined as \( g=\mu_2/\mu_1 \) (cf. Eq.~\eqref{BogdanovNazarenkoEq10} for a representative parameter set).
+
+Figures~\ref{BogdanovNazarenkoFig7} and \ref{BogdanovNazarenkoFig8} present results for \textit{Problem~I} and \textit{Problem~II}, respectively, when the piecewise-homogeneous body compressed along an interface crack (Fig.~\ref{BogdanovNazarenkoFig2a}) or an interface sliding zone (Fig.~\ref{BogdanovNazarenkoFig2b}) is incompressible, and the constituent materials are modeled by either the Treloar potential or the Bartenev--Khazanovich potential. All four combinations are considered; the curve labels are given in Table \ref{BogdanovNazarenkoTab1}.
+
+\begin{table}[t]
+	\centering
+	\begingroup
+	\setlength{\tabcolsep}{9pt}% slightly wider column spacing (default ≈ 6pt)
+	\begin{tabular}{cll}
+		\toprule
+		Curve & Elastic potential of substrate & Elastic potential of film \\
+		\midrule
+		1 & Treloar                 & Treloar                 \\
+		2 & Bartenev--Khazanovich   & Treloar                 \\
+		3 & Treloar                 & Bartenev--Khazanovich   \\
+		4 & Bartenev--Khazanovich   & Bartenev--Khazanovich   \\
+		\bottomrule
+	\end{tabular}
+	\endgroup
+	\caption{Curve labels used in Figs.~\ref{BogdanovNazarenkoFig7}–\ref{BogdanovNazarenkoFig8}: combinations of elastic potentials (substrate / film) for incompressible bilayers. “Treloar” denotes a neo-Hookean model; “Bartenev–Khazanovich” is as defined in the text.}
+	\label{BogdanovNazarenkoTab1}
+\end{table}
+
+
+The curves \(\varepsilon_{1}(\beta)\) in Fig.~\ref{BogdanovNazarenkoFig7a} are plotted for \(g=0.1\), and in Fig.~\ref{BogdanovNazarenkoFig7b} for \(g=1.5\). The curves \(\varepsilon_{1}(\beta)\) in Fig.~\ref{BogdanovNazarenkoFig8a} are plotted for \(g=1\), in Fig.~\ref{BogdanovNazarenkoFig8b} for \(g=1.5\), and in Fig.~\ref{BogdanovNazarenkoFig8c} for \(g=3\).
+
+% =========================
+% Figure 7 (two subfigures)
+% =========================
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BogdanovNazarenkoFig7a}
+		\caption{\(\varepsilon_{1}(\beta)\) at \(g=0.1\).}
+		\label{BogdanovNazarenkoFig7a}
+	\end{subfigure}\hspace{1em}
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BogdanovNazarenkoFig7b}
+		\caption{\(\varepsilon_{1}(\beta)\) at \(g=1.5\).}
+		\label{BogdanovNazarenkoFig7b}
+	\end{subfigure}
+	\caption{\(\varepsilon_{1}(\beta)\) in \textit{Problem~I} for incompressible bilayers with various combinations of Treloar and Bartenev--Khazanovich potentials.}
+	\label{BogdanovNazarenkoFig7}
+\end{figure}
+
+% =========================
+% Figure 8 (three subfigures)
+% =========================
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BogdanovNazarenkoFig8a}
+		\caption{\(g=1\).}
+		\label{BogdanovNazarenkoFig8a}
+	\end{subfigure}\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BogdanovNazarenkoFig8b}
+		\caption{\(g=1.5\).}
+		\label{BogdanovNazarenkoFig8b}
+	\end{subfigure}\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BogdanovNazarenkoFig8c}
+		\caption{\(g=3\).}
+		\label{BogdanovNazarenkoFig8c}
+	\end{subfigure}
+	\caption{\(\varepsilon_{1}(\beta)\) in \textit{Problem~II} for incompressible bilayers with various combinations of Treloar and Bartenev--Khazanovich potentials.}
+	\label{BogdanovNazarenkoFig8}
+\end{figure}
+
+% =========================
+% Figure 9 (single figure)
+% =========================
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.4\textwidth]{BogdanovNazarenkoFig9}
+	\caption{\(\varepsilon_{1}(\beta)\) in \textit{Problem~I} for compressible bilayers: quadratic potential (solid) vs harmonic potential (dashed), with \(\nu_{1}=\nu_{2}=0.3\) and \(g=20,\,50,\,100\).}
+	\label{BogdanovNazarenkoFig9}
+\end{figure}
+
+In Fig.~\ref{BogdanovNazarenkoFig9}, we compare \textit{Problem~I} for compressible bilayers with \(\nu_{1}=\nu_{2}=0.3\), where both materials are described either by the quadratic potential (solid curves) or by the harmonic potential (dashed curves). The curves \(\varepsilon_{1}(\beta)\) are shown for \(g=20, 50, 100\).
+
+The results demonstrate that when the coating is stiffer than the substrate, the \(\varepsilon_{1}\)–\(\beta\) trend is largely governed by the elastic potential of the semi-infinite substrate, for both the interface-crack and the interface sliding-zone cases. Moreover, as the film stiffness increases relative to the substrate, the sensitivity of the critical parameter \(\varepsilon_{1}\) to the potential structure decreases. This is consistent with the fact that, at small strains, the employed hyperelastic models approach their linear-elastic isotropic counterparts. For example, for an interfacial sliding zone with \(g=1.5\) the influence of the potential structure does not exceed \(14\%\), and for \(g=3\) it does not exceed \(5\%\).
+
+\subsection{Influence of Contact Conditions Between Defect Faces and Between Bilayer Components on the Magnitude of Critical Loads}
+
+Figure~\ref{BogdanovNazarenkoFig10} shows the dependence of the \emph{dimensionless} critical compressive stress
+\[
+\sigma \;=\; -\,\frac{\sigma_{11}^{0}}{2\mu_{1}},
+\]
+(see Eq.~\eqref{BogdanovNazarenkoEq1} and \cite{BogdanovNazarenko26})—evaluated for the substrate material—on the relative film thickness \(\beta=h/a\) for two stiffness ratios, \(g=0.5\) and \(g=5\). Solid curves correspond to the interface \emph{sliding-zone} problem (\textit{Problem~II}), whereas dashed curves correspond to the interface \emph{crack} problem (\textit{Problem~I}).
+
+% =========================
+% Figure 10 (two subfigures)
+% =========================
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[b]{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BogdanovNazarenkoFig10a}
+		\caption{Harmonic materials (\(\nu_{1}=\nu_{2}=0.3\)).}
+		\label{BogdanovNazarenkoFig10a}
+	\end{subfigure}\hspace{1em}
+	\begin{subfigure}[b]{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BogdanovNazarenkoFig10b}
+		\caption{Bartenev--Khazanovich materials.}
+		\label{BogdanovNazarenkoFig10b}
+	\end{subfigure}
+	\caption{Dependencies \(\sigma(\beta)\) in \textit{Problem~II} (solid) and \textit{Problem~I} (dashed): (a) harmonic potential; (b) Bartenev--Khazanovich potential. Cases \(g=0.5\) and \(g=5\) are shown.}
+	\label{BogdanovNazarenkoFig10}
+\end{figure}
+
+As seen from Fig.~\ref{BogdanovNazarenkoFig10}, contact between the faces of the interfacial defect (sliding-zone model) produces a pronounced \emph{increase} in the critical compressive stress for small \(g\) or for long defects (small \(a\), i.e., larger \(\beta\)). For example, when the interfacial defect length equals twice the film thickness (\(\beta=1\)) and \(g=0.5\), the sliding-zone critical stress exceeds the crack-case value by a factor of about \(2.2\), for both the harmonic and the Bartenev--Khazanovich potentials.
+
+Figure~\ref{BogdanovNazarenkoFig11} compares \(\sigma(\beta)\) for \textit{Problem~III}—a crack at the interface of \emph{frictionless sliding} components (solid)—with \textit{Problem~I}—a crack at a \emph{perfectly bonded} interface (dashed), again for \(g=0.5\) and \(g=5\). Panel~(a) corresponds to harmonic materials; panel~(b) corresponds to Bartenev--Khazanovich materials.
+
+% =========================
+% Figure 11 (two subfigures)
+% =========================
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BogdanovNazarenkoFig11a}
+		\caption{Harmonic materials (\(\nu_{1}=\nu_{2}=0.3\)).}
+		\label{BogdanovNazarenkoFig11a}
+	\end{subfigure}\hfill
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BogdanovNazarenkoFig11b}
+		\caption{Bartenev--Khazanovich materials.}
+		\label{BogdanovNazarenkoFig11b}
+	\end{subfigure}
+	\caption{Dependencies \(\sigma(\beta)\) in \textit{Problem~III} (solid) and \textit{Problem~I} (dashed): (a) harmonic potential; (b) Bartenev--Khazanovich potential. Cases \(g=0.5\) and \(g=5\) are shown.}
+	\label{BogdanovNazarenkoFig11}
+\end{figure}
+
+The results indicate that weakening the bonding between the bilayer components can substantially \emph{reduce} the critical compressive stress—except when the film is much stiffer than the substrate (large \(g\)), in which case the reduction is less pronounced.
+
+\section{Conclusions}
+
+Determining the onset of instability in thin films bonded to thicker substrates and compressed along interfacial cracks cannot, in general, rely on classical beam-type approximations. Such formulas are reliable only for (i) sufficiently long delaminations or (ii) very short delaminations when the coating is much stiffer than the substrate. In both limits, each blistering mechanism—wrinkling or buckling—acts essentially on its own, and the interaction between them is neglected.
+
+We have proposed a semi-analytical framework for hyperelastic bilayers with interfacial defects (cracks or frictionless sliding zones) that places no restrictions on defect length, on the structure of the elastic potentials, or on the values of the elastic constants. The approach is built on the linearized stability theory and reduces the exact boundary-value problems to eigenvalue problems for Fredholm integral equations of the first kind (or systems thereof), which are then solved numerically.
+
+The computations show that, when the film and substrate have comparable stiffness, material nonlinearity—encoded by the choice of elastic potential—significantly influences the critical parameters (e.g., the critical relative contraction \(\varepsilon_1\)). Moreover, weakening the contact (either between defect faces or between the bonded components) can markedly decrease the critical compressive load.
+
+By contrast, when the film is substantially stiffer than the substrate (so that the pre-critical strains remain small), a linearly elastic description becomes a good approximation for the bilayer response.
+
+Overall, assessing the applicability of beam-type models for this class of problems indicates that neglecting the interaction between wrinkling and buckling—together with the simplifying assumptions of those models—can introduce errors on the order of tens of percent in the predicted critical relative contraction.
+
+
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{Chapter05}

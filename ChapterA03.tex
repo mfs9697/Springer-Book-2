@@ -1,0 +1,934 @@
+% !TeX root = BookN.tex
+
+\title{Experimental Research on the Loss of Load-Bearing Capacity of Cylindrical Shells Under Accumulation of Through-Surface Damage}
+\titlerunning{Loss of Load-Bearing Capacity of Cylindrical Shells with Through-Surface Damage}
+
+\author{Anatoliy Dzyuba, Volodymyr Poshyvalov, Petro Dzyuba, and Ramiz Iskanderov}
+
+\institute{
+	Anatoliy Dzyuba \at 
+	 \AffDnipro
+	 \\
+	\email{dzb@ua.fm}
+	\and
+	Volodymyr Poshyvalov \at \AffITM; \AffSSA
+	\\
+	\email{vposhivalov@gmail.com}
+	\and
+	Petro Dzyuba \at
+	 \AffDnipro
+	 \\
+	\email{avatarrr@ua.fm}
+	\and
+	Ramiz Iskanderov \at  \AffAzerbaijanTech
+	\\
+	\email{r.iskanderov@gmail.com}
+}
+
+\maketitle
+
+\abstract{
+	The results of systematic experimental studies on the influence of damage accumulation in the form of randomly located rectilinear cuts (cracks) and holes of circular and square shapes in the lateral surface on the subcritical behavior, postcritical deformation, and loss of load-bearing capacity of cylindrical shells are presented. Experimental data were obtained for more than 1,200 shell models with different levels of damage under torsion, longitudinal compression, and tension. The dependences of the critical loads on the number of randomly located and oriented cuts (cracks) and on the size of holes of different shapes were established. The patterns of wave formation during stability loss are analyzed. A comparative analysis of experimental data obtained from tests of cylindrical shell models made of densified paper and two-layer fiberglass with different types and levels of damage under various loading conditions is also presented.
+}
+
+\graphicspath{{A03_Dzyuba/}}
+
+\section{Introduction}
+
+Thin-walled shells are widely used as structural elements in rocket and space technology, aviation, shipbuilding, the chemical and oil-and-gas industries, and many other branches of engineering and construction. In practical applications, particular attention is paid to circular cylindrical shells, whose geometry satisfies requirements of manufacturability and efficient material usage \cite{Dzyuba5,Dzyuba16,Dzyuba17,Dzyuba24,Dzyuba28,Dzyuba31,Dzyuba35,Dzyuba37}.
+
+Most shells used as structural elements, due to design and technological requirements, contain holes of various shapes, sizes, numbers, locations, and purposes on their lateral surfaces. In addition, damage in the form of through-cuts, holes, cracks, and other defects may appear during operation.
+
+The presence of such damage significantly reduces the load-bearing capacity of shell structures. This reduction is caused by the loss of material continuity, the decrease in the effective cross-sectional area of the shell wall, the formation of stress concentrators, and the appearance of local bending stress states. The intensity of these effects often becomes the determining factor leading to failure, typically manifested as buckling of thin-walled elements. Therefore, predicting critical loads under conditions of damage accumulation is an important problem in shell mechanics.
+
+The stress–strain state of shells weakened by cutouts has been investigated extensively and is discussed in numerous studies \cite{Dzyuba5,Dzyuba17,Dzyuba18,Dzyuba19,Dzyuba23,Dzyuba26}. However, the influence of holes on the stability of thin-walled elastic shells is considerably more complex and remains less thoroughly studied.
+
+The difficulty arises from the fact that long before the critical load is reached, a significant redistribution of stresses occurs. This redistribution results from the interaction between two stress fields: the primary stress field produced by external loading and the local stress perturbations generated in the vicinity of surface defects.
+
+Due to stress concentration near a hole or other through-type damage, local changes in the stress–strain state occur during loading. These changes may lead to large local deformations and geometric distortions of the shell, typically manifested as local buckling modes. As a result, regions of large displacements appear, causing deviations of the direction of compressive forces from the original middle surface of the shell (eccentricity). This produces additional bending moments and introduces significant geometric nonlinearity into the problem of determining the critical stresses associated with global buckling. Furthermore, the nonlinear nature of the problem prevents decomposition of the stress state into a simple superposition of the primary stress field and the perturbation caused by stress concentrators.
+
+A considerable number of publications are devoted to mathematical modeling of the supercritical nonlinear deformation of shells. Among them, the studies \cite{Dzyuba2,Dzyuba6,Dzyuba23,Dzyuba25,Dzyuba30,Dzyuba31,Dzyuba33} should be noted.
+
+The problem becomes even more complex when damage is randomly distributed over the shell surface and accumulates during operation. In particular, this applies to through-cuts and crack-like defects of random orientation and location. To the best of the authors’ knowledge, the influence of such randomly accumulating damage on shell stability has not been systematically studied.
+
+Achieving reliable results in numerical finite element analysis of shell stability problems with stress concentrators requires significant computational resources. Accurate modeling of strong stress gradients near defects demands a highly refined mesh and a large number of elements and nodes. This requirement arises from the pronounced heterogeneity of the stress–strain state caused by multiple stress perturbations.
+
+Figure~\ref{DzyubaFig1} illustrates a qualitative pattern of stress perturbations in a fragment of the surface of a cylindrical shell subjected to vertical tension. The results were obtained using the finite element method in the presence of a single inclined through-cut representing a crack \cite{Dzyuba11}. Even a single defect produces a strongly nonuniform distribution of stresses and deformations on the shell surface, which significantly complicates the verification of numerical results.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.45\textwidth]{DzyubaFig1.png}
+	\caption{Qualitative distribution of stress perturbations in a cylindrical shell fragment containing a through-cut inclined to the generator \cite{Dzyuba11}.}
+	\label{DzyubaFig1}
+\end{figure}
+
+When damage accumulates randomly, an additional difficulty arises from the mutual interaction of stress perturbations generated by different concentrators. In stability problems, the results obtained for individual defects cannot simply be superposed because of the pronounced nonlinearity associated with the loss of load-bearing capacity.
+
+Considering this strong nonlinearity, numerical determination of critical loads for shells containing multiple stress concentrators becomes extremely challenging. In such cases, additional verification of numerical predictions is limited.
+
+Under these circumstances, systematic experimental studies become particularly important.
+
+One of the earliest experimental investigations of the influence of holes on shell stability under axial compression was reported in \cite{Dzyuba34}. In that work, shell models were manufactured by centrifugal casting from optically active epoxy material. During testing, a hole of progressively increasing diameter was sequentially introduced into each shell specimen.
+
+The results obtained in \cite{Dzyuba34} are in good agreement with the experimental data reported in \cite{Dzyuba28}, where metal shell specimens made from aluminum strip were studied. One or two circular or square holes were introduced in the central region of the shell, and the influence of the shape and size of the cutout on the critical elastic deformation and buckling modes was investigated.
+
+Experimental studies of cylindrical shells with circular, rectangular, and square cutouts subjected to axial compression were presented in \cite{Dzyuba20,Dzyuba32}. These investigations were performed on shell models made of Mylar film. Similar experiments conducted on steel shell models are reported in \cite{Dzyuba30,Dzyuba36}.
+
+It should be noted that published experimental studies of the stability of cylindrical shells with holes or other through-type defects \cite{Dzyuba3,Dzyuba4,Dzyuba16,Dzyuba20,Dzyuba22,Dzyuba24,Dzyuba28,Dzyuba29,Dzyuba32,Dzyuba33,Dzyuba34,Dzyuba36} are based on relatively small numbers of tested specimens. Moreover, the investigated ranges of hole size, shape, number, and location differ significantly. The shell models were manufactured from different materials, had different dimensions, and were tested using various experimental techniques. As a result, comprehensive comparative analysis of these experimental data is difficult \cite{Dzyuba16}.
+
+At the same time, because of the pronounced nonlinearity of deformation processes during buckling of shells with surface damage, existing theoretical and numerical methods cannot always provide sufficiently reliable predictions required for engineering applications. Therefore, experimental studies aimed at investigating the influence of damage accumulation on the lateral surface of cylindrical shells are of considerable importance.
+
+The present study reports the results of a large-scale systematic experimental investigation aimed at identifying the influence of damage accumulation on the subcritical behavior and critical load of cylindrical shells. In particular, the study considers randomly distributed rectilinear through-cuts as well as circular and square holes of increasing size on the lateral surface. The behavior of cylindrical shells with damaged surfaces subjected to torsion, axial compression, and tension is examined, and the corresponding results are analyzed comparatively.
+
+\section{Ensuring the Reliability of Experimental Data}
+
+\subsection{The Problem of Manufacturing Identical Models}
+
+The organization and implementation of systematic experimental studies aimed at obtaining reliable data and a comprehensive understanding of the stability loss of damaged cylindrical shells are associated with significant technical difficulties.
+
+One of the key requirements for conducting reliable experimental investigations of cylindrical shell stability is the reduction of scatter in experimental results. Achieving high repeatability of test results is essential for identifying the influence of the studied parameters.
+
+A major difficulty arises in the manufacture of a sufficiently large number of nominally identical shell models of high quality. The difference in the critical loads obtained for such nominally identical specimens under identical test conditions must be smaller than the changes caused by variations in the parameters under investigation. Otherwise, imperfections of the models may completely obscure the effects being studied \cite{Dzyuba3,Dzyuba16,Dzyuba24,Dzyuba34}.
+
+Various manufacturing methods have been used to produce cylindrical shell models for experimental studies. For metallic specimens, electroplating, machining of thick-walled blanks, and chemical milling have been applied. For plastic shell models, hot stamping, explosive forming, and hydrostatic pressure forming have been used. Shells made of sheet materials are often manufactured by spot welding or adhesive bonding; however, these techniques introduce additional complications related to the local increase in stiffness caused by the joining seam.
+
+Each of these manufacturing techniques has its own advantages and disadvantages. At present, there is no universally accepted method that fully satisfies all experimental requirements for investigating the stability of thin-walled shells. In large-scale experimental studies, important considerations also include the cost and manufacturability of the shell models, as well as the need to minimize geometric and material imperfections within the tested series.
+
+The most significant and practically uncontrollable factor is the presence of initial geometric imperfections of the shell surface, particularly in shells subjected to compressive loading. It is well known that the critical load of a longitudinally compressed cylindrical shell is highly sensitive to imperfections of shape, defects, damage, boundary conditions, loading nonuniformity, wall thickness variations, and material inhomogeneity. Many of these imperfections arise already during manufacturing and often initiate the loss of stability of the shell. The influence of such deviations from the idealized theoretical model has been investigated in \cite{Dzyuba7,Dzyuba15,Dzyuba16,Dzyuba21,Dzyuba25}.
+
+In most experimental studies, these imperfections result in a significant reduction of the critical load, often by as much as $50\%$--$70\%$ compared with theoretical predictions \cite{Dzyuba16}. For shells made from sheet materials, the magnitude of such imperfections is largely governed by the relative thickness $\delta/R$, where $\delta$ is the shell wall thickness and $R$ is the shell radius. A decrease in the parameter $\delta/R$ increases the influence of initial geometric imperfections, leading to a substantial reduction in critical stresses and masking the effect of the parameter being investigated.
+
+Attempts to reduce the influence of geometric imperfections by increasing the relative thickness $\delta/R$ lead to another limitation---the onset of plastic deformation. When plastic deformation occurs, the experiment can no longer be conducted within the elastic range. In addition, the bending stiffness of the shell increases, which reduces the influence of initial geometric imperfections on the subcritical behavior and the critical load.
+
+The onset of plastic deformation depends on the ratio of the yield strength to the elastic modulus, $\sigma_{T}/E$. This parameter determines the limiting value of the relative thickness for which elastic behavior can still be maintained. The higher the value of $\sigma_{T}/E$, the wider the range in which shell stability can be investigated within the elastic regime.
+
+Among sheet metals, the largest value of $\sigma_{T}/E \approx (4.0$--$4.5)\times10^{-3}$ is characteristic of thin stainless hardened steel of grade X18H9T, which is widely used for manufacturing shell models in experimental stability studies. This makes it possible to investigate the stability of axially compressed cylindrical shells within the elastic region up to values of $\delta/R \approx (6.5$--$7.0)\times10^{-3}$.
+
+Mylar films possess an even higher value of $\sigma_{T}/E$, but the significant variability of their mechanical properties limits their practical use for manufacturing shell models.
+
+Another important criterion for evaluating the quality of cylindrical shell models manufactured for experimental stability studies is the ratio of experimentally obtained critical stresses to theoretical values calculated for geometrically perfect shells \cite{Dzyuba16}. In most experiments involving axial compression, this ratio does not exceed $50\%$. Only in cases where special manufacturing techniques were used to minimize imperfections have values of $80\%$--$85\%$ of the theoretical critical stress been achieved. In general, experiments in which this ratio reaches $60\%$--$70\%$ are considered to be of good quality \cite{Dzyuba16}.
+
+\subsection{Fiberglass Shell Models}
+\label{DzyubaSec2_2}
+
+Two types of shell models were used in the experimental program: fiberglass shells and shells made of densified paper. Fiberglass models were selected because of their relatively high structural integrity and their ability to withstand repeated loading without significant degradation. This made it possible to test the same specimen multiple times while gradually increasing the size of the introduced damage. In contrast, paper shells were used for large-scale statistical studies requiring the rapid production of a large number of nearly identical models. The combined use of these two model types allowed investigation of both the deterministic influence of defect size and the statistical effects associated with damage accumulation.
+
+To ensure a high degree of similarity between the investigated models and to increase the reliability of the experimental results, the experimental methodology was based on repeated testing of the same shell specimen. This idea was first proposed in \cite{Dzyuba34}, where the influence of holes on the stability of axially compressed shells was investigated using models produced by centrifugal casting from optically active epoxy material. During the experiments, holes of gradually increasing diameter were sequentially introduced into the same shell.
+
+A similar principle was adopted in the present study to investigate the influence of hole size and shape on the critical buckling load of cylindrical shells. The same fiberglass shell model was repeatedly used, while the dimensions of the hole located on the lateral surface were gradually increased \cite{Dzyuba12}.
+
+The shell models were manufactured by laying two layers of fiberglass fabric pre-impregnated with an epoxy composition onto a cylindrical mandrel heated to $60^\circ$C (the mandrel was made of AMG-6M aluminum alloy). The ratio of filler to binder ensured a curing degree of at least $98\%$. The first fabric layer was oriented along the shell axis, whereas the second layer was placed perpendicular to it.
+
+The shells produced from this two-layer composite material had the following geometric parameters: radius $R = 0.10\,\mathrm{m}$, total length $L_n = 0.29\,\mathrm{m}$, working length $L_p = 0.25\,\mathrm{m}$, and wall thickness $\delta = (0.45$--$0.47)\times10^{-3}\,\mathrm{m}$. The thickness was measured systematically over the entire shell surface using indicators with a resolution of $10^{-6}\,\mathrm{m}$. Thus, the models belong to the class of thin-walled shells ($R/\delta \ge 200$) of medium length ($L/R = 2.5$).
+
+In multilayer composite shells manufactured by lay-up technology, the material is formed simultaneously with the structure itself. Consequently, small variations in the physical and mechanical properties of the material may occur between individual shell models.
+
+The mechanical properties of the composite material were determined experimentally from stress–strain ($\sigma$–$\varepsilon$) diagrams obtained from specially prepared specimens. Tests were performed both on flat samples cut from the shell material and directly on the shell models using an electromechanical measurement system. After processing and averaging the results, the following material parameters were obtained: elastic moduli $E_x = 29\,\mathrm{GPa}$ and $E_y = 16\,\mathrm{GPa}$, shear modulus $G_{xy} = 4\,\mathrm{GPa}$, Poisson's ratios $\nu_x = 0.11$ and $\nu_y = 0.09$, and $\sigma_T/E_x > 5\times10^{-3}$. The indices $x$ and $y$ correspond to the principal orthotropic directions of the composite.
+
+The load was transmitted to the shell through special end fixtures bonded to the specimen using cold-curing epoxy adhesive. Before bonding, the shell ends were carefully aligned on a rigid horizontal plate to ensure correct geometry and reproducible boundary conditions. This procedure provided conditions close to rigid clamping during repeated tests.
+
+To prevent possible damage to the shell ends during contact with the loading device, the edges were additionally reinforced with fiberglass tape impregnated with epoxy. The width of the reinforcement corresponded to the fixation zone of the end fixtures and was $0.02\,\mathrm{m}$. As a result, the shell thickness at the ends increased to $(0.8$--$1.2)\times10^{-3}\,\mathrm{m}$. During manufacturing, special ring clamps were used to compress the fiberglass layers uniformly along the entire shell length with a tension of $50$--$70\,\mathrm{N}$.
+
+The assembled shell with end fixtures was mounted on ball bearings between the crossheads of a universal testing machine UME-10Tm. Four displacement indicators with a resolution of $0.001\,\mathrm{mm}$ were attached to the upper end of the shell, while special measuring rods connected to the lower ring allowed the shell displacements to be recorded.
+
+To verify the quality of the fabricated shell models and to confirm the reliability of the experimental procedure, additional axial compression tests were conducted on ten intact cylindrical shells. The average experimental critical stress was $\sigma_e = 40\,\mathrm{MPa}$ with a scatter not exceeding $5\%$. Under axial compression the shells lost stability according to the classical buckling pattern of cylindrical shells, forming diamond-shaped buckling cells without delamination or material failure \cite{Dzyuba16,Dzyuba24,Dzyuba31,Dzyuba34}.
+
+The theoretical critical stress for a smooth orthotropic cylindrical shell under axial compression was calculated using the solution presented in \cite{Dzyuba1}. For the geometry and elastic properties of the investigated models the theoretical value was $\sigma_{\mathrm{cr}} = 60.3\,\mathrm{MPa}$. The ratio of experimental to theoretical critical stresses was therefore $k_c = 0.66$. According to \cite{Dzyuba16}, this value indicates a relatively high quality of the shell models, since only a limited number of experimental studies report higher values of this coefficient.
+
+During repeated tests the shell models exhibited stable values of the critical load, high elastic recovery of the material, and nearly identical buckling patterns without delamination or structural damage.
+
+Circular and square holes were introduced in the middle section of the shell. Circular holes were drilled, while square holes were machined using cutting tools. After each test the shell was allowed to rest for two days before the next experiment. The hole dimensions were then increased stepwise from $0.01\,\mathrm{m}$ to $0.10\,\mathrm{m}$, and the same model was tested again.
+
+The reliability of repeated loading was also verified experimentally. Tests showed that under repeated loading up to approximately $(0.5$--$0.75)P_{\mathrm{cr}}$, followed by loading to buckling, the scatter of the critical load after 25 loading cycles (five of which resulted in local buckling) did not exceed $2.5\%$. This confirms the high reliability of the experimental results obtained by repeated testing of the same shell specimen.
+
+Although fiberglass shells allow repeated testing with gradually increasing damage, their manufacturing process is relatively labor-intensive and limits the number of models that can be produced. For large-scale experimental studies involving randomly distributed defects, it is therefore advantageous to use a material that allows rapid fabrication of a large number of nearly identical shell models. For this purpose, densified paper shells were employed.
+
+\subsection{Models of Cylindrical Shells Made of Densified Paper}
+
+For large-scale experimental investigations of cylindrical shells with randomly distributed damage, which require the mass production of a large number of identical models, special densified paper proved to be an effective structural material.
+
+The possibility of studying the behavior of thin-walled shells made of paper was first demonstrated in \cite{Dzyuba29} and later confirmed in \cite{Dzyuba4}. The technology for manufacturing such models, the justification for the use of this material in experimental studies of shell stability, and the experimental methodology are described in detail in \cite{Dzyuba18,Dzyuba10,Dzyuba14}.
+
+The shell models were fabricated from rectangular blanks whose sides were oriented along the principal orthotropic directions of the material. The main direction $E_x$ (the $x$-axis) coincided with the generator of the shell, whereas $E_y$ (the $y$-axis) corresponded to the circumferential direction. The dimensions of the blanks included allowances for the adhesive seam and for fixing the shell in the end fixtures.
+
+The cylindrical shell models were produced by gluing the edges of the blanks with an overlap on a rigid metal cylinder. The shell remained on the cylinder until complete polymerization of the adhesive, which was ensured by pressing the blank against the mandrel with an elastic rubber band.
+
+After curing, the shell was removed from the cylinder and circular metal end plates were glued to the edges. These end plates provided boundary conditions close to rigid clamping and enabled the transmission of the prescribed force factors, particularly axial compression, to the shell. This manufacturing technique ensured the absence of residual deformations in the shell models, including the areas surrounding the introduced cuts.
+
+The principal mechanical properties of the orthotropic paper material were determined experimentally and adopted as follows: elastic moduli $E_x = 6.9\,\mathrm{GPa}$ and $E_y = 3.45\,\mathrm{GPa}$; shear modulus $G_{xy} = 1.92\,\mathrm{GPa}$; Poisson's ratios $\nu_x = 0.30$ and $\nu_y = 0.15$; tensile strengths $\sigma_{x,b} = 45\,\mathrm{MPa}$ and $\sigma_{y,b} = 30\,\mathrm{MPa}$. Here, the indices $x$ and $y$ correspond to the principal orthotropic directions of the paper sheet.
+
+All tested shell models had a radius $R = 0.0375\,\mathrm{m}$, a working length $L_p = 0.09\,\mathrm{m}$, and a wall thickness $\delta = 0.23\times10^{-3}\,\mathrm{m}$.
+
+The selected material exhibits relatively high stability and uniformity of mechanical properties and geometry, as well as a sufficiently high ratio of conditional yield strength to elastic modulus in the longitudinal direction, $\sigma_y/E \approx 3.6\times10^{-3}$, compared with other materials used in similar studies. This property allowed experiments to be conducted within the elastic range for shells with a relatively large thickness ratio, up to $\delta/R \approx 6\times10^{-3}$.
+
+This characteristic is particularly important because, as noted earlier, it reduces the influence of initial geometric imperfections on experimental results. For comparison, thin stainless steel sheets commonly used in similar experimental investigations have a ratio $\sigma_y/E = (4.0$--$4.5)\times10^{-3}$.
+
+Thus, despite the relatively low absolute values of the elastic moduli compared with metals, the ratio of yield strength to elastic modulus for densified paper approaches that of high-alloy stainless steels.
+
+The main advantage of this material is its excellent manufacturability, which makes it possible to produce large numbers of nearly identical shell models at relatively low cost and with minimal technological complexity. This enables experimental studies that would be extremely difficult or prohibitively expensive to perform with metal shells.
+
+To verify the quality of the shell models manufactured using this technology and to confirm the reliability of the experimental results, additional axial compression tests were conducted on ten intact cylindrical shells with a working length $L = 0.08\,\mathrm{m}$ and radius $R = 0.0375\,\mathrm{m}$, corresponding to $L/R = 2.13$ and $\delta/R \approx 1/160$.
+
+The tested shells exhibited nearly identical buckling patterns and stable values of the critical stresses. The averaged critical stresses were found to lie in the range $\sigma_e = 11.0$--$11.8\,\mathrm{MPa}$ with a scatter not exceeding $6\%$, which indicates the high quality of the manufactured shell models.
+
+The theoretical critical stresses for axial compression of an orthotropic cylindrical shell were calculated using the solution given in \cite{Dzyuba1}. For the selected shell geometry and material properties, the calculated critical stress was $\sigma_{\mathrm{cr}} = 17.25\,\mathrm{MPa}$. Thus, the ratio of experimental to theoretical critical stresses was $k_c \approx 0.64$, which indicates a sufficiently high quality of the shell models used in the present study \cite{Dzyuba16}.
+
+The models were loaded using both hydraulic and specially designed mechanical loading devices \cite{Dzyuba8,Dzyuba11,Dzyuba14}.
+
+Therefore, the selected material, manufacturing technology, and testing procedure ensured the possibility of producing a large number of nearly identical high-quality shell models under identical conditions, making it possible to perform large-scale experimental investigations with sufficiently high accuracy in determining the critical loads corresponding to shell buckling.
+
+Thus, two complementary types of shell models were used in the experimental study. Fiberglass shells made it possible to investigate the influence of gradually increasing defects on the stability of the same specimen under repeated loading. Densified paper shells, in turn, enabled the manufacture of a large number of nearly identical models, which allowed systematic studies of shells with randomly distributed defects and the statistical analysis of critical loads. The combination of these approaches ensured both high reliability of individual measurements and sufficient statistical representativeness of the experimental results.
+
+\section{Influence of Randomly Arranged Rectilinear Cuts on the Stability of Cylindrical Shells under Torsional Loading}
+\label{DzyubaSec3}
+
+\subsection{Technology for Manufacturing Models with Random Surface Cuts}
+\label{DzyubaSec3_1}
+
+This subsection presents the results of a systematic large-scale experimental study devoted to investigating the influence of the accumulation of randomly located and oriented through rectilinear cuts (cracks) on the lateral surface of cylindrical shells. Particular attention is given to their effect on the subcritical behavior and buckling resistance of shells subjected to torsional loading. To the best of the authors' knowledge, the influence of randomly distributed damage of this type on the stability of cylindrical shells has not previously been investigated experimentally.
+
+Torsional loading was selected as the primary loading case in order to reduce the influence of circumferential nonuniformity associated with randomly distributed damage. In contrast to axial tension or compression, where eccentricity of the applied force can introduce additional bending stresses, torsion provides a more uniform stress state along the circumference of the shell, which allows the influence of random surface defects to be investigated more objectively.
+
+The experiments were carried out on cylindrical shells made of densified paper, which, as discussed in the previous section, is well suited for large-scale experimental investigations requiring the manufacture of a large number of nearly identical models \cite{Dzyuba9,Dzyuba14}.
+
+The position and orientation of each through-cut on the lateral surface of the shell were defined using three parameters: the coordinates of the geometric center of the cut on the rectangular development of the shell surface along the $x$ and $y$ axes, and the inclination angle $\varphi$ of the cut with respect to the shell generator (Fig.~\ref{DzyubaFig2}). For a specified number of defects, these parameters were generated using a numerical algorithm based on a uniform random distribution.
+
+For each tested shell containing $n$ cuts, the positions and orientations of the defects were determined independently. Owing to the random nature of their placement, the cuts could appear anywhere on the shell surface, intersect with each other, accumulate within local regions, or combine into larger damage zones.
+
+The generated configurations of the cuts were printed on paper at the scale of the shell development and then transferred onto the model surface (Fig.~\ref{DzyubaFig2}). In the figure, $\delta_{1}$ denotes the allowance used for fixing the shell to the metal end fixtures, while $\delta_{2}$ represents the overlap region used for bonding the shell edges.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\textwidth]{DzyubaFig2.png}
+	\caption{Development of the cylindrical shell surface showing randomly distributed rectilinear cuts.}
+	\label{DzyubaFig2}
+\end{figure}
+
+The generated patterns were transferred onto the blanks used for manufacturing the shell models. The end points of each straight cut were first marked by puncturing the blank with the same needle for all models, ensuring identical initial stress concentrators at the cut tips. Afterward, the through-cuts were made using specially sharpened knives. This procedure allowed the cuts to be produced with relatively high geometric accuracy and ensured reproducible stress concentration conditions near their ends.
+
+All tested shell models had identical geometric parameters: inner radius $R = 0.0375\,\mathrm{m}$ and working length $L_p = 0.075\,\mathrm{m}$. Cylindrical end fixtures provided boundary conditions close to rigid clamping and ensured uniform transmission of external forces along the shell edges. The detailed technology used for manufacturing the shell models is described in \cite{Dzyuba9}.
+
+In total, $508$ cylindrical shell models belonging to three experimental series were tested. The first series served as a control group and contained $N$ intact shells without cuts. In the second and third series, $n$ randomly located and randomly oriented rectilinear through-cuts were introduced on the lateral surface of the shells. The second series consisted of $339$ models with cut length $l_p = 0.01\,\mathrm{m}$, while the third series included $144$ models with cut length $l_p = 0.015\,\mathrm{m}$.
+
+For each value of $n$, a specified number $N$ of shell models was tested. Table~\ref{DzyubaTab1} summarizes the number of tested models $N$ corresponding to the number of randomly distributed cuts $n$ for the second and third experimental series.
+
+\begin{table}[!h]
+	\centering
+	\caption{Number of tested models $N$ and corresponding number of cuts $n$ on the lateral surface for the second and third series}
+	\label{DzyubaTab1}
+	
+	\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccccccccccccccccc}
+		\toprule
+		
+		Series & \multicolumn{19}{c}{ } \\
+		
+		\midrule
+		Series 2 
+		& $N$ 
+		& 8 & 8 & 8 & 8 & 25 & 8 & 8 & 8 & 8 & 25 & 25 & 25 & 25 & 25 & 25 & 25 & 25 & 25 & 25 \\
+		& $n$
+		& 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 15 & 20 & 30 & 40 & 50 & 60 & 80 & 100 & 120 \\
+		
+		\midrule
+		Series 3
+		& $N$
+		& 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8 & -- \\
+		& $n$
+		& 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 15 & 20 & 25 & 30 & 35 & 40 & 45 & 50 & -- \\
+		
+		\bottomrule
+	\end{tabular*}
+	
+\end{table}
+
+A schematic representation of the test rig used for torsion tests of cylindrical shells with randomly distributed through-cuts is shown in Fig.~\ref{DzyubaFig3}. Here, 1 denotes the shell model under study, whose lower end 2 was rigidly fixed to a massive horizontal plate 3 by means of end fixtures. The torque was applied according to a dead-load scheme using weights 4, cables 5, pulleys 6, and a lever 7 rigidly attached to the upper end of the shell. The torsion angle was measured by a dial indicator 8 mounted on a stand 9 and tracking the displacement of lever arm 10.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.42\textwidth]{DzyubaFig3.png}
+	\caption{Schematic representation of the test rig for torsion of cylindrical shells with randomly distributed through-cuts.}
+	\label{DzyubaFig3}
+\end{figure}
+
+During the experiments, the torque--twist angle diagram was recorded, the critical torque was determined, and the wave-formation parameters were evaluated, including the number of circumferential waves and their inclination angle with respect to the shell generator.
+
+\subsection{Results of Shell Tests under Torsional Loading}
+
+Since obtaining a sufficiently reliable theoretical solution for the torsional stability of cylindrical shells containing through-cuts is rather difficult, preliminary experiments were carried out on smooth shells (without cuts) and the results were compared with the available theoretical solutions for this case \cite{Dzyuba20,Dzyuba34}.
+
+The deviation of the experimentally obtained critical torque, averaged over tests of 25 smooth shells, from the theoretical value did not exceed $7\%$. This confirms the high quality of the shell models and the reliability of the experimental procedure.
+
+Because the positions and orientations of the cuts were random for each shell, even for the same number of defects $n$, a statistical analysis of the experimentally obtained critical torque values was performed \cite{Dzyuba26}.  
+
+The measured critical torques $M_{\mathrm{cr},i}$ $(i=1,\ldots,k)$ were normalized according to
+\begin{equation}
+	\label{DzyubaEq1}
+	z_i=\frac{M_{\mathrm{cr},i}-\bar{M}_{\mathrm{cr}}}{S},
+\end{equation}
+where
+\[
+S^2=\frac{1}{k-1}\sum_{i=1}^{k}(M_{\mathrm{cr},i}-\bar{M}_{\mathrm{cr}})^2 .
+\]
+Here $M_{\mathrm{cr},i}$ denotes the critical torque obtained in the $i$-th test, $\bar{M}_{\mathrm{cr}}$ is the mean value of the critical torque, and $k$ is the total number of experiments.
+
+Table~\ref{DzyubaTab2} presents the values of the standard deviation $S$ of the critical torque relative to the mean value $\bar{M}_{\mathrm{cr}}$ for different numbers $n$ of randomly distributed cuts. For each value of $n$, $N=25$ shell models were tested.
+
+\begin{table}[!h]
+	\centering
+	\caption{Standard deviation $S$ of the critical torque relative to the mean value $\bar{M}_{\mathrm{cr}}$}
+	\label{DzyubaTab2}
+	
+	\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccccccccc}
+		\toprule
+		$N$ & 25 & 25 & 25 & 25 & 25 & 25 & 25 & 25 & 25 & 25 & 25 & 25 \\
+		$n$ & 0 & 5 & 10 & 15 & 20 & 30 & 40 & 50 & 60 & 80 & 100 & 120 \\
+		$S$ & 2.02 & 3.17 & 3.75 & 4.35 & 3.98 & 2.97 & 3.23 & 4.06 & 3.17 & 3.22 & 2.62 & 3.64 \\
+		\bottomrule
+	\end{tabular*}
+	
+\end{table}
+
+Figure~\ref{DzyubaFig4} shows the histogram and the corresponding theoretical probability density function $g(z)$ for the normalized random variable $z$ describing the distribution of experimental critical torque values. The data correspond to shell models of the second experimental series ($l_p = 0.01\,\mathrm{m}$), for which 25 shells were tested for each fixed number of randomly distributed cuts.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.33\textwidth]{DzyubaFig4.png}
+	\caption{Histogram and theoretical density function of the normalized random variable describing the distribution of the critical torque.}
+	\label{DzyubaFig4}
+\end{figure}
+
+The agreement between the experimental distribution and the normal distribution was verified using the Kolmogorov, Mises, and Pearson goodness-of-fit tests \cite{Dzyuba27}.
+
+
+
+Based on the processing of the experimental data obtained in the large-scale study involving 508 shell models, the dependence of the averaged relative critical torque $\bar{M}_{\mathrm{cr}}$ on the number of cuts $n$ was established.
+
+Because a large number of models ($N = 25$) were tested for each fixed value of $n$, and each shell contained randomly located cuts, plotting all individual experimental values of the critical torque on a single graph would lead to excessive visual clutter. Therefore, Fig.~\ref{DzyubaFig5} presents only the averaged results of the shell tests for each series.
+
+In Fig.~\ref{DzyubaFig5}, the averaged experimental results are shown. 
+Filled circles ($\bullet$) correspond to shells with randomly distributed 
+cuts of length $l_p = 0.01\,\mathrm{m}$, whereas open circles ($\circ$) 
+represent shells with cuts of length $l_p = 0.015\,\mathrm{m}$.
+
+The vertical axis represents the ratio of the averaged critical torque $\bar{M}_{\mathrm{cr}}$ for shells with cuts to the critical torque $M_{\mathrm{cr}}^{0}$ obtained from tests of smooth shells without cuts.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.64\textwidth]{DzyubaFig5.png}
+	\caption{Experimental results showing the dependence of the normalized average critical torque $\bar{M}_{\mathrm{cr}}/M_{\mathrm{cr}}^{0}$ on the number $n$ of randomly distributed cuts of different lengths.}
+	\label{DzyubaFig5}
+\end{figure}
+
+Shells without cuts lost stability under torsion in the classical mode \cite{Dzyuba14,Dzyuba20}, 
+characterized by a “soft” buckling pattern with the formation of $9$--$10$ regular diamond-shaped dents 
+distributed along the entire shell length and inclined to the shell generator at an angle of 
+approximately $22^\circ$ (Fig.~\ref{DzyubaFig6a}).
+
+Examples of buckling patterns for shells containing randomly distributed cuts are shown in 
+Fig.~\ref{DzyubaFig6b} and \ref{DzyubaFig6c}. Figure~\ref{DzyubaFig6b} corresponds to a shell containing $25$ cuts of 
+length $l_p = 0.01\,\mathrm{m}$, while Fig.~\ref{DzyubaFig6c} corresponds to a shell containing 
+$15$ cuts of length $l_p = 0.015\,\mathrm{m}$. 
+
+The results demonstrate that the regular buckling pattern characteristic of intact shells is 
+not observed for shells with surface damage.
+
+\begin{figure}[t]
+	\centering
+	
+	\begin{subfigure}{0.3\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DzyubaFig6a}
+		\caption{Smooth shell \newline}
+			\label{DzyubaFig6a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.3\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DzyubaFig6b}
+		\caption{Shell with $25$ cuts, $l_p = 0.01\,\mathrm{m}$}
+			\label{DzyubaFig6b}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DzyubaFig6c}
+		\caption{Shell with $15$ cuts, $l_p = 0.015\,\mathrm{m}$}
+			\label{DzyubaFig6c}
+	\end{subfigure}
+	
+	\caption{Buckling patterns of cylindrical shells subjected to torsion.}
+	\label{DzyubaFig6}
+	
+\end{figure}
+
+The pre-critical formation of shell buckling under torsion in the presence of randomly distributed rectilinear through-cuts was accompanied by the appearance of local bending deformations near the cut edges, which were clearly observed visually. The magnitude of these deformations increased both with the number of cuts and as the applied load approached the critical value.
+
+It was also found that with increasing damage accumulation and loads close to the critical level, the shell deformation continued to increase under a constant applied torque, i.e., creep-like behavior was observed. Therefore, when approaching the predicted critical torque value, the load was increased slowly in small increments in order to more accurately record the onset of creep and the subsequent loss of stability.
+
+The torsional stiffness of the shell was determined from the experimentally obtained 
+``torque--angle of twist'' diagrams measured using dial indicators. 
+In this case, the critical torque for a smooth (undamaged) orthotropic cylindrical shell 
+was calculated using the formula \cite{Dzyuba1,Dzyuba16}:
+
+\begin{equation}
+	\label{DzyubaEq32_2}
+	M_{\mathrm{cr}} = 2\pi R^{2}\delta \,\tau_{\mathrm{cr}}
+	= 4.65\,
+	\frac{E_x^{3/8} E_y^{5/8}}
+	{\left(1-\mu_x\mu_y\right)^{5/8}}
+	\,\delta^{2} R
+	\left(\frac{R\delta}{L^{2}}\right)^{1/4}.
+\end{equation}
+
+The torsional stiffness of the shell was determined as
+
+\begin{equation}
+	\label{DzyubaEq32_3}
+	C_{\mathrm{cr}} =
+	\frac{GJ_p}{L_p}
+	=
+	\frac{2 E_x E_y \pi R^{3}\delta}
+	{L_p\left[E_y(1+\mu_x)+E_x(1+\mu_y)\right]} .
+\end{equation}
+%
+Here $M_{\mathrm{cr}}$ is the critical torque; $\tau_{\mathrm{cr}}$ is the critical shear stress in the shell wall; 
+$R$ is the shell radius; $\delta$ is the shell wall thickness; $L$ and $L_p$ denote the shell length 
+and the working length between the end fixtures, respectively; $E_x$ and $E_y$ are the elastic 
+moduli in the principal orthotropic directions of the shell material; $\mu_x$ and $\mu_y$ are the 
+corresponding Poisson's ratios; $G$ is the effective shear modulus; and $J_p$ is the polar moment 
+of inertia of the shell cross-section.
+
+\noindent It is evident that the accumulation of surface damage (in particular in the form of cuts, cracks, or holes) leads to a reduction in both the load-bearing capacity and the stiffness of the shell. Since determining the stiffness of a cylindrical shell with randomly distributed through-cuts by analytical methods is rather difficult, it is reasonable to compare the experimentally obtained dependences shown in Fig.~\ref{DzyubaFig7}. 
+
+\noindent In this figure, the averaged experimental values of the relative critical torque are presented in the form of the dependence 
+$\bar{M}_{\mathrm{cr}}=\bar{M}_{\mathrm{cr}}(n)$ (averaged data are indicated by the symbols $\bullet$), and the relative stiffness of the shell 
+$\bar{C}=\bar{C}(n)$ (averaged data are indicated by the symbols $\square$) on the number of cuts $n$. Here, $\bar{C}$ denotes the ratio of the stiffness of a shell with cuts to the stiffness of a smooth cylindrical shell without damage.
+
+\noindent A comparison of the experimental data shows that the obtained dependences are quite close. The maximum difference for shells of the second series does not exceed approximately $15\%$ (Fig.~\ref{DzyubaFig7}).
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.64\textwidth]{DzyubaFig7.png}
+	\caption{Experimental values of the relative critical torque and relative stiffness as functions of the number of cuts for shells of the second series.}
+	\label{DzyubaFig7}
+\end{figure}
+
+The obtained results reveal an important practical property. 
+If the torsional stiffness of an intact (undamaged) shell is known—either from calculation or from experimental measurements—then the stiffness (or flexibility) of the same structure containing operational damage can be determined experimentally. 
+By comparing these values, it becomes possible to estimate the residual critical torque of the shell without causing structural failure.
+
+Thus, the results presented in this subsection may be used as the basis for a non-destructive method for predicting the residual load-bearing capacity of cylindrical shells in which damage, such as cracks or cuts, accumulates randomly during service.
+
+\section{Comparison of Relative Critical Loads of Shells with Accidental Damage under Torsion, Compression and Tension}
+
+Considering the reliability of the experimental methodology adopted in this work —ensured by the appropriate choice of material, the manufacturing technology of the models, and the possibility of conducting large-scale tests—it became possible to perform a comparative analysis of the influence of randomly distributed damage on the load-bearing capacity of cylindrical shells subjected to different types of loading. In particular, the effect of the accumulation of rectilinear through-cuts on the lateral surface of the shell is analyzed for torsion, axial compression, and tension.
+
+\subsection{Stability of Compressed Cylindrical Shells under Accumulation of Random Damage}
+
+This subsection presents the results of testing 160 models of cylindrical shells subjected to axial compression and containing randomly distributed through-cuts \cite{Dzyuba8}. The manufacturing technology and geometric parameters of the models correspond to those described in Section~\ref{DzyubaSec3_1}. The length of the cuts for all shells was the same and equal to $l_p = 0.01\,\mathrm{m}$.
+
+The number of cuts varied in the range $n = 0$ (intact shell), followed by $n = 1,2,3,4,5,6,7,8,9,10,15,20,30,40,50,60,80,100,$ and $120$. For each value of $n$, eight shell models with different random arrangements of cuts were tested.
+
+Loading was applied according to the ``dead-load'' scheme through a rod hinged at the center of the upper end of the shell and passing through a hole in the lower end and the supporting plate on which the model was mounted. This loading scheme ensured a uniform distribution of the axial compressive force along the shell perimeter.
+
+During the experiments, the critical load values and the corresponding buckling patterns of the shells were recorded.
+
+Intact shells lost stability in the classical buckling mode \cite{Dzyuba20,Dzyuba24}, characterized by the formation of one or two circumferential belts of dents, each consisting of six waves (Fig.~\ref{DzyubaFig8a}).
+
+\begin{figure}[b]
+	\centering
+	\begin{subfigure}{0.3\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DzyubaFig8a.png}
+		\caption{Smooth shell\newline}
+		\label{DzyubaFig8a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.305\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DzyubaFig8b.png}
+		\caption{Shell with $20$ cuts, $l_p=0.01\,\mathrm{m}$}
+		\label{DzyubaFig8b}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.317\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DzyubaFig8c.png}
+		\caption{Shell with $40$ cuts, $l_p=0.01\,\mathrm{m}$}
+		\label{DzyubaFig8c}
+	\end{subfigure}
+	
+	\caption{Buckling patterns of longitudinally compressed cylindrical shells.}
+	\label{DzyubaFig8}
+\end{figure}
+
+For shells with a small number of cuts ($n \approx 1$--$5$), local buckling occurred first, and dents were formed symmetrically with respect to the edges of one or several cuts, which determined the subcritical equilibrium configuration. When the number of cuts increased (up to $n \approx 30$), local loss of stability was typically observed at the initial stage of loading. In such shells, the subcritical deformation was accompanied by bending deformations developing near the edges of the cuts.
+
+After the onset of local buckling, approximately one third of the tested shells exhibited the development of a local dent at a constant load. This process lasted no more than one minute and ended with a general loss of stability of the shell. In the remaining models, the shells were able to sustain a certain additional increase in load after the appearance of local buckling before the general loss of stability occurred.
+
+For shells with more than $30$ cuts, local buckling was not observed. With increasing number of cuts, the ridges separating neighboring dents gradually collapsed inward, forming a single larger dent (Fig.~\ref{DzyubaFig8b}). Individual cuts, or their combinations, initiated the formation of enlarged dents that combined two, and sometimes three, dents of the size typical for an intact shell (Fig.~\ref{DzyubaFig8c}). Since such wave formation did not cover the entire shell surface, some cuts were located outside the regions of supercritical deformation.
+
+Because the positions of the cuts were randomly assigned for each shell with a given number of defects, the experimental data were analyzed statistically in a manner similar to the previous section. To construct the histogram, the test results of all 20 series corresponding to fixed numbers of cuts ($n = 0,1,2,3,4,5,6,7,8,9,10,15,20,30,40,50,60,80,100,120$) were used. For each value of $n$, eight shells were tested with different random arrangements of cuts. The obtained distribution of the critical load values was found to be close to a normal distribution \cite{Dzyuba26}.
+
+The results of the experimental tests of 160 cylindrical shell models under axial compression are presented in Fig.~\ref{DzyubaFig9} in the form of the dependence of the normalized critical force
+\[
+\bar{P}_{\mathrm{cr}}=\frac{P_{\mathrm{cr}}}{P_{\mathrm{cr}}^{\mathrm{c}}},
+\]
+where $P_{\mathrm{cr}}$ is the critical load corresponding to the loss of stability of a shell containing cuts and $P_{\mathrm{cr}}^{\mathrm{c}}$ is the average critical load obtained from tests of eight intact shells. Individual experimental points are marked by the symbols $\vardiamondsuit$, while the averaged values are indicated by the symbols $\square$.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.64\textwidth]{DzyubaFig9.png}
+	\caption{Dependence of the normalized critical load of a compressed cylindrical shell on the number of randomly distributed cuts.}
+	\label{DzyubaFig9}
+\end{figure}
+
+For intact shells, the scatter of the critical loads was $2.5\%$, which confirms the relatively high quality of the tested models. Therefore, the points corresponding to the test results for each intact shell practically coincide, and in Fig.~\ref{DzyubaFig9} their averaged value is shown as $\bar{P}_{\mathrm{cr}}=1$.
+
+It should be noted that despite the random nature of the damage, the values of the critical loads are located rather compactly. However, for shells with cuts the scatter of experimental data is noticeably larger than for intact shells. This is explained by the fact that for each model with the same number of cuts, the coordinates of their random placement were determined independently and therefore differed significantly. The maximum scatter from the mean critical load value reached $24.1\%$ for $n=80$ cuts. At the same time, no clear dependence of the scatter magnitude on the number of cuts was observed.
+
+ In the first region ($n = 0$--$10$) of the dependence of the critical force on the number of defects, the most rapid decrease in the load-bearing capacity is observed. The presence of a single cut leads to a decrease in the critical load by $19\%$. When the number of cuts increases from $n=0$ to $n=10$, the critical force decreases by $39\%$.
+
+In the second region ($n = 10$--$30$), the rate of decrease of the critical load becomes noticeably smaller, and an increase in the number of cuts from $n=10$ to $n=30$ results in an additional decrease of about $14\%$.
+
+In the third region, the decrease in the critical load becomes even more gradual. When the number of cuts increases from $n=30$ to $n=120$, the normalized critical load decreases by approximately $28\%$.
+
+ It is interesting to note that the presence of $40$ cuts on the shell surface, each having a length of $0.01\,\mathrm{m}$ (total length $0.4\,\mathrm{m}$, which exceeds $1.5$ times the circumference of the shell), leads to a decrease in the critical axial load by about $60\%$.
+
+\subsection{Strength of a Cylindrical Shell with Random Damage under Tension}
+
+This subsection presents the results of an experimental study of the strength of cylindrical shells subjected to axial tension and weakened by different numbers of randomly located rectilinear through-cuts of a given length \cite{Dzyuba11}.
+
+The shell models used in the experiments were manufactured from densified paper, similarly to those described in the previous subsection, with radius $R = 0.0375\,\mathrm{m}$ and working length $L_p = 0.075\,\mathrm{m}$. In total, $288$ shell models were tested, each having its own configuration of randomly distributed cuts. The length of each cut was the same and equal to $l_p = 0.01\,\mathrm{m}$. The number of cuts varied in the range $n = 0$ (intact shell), $1$, $3$, $5$, $10$, $15$, $20$, $25$, $30$, $40$, and $50$.
+
+The tests were carried out on a kinematic press MP-0.5-1. The external tensile force was transmitted uniformly to the shell walls through rigid end fixtures. For shells with cuts, however, this loading scheme corresponded to a certain degree of eccentric tension because the randomly located cuts were unevenly distributed over the shell surface.
+
+During the tests, the applied load and the axial elongation were recorded. The readings of the dynamometer and the displacement indicator were taken at equal load increments, which increased monotonically. On average, about $15$ loading steps were performed in each test. When the load reached a certain value, rupture of the shell occurred; this load was taken as the maximum load that the shell could sustain.
+
+Based on the experimental results, and considering that the coordinates of the geometric centers of the cuts and their inclination angles relative to the shell generator were treated as random variables for each shell with a given number of defects, a statistical analysis of the obtained data was performed. To construct the histogram, the test results of all $11$ series corresponding to fixed numbers of cuts $n$ were used. The data were normalized according to \eqref{DzyubaEq1}, combined into a single sample, and the normal distribution of the random variable was reproduced similarly to that shown in Fig.~\ref{DzyubaFig4} \cite{Dzyuba26}.
+
+The values of the normalized critical tensile load $P^{*}_{\mathrm{cr}}$ obtained in each test are shown in Fig.~\ref{DzyubaFig10} by the symbols $\circ$, while the averaged values are indicated by the symbols $\blacksquare$.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=.64\textwidth]{DzyubaFig10.png}
+	\caption{Dependence of the critical tensile load on the number of surface defects.}
+	\label{DzyubaFig10}
+\end{figure}
+
+According to the test results, several characteristic features of the behavior of the shell models can be noted. First, a significant decrease in the bursting (critical) load of the shell is observed at the very beginning of the graph ($0 < n \le 4$), where the critical load decreases by almost $35\%$. This indicates that even a single defect on the lateral surface significantly reduces the strength of the shell. With a further increase in the number of defects, the reduction in load-bearing capacity becomes less pronounced.
+
+An intact shell collapses (ruptures), as expected, along a circular contour in the cross-section (Fig.~\ref{DzyubaFig11a}).
+
+\begin{figure}[t]
+	\centering
+	
+	\begin{subfigure}{0.31\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DzyubaFig11a.png}
+		\caption{$n=0$}
+		\label{DzyubaFig11a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.3\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DzyubaFig11b.png}
+		\caption{$n=3$}
+		\label{DzyubaFig11b}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.29\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DzyubaFig11c.png}
+		\caption{$n=30$}
+		\label{DzyubaFig11c}
+	\end{subfigure}
+	
+	\caption{Typical failure patterns of cylindrical shells with randomly distributed cuts under axial tension.}
+	\label{DzyubaFig11}
+	
+\end{figure}
+
+For a small number of defects ($n = 1$--$3$), fracture is usually initiated at one of the cuts. This cut weakens the shell along a particular generator and leads to the formation of a rupture line in the circumferential direction (Fig.~\ref{DzyubaFig11b}).
+
+With an increase in the number of defects ($n \ge 5$), this phenomenon is no longer clearly observed, and predicting the rupture path becomes considerably more difficult (Fig.~\ref{DzyubaFig11c}). Observations show that, taking into account the random distribution of cuts, the rupture path tends to follow the shortest remaining load-bearing section of the shell cross-section. The smaller this effective section, the lower the load-bearing capacity of the shell.
+
+In general, under tensile loading the most dangerous defects are transverse cuts and clusters of damage, because in such cases a certain portion of the shell is effectively excluded from load transmission.
+
+The obtained experimental results provide a fairly complete picture of the failure behavior of cylindrical shells subjected to tension when damage accumulates in the form of through-cuts.
+
+It is also noteworthy that despite the different appearance of the failure patterns for shell models under compression (Fig.~\ref{DzyubaFig8}), tension (Fig.~\ref{DzyubaFig11}), and torsion (Fig.~\ref{DzyubaFig6}), the dependences of the normalized critical loads under conditions of randomly accumulated damage are qualitatively similar (see Figs.~\ref{DzyubaFig9}, \ref{DzyubaFig10}, and \ref{DzyubaFig5}, respectively).
+
+\section{Influence of the Size and Shape of a Side-Surface Opening on the Stability of Compressed Cylindrical Shells}
+
+\subsection{Stability of Cylindrical Shells with Circular and Square Holes of Different Sizes}
+
+This section presents the results of comprehensive experimental studies of the subcritical behavior and load-bearing capacity of orthotropic cylindrical shells containing a single circular or square hole over a wide range of hole sizes. The shells were subjected separately to axial compression and torsion \cite{Dzyuba13}.
+
+The experiments were performed on shell models made of densified paper. The radius of curvature of all models was $R = 0.0375\,\mathrm{m}$ and the working length was $L_p = 0.09\,\mathrm{m}$. Each shell contained either one circular or one square hole of a specified size. The center of the hole was located in the middle cross-section of the shell and positioned diametrically opposite the longitudinal glue seam of the model. The end fixtures ensured boundary conditions close to rigid clamping.
+
+Four series of shell models were tested, comprising a total of $261$ specimens.
+
+The first two series were tested under axial compression, while the third and fourth series were tested under torsion.
+
+Shells of the first series contained a single circular hole with diameter
+\begin{multline*}
+d = 0,\;1,\;2,\;3,\;4,\;5,\;6,\;7,\;8,\;9,\;10,\;11,\;13,\;15,\;17.5,\;20,
+\\
+25,\;30,\;35,\;40,\;50,\;60,\;70,\;80 \times 10^{-3}\,\mathrm{m}.
+\end{multline*}
+
+Shells of the second series contained a single square hole with side length
+\begin{multline*}
+a = 0,\;2,\;3,\;3.5,\;4.5,\;6,\;9,\;12,\;15,\;18,\;21,\;25,\;30,\;35,\;40,\;50,
+\\
+60,\;70,\;80 \times 10^{-3}\,\mathrm{m}.
+\end{multline*}
+
+In the third (circular holes) and fourth (square holes) series, the hole sizes were selected as
+\begin{multline*}
+d = a = 0,\;2,\;3,\;4,\;5,\;6,\;7,\;8,\;9,\;10,\;13,\;15,\;17.5,\;20,
+\\25,\;30,\;35,\;40,\;50,\;60,\;70,\;80 \times 10^{-3}\,\mathrm{m}.
+\end{multline*}
+
+In all series, three nominally identical shells were usually tested for each selected hole size. In some cases, when the graphs describing the dependence of the critical load on hole size exhibited unexpected scatter or specific features, the number of tested shells for that hole size was increased to six.
+
+The patterns of subcritical behavior and the formation of shell buckling during the tests were as follows.
+
+\textbf{Series 1.} During axial compression of shells containing a circular hole, for the smallest hole diameters ($d = 1\times10^{-3}\,\mathrm{m}$ and $d = 2\times10^{-3}\,\mathrm{m}$), buckling occurred in a manner similar to that of an intact shell (Fig.~\ref{DzyubaFig6a}). In some specimens the hole was located outside the region of dent formation, meaning that its presence did not significantly influence the buckling process.
+
+For shells with holes of diameters $d = 0.003\,\mathrm{m}$ and $d = 0.004\,\mathrm{m}$, the development of bending deformations in the vicinity of the hole was visually observed during loading. The hole edges located near the middle cross-section bent outward, whereas the edges lying near the line passing through the hole center parallel to the shell generator bent inward. Immediately after this deformation stage, global loss of stability occurred with the formation of one (as a rule) circumferential belt of dents. In this case, the hole was always located at the center of one dent, whose size slightly exceeded that of the other dents (Fig.~\ref{DzyubaFig12a}).
+
+\begin{figure}[b]
+	\centering
+	
+	\begin{subfigure}{0.23\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DzyubaFig12a.png}
+		\caption{$d=0.003$--$0.004\,\mathrm{m}$}
+		\label{DzyubaFig12a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.244\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DzyubaFig12b.png}
+		\caption{$d=0.005$--$0.006\,\mathrm{m}$\newline}
+		\label{DzyubaFig12b}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.23\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DzyubaFig12c.png}
+		\caption{$d=0.007$--$0.013\,\mathrm{m}$}
+		\label{DzyubaFig12c}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.24\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DzyubaFig12d.png}
+		\caption{$d=0.015$--$0.04\,\mathrm{m}$\newline}
+		\label{DzyubaFig12d}
+	\end{subfigure}
+	
+	\caption{Characteristic buckling patterns of compressed cylindrical shells with a single circular hole.}
+	\label{DzyubaFig12}
+	
+\end{figure}
+For shells with holes of diameters $d = 0.005\,\mathrm{m}$ and $d = 0.006\,\mathrm{m}$, immediately before the loss of stability two local circular dents were formed near the hole edges at an angle of approximately $45^\circ$ to the shell generator (an obliquely symmetric local deformation pattern). The dimensions of these dents were comparable to the hole size. After their formation, global loss of stability occurred without further increase in load (Fig.~\ref{DzyubaFig12b}).
+
+For shells with hole diameters in the range $d = 0.0073\,\mathrm{m}$ to $d = 0.04\,\mathrm{m}$, local buckling first occurred, after which the shells were able to sustain an additional increase in load until global loss of stability. The difference between the global and local critical loads reached approximately $12\%$.
+
+For shells with hole diameters $d = 0.007\,\mathrm{m}$ to $d = 0.013\,\mathrm{m}$, the local buckling pattern was skew-symmetric. Two elongated skew-symmetric dents appeared near the hole edges along a straight line forming an angle of about $45^\circ$ with the shell generator (Fig.~\ref{DzyubaFig12c}). These dents continued to grow with increasing load until global loss of stability occurred.
+
+For shells with hole diameters in the range $d = 0.015\,\mathrm{m}$ to $d = 0.04\,\mathrm{m}$, the local (and subsequently global) buckling pattern became symmetric. In this case, two oval dents formed symmetrically with respect to the generator passing through the hole center and oriented at an angle of approximately $60^\circ$ to the generator (Fig.~\ref{DzyubaFig12d}).
+
+For shells with hole diameters $d \ge 0.05\,\mathrm{m}$, local buckling prior to the global loss of stability was not observed.
+
+\textbf{Series 2.} During axial compression of shells containing a single square hole with side length $a = 0.002\,\mathrm{m}$, the global loss of stability occurred in the same manner as for a shell without a hole (Fig.~\ref{DzyubaFig6a}). As a result of buckling, which was accompanied by a characteristic “splash,” dents were formed almost uniformly over the entire shell surface.
+
+For shells with square holes of side lengths $a = 0.003\,\mathrm{m}$ and $a = 0.004\,\mathrm{m}$, a skew-symmetric local buckling mode was initially observed, which at constant load transformed into global loss of stability. The axis of symmetry of the dent formed during buckling coincided with the diagonal of the square hole, oriented at an angle of $45^\circ$ to the shell axis (Fig.~\ref{DzyubaFig13a}). At some distance from the hole, the dents had the same shape as those observed in shells without holes, although their depth gradually decreased. The shell regions located opposite the hole remained stable.
+
+For shells with square holes with side lengths in the range $a = 0.005$–$0.025\,\mathrm{m}$, both skew-symmetric and symmetric buckling patterns were observed (Figs.~\ref{DzyubaFig13b} and \ref{DzyubaFig13c}).
+
+\begin{figure}[b]
+	\centering
+	
+	\begin{subfigure}{0.23\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DzyubaFig13a.png}
+		\caption{Skew-symmetric buckling, $a=0.003$–$0.004\,\mathrm{m}$}
+			\label{DzyubaFig13a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.245\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DzyubaFig13b.png}
+		\caption{Mixed buckling mode\newline}
+			\label{DzyubaFig13b}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.235\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DzyubaFig13c.png}
+		\caption{Symmetric buckling\newline}
+			\label{DzyubaFig13c}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.22\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DzyubaFig13d.png}
+		\caption{Symmetric buckling for large opening\newline}
+			\label{DzyubaFig13d}
+	\end{subfigure}
+	
+	\caption{Buckling patterns of compressed cylindrical shells with a single square hole of different sizes.}
+	\label{DzyubaFig13}
+	
+\end{figure}
+
+For shells with larger openings ($a > 0.025\,\mathrm{m}$), bending deformations were visually observed on the straight edges of the opening even at relatively low load levels. The central portions of the edges deflected outward. Subsequently, global loss of stability occurred, accompanied by inward bulging of the opening edges in a symmetric form (Fig.~\ref{DzyubaFig13d}).
+
+The results of experimental studies of the stability of longitudinally compressed cylindrical shells containing either a circular hole (data marked by the symbols $\bullet$) or a square hole (data marked by the symbols $\square$) are presented in Fig.~\ref{DzyubaFig14} in the form of the dependence
+\[
+\bar{P}_{\mathrm{cr}}=\bar{P}_{\mathrm{cr}}(\omega).
+\]
+%
+Here
+\[
+\omega=\frac{d}{2\sqrt{R\delta}}=\frac{a}{2\sqrt{R\delta}},
+\]
+and $\bar{P}_{\mathrm{cr}}$ is the ratio of the averaged critical axial load of a shell with a hole to the averaged critical load of an intact shell without a hole.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=.64\textwidth]{DzyubaFig14.png}
+	\caption{Experimental values of the averaged normalized critical axial force for shells with a single circular or square hole of different sizes.}
+	\label{DzyubaFig14}
+\end{figure}
+
+From the results shown in Fig.~\ref{DzyubaFig14}, which lie rather close to each other, it follows that the critical loads of compressed shells containing either a circular or a square hole are generally similar.
+
+For relatively small openings ($0<\omega\le1$, corresponding to $0<a<0.006\,\mathrm{m}$ and $0<d\le0.006\,\mathrm{m}$), the critical axial loads for shells with circular and square holes practically coincide.
+
+In the range $1<\omega\le6$ (corresponding to $0.006\,\mathrm{m}<a\le0.035\,\mathrm{m}$ or $0.006\,\mathrm{m}<d\le0.035\,\mathrm{m}$), as the opening size increases, the critical axial load for shells with square holes exceeds that for shells with circular holes by up to $12.8\%$.
+
+For larger openings ($8.5<\omega\le13.6$, corresponding to $0.035\,\mathrm{m}<a\le0.08\,\mathrm{m}$ and $0.035\,\mathrm{m}<d\le0.08\,\mathrm{m}$), when the residual load-bearing capacity becomes less than $30\%$ of the original value, the load-bearing capacity of shells with square holes becomes lower (by up to $22\%$) than that of shells with circular holes.
+
+Thus, the shape of the hole has only a minor influence on the magnitude of the critical buckling load of a compressed cylindrical shell, whereas an increase in the opening area significantly reduces its load-bearing capacity. It is also noteworthy that the buckling patterns of shells with circular and square holes (Figs.~\ref{DzyubaFig12} and \ref{DzyubaFig13}, respectively) are qualitatively similar.
+
+Similar results for the case of torsional loading (series 3 and 4) of shells containing a single circular hole (data marked by the symbols $\bullet$) or a single square hole (data marked by the symbols $\square$) are presented in Fig.~\ref{DzyubaFig15} in the form of the dependence
+\[
+\bar{M}_{\mathrm{cr}}=\bar{M}_{\mathrm{cr}}(\omega),
+\]
+where $\bar{M}_{\mathrm{cr}}$ is the ratio of the averaged critical torque of a shell with a hole to the averaged critical torque of an intact shell without a hole.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=.64\textwidth]{DzyubaFig15.png}
+	\caption{Experimental values of the averaged normalized critical torque for cylindrical shells with a single circular or square hole.}
+	\label{DzyubaFig15}
+\end{figure}
+
+When subjected to torsional loading, a smooth cylindrical shell lost stability with the formation of nine dents extending along the entire shell length and inclined to the shell axis at an angle of approximately $22^\circ$ (Fig.~\ref{DzyubaFig6a}).
+
+For shells with both circular and square holes, torsional loading produced a rib on both sides of the hole, regardless of its size. This rib developed progressively as the load increased. Its direction passed through the center of the hole and, after the general loss of stability, coincided with the crest of the corresponding dent (Fig.~\ref{DzyubaFig16}).
+
+\begin{figure}[t]
+	\centering
+	
+	\begin{subfigure}{0.30\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DzyubaFig16a.png}
+		\caption{Circular hole}
+		\label{DzyubaFig16a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.30\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DzyubaFig16b.png}
+		\caption{Circular hole}
+		\label{DzyubaFig16b}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.315\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DzyubaFig16c.png}
+		\caption{Square hole}
+		\label{DzyubaFig16c}
+	\end{subfigure}
+	
+	\caption{Buckling patterns of cylindrical shells with a single circular (a,b) or square (c) hole under torsion.}
+	\label{DzyubaFig16}
+\end{figure}
+
+The obtained experimental data correlate well with the classification of small, medium, and large cutouts proposed in~\cite{Dzyuba17}.
+
+For small holes ($\omega \le 1$), local buckling was not observed, and the stress concentration caused by the presence of the hole had almost no influence on the value of the global critical load of the shell. In this case, the critical loads for shells with circular and square holes practically coincide.
+
+For medium-sized holes ($1 \le \omega \le 2.5$), the buckling process becomes more complex and occurs in two stages. First, at a certain load level, local dents form near the edges of the hole. With further increase of the load, global shell buckling occurs.
+
+For larger holes ($\omega \ge 2.5$), local buckling initially appears in the form of two dents, approximately circular and obliquely symmetric with respect to the rib mentioned above. These dents develop without further increase in load, gradually taking an elongated shape, after which global buckling occurs. In this case, the shape of the hole has little influence on the pattern of wave formation during shell buckling (Figs.~\ref{DzyubaFig12d} and~\ref{DzyubaFig13d}).
+
+Starting from $\omega > 4$, with further increase in hole size the absolute difference between the critical loads remains nearly constant, whereas the relative difference increases significantly. It should also be noted that for $\omega > 4$ the residual load-bearing capacity of the shell becomes less than 50\% of that of the intact shell.
+
+This general behavior of shell buckling in the presence of holes is also consistent with the experimental results obtained in Section~\ref{DzyubaSec3} for shells made of densified paper.
+
+It is noteworthy that for shells with both circular and square holes, at $\omega \approx 2\text{--}3$ (corresponding to $a=d \approx 0.011\text{--}0.012\,\mathrm{m}$), irregularities appear in the curves. These features can be explained by a change in the wave formation mechanism as the hole size increases~\cite{Dzyuba14}.
+
+Analysis of the results presented in Fig.~\ref{DzyubaFig15} shows that over the entire range of the parameter $\omega$, the normalized critical torque of shells with circular holes exceeds the corresponding value for shells with square holes.
+
+For shells with circular holes under axial compression, the maximum scatter of the critical force was 7.4\%, with an average scatter of 3.5\%. For shells with square holes, these values were 7.6\% and 4.2\%, respectively. For torsion tests, the maximum scatter of the critical torque values for shells with circular holes was 4.2\%, with an average of 1.5\%, whereas for shells with square holes the corresponding values were 6.1\% and 2.4\%. These results indicate that, for the adopted model parameters, the obtained experimental data can be considered sufficiently reliable.
+
+For comparison, Fig.~\ref{DzyubaFig17} presents the combined results of experimental studies of the stability of cylindrical shell models with a single square hole. The results are shown in terms of the normalized longitudinal critical force (from Fig.~\ref{DzyubaFig14}, marked by the symbols $\square$) and the normalized critical torque (from Fig.~\ref{DzyubaFig15}, marked by the symbols $\blacksquare$).
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.64\textwidth]{DzyubaFig17.png}
+	\caption{Dependence of the normalized longitudinal critical force ($\square$) and normalized critical torque ($\blacksquare$) on the size of the square hole.}
+	\label{DzyubaFig17}
+\end{figure}
+
+It can be seen that the experimental data presented in Fig.~\ref{DzyubaFig17} exhibit a relatively small scatter of the critical load values for nominally identical models. In addition, the normalized critical loads obtained under axial compression and torsional loading in the presence of a square hole are very close to each other.
+
+Figure~\ref{DzyubaFig18} presents similar results for the case of a circular hole. 
+Here, the symbols $\bullet$ denote the values of the normalized critical axial force, 
+while the symbols $\circ$ correspond to the normalized critical torque.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=.64\textwidth]{DzyubaFig18.png}
+	\caption{Dependence of the normalized critical longitudinal force and normalized critical torque on the size of a circular hole.}
+	\label{DzyubaFig18}
+\end{figure}
+
+For circular holes (Fig.~\ref{DzyubaFig18}), when the parameter $\omega$ is small 
+($0 \le \omega \le 1.0$) and for sufficiently large values ($\omega > 8.5$), 
+the values of the normalized critical axial force $\bar{P}_{\mathrm{cr}}$ and the 
+normalized critical torque $\bar{M}_{\mathrm{cr}}$ practically coincide. 
+
+In the intermediate range ($1.0 \le \omega \le 8.5$), the value of 
+$\bar{M}_{\mathrm{cr}}$ exceeds $\bar{P}_{\mathrm{cr}}$, with the maximum difference 
+reaching more than 30\%. It should be noted that for $\omega > 8.5$ such a 
+comparison becomes less meaningful, since the residual load-bearing capacity 
+of the shell is already less than 30\% of that of the intact shell.
+
+Thus, the magnitude of the normalized critical load and the nature of the 
+surface deformation depend primarily on the size of the hole and the magnitude 
+of the applied load, while they depend much less on the shape of the hole and 
+even on the type of loading (tension, compression, or torsion).
+
+\subsubsection{Stability of Longitudinally Compressed Fiberglass Cylindrical Shells With Round and Square Holes}
+
+This subsection presents the results of experimental studies on the influence of the geometric dimensions of circular and square holes in the lateral surface on the critical buckling force of longitudinally compressed two-layer fiberglass cylindrical shells.
+
+The influence of hole size on the load-bearing capacity of shells made of composite materials may exhibit certain features compared with the orthotropic shell models made of densified paper considered above. This is because structural fiberglass possesses specific material properties such as structural heterogeneity, anisotropy, high shear compliance, creep, and others, which may affect the quantitative characteristics of the stress–strain state of such structures.
+
+For the tests, cylindrical shell models made of two layers of fiberglass (see Section~\ref{DzyubaSec2_2}) were used. The models exhibited a high elastic limit, stability of the critical buckling loads, and nearly identical wave-formation patterns without delamination or material failure even after repeated testing under conditions of gradual enlargement of the opening in the shell surface. This ensured a high degree of repeatability of the experimental models for each individual test~\cite{Dzyuba12}.
+
+Longitudinal loading of the shells was applied until local buckling forms were observed. During the experiments, the critical load value, the displacement of the shell ends, as well as the general pattern and parameters of wave formation were recorded.
+
+The experiments were carried out using two shells weakened by a circular hole (Fig.~\ref{DzyubaFig19a}) and two shells weakened by a square hole (Fig.~\ref{DzyubaFig19b}). During the experiment, the same shell with identical boundary conditions of rigid clamping was tested repeatedly while the size of the existing opening was gradually increased from $0.01\,\mathrm{m}$ to $0.1\,\mathrm{m}$ using special cutting devices.
+
+\begin{figure}[t]
+	\centering
+	
+	\begin{subfigure}{0.3\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DzyubaFig19a.png}
+		\caption{Circular hole}
+		\label{DzyubaFig19a}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}{0.3\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DzyubaFig19b.png}
+		\caption{Square hole}
+		\label{DzyubaFig19b}
+	\end{subfigure}
+	
+	\caption{Buckling patterns of longitudinally compressed fiberglass cylindrical shells with (a) circular and (b) square holes.}
+	\label{DzyubaFig19}
+	
+\end{figure}
+
+Thus, each of the investigated fiberglass shells was repeatedly tested for different sizes of the opening in the lateral surface.
+
+Figure~\ref{DzyubaFig20} presents the values of the normalized critical load
+\[
+\bar{P}_{\mathrm{cr}}=\frac{P_{\mathrm{cr}}}{P_{\mathrm{cr}}^{0}}
+\]
+for longitudinally compressed fiberglass cylindrical shells with a circular hole (data marked by the symbols $\bullet$) and a square hole (data marked by the symbols $\square$).
+For comparison, the results for shells made of densified paper with circular (data marked by $\blacktriangle$) and square holes (data marked by $\triangle$) are also shown as functions of the dimensionless parameter $\omega$.
+
+The parameter $\omega$ characterizes the relative size of the opening and is defined as
+\[
+\omega=\frac{s}{2\sqrt{R\delta}},
+\]
+where $s=d$ for a circular hole and $s=a$ for a square hole; here $d$ is the diameter of the circular hole and $a$ is the side length of the square hole.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.64\textwidth]{DzyubaFig20.png}
+	\caption{Averaged normalized critical buckling loads of cylindrical shells made of different materials.}
+	\label{DzyubaFig20}
+\end{figure}
+
+It should be noted that the mechanical characteristics and geometric parameters of the fiberglass shells and those made of densified paper differ significantly.
+
+For the fiberglass shells:
+
+\begin{align*}
+E_x&=29\,\text{GPa},\quad
+E_y=16\,\text{GPa},\quad
+G_{xy}=9\,\text{GPa},\quad
+\mu_x=0.21,\quad
+\mu_y=0.11,
+\\
+R&=0.1\,\text{m},\quad
+L_p=0.25\,\text{m},\quad
+\delta=0.0005\,\text{m},\quad
+R/\delta=200,\quad
+L/R=2.5.
+\end{align*}
+
+For shells made of drawing paper:
+\begin{align*}
+E_x&=6.9\,\text{GPa},\quad
+E_y=3.45\,\text{GPa},\quad
+G_{xy}=1.92\,\text{GPa},\quad
+\mu_x=0.30,\quad
+\mu_y=0.15,
+\\
+R&=0.0375\,\text{m},\quad
+L_p=0.09\,\text{m},\quad
+\delta=0.00023\,\text{m},\quad
+R/\delta=160,\quad
+L/R=2.4.
+\end{align*}
+
+Despite these differences in material properties and geometric parameters, the dependences “critical buckling force—characteristic size of the opening in the shell surface” shown in Fig.~\ref{DzyubaFig20} exhibit good agreement. The quantitative difference between the obtained data does not exceed about 15\% of the critical load of the corresponding intact shells.
+
+The shape of the hole, as in the case of shells made of densified paper, has a relatively small influence on the critical load, whereas the size of the hole plays a much more significant role.
+
+For very small holes ($\omega\le0.4$), the influence on the reduction of load-bearing capacity is negligible: the decrease in the critical load relative to the intact shell is only about 2–3\%. With further increase in hole size (i.e., increasing damage), the critical buckling force decreases rapidly. For medium-sized holes, the reduction reaches 43–46\%, while for large holes it reaches 64–67\%.
+
+The experimentally obtained data for fiberglass shells qualitatively agree with the classification proposed in~\cite{Dzyuba17}. This classification is also consistent with the experimental results obtained earlier for shells made of densified paper.
+
+The buckling patterns observed during the experiments were practically identical for both fiberglass and paper shells, regardless of whether the hole was circular or square. In all cases, local buckling first occurred near the hole, followed by the development of global buckling. The specific wave pattern during buckling depended mainly on the hole size.
+
+Thus, the obtained results demonstrate good agreement between the normalized critical loads of longitudinally compressed fiberglass cylindrical shells and shells made of densified paper in the presence of circular or square holes of different sizes, despite significant differences in their physicomechanical and geometric parameters. Such normalized experimental data, although affected by the known scale factor~\cite{Dzyuba24}, may nevertheless be useful for qualitative assessment of the residual load-bearing capacity of real load-bearing shells.
+
+\section{Conclusions}
+
+The present work proposes an effective and reliable experimental approach for studying the influence of randomly distributed damage in the form of rectilinear cuts (cracks) and holes of various sizes (circular and square) on the load-bearing capacity of cylindrical shells subjected to compression, tension, and torsion. The reliability of the approach is ensured by the appropriate selection of model materials, the developed technology for manufacturing shell models, and the large number of experimental tests performed.
+
+The results of the comprehensive experimental studies provide a detailed picture of the patterns of subcritical behavior and loss of load-bearing capacity of cylindrical shells containing different numbers of randomly located cuts (cracks), as well as circular and square holes of various sizes. These results can be used for the development of adequate mathematical models describing the behavior of cylindrical shells weakened by damage when subjected to axial compressive or tensile forces or torsional loading.
+
+The obtained experimental data may also serve as a scientific and methodological basis for verifying the reliability of existing mathematical models, numerical algorithms, and computational methods used to determine critical buckling loads and to predict the residual load-bearing capacity of cylindrical shells weakened by various types of damage.
+
+Based on the testing of more than 1200 shell models, new experimental data were obtained on the nature of subcritical deformation, the formation of supercritical equilibrium configurations, and the mechanisms of stability loss in cylindrical shells with damage under torsional, compressive, and tensile loading.
+
+The constructed dependences of the normalized critical loads on the quantitative parameters of damage make it possible to establish a direct relationship between experimental results and numerical simulations using modern computational technologies. These dependences may be useful for predicting external load levels during the forensic analysis of shell-structure failures and may also serve as training data for artificial-intelligence systems designed to predict the load-bearing capacity of real shell structures.
+
+\bibliographystyle{unsrtnat}
+\bibliography{ChapterA03}

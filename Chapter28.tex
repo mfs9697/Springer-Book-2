@@ -1,0 +1,449 @@
+
+% !TeX root = BookN.tex
+
+\title{Advanced Probabilistic Methods for Evaluating Failure of Welded Structures}
+\titlerunning{Probabilistic Failure Evaluation of Welded Structures}
+
+\author{Oleksii Milenin, Elena Velikoivanenko, and Galyna Rozynka}
+
+\institute{%
+    Oleksii Milenin
+    \at \AffPaton; \AffKAU
+    \\
+    \email{asmilenin@ukr.net}
+    \and
+    Elena Velikoivanenko
+    \at \AffPaton
+    \\
+    \email{d34@paton.kiev.ua}
+    \and
+    Galyna Rozynka
+    \at \AffPaton 
+    \\
+    \email{galinaagus@gmail.com}
+}
+
+\graphicspath{{28_Milenin/}}
+
+
+\maketitle
+
+\abstract{The design, condition assessment, and reliability evaluation of critical welded structures are complicated by strongly inhomogeneous stress–strain states in weld zones, as well as uncertainties in material properties and operational loading conditions. These challenges often necessitate conservative assumptions when estimating structural integrity and limit states. To overcome these limitations, a comprehensive probabilistic methodology has been developed. The approach combines finite element analysis of residual and operation-induced stress–strain fields with ductile damage mechanics and probabilistic modeling. It incorporates Monte Carlo simulations and Weibull statistical distributions to account for the spatial variability of stresses, strains, and material properties. This framework enables more realistic predictions of damage nucleation and evolution, offering improved accuracy and reduced conservatism in the reliability assessment of welded structures.
+}
+
+\section{Introduction}
+
+The integrity assessment of critical structures and components operating under complex stress–strain conditions often relies on the application of limit state criteria to specific locations or localized regions. These criteria are typically based on key material properties, such as resistance to brittle, ductile, or fatigue fracture, as well as on parameters characterizing the current mechanical state, including stress levels, elastic and plastic strains, or damage indicators~\cite{Milenin1,Milenin2,Milenin3,Milenin4}. Although widely adopted in engineering practice for their simplicity and practicality, such methods often fail to capture the inherent uncertainties associated with fracture processes. As a result, they require conservative assumptions, which may lead to overdesign, inefficient use of materials, premature repairs or replacements, and dependence on costly materials to ensure safety margins.
+
+A more advanced and rational alternative involves the use of probabilistic methods for predicting structural limit states within a comprehensive risk analysis framework~\cite{Milenin5,Milenin6,Milenin7}. These approaches explicitly account for the variability and uncertainty inherent in fracture initiation and propagation, thereby enabling more balanced and evidence-based decision-making. A central challenge in this context lies in the accurate assessment of welded joints, which are ubiquitous in critical infrastructure. Welding induces significant local changes in material properties due to heating and cooling cycles, melting, intense plastic deformation, high residual stresses, shrinkage, and non-equilibrium phase transformations. These factors produce pronounced inhomogeneities in the weld metal and heat-affected zone (HAZ) compared to the base material, often reducing resistance to fracture and complicating integrity assessments~\cite{Milenin8,Milenin9}.
+
+The development of advanced methodologies for evaluating the reliability and performance of welded components in critical structures is therefore highly relevant. Probabilistic limit state analysis requires a detailed understanding of dominant fracture mechanisms at both the micro- and macro-scales, as well as a systematic treatment of the uncertainties associated with the parameters that define these states. While brittle fracture and fatigue have been extensively studied, ductile fracture, particularly relevant for welded structures such as pressure vessels, pipelines, and storage tanks, requires further investigation. This includes the refinement of predictive models for stress–strain behavior and limit state evolution during both fabrication and service, with particular attention to the combined effects of residual stresses, operational loading, and the accumulation of irreversible deformations such as plasticity or creep.
+
+Uncertainty in damage initiation primarily arises from the spatial inhomogeneity of materials, especially in large-scale structures, and from the multiscale nature of fracture processes. Damage may initiate at various length scales, from atomic-level defects (e.g., vacancies, dislocations, inclusions) to microstructural features such as grains, crystallites, and phase boundaries—elements often neglected in conventional continuum analyses~\cite{Milenin10}. Addressing these complexities requires probabilistic approaches incorporating multiscale modeling to more accurately represent the mechanisms of material degradation.
+
+This chapter presents numerical methods for the probabilistic analysis of welded structure reliability. The focus is on finite element analysis (FEA) of the stress–strain behavior of typical structural components during welding and subsequent operation, as well as on the development of damage through ductile fracture mechanisms up to the limiting state.
+
+\section{Mathematical Modeling of Stress, Strain, and Subcritical Ductile Damage in Welded Structures}
+
+A widely accepted indicator of a structural material’s susceptibility to damage nucleation and propagation is its stress–strain state. Limit state criteria are typically defined in terms of critical stress or strain values, depending on the dominant fracture mechanism and the type of mechanical behavior under consideration. The analysis of welded structures is especially complex, as their stress–strain state is influenced not only by external loads (e.g., thermal, mechanical) but also by the welding process itself. In the case of fusion welding, significant heating in the joint area induces residual stresses that may reach the material’s yield strength, $\sigma_Y$~\cite{Milenin11}. This is caused by non-uniform temperature fields and phase transformations that occur during the welding cycle. Therefore, accurately predicting the stress state in welded structures requires multiphysics models that account for structural evolution and nonlinear interaction between residual and operational stresses. This task becomes even more complicated when the initiation and evolution of material damage are considered.
+
+Ductile fracture is characterized by the nucleation and growth of distributed microvoids. As deformation progresses, the effective load-bearing cross-sectional area decreases. This effect must be incorporated into continuum deformation models~\cite{Milenin12,Milenin13,Milenin14}.
+
+The first step in numerically analyzing welded structural behavior is to simulate the evolution of the temperature field generated by the welding heat input and possible high-temperature service conditions. Non-uniform heating, temperature-dependent material properties, and phase transformations collectively influence the formation and redistribution of stresses and strains. The spatial and temporal temperature distribution is governed by heat conduction and is described in Cartesian coordinates $(i, j = x, y, z)$ by the following equation~\cite{Milenin15}:
+
+\begin{equation}
+    c\rho(x,y,z,T) \cdot \frac{\partial T(x,y,z)}{\partial \tau} = \nabla \cdot \left[\lambda(x,y,z,T) \cdot \nabla T(x,y,z)\right],
+    \label{MileninEq1}
+\end{equation}
+
+\noindent where $\lambda$ and $c\rho$ are the thermal conductivity and volumetric heat capacity, respectively.
+
+Numerical prediction of the stress–strain state under service conditions must account for both instantaneous plasticity and time-dependent creep, as well as for spatially inhomogeneous evolution of subcritical ductile damage, characterized by the void volume fraction $f$. A corresponding continuum model developed by specialists of E.O. Paton Electric Welding Institute of the NAS of Ukraine represents the strain tensor increment $\mathrm{d}\varepsilon_{ij}$ as~\cite{Milenin16}:
+
+\begin{equation}
+    \mathrm{d}\varepsilon_{ij} = \mathrm{d}\varepsilon_{ij}^{e} + \mathrm{d}\varepsilon_{ij}^{p} + \mathrm{d}\varepsilon_{ij}^{c} + \delta_{ij} \left(\mathrm{d}\varepsilon_T + \frac{\mathrm{d}f}{3} \right),
+    \label{MileninEq2}
+\end{equation}
+
+\noindent where superscripts $e$, $p$, and $c$ refer to elastic, plastic, and creep strain increments; $\delta_{ij}$ is the Kronecker delta; $\mathrm{d}\varepsilon_T$ accounts for thermal expansion; and $\mathrm{d}f/3$ accounts for void growth.
+
+Creep strain over a time increment $\mathrm{d}\tau$ is defined by the creep function $\Omega = \Omega(\sigma_i, T)$ as~\cite{Milenin17}:
+
+\begin{equation}
+    \mathrm{d}\varepsilon_{ij}^{c} = \Omega(\sigma_i, T)\left(\sigma_{ij} - \delta_{ij} \sigma_{m} \right)\mathrm{d}\tau,
+    \label{MileninEq3}
+\end{equation}
+
+\noindent where $\sigma_{ij}$ are the stress tensor components, $\sigma_i$ is the stress intensity, and $\sigma_m$ is the mean (hydrostatic) stress.
+
+Plastic flow is governed by a yield surface $\Phi$, which, in the presence of ductile damage, is described using the Gurson–Tvergaard–Needleman model~\cite{Milenin18}:
+
+\begin{equation}
+    \Phi = \left( \frac{\sigma_i}{\sigma_Y} \right)^2 - \left(q_3 f'\right)^2 + 2 q_1 f' \cosh\left(q_2 \frac{3 \sigma_m}{2 \sigma_Y}\right) - 1,
+    \label{MileninEq4}
+\end{equation}
+
+\noindent where $q_1$, $q_2$, and $q_3$ are material constants, and $f'$ is the effective void fraction, defined as~\cite{Milenin19}:
+
+\begin{equation}
+    f' =
+    \begin{cases}
+        f, & \text{if } f \le f_c, \\
+        f_c + \frac{f_w - f_c}{f_F - f_c}(f - f_c), & \text{if } f > f_c,
+    \end{cases}
+    \label{MileninEq5}
+\end{equation}
+
+\noindent where $f_c$ is the critical void fraction before void coalescence (assumed to be 0.15), $f_F$ is the void fraction at macroscopic fracture, and $f_w = 1/q_1$.
+
+The local initiation of ductile damage is governed by a modified Johnson–Cook criterion~\cite{Milenin20}:
+
+\begin{equation}
+    \int \frac{\mathrm{d}\varepsilon^p}{\varepsilon_c} > 1,
+    \label{MileninEq6}
+\end{equation}
+
+\noindent where $\varepsilon^p$ is the total plastic strain and $\varepsilon_c$ is the critical strain for damage nucleation. Once this criterion is satisfied, damage initiates with void fraction $f_0$, and its growth is described by the Rice–Tracey law~\cite{Milenin21}:
+
+\begin{equation}
+    \mathrm{d}f =
+    \begin{cases}
+        1.28 \exp\left(\frac{3}{2} \frac{\sigma_m}{\sigma_i}\right) \mathrm{d}\varepsilon^p, & \text{if } \frac{\sigma_m}{\sigma_i} > 1, \\
+        1.28 \left( \frac{\sigma_m}{\sigma_i} \right)^{1/4} \exp\left(\frac{3}{2} \frac{\sigma_m}{\sigma_i}\right) \mathrm{d}\varepsilon^p, & \text{if } \frac{1}{3} \le \frac{\sigma_m}{\sigma_i} \le 1.
+    \end{cases}
+    \label{MileninEq7}
+\end{equation}
+
+To solve the coupled problem of stress–strain and damage evolution, the finite element method  is employed. The total strain increment in a finite element is represented as~\cite{Milenin16}:
+
+\begin{multline}
+        \Delta \varepsilon_{ij} = \left[ \Psi + \Omega(\sigma_i^*, T)\Delta \tau \right](\sigma_{ij} - \delta_{ij} \sigma) + \delta_{ij} \left( K \sigma + \Delta \varepsilon_T + \frac{\Delta f}{3} \right)
+        \\
+        - \left[ \frac{1}{2G} + \Omega(\sigma_i^*, T)\Delta \tau \right](\sigma_{ij} - \delta_{ij} \sigma)^* - (K\sigma)^*,
+    \label{MileninEq8}
+\end{multline}
+
+\noindent where $\Psi$ is the state function for elastic–plastic response, $K$ and $G$ are the bulk and shear moduli, and the asterisk denotes values from the previous iteration.
+
+Plastic nonlinearity is resolved by iterating on $\Psi$ under the following conditions:
+
+\begin{equation}
+    \begin{array}{ll}
+    \Psi = \dfrac{1}{2G}, & \text{if } \sigma_i < \sigma_s = \sigma_Y(T) \sqrt{1 + (q_3 f')^2 - 2 q_1 f' \cosh\left( q_2 \frac{3 \sigma_m}{2 \sigma_Y} \right)}, \\
+    \Psi  > \dfrac{1}{2G}, & \text{if } \sigma_i = \sigma_s, \\
+    \end{array}
+    \label{MileninEq9}
+\end{equation}
+and the state \(\sigma_i > \sigma_s\) is considered inadmissible.
+
+
+As damage progresses, the loss of bearing capacity in finite elements may occur due to plastic instability, cross-sectional reduction, or microcleavage. A numerical criterion for brittle–ductile fracture is proposed~\cite{Milenin22}:
+
+\begin{equation}
+	\begin{aligned}
+		&\Psi - \frac{1}{2G} \ge \frac{\varepsilon_f - (\varepsilon_i^p)^*}{1.5 \sigma_s(\varepsilon_i^p, T)}, \\
+        &f' = \frac{1}{q_1} \exp\left( -\frac{3 q_2 \sigma_m}{2 \sigma_Y} \right), \\
+		&\frac{\sigma_1}{1 - 2f/3} > S_K,
+	\end{aligned}
+	\label{MileninEq10}
+\end{equation}
+
+\noindent where $S_K$ is the microcleavage stress and $\varepsilon_f$ is the ultimate strain capacity of the material.
+
+\section{Reliability Assessment of Welded Structures Based on Weibull Statistical Mechanics}
+
+One of the fundamental reasons for the probabilistic nature of damage nucleation and propagation in structural materials lies in the micro- and macrostructural characteristics of real solids. In most mathematical descriptions of the mechanical state of components and structural elements, macroscopic characteristics of stress–strain and damage fields are used. However, such deterministic approaches are inadequate for predicting fracture at the stage of microdefect nucleation. Therefore, a probabilistic description of structural condition, based on fracture mesomechanics or statistical interpretation of the stress–strain state obtained from finite element analysis (FEA), offers a more rational approach. It also enables a justified reduction in the conservatism typically associated with safety assessments.
+
+For statistically interpreting stress fields in structural materials with respect to their failure susceptibility, the principles of Weibull statistical mechanics can be applied. The probability of failure of a representative material volume subjected to a uniform stress state is given by the three-parameter Weibull distribution:
+
+\begin{equation}
+    p_i = 1 - \exp\left[-\left( \frac{\sigma_1 - A_\sigma}{B_\sigma} \right)^{\eta_\sigma} \right] \quad \left(\sigma_1 > A_\sigma\right),
+    \label{MileninEq11}
+\end{equation}
+
+\noindent where $\sigma_1$ is the principal stress, and $A_\sigma$, $B_\sigma$, and $\eta_\sigma$ are the location, scale, and shape parameters of the Weibull distribution, respectively.
+
+To estimate the overall probability of structural failure, this expression is integrated over a characteristic area $S$:
+
+\begin{equation}
+    p = 1 - \exp\left[-\int_S \left( \frac{\sigma_1 - A_\sigma}{B_\sigma} \right)^{\eta_\sigma} \frac{\mathrm{d}S}{S_0} \right] \quad \left(\sigma_1 > A_\sigma\right),
+    \label{MileninEq12}
+\end{equation}
+
+\noindent where $S_0$ is a material constant that characterizes the spatial scale of the transition from microdamage to macroscopic fracture.
+
+The stress-based approach described above may not always be applicable, particularly when analyzing welded joints. In these regions, residual stresses can approach or exceed the yield strength. Under such conditions, additional plastic deformation occurs at near-constant stress levels (aside from redistribution and strain hardening). To account for the strain-dominated character of ductile damage nucleation and propagation, an alternative formulation based on plastic strain has been proposed:
+
+\begin{equation}
+    p = 1 - \exp\left[-\int_S \left( \frac{\varepsilon_i^p - A_\varepsilon}{B_\varepsilon} \right)^{\eta_\varepsilon} \frac{\mathrm{d}S}{S_0} \right] \quad \left(\varepsilon_i^p > A_\varepsilon\right),
+    \label{MileninEq13}
+\end{equation}
+
+\noindent where $\varepsilon_i^p$ is the equivalent plastic strain, and $A_\varepsilon$, $B_\varepsilon$, and $\eta_\varepsilon$ are the corresponding Weibull distribution parameters for the strain-based formulation.
+
+The accuracy of failure probability estimates based on Eqs.~\eqref{MileninEq12}–\eqref{MileninEq13} depends strongly on the choice of Weibull parameters. These may be obtained either from experimental studies on identically loaded specimens using the same material, followed by statistical analysis, or from simulation-based studies of the structure's limiting state. The latter is less resource-intensive but generally more conservative, especially when accounting for the development of subcritical and critical damage using numerical methods.
+
+To simplify practical applications, a number of assumptions are introduced. The location parameters $A_\sigma$ and $A_\varepsilon$ define the stress or strain level below which failure is improbable. While the probability of failure at near-zero stresses or strains is theoretically non-zero, such scenarios are not meaningful for engineering assessments. Therefore, the probability of fracture is assumed to manifest only at stress levels above the flow threshold, defined as:
+
+\begin{equation}
+    \sigma_{\text{flow}} = \frac{\sigma_U + \sigma_Y}{2},
+    \label{MileninEq14}
+\end{equation}
+\noindent where $\sigma_U$ and $\sigma_Y$ are the ultimate and yield strengths, respectively.
+
+Typical values for $\eta_\sigma$ in structural metals range from 3 to 4, which corresponds to $\eta_\varepsilon \approx 5.0$ in strain-based formulations. The location parameter $A_\varepsilon$ may be approximated by:
+
+\begin{equation}
+	A_\varepsilon \approx 0.867 \cdot \frac{\sigma_Y}{E},
+	\label{MileninEq15}
+\end{equation}
+
+\noindent where $E$ is the elastic modulus.
+
+However, determining the scale parameters $B_\sigma$ and $B_\varepsilon$ requires either inverse analysis or additional calculations, which are presented in the following sections.
+
+\section{Monte Carlo Methods for Assessing the Reliability of Welded Spatially Inhomogeneous Structures}
+
+Uncertainty in the input parameters used to assess critical welded structures may stem from measurement errors (e.g., in non-destructive testing), or from the stochastic spatial distribution of material properties. Modern computational capabilities allow the analysis of a broad spectrum of potential structural states using known probability density functions for input data. Among the various probabilistic techniques available from the statistical theory of strength, the Monte Carlo method is one of the simplest and most widely used.
+
+To assess the limit state of welded structures susceptible to ductile damage, a comprehensive methodology is proposed. It integrates numerical prediction of the strength and reliability of specific welded components while accounting for spatial inhomogeneity in material properties. The probability of failure $p$ under a given operational load, is estimated as the frequency with which the limit state criterion~\eqref{MileninEq10} is fulfilled in a representative ensemble of equally probable realizations of the material property distribution:
+
+\begin{equation}
+    p = \frac{N_p}{N_r},
+    \label{MileninEq16}
+\end{equation}
+
+\noindent where $N_p$ is the number of simulations in which the structure reaches the limit state, and $N_r$ is the total number of simulations in the representative sample.
+
+A key task is to determine the number of simulations $N_r$ sufficient to form a statistically representative ensemble. For this purpose, the following iterative algorithm is proposed:
+
+\begin{enumerate}
+    \item Begin with a relatively small number of simulations $N_0$, and compute the corresponding failure probability $p_0$ under operational loading.
+
+    \item Double the number of simulations: $N_1 = 2N_0$, and compute the updated failure probability $p_1$.
+
+    \item If the root mean square deviation between $p_0$ and $p_1$ exceeds a specified threshold $\Delta_c$, continue by doubling the sample again: $N_2 = 2N_1$, then calculate $p_2$ and compare it to $p_1$.
+
+    \item Repeat the process until the deviation $|p_k - p_{k-1}|$ becomes less than $\Delta_c$. At that point, $N_{k-1}$ is accepted as a sufficient sample size ($N_r = N_{k-1}$), and $p_{k-1}$ is taken as the estimated failure probability: $p = p_{k-1}$.
+\end{enumerate}
+
+
+To model the spatial variability of mechanical properties such as yield strength or elastic modulus, a normal distribution is typically employed. The probability density function for a given material property $X$ at spatial coordinate $(i,j,k)$ (where $i,j,k \in \{x, y, z\}$) is given by:
+
+\begin{equation}
+    \frac{\partial p}{\partial X_{ijk}} = \frac{1}{\beta_X \sqrt{2\pi}} \cdot \exp\left[-\frac{(X_{ijk} - \alpha_X)^2}{2\beta_X^2} \right],
+    \label{MileninEq17}
+\end{equation}
+
+\noindent where $\alpha_X$ and $\beta_X$ are the mean and standard deviation of the normal distribution for characteristic $X$.
+
+For fracture resistance parameters, the Weibull distribution is often more appropriate. A specific value $Y_{ijk}$ at position $(i,j,k)$ is generated according to:
+
+\begin{equation}
+    Y_{ijk} = \left[-\ln(1 - \mathrm{RND})\right]^{\frac{1}{\eta_Y}} (B_Y - A_Y) + A_Y,
+    \label{MileninEq18}
+\end{equation}
+
+\noindent where $A_Y$, $B_Y$, and $\eta_Y$ are the location, scale, and shape parameters of the Weibull distribution, and $\mathrm{RND}$ is a uniformly distributed random number in the interval $[0, 1]$.
+
+This Monte Carlo framework enables robust probabilistic evaluation of failure likelihood in welded structures with spatially variable properties, supporting more accurate and less conservative reliability assessments.
+
+\section{Case Studies, Results and Discussion}
+
+A typical example of a welded structure governed by ductile damage mechanisms includes pipelines and pressure vessels made of low-alloyed steels or aluminum alloys. Under typical service conditions, their performance is often limited by corrosion–erosion processes that result in localized surface metal loss. These defects act as stress concentrators, reduce the load-bearing capacity, and may lead to structural failure. While several conventional methods exist to assess such defects, they often oversimplify the stress field and neglect residual welding-induced stresses~\cite{Milenin23, Milenin24}. In contrast, the present methodology integrates FEA and probabilistic analysis to deliver a more realistic and less conservative reliability assessment.
+
+As an illustrative case, a main pipeline element (PE) made of X70 steel (17G1S-U) with a localized external corrosion defect (Fig.~\ref{MileninFig1}) was considered. The wall thinning defect is approximated as a semi-elliptical groove with dimensions $2s \times 2c \times a$. The input parameters are: $D \times t = 1420 \times 20$ mm, $E = 210$ GPa, $\nu = 0.3$, $\sigma_Y = 300$–600 MPa, $f_0 = 0.01$, $S_K = 1000$ MPa, and $\varepsilon_c = 0.01$.
+
+Another case concerns an aluminum PE used in the nuclear or chemical industry. The geometry is $D \times t = 260 \times 5.7$ mm, and the alloy is AMg6 with $E = 70$ GPa, $\nu = 0.3$, $\sigma_Y = 50$–250 MPa, $f_0 = 0.005$, $S_K = 500$ MPa, and $\varepsilon_c = 0.05$. The operational defect is assumed to be inner wall thinning of semi-elliptical shape.
+
+A comprehensive analysis of the stress–strain state and damage accumulation was performed to solve the inverse problem of identifying the Weibull parameters $B_\sigma$ and $B_\varepsilon$ as functions of geometry and material properties. The limit state of the structure is characterized by two key stages: (1) microvoid nucleation during large plastic strains, as governed by Eq.~\eqref{MileninEq6}, and (2) macroscopic failure of finite elements (FEs), determined by Eq.~\eqref{MileninEq10}. A low probability of failure ($p = 0.01$–$0.05$) corresponds to the initial stage, while $p \approx 0.95$ defines unacceptable structural integrity. In cases of spontaneous fracture, $p \to 1.00$ is possible, but for typical 3D corrosion–erosion defects, stress triaxiality is relatively low, and failure occurs primarily due to void nucleation, not their growth per the Rice–Tracey model~\eqref{MileninEq7}. Thus, global failure closely follows local FE fracture, rendering spontaneous collapse modeling unsuitable for this class of problems.
+
+\begin{figure}[t]
+	\sidecaption[t]
+    \includegraphics[width=0.48\textwidth]{28_Milenin/MileninFig1.jpeg}
+    \caption{Scheme of welded PE with surface corrosion–erosion metal loss.}
+    \label{MileninFig1}
+\end{figure}
+
+FE simulations for both steel and aluminum cases with defect dimensions $a = 0.1t$–$0.5t$ mm, $2s = 20$–200 mm, $2c = 20$–200 mm, showed minimal influence of geometric variation on the $B_\sigma$ value, which suggests that $B_\sigma$ can be treated as a material-dependent constant (Fig.~\ref{MileninFig2}). Conversely, $B_\varepsilon$ exhibits a quasi-linear dependence on ultimate tensile strength $\sigma_U$, but weak sensitivity to defect size (Fig.~\ref{MileninFig3}).
+
+\begin{figure}[b]
+	\centering
+	\begin{subfigure}[t]{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{28_Milenin/MileninFig2a.jpeg}
+		\caption{Steel}
+		\label{MileninFig2a}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}[t]{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{28_Milenin/MileninFig2b.jpeg}
+		\caption{Aluminum alloy}
+		\label{MileninFig2b}
+	\end{subfigure}
+	\caption{Dependence of Weibull parameter $B_\sigma$ on ultimate strength $\sigma_U$.}
+	\label{MileninFig2}
+\end{figure}
+
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{28_Milenin/MileninFig3a.jpeg}
+		\caption{Steel}
+		\label{MileninFig3a}
+	\end{subfigure}
+		\hspace{1em}
+	\begin{subfigure}[t]{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{28_Milenin/MileninFig3b.jpeg}
+		\caption{Aluminum alloy}
+		\label{MileninFig3b}
+	\end{subfigure}
+	\caption{Dependence of Weibull parameter $B_\varepsilon$ on ultimate strength $\sigma_U$.}
+	\label{MileninFig3}
+\end{figure}
+
+To validate the numerical calibration, uniaxial tests were performed on 12 aluminum AMg6 samples (Fig.~\ref{MileninFig4}). The observed scatter in strength followed a Weibull distribution, confirmed by the Kolmogorov–Smirnov test. The stress-based method ($A_\sigma = 318$ MPa, $B_\sigma = 360$ MPa, $\eta_\sigma = 4.0$) showed good agreement with experimental data (significance level $\approx 0.5$), whereas the strain-based method ($A_\varepsilon = 0.004$, $B_\varepsilon = 1.98$, $\eta_\varepsilon = 5.0$) yielded a satisfactory, though less accurate, fit (significance $\approx 0.05$).
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.42\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{28_Milenin/MileninFig4a.jpeg}
+		\caption{Stress-based Weibull model}
+		\label{MileninFig4a}
+	\end{subfigure}
+		\hspace{1em}
+	\begin{subfigure}[t]{0.42\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{28_Milenin/MileninFig4b.jpeg}
+		\caption{Strain-based Weibull model}
+		\label{MileninFig4b}
+	\end{subfigure}
+	\caption{Comparison of predicted and experimental failure probabilities for AMg6 alloy.}
+	\label{MileninFig4}
+\end{figure}
+
+
+The influence of scale effects was examined through tension tests of 165×20 mm AMg6 samples of different thicknesses (6 mm and 10 mm). The thinner samples were obtained by grinding 10 mm thick plates. Both sample types followed a three-parameter Weibull law (Fig.~\ref{MileninFig5}), and $S_0 = 0.25$ mm$^2$ was found to be constant, confirming the suitability of integral probabilistic analysis using Eqs.~\eqref{MileninEq12}–\eqref{MileninEq13}.
+
+\begin{figure}[ht]
+    \sidecaption
+    \includegraphics[width=0.42\textwidth]{28_Milenin/MileninFig5.jpeg}
+    \caption{Influence of thickness on ultimate stress and failure probability of AMg6 aluminum alloy samples.}
+    \label{MileninFig5}
+\end{figure}
+
+The method was then applied to determine defect allowability in corroded pipelines. Equiprobability surfaces (Fig.~\ref{MileninFig6}) relate allowable internal pressure $P$ to defect dimensions, for a target failure probability $p = 0.01$.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.48\textwidth]{28_Milenin/MileninFig6.jpeg}
+	\caption{Equiprobability surface of defect allowability vs. pressure $P$, defect length $2s$, and depth $a$ for 17G1S-U pipeline steel ($D \times t = 1420 \times 20$ mm, $2c = 50$ mm) for a target failure probability $p = 0.01$.}
+	\label{MileninFig6}
+\end{figure}
+
+As an example of the application of the developed numerical approach of Monte Carlo calculations, a steel PE with an isolated semi-elliptical local wall thinning defect on the outer surface (length 2s=20 mm, width 2c=20 mm, depth a=10 mm) was considered. The pipeline material is 17G1S-U pipe steel ($E = 206$ GPa, $\nu = 0.3$, $\sigma_Y = 365$–490 MPa, $S_K = 800$–1000 MPa, $f_0 = 0.001$–0.010, $\varepsilon_c = 0.001$–0.050). The corresponding distribution coefficients are presented in Table~\ref{MileninTab1}. Monte Carlo simulations showed convergence after approximately 800 realizations. At early steps ($N_0 = 100$, $N_1 = 200$), deviations exceeded 40\%, but stabilized below $\Delta_c = 0.01$ beyond $N_r = 800$.
+
+
+\begin{table}[!h]
+    \centering
+    \caption{Distribution coefficients for material properties of 17G1S-U steel}
+    \label{MileninTab1}
+    \begin{tabular}{lccccc}
+        \hline
+        Property & \multicolumn{2}{c}{Normal} & \multicolumn{3}{c}{Weibull} \\
+        & $\alpha$ (MPa) & $\beta$ (MPa) & $A$ & $B$ & $\eta$ \\
+        \hline
+        Yield stress $\sigma_Y$ (MPa) & 408 & 10.34 & -- & -- & -- \\
+        Initial void volume fraction $f_0$ & -- & -- & 0.0001 & $3.97 \cdot 10^{-4}$ & 2 \\
+        Critical strain $\varepsilon_c$ & -- & -- & 0.001 & $6.10 \cdot 10^{-3}$ & 4 \\
+        Microcleavage stress $S_K$ (MPa) & -- & -- & 800 & 972 & 4 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Figure~\ref{MileninFig7} compares stress intensity fields for: (a) a homogeneous material and (b) a realization with spatial property variability. The latter reveals locally elevated stresses near defects due to material randomness. Consequently, the predicted ultimate pressure $P_r$ varies. Figure~\ref{MileninFig8} shows the associated probability curve, with failure occurring in the range 12.6–14.9 MPa.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{28_Milenin/MileninFig7a.jpeg}
+		\caption{Homogeneous model}
+		\label{MileninFig7a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{28_Milenin/MileninFig7b.jpeg}
+		\caption{Stochastic property distribution}
+		\label{MileninFig7b}
+	\end{subfigure}
+	\caption{Stress intensity $\sigma_i$ in a PE with a local thinning defect ($2s \times 2c \times a = 20 \times 20 \times 10$ mm).}
+	\label{MileninFig7}
+\end{figure}
+
+
+\begin{figure}[t]
+    \sidecaption[t]
+    \includegraphics[width=0.45\textwidth]{28_Milenin/MileninFig8.jpeg}
+    \caption{Probability of failure $p$ vs. internal pressure $P$ for a PE with a surface defect of varying depth $a$.}
+    \label{MileninFig8}
+\end{figure}
+
+As demonstrated in the authors’ previous studies~\cite{Milenin25}, the presence of local wall thinning defects near the periphery of welded joints, particularly in the region of girth welds in pipelines, leads to a significant reduction in the ultimate bearing capacity of the PE. This weakening is primarily attributed to the increased stress triaxiality in the region of the weld, which intensifies the accumulation of subcritical ductile damage and accelerates the degradation process. The weld zone, having undergone thermal and mechanical alterations during fabrication, exhibits greater sensitivity to defect-induced stress concentrations than the base material.
+
+In the current analysis, the stochastic spatial inhomogeneity of mechanical properties further exacerbates this effect. Variations in yield strength, critical strain, and void nucleation parameters influence both the residual stress field formed during welding and the stress response under internal pressure. This dual influence results in earlier onset of localized failure, particularly in material realizations that are less resistant due to random local weaknesses (see Fig.~\ref{MileninFig9}).
+
+Moreover, the detrimental influence of the weld extends beyond a simple reduction in the maximum allowable pressure. Probabilistic simulations reveal that the presence of the weld shifts the failure probability curve toward lower pressure values and simultaneously broadens the transition zone between low- and high-probability failure modes (Fig.~\ref{MileninFig10}). This means that welded structures with near-weld defects exhibit not only lower pressure capacity but also increased uncertainty in predicting the exact onset of failure.
+
+These observations underscore the importance of accounting for both residual stresses and stochastic spatial variability in structural integrity assessments. Simplified deterministic approaches that assume homogeneous material properties and neglect weld-induced effects may substantially overestimate the safety margins of welded pipeline systems. In contrast, the proposed probabilistic methodology enables a more nuanced and physically realistic evaluation of failure risk, especially for structures with manufacturing-induced heterogeneities and operationally induced damage.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{28_Milenin/MileninFig9a.jpeg}
+		\caption{Constant properties}
+		\label{MileninFig9a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{28_Milenin/MileninFig9b.jpeg}
+		\caption{Stochastic properties}
+		\label{MileninFig9b}
+	\end{subfigure}
+	\caption{Residual stress distribution near a girth weld in 17G1S-U steel.}
+	\label{MileninFig9}
+\end{figure}
+
+
+\begin{figure}[t]
+    \sidecaption[t]
+    \includegraphics[width=0.45\textwidth]{28_Milenin/MileninFig10.jpeg}
+    \caption{Effect of the girth weld on failure probability $p$ of a steel PE with a local metal loss defect.}
+    \label{MileninFig10}
+\end{figure}
+
+\section{Conclusions}
+
+A comprehensive numerical methodology has been developed to evaluate the reliability of critical welded structures. This framework integrates finite element analysis of both residual and operational stress–strain states with a continuum damage mechanics approach for ductile fracture evolution. Crucially, it incorporates probabilistic modeling using Weibull statistics and Monte Carlo simulations to account for the spatial inhomogeneity of material properties and stress/strain fields.
+
+The methodology has been applied to representative case studies involving steel and aluminum pipeline elements with localized corrosion–erosion defects. These examples demonstrate the practical applicability of the proposed approach for assessing the structural integrity of welded components under realistic service conditions. The method allows for quantitative predictions of failure probability, taking into account:
+
+\begin{itemize}
+	\item technological effects from assembly welding (e.g., residual stresses, microstructural changes),
+	\item combined mechanical and thermal loading conditions,
+	\item and spatial variability in material degradation.
+\end{itemize}
+
+The results show that the proposed methodology enables more accurate and less conservative assessments of defect allowability in welded structures, making it a valuable tool for technical diagnostics, life prediction, and reliability-based design.
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{Chapter28}

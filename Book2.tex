@@ -1,0 +1,152 @@
+% arara: pdflatex
+% arara: bibtex: { files: [ "Chapter02","Chapter03","Chapter05","Chapter07","Chapter10","Chapter11","Chapter12","Chapter15","Chapter16","Chapter17","Chapter20","Chapter21","Chapter22","Chapter26","Chapter27","Chapter28","Chapter29","Chapter32","Chapter33","Chapter35","Chapter41","Chapter42","ChapterA01","ChapterA02","ChapterA03","ChapterA04","ChapterA05","ChapterA06" ] }
+% arara: pdflatex
+% arara: pdflatex
+\documentclass[graybox]{svmult}
+
+% ---------- Encoding / fonts ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+
+% ---------- Math ----------
+\usepackage{amsmath,amsbsy,bm}
+\usepackage{mathtools}
+\allowdisplaybreaks[1]
+
+% ---------- Figures / tables ----------
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{siunitx}
+\usepackage{longtable}
+
+% ---------- Lists / footnotes ----------
+\usepackage{enumitem}
+\usepackage[bottom]{footmisc}
+
+% ---------- Captions ----------
+\usepackage[size=small,labelfont=bf]{caption}
+\captionsetup[figure]{labelsep=space}
+
+% ---------- Index ----------
+\usepackage{makeidx}
+\makeindex
+
+% ---------- Numbering per chapter ----------
+\usepackage{chngcntr}
+\counterwithin{section}{chapter}
+\counterwithin{figure}{chapter}
+\counterwithin{table}{chapter}
+\numberwithin{equation}{chapter}
+
+% ---------- Per-chapter bibliographies ----------
+\usepackage{chapterbib}
+\usepackage[numbers,sort]{natbib}
+
+\makeatletter
+\AtBeginDocument{%
+	\renewcommand{\bibsection}{\section*{\refname}}
+}
+\makeatother
+
+\usepackage{etoolbox}
+
+% ---------- Hyperref ----------
+\usepackage[unicode]{hyperref}
+\hypersetup{
+	colorlinks=true,
+	linktoc=all,
+	linkcolor=blue,
+	citecolor=violet,
+}
+\usepackage{url}
+
+\makeatletter
+\let\l@title\@gobbletwo
+\let\l@author\@gobbletwo
+\makeatother
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sign}{sign}
+
+\begin{document}
+	
+	\title*{Fracture Mechanics and Adjacent Fields:\\
+		Volume 2: Damage, Structures, and Applications}
+	
+	\titlerunning{Fracture Mechanics — Volume 2}
+	\authorrunning{H. Altenbach et al.}
+	
+	\author{Holm Altenbach,
+		Viacheslav Bogdanov,
+		Volodymyr Nazarenko,
+		Roman Kushnir,
+		Alexandr Grigorenko,
+		and
+		Mikhailo Selivanov}
+	
+	\maketitle
+	
+	%\input{preface_vol2}
+	
+	\setcounter{tocdepth}{2}
+	\tableofcontents
+	
+	\input{affiliations}
+	
+	%========================================================
+	% Part III
+	%========================================================
+	\part{Damage, Fatigue, Creep, and Delayed Fracture}
+	
+	\include{Chapter02}
+	\include{Chapter03}
+	\include{ChapterA06}
+	\include{Chapter16}
+	\include{ChapterA02}
+	\include{Chapter20}
+	\include{Chapter21}
+	\include{Chapter28}
+	\include{Chapter32}
+	\include{Chapter33}
+	\include{Chapter35}
+	\include{ChapterA04}
+	
+	%========================================================
+	% Part IV
+	%========================================================
+	\part{Structural Elements, Stability, and Computational Methods}
+	
+	\include{Chapter05}
+	\include{Chapter07}
+	\include{Chapter10}
+	\include{ChapterA03}
+	\include{Chapter12}
+	\include{Chapter17}
+	\include{Chapter27}
+	
+	%========================================================
+	% Part V
+	%========================================================
+	\part{Environmental Effects and Engineering Applications}
+	
+	\include{Chapter11}
+	\include{Chapter15}
+	\include{Chapter22}
+	\include{Chapter26}
+	\include{Chapter29}
+	\include{ChapterA05}
+	\include{ChapterA01}
+	\include{Chapter41}
+	\include{Chapter42}
+	
+	\backmatter
+	\printindex
+	
+\end{document}

@@ -1,0 +1,714 @@
+% !TeX root = BookN.tex
+
+\title{Efficient Numerical Methods for Prediction of the State and Operating Life of Critical Structures Using Modern Supercomputer Technologies}
+\titlerunning{Efficient Numerical Methods for Critical Structures Using Supercomputers}
+
+\author{Oleksandr Khimich, Oleksii Milenin, Oleksandr Popov, Galyna Rozynka, Volodymyr Sydoruk, and Elena Velikoivanenko}
+
+\institute{%
+	Oleksandr Khimich
+	\at \AffCyber
+	\\ \email{khimich505@gmail.com}
+	\and
+	Oleksii Milenin
+	\at \AffPaton
+	\\ \email{asmilenin@ukr.net}
+	\and
+	Oleksandr Popov
+	\at \AffCyber
+	\\ \email{alex50popov@gmail.com}
+	\and
+	Galyna Rozynka
+	\at \AffPaton
+	\\ \email{galinaagus@gmail.com}
+	\and
+	Volodymyr Sydoruk
+	\at \AffCyber
+	\\ \email{wolodymyr.sydoruk@gmail.com}
+	\and
+	Elena Velikoivanenko
+	\at \AffPaton
+	\\ \email{d34@paton.kiev.ua}
+}
+
+\maketitle
+
+\abstract{
+	This chapter presents {effective technological schemes} for solving computational problems encountered during {expert evaluation of critical welded structures}, using {parallel and distributed computing} on the latest generation of {supercomputers}. 
+	\newline
+		The focus is on {predicting the stress--strain and damage states} of {structurally heterogeneous materials} under operational loads. The proposed algorithms are designed to exploit the {architectural features and memory organization} of modern high-performance computing systems, including both {distributed and shared-memory environments}, to achieve {maximum computational efficiency}.
+			\newline 
+	Additionally, the {mathematical properties} of the formulated computational problems are analyzed to {ensure the reliability and accuracy of the simulation results}, forming a robust basis for {structural assessment and predictive maintenance} of critical infrastructure.
+}
+
+
+\graphicspath{{17_Khimich/}}
+
+\section{Introduction}
+
+The expert evaluation of the condition and operability of critical structures, machinery, and their components is a multifaceted process that integrates technological and analytical methods to ensure operational reliability. A key element of such evaluations is the numerical prediction of the limiting state and the determination of whether the residual service life meets design requirements~\cite{KhimichRef1,KhimichRef2,KhimichRef3}. 
+
+The limiting state of critical infrastructure, including components of energy installations and transport systems, is governed by a complex interplay of technological and physical phenomena. Relying solely on simplified engineering criteria may result in assessments that are overly conservative or insufficiently accurate. Therefore, advanced computational modeling techniques are required to capture the kinetics of multidimensional physical processes occurring during manufacturing, assembly, maintenance, and operation. These techniques enable highly reliable prediction of both subcritical and critical damage evolution in structural materials, providing a sound basis for the assessment of ultimate structural integrity and operability~\cite{KhimichRef4,KhimichRef5,KhimichRef6}.
+
+The effective application of these approaches requires two interrelated components. First, sophisticated physical and mathematical models must accurately represent the coupled processes influencing structural behavior under operational loads. Second, efficient software tools are needed to process large volumes of diagnostic and simulation data, support real-time or near-real-time computations, and verify compliance with residual life and operability requirements.
+
+Addressing these challenges necessitates the use of modern high-performance computing (HPC) technologies. A promising direction is the deployment of parallel and hybrid computing platforms that combine multicore CPUs and GPUs, with MIMD and SIMD architectures and both shared and distributed memory systems~\cite{KhimichRef7,KhimichRef8,KhimichRef9}. Fully exploiting such systems requires algorithms and software designed specifically for large-scale parallel computations. 
+
+Numerical simulations in this domain often involve real-time or high-resolution analyses of large structural elements, resulting in problems with degrees of freedom exceeding $10^{7}$. These simulations demand substantial computational resources, while the reliability of the results depends not only on model dimensionality but also on the precision of the input data.
+
+The use of efficient parallelization strategies, particularly in cluster systems equipped with GPU acceleration, makes it possible to significantly reduce computation time and improve predictive accuracy. This capability is crucial for reliable residual life assessment and for generating well-founded expert conclusions. In this context, three directions are particularly relevant:
+
+\begin{enumerate}
+	\item development of efficient block-parallel algorithms, such as \textit{LU} factorization for nonsymmetric band matrices;
+	\item implementation of distributed and hybrid computing approaches using MPI, OpenMP, and CUDA;
+	\item deployment of discrete damage models in HPC environments for near-real-time evaluation of structural limit states.
+\end{enumerate}
+
+Consequently, the integration of advanced damage modeling with HPC-based numerical solutions provides a foundation for improving the accuracy of residual life prediction, reducing the risk of failure, and ensuring the safe operation of critical infrastructure. In addition, studying the mathematical properties of the underlying computational problems increases the reliability and credibility of the modeling results.
+
+\section{Numerical Modeling of Stress, Strain, and Subcritical Damage in Critical Structures}
+
+The limiting state of critical welded structures is governed by a complex combination of physical and technological phenomena. Simplified analytical methods or laboratory experiments often produce overly conservative or inaccurate assessments of structural integrity. Therefore, advanced computational techniques, primarily finite element analysis (FEA), are recommended for accurate prediction of the limit state and evaluation of residual service life~\cite{KhimichRef10,KhimichRef11}.
+
+For such structures, the following physical phenomena must be considered:
+
+\begin{itemize}
+	\item evolution of temperature fields during welding and subsequent operation;
+	\item microstructural changes induced by welding thermal cycles;
+	\item development of stress and strain fields under welding and service loading;
+	\item nucleation and growth of material damage.
+\end{itemize}
+
+The coupled problem, comprising thermal evolution, stress–strain response, and ductile damage development, is formulated using the finite element method (FEM) with eight-node solid elements in a cylindrical coordinate system (Fig.~\ref{KhimichFig1}). Within each element, temperature, stress, and strain fields are assumed uniform.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.64\textwidth]{KhimichFig1}
+	\caption{Schematic of an eight-node finite element in cylindrical coordinates $(r,\beta,z)$.}
+	\label{KhimichFig1}
+\end{figure}
+
+An iterative procedure is applied to determine the state of each finite element (FE)  that satisfies both equilibrium and yield conditions. The relation between strain $\varepsilon$ and stress $\sigma$ follows Hooke's law in the elastic mode and the associated flow rule in the plastic mode. The incremental constitutive relation is expressed as:
+\begin{equation*}
+	\Delta \varepsilon_{ij} 
+	= \Psi \left( \sigma_{ij} - \delta_{ij}\sigma_m \right)
+	- \frac{1}{2G}\left(\sigma_{ij}-\delta_{ij}\sigma_m \right)^{*}
+	+ \delta_{ij} \left( K\sigma_m + \Delta \varepsilon_T + \frac{\Delta f}{3} \right)
+	+ (K \sigma_m)^{*},
+\end{equation*}
+where $G$ is the shear modulus, $\delta_{ij}$ is the Kronecker delta, $K=(1-2\nu)/E$ is the volumetric compression modulus, $E$ is Young’s modulus, $\nu$ is Poisson’s ratio, and $f$ is the damage volume fraction.
+
+Plastic strain increments are computed as:
+\begin{equation*}
+	\Delta \varepsilon_{ij} 
+	= \left(\Psi - \frac{1}{2G}\right)
+	\left( \sigma_{ij} - \delta_{ij} \sigma_m \right),
+\end{equation*}
+and the stress tensor is updated using Einstein summation over repeated indices~\cite{KhimichRef12}:
+\begin{equation*}
+	\sigma_{ij} 
+	= \frac{1}{\Psi} \left(
+	\Delta \varepsilon_{ij} 
+	+ \delta_{ij} \frac{\Psi-K}{K} \Delta \varepsilon
+	\right) + J_{ij},
+\end{equation*}
+where
+\begin{equation*}
+	\Delta \varepsilon = \frac{\Delta \varepsilon_{ii}}{3}, 
+	\quad
+	J_{ij} = \frac{1}{\Psi}\left[
+	\big(b_{ij} - \delta_{ij}b\big)
+	+ \delta_{ij} 
+	\left( K \sigma^* - \frac{\Delta \varepsilon_T + \Delta f /3}{K} \right)
+	\right],
+	\quad
+	b=\frac{b_{ii}}{3}.
+\end{equation*}
+
+The strain tensor components are related to the displacement increment vector $\Delta U_i$ as:
+\begin{equation*}
+	\Delta \varepsilon_{ij} 
+	= \frac{\Delta U_{i,j} + \Delta U_{j,i}}{2},
+\end{equation*}
+where the comma denotes differentiation with respect to the corresponding spatial coordinate.
+
+At each iteration with respect to the material state function $\Psi$, the unknown nodal displacement increments $\Delta U_i$ are obtained from the stationarity of the Lagrangian functional:
+\begin{equation*}
+	E_I = -\frac{1}{2} 
+	\sum_V \big( \sigma_{ij} + J_{ij} \big) \Delta \varepsilon_{ij} V_{m,n,r} 
+	+ \sum_{S_P} P_i \Delta U_i \Delta S^{m,n,r}_P,
+\end{equation*}
+where $\sum_V$ is the summation over internal elements and $\sum_{S_P}$ is over surface elements (SEs) carrying external loads $P_i$.  
+The resulting system of equations is
+\begin{equation}
+	\frac{\partial E_I}{\partial \Delta U_{m,n,r}} = 0, 
+	\quad
+	\frac{\partial E_I}{\partial \Delta V_{m,n,r}} = 0, 
+	\quad
+	\frac{\partial E_I}{\partial \Delta W_{m,n,r}} = 0,
+	\label{KhimichEq1}
+\end{equation}
+which yields the displacement increments for each iteration step.
+
+\medskip
+
+For cylindrical structures with circumferencial welds, the problem may be reduced to a two-dimensional plane-stress model. The stress tensor $\sigma_{ij}$ ($i,j = r,\beta,z$) contains four non-zero components: $\sigma_{rr}$, $\sigma_{\beta\beta}$, $\sigma_{zz}$, and $\sigma_{rz}$. The corresponding non-zero strain increments $\Delta \varepsilon_{ij}$ are related to the displacement increments $\Delta U_r$ and $\Delta U_z$ by:
+\begin{equation*}
+	\Delta \varepsilon_{rr} = \frac{\partial \Delta U_r}{\partial r}, 
+	\quad
+	\Delta \varepsilon_{zz} = \frac{\partial \Delta U_z}{\partial z}, 
+	\quad
+	\Delta \varepsilon_{rz} = \frac{1}{2}\left(
+	\frac{\partial \Delta U_r}{\partial z} 
+	+ \frac{\partial \Delta U_z}{\partial r}
+	\right), 
+	\quad
+	\Delta \varepsilon_{\beta\beta} = \frac{\Delta U_r}{r}.
+\end{equation*}
+
+The constitutive relations take the form:
+\begin{align*}
+	\sigma_{rr} &= A_1 \Delta \varepsilon_{rr} + A_2(\Delta \varepsilon_{\beta\beta}+\Delta \varepsilon_{zz}) + Y_{rr}, 
+	\\
+	\sigma_{\beta\beta} &= A_1 \Delta \varepsilon_{\beta\beta} + A_2(\Delta \varepsilon_{rr}+\Delta \varepsilon_{zz}) + Y_{\beta\beta},
+	\\
+	\sigma_{zz} &= A_1 \Delta \varepsilon_{zz} + A_2(\Delta \varepsilon_{rr}+\Delta \varepsilon_{\beta\beta}) + Y_{zz},
+	\\
+	\sigma_{rz} &= A_3 \Delta \varepsilon_{rz} + Y_{rz}, 
+\end{align*}
+where
+\begin{equation*}
+	A_1 = \frac{\Psi + 2K}{3K\Psi}, 
+	\quad
+	A_2 = \frac{\Psi - K}{3K\Psi}, 
+	\quad
+	A_3 = \frac{1}{\Psi},
+\end{equation*}
+and
+\begin{equation*}
+	Y_{ij} = \frac{1}{\Psi} 
+	\left[ \frac{\sigma_{ij} - \delta_{ij}\sigma}{2G} \right]^* 
+	+ \delta_{ij} \frac{(K\sigma)^* - \Delta \varphi}{K}.
+\end{equation*}
+
+Thus, the prediction of stress, strain, and subcritical damage reduces to the solution of a system of linear algebraic equations (SLAE) of the form:
+\begin{equation*}
+	A \sigma = b,
+\end{equation*}
+which is solved iteratively to capture plasticity and damage accumulation.  
+The limiting state is determined using the numerical brittle–ductile fracture criterion described in~\cite{KhimichRef13}.
+
+
+\section{Technological Scheme for Solving Computational Problems}
+
+Many computational problems arising in the mathematical modeling of welding processes and related structural technologies can be represented using structured flow charts. A representative technological scheme is shown in Fig.~\ref{KhimichFig2}. 
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.5\textwidth]{KhimichFig2}
+	\caption{Technological scheme for solving computational problems.}
+	\label{KhimichFig2}
+\end{figure}
+
+The scheme illustrates a two-level iterative process:
+
+\begin{enumerate}
+	\item External (outer) loop — driven by changes in applied load or boundary conditions, such as pressure or mechanical loading.
+	\item Internal (inner) loop — associated with the resolution of physical nonlinearities, including plasticity and damage evolution.
+\end{enumerate}
+
+For non-stationary problems, these iterative loops can also be organized in the time domain, where each iteration corresponds to a discrete time step.
+
+\medskip
+
+\emph{Iterative Algorithm.}  
+The outer iteration loop refines the material state until equilibrium between stress and strain is achieved. At each step of the inner iteration, the following sequence occurs:
+
+\begin{enumerate}
+	\item A system of linear algebraic equations (SLAE) is assembled based on the current load and material state.
+	\item The SLAE is solved, and the resulting nodal displacements, strains, and stresses are computed.
+	\item Convergence is checked:
+	\begin{itemize}
+		\item If satisfied, the algorithm proceeds to the next outer iteration.
+		\item If not satisfied, the inner iteration is repeated.
+	\end{itemize}
+\end{enumerate}
+
+If the load-bearing capacity of structural elements is exhausted, the algorithm terminates, which is interpreted as structural failure.
+
+\medskip
+
+\emph{Computational Considerations.}  
+Analysis of such schemes and the corresponding software shows that most computation time is spent on solving large SLAEs. In practical welding process simulations or residual life assessments, thousands of SLAEs may need to be solved. Therefore, the use of efficient block-parallel and hybrid algorithms is essential for exploiting modern high-performance computing (HPC) systems, including hybrid CPU–GPU architectures~\cite{KhimichRef16,KhimichRef17}.
+
+Most system matrices have a nonsymmetric banded structure, which motivates the use of Gaussian elimination (LU decomposition). The SLAE resulting from Eq.~\eqref{KhimichEq1} is typically solved in three stages:
+
+\begin{enumerate}
+	\item LU factorization:
+	\[
+	A = P L U,
+	\]
+	where $P$ is a permutation matrix, $L$ is a unit lower-triangular matrix, and $U$ is an upper-triangular matrix.
+	\item Forward substitution: Solve $L y = P b$ for the intermediate vector $y$.
+	\item Backward substitution: Solve $U x = y$ for the final solution vector $x$.
+\end{enumerate}
+
+This classical algorithm provides a stable and efficient foundation for large-scale finite element computations and can be effectively parallelized for distributed or heterogeneous HPC architectures. Its efficiency is critical for simulations with millions of degrees of freedom, where nonlinear material behavior is handled through iterative updates within the SLAE solution loop.
+
+Since input data are often approximate or noisy, verification of numerical results is necessary. Methods for assessing computational reliability, as described in~\cite{KhimichRef14}, should be integrated into the workflow to ensure that predictive simulations are both accurate and robust.
+
+
+\subsection{Block-Cyclic Algorithm for LU Factorization of a Banded Matrix}
+
+Consider the LU factorization of the banded matrix SLAE from Eq.~\eqref{KhimichEq1}, denoted as $\mathbf{A}$, of order $n$ with $m_l$ subdiagonals and $m_u$ superdiagonals on a multi-core processor system. 
+
+As a result of row permutations, the number of superdiagonals in the upper triangular matrix $\mathbf{U}$ may increase to $m_u + m_l$. The lower triangular matrix $\mathbf{L}$ and the vector $\mathbf{P b}$ are stored implicitly; permutations are incorporated directly during the forward and backward substitution steps.
+
+ \medskip
+
+\emph{Matrix Block Structure.}  
+The matrix $\mathbf{A}$ is divided into square blocks of order $s$. For simplicity, let
+\[
+n = N s, 
+\quad
+m_l = M_L s, 
+\quad
+m_l + m_u = M_U s.
+\]
+The block-banded structure of $\mathbf{A}$ can then be represented as:
+
+\[
+\mathbf{A} =
+\begin{pmatrix}
+	A_{1,1} & A_{1,2} & \cdots & A_{1,M_U+1} & 0      & \cdots & 0\\
+	A_{2,1} & A_{2,2} & \cdots & A_{2,M_U+1} & A_{2,M_U+2} & \cdots & 0\\
+	\vdots  & \vdots  & \ddots & \vdots      & \vdots      &        & \vdots \\
+	A_{M_L+1,1} & A_{M_L+1,2} & \cdots & \cdots & \cdots & \cdots & \cdots \\
+	0      & A_{M_L+2,2} & \cdots & \cdots & \cdots & \cdots & \cdots \\
+	\vdots & \vdots      &        &        &        & \ddots & \vdots \\
+	0      & 0           & \cdots & \cdots & \cdots & A_{N-1,N-1} & A_{N-1,N} \\
+	0      & 0           & \cdots & \cdots & \cdots & A_{N,N-1}   & A_{N,N} 
+\end{pmatrix}.
+\]
+
+ \medskip
+
+\emph{Algorithm Description.}  
+For each block-column index $I = 1,2,\dots,N$, the following steps are performed:
+
+\begin{enumerate}
+	\item Block LU factorization with partial pivoting of the $I$-th block column:  
+	Applied to the rectangular submatrix
+	\[
+	A_{I,I},\; A_{I+1,I},\; \dots,\; A_{K,I},
+	\]
+	where $K = \min(I + M_L, N)$.  
+	The factorization is
+	\begin{equation}
+		\begin{pmatrix} 
+			A_{I,I} \\ \vdots \\ A_{K,I} 
+		\end{pmatrix}
+		= P_I
+		\begin{pmatrix}
+			L_{I,I} \\ \vdots \\ L_{K,I}
+		\end{pmatrix}
+		U_{I,I},
+		\label{KhimichEq16}
+	\end{equation}
+	where $P_I$ is the permutation matrix at step $I$.
+	
+	\item Row permutations:  
+	Swap the rows in all affected subarrays according to $P_I$.
+	
+	\item Computation of the block row of $U$:  
+	Solve the lower-triangular system
+	\begin{equation}
+		L_{I,I} 
+		\begin{pmatrix}
+			U_{I,I+1} & \cdots & U_{I,J}
+		\end{pmatrix}
+		=
+		\begin{pmatrix}
+			A_{I,I+1} & \cdots & A_{I,J}
+		\end{pmatrix},
+		\label{KhimichEq17}
+	\end{equation}
+	where $J = \min(I+M_U, N)$.
+	
+	\item Block rank update (Schur complement update):  
+	For $M = I+1,\dots,K$ and $L = I+1,\dots,J$, update the trailing blocks as
+	\begin{equation}
+		A_{M,L} \leftarrow A_{M,L} - L_{M,I} U_{I,L}.
+		\label{KhimichEq18}
+	\end{equation}
+\end{enumerate}
+
+At step $I$, operations are performed only on the submatrix of size 
+$(K-I+1)s \times (J-I+1)s$, whose upper-left block is $A_{I,I}$.  
+If partial pivoting is restricted to the leading diagonal block $A_{I,I}$, Step~1 can be split into:
+\begin{enumerate}
+	\item[A)] LU factorization of the diagonal block:  
+	\[
+	A_{I,I} = P_I L_{I,I} U_{I,I};
+	\]
+	\item[B)] Computation of the $L$-block column by solving a triangular system:  
+	\[
+	U_{I,I}^{T}
+	\begin{pmatrix}
+		L_{I+1,I}^{T} & \cdots & L_{K,I}^{T}
+	\end{pmatrix}
+	=
+	\begin{pmatrix}
+		A_{I+1,I}^{T} & \cdots & A_{K,I}^{T}
+	\end{pmatrix}.
+	\]
+\end{enumerate}
+This approach reduces the number of superdiagonals in $\mathbf{U}$ to no more than $m_u+s$, lowering the total number of arithmetic operations.
+
+ \medskip
+
+\emph{Parallelization Considerations.}  
+In the parallel algorithm, rows of blocks of the initial matrix $\mathbf{A}$ and the matrices $\mathbf{L}$ and $\mathbf{U}$ are distributed cyclically among processes. Each process must own at least one row of blocks updated according to Eq.~\eqref{KhimichEq18} at each step.
+
+The efficiency of the block-cyclic LU algorithm depends strongly on the pivoting strategy:
+
+\begin{itemize}
+	\item Most efficient: pivoting restricted to the diagonal block.
+	\item Moderate efficiency: pivoting within the block column assigned to the leading process.
+	\item Least efficient: pivoting across all non-zero column elements, which requires extensive data exchange and synchronization.
+\end{itemize}
+
+This structure allows effective use of matrix-matrix kernels (GEMM and TRSM) from vendor-optimized libraries, which is critical for performance on multi-core CPUs and GPU-accelerated HPC systems.
+
+
+\subsection{Analysis of Parallel Operations Executed on CPU and GPU}
+
+A key factor in comparing the efficiency of CPU and GPU implementations of LU factorization for banded matrices is the fraction of total computation that can be executed in parallel. Evaluating this fraction provides insight into the theoretical performance limits and practical scalability of the algorithm on each hardware platform.
+
+ \medskip
+
+\emph{Total Computational Cost.}  
+The total number of floating-point operations (FLOPs) required for the block LU factorization of a banded matrix of size $n$ with block size $s$ and bandwidth parameters $l$ and $u$ is
+\begin{equation*}
+	F_{\mathrm{total}} 
+	= N s^3 \left( \frac{2}{3} (l+1) + u + 2lu \right),
+	\quad N = \frac{n}{s},
+\end{equation*}
+where $N$ is the number of block rows and columns.
+
+The portion of operations that can be executed in parallel—primarily triangular solves (TRSM) and matrix updates (GEMM)—is
+\begin{equation*}
+	F_{\mathrm{parallel}} 
+	= N s^3 \left( u + 2 l u \right).
+\end{equation*}
+
+The theoretical parallel fraction of the algorithm is then
+\begin{equation*}
+	\frac{F_{\mathrm{parallel}}}{F_{\mathrm{total}}} 
+	= \frac{u + 2 l u}{\frac{2}{3} (l+1) + u + 2 l u}.
+\end{equation*}
+
+For typical bandwidth values, such as $l = u = 2$, the parallel fraction is approximately 83.3\%, meaning that more than four-fifths of the total computation can be executed concurrently.
+
+ \medskip
+
+\emph{CPU Parallel Execution.}  
+On multicore CPUs, this parallel fraction corresponds to the workload that can be distributed across threads using OpenMP or multithreaded BLAS libraries such as Intel MKL. 
+
+\begin{itemize}
+	\item The GEMM phase dominates $F_{\mathrm{parallel}}$ and is highly parallelizable via loop-level OpenMP or internally threaded \texttt{dgemm} routines.
+	\item The achievable speedup depends on thread scheduling, memory bandwidth, and cache utilization.
+\end{itemize}
+
+For example, on an 8-core CPU, a matrix of size $n = 2048$ involves roughly 400 million FLOPs, of which about 335 million FLOPs (83.3\%) can be executed concurrently. The remaining $\sim$65 million FLOPs, corresponding to panel LU factorization and pivoting, are executed sequentially or with fine-grained synchronization, limiting the overall speedup.
+
+ \medskip
+
+\emph{GPU Parallel Execution.}  
+On a GPU, the same 83.3\% of the workload can be distributed across thousands of CUDA threads on multiple streaming multiprocessors. GPUs are particularly efficient in two dominant stages:
+
+\begin{enumerate}
+	\item GEMM operations are fully parallelized using \texttt{cublasDgemm} kernels, where each CUDA thread block processes a tile of the output matrix.
+	\item TRSM operations can be executed in batched mode or streamed across diagonal blocks using \texttt{cublasDtrsm}.
+\end{enumerate}
+
+For the same $n = 2048$ matrix, over 335 million FLOPs are processed in parallel on the GPU. Unlike CPUs, which rely on shared-memory caching, GPUs achieve high throughput through
+\begin{itemize}
+	\item coalesced access to global memory,
+	\item shared-memory blocking for data reuse,
+	\item warp-level synchronization.
+\end{itemize}
+
+These mechanisms allow the hardware to approach peak performance. By using CUDA streams, data transfers can overlap with computation, enabling near-full utilization of the available FLOPs, especially when GEMM and TRSM kernels are batched or fused.
+
+
+\section{Aprobation of the Algorithms}
+
+\subsection{LU Factorization on Multicore CPUs}
+
+Modern multicore CPU architectures provide a robust and flexible platform for LU factorization, especially when combined with parallel programming frameworks such as OpenMP~\cite{KhimichRef18} and Intel oneTBB~\cite{KhimichRef19}. These frameworks enable:
+
+\begin{itemize}
+	\item fine-grained task decomposition using task-based parallelism;
+	\item explicit dependency management (e.g., \texttt{task} and \texttt{depend} directives in OpenMP or flow graphs in TBB);
+	\item dynamic scheduling via directed acyclic graphs (DAGs), which support out-of-order execution as data dependencies are resolved.
+\end{itemize}
+
+These features improve core utilization and reduce synchronization overhead. For example, independent subblocks $A_{ij}$ can be updated via GEMM operations as soon as the corresponding tiles $L_{ik}$ and $U_{kj}$ become available.
+
+ \medskip
+
+\emph{Efficient Use of Memory Hierarchy.}  
+High performance on CPUs depends on exploiting the memory hierarchy efficiently:
+
+\begin{itemize}
+	\item With typical block sizes of 32–128, the working sets of BLAS-3 operations (TRSM, GEMM) often fit into L1/L2 caches.
+	\item This improves data locality, reduces memory latency, and increases arithmetic intensity.
+	\item Minimizing memory bandwidth bottlenecks and promoting data reuse leads to significant speedups.
+\end{itemize}
+
+ \medskip
+
+\emph{Numerical Stability and Portability.}  
+Multicore implementations also provide high numerical stability:  
+
+\begin{itemize}
+	\item CPUs natively support IEEE-compliant arithmetic and stable pivoting,
+	\item mixed-precision handling makes them suitable for ill-conditioned systems and numerically sensitive domains such as structural mechanics or fluid dynamics.
+\end{itemize}
+
+CPU-based codes are also highly portable and easy to integrate:
+
+\begin{itemize}
+	\item OpenMP is supported by all major compilers (GCC, Clang, Intel, MSVC),
+	\item integration with optimized numerical libraries (Intel MKL, BLAS, LAPACK, Eigen) allows performance-critical kernels to leverage vendor-tuned implementations. 
+\end{itemize}
+
+ \medskip
+
+\emph{Performance Characteristics.}  
+For moderate matrix sizes (up to approximately 50,000 unknowns), CPU-based implementations can even outperform GPUs because they:
+
+\begin{itemize}
+	\item avoid host–device data transfer overhead,
+	\item use full access to shared memory and inter-core bandwidth,
+	\item efficiently handle parameter sweeps, multiple right-hand sides, and preconditioning tasks in domain decomposition methods.
+\end{itemize}
+
+CPU-based factorizations are also well-suited to hybrid HPC environments:
+
+\begin{itemize}
+	\item initial tasks such as pivot structure analysis and condition number estimation are performed on the CPU,
+	\item compute-intensive operations are then offloaded to accelerators (e.g., GPUs),
+	\item MPI compatibility ensures scalability to distributed-memory clusters.
+\end{itemize}
+
+ \medskip
+
+In summary, multicore CPU systems provide a well-balanced solution for LU factorization, combining:
+
+\begin{itemize}
+	\item high numerical accuracy,
+	\item efficient memory utilization,
+	\item flexible and scalable parallelism.
+\end{itemize}
+
+This combination of portability, performance, and stability makes CPUs a dependable choice for many high-performance computing applications involving large-scale numerical linear algebra.
+
+
+\subsection{LU Factorization on GPUs}
+
+Modern GPU architectures are highly effective for accelerating LU factorization of banded matrices due to their massive thread-level parallelism and high memory bandwidth. In GPU-based implementations:
+
+\begin{itemize}
+	\item Each submatrix tile (e.g., a block of size $s \times s$) is processed using CUDA streams, enabling asynchronous execution of compute-intensive routines such as TRSM and GEMM.
+	\item This design allows overlap between computation and data movement, improving overall efficiency.
+\end{itemize}
+
+ \medskip
+
+\emph{Architectural Advantages.}  
+GPUs can manage thousands of concurrent threads, enabling simultaneous processing of multiple matrix tiles. This is particularly beneficial during:
+
+\begin{itemize}
+	\item Schur complement updates in the submatrix, where GEMM operations dominate the computational cost;
+	\item Problems with wide band structures, where the high computation per tile ensures good GPU occupancy.
+\end{itemize}
+
+To optimize memory efficiency:
+
+\begin{itemize}
+	\item Matrices are stored in band-packed or index-optimized formats to reduce memory footprint;
+	\item Access patterns are tuned for sparse, structured layouts to achieve high throughput;
+	\item GPU-specific libraries such as cuBLAS~\cite{KhimichRef20} and cuSolver~\cite{KhimichRef21} provide optimized BLAS-level and LU factorization routines (e.g., \texttt{GETRF}), reducing the need for low-level kernel tuning.
+\end{itemize}
+
+ \medskip
+
+\emph{Asynchronous and Hybrid Execution.}  
+Using CUDA streams allows:
+
+\begin{itemize}
+	\item Overlapping computation with data transfers, improving overall throughput;
+	\item Efficient integration into hybrid CPU–GPU workflows, where GPUs accelerate block updates while CPUs handle pivoting or preprocessing tasks.
+\end{itemize}
+
+ \medskip
+
+\emph{Implementation Challenges.}  
+Despite their advantages, GPU-based LU implementations face several challenges:
+
+\begin{itemize}
+	\item Pivoting and global row swaps are complex due to SIMT constraints and the need for global synchronization.
+	\item Dynamic row exchanges may lead to warp divergence and require careful kernel coordination.
+	\item Efficient use of the GPU memory hierarchy is critical:
+	\begin{itemize}
+		\item Shared memory is best for frequently reused data;
+		\item Global memory must be accessed in coalesced patterns to avoid bandwidth penalties.
+	\end{itemize}
+	\item Poor memory placement can significantly degrade performance, especially for TRSM operations that rely heavily on data reuse.
+\end{itemize}
+
+ \medskip
+
+\emph{Summary.}  
+GPU-based LU factorization offers:
+
+\begin{itemize}
+	\item exceptional performance and scalability for large, structured banded problems,
+	\item high efficiency in GEMM-dominated workloads,
+	\item significant acceleration when combined with asynchronous execution and hybrid CPU–GPU workflows.
+\end{itemize}
+
+However, optimal performance requires careful management of data dependencies, memory layout, and synchronization. When properly implemented, GPUs become powerful engines for large-scale numerical linear algebra problems.
+
+
+\subsection{Aprobation of the Algorithms}
+
+The proposed parallel algorithm was tested by solving several SLAEs with banded, nonsymmetric matrices, including those arising from the mathematical modeling of welded structures.  
+
+The study examined the influence of:
+
+\begin{itemize}
+	\item computer architecture (PC vs. HPC cluster vs. GPU-accelerated node),
+	\item algorithmic parameters (number of threads, block size),
+	\item matrix properties (structure, order, and bandwidth)
+\end{itemize}
+
+on the total solution time.
+
+ \medskip
+
+\emph{Test Matrices.}  
+The SLAEs used for testing are summarized in Table~\ref{KhimichTab1}. The matrices differ significantly in size and bandwidth, reflecting realistic structural mechanics problems.
+
+\begin{table}[h!]
+	\centering
+	\caption{Test matrix set.}
+	\label{KhimichTab1}
+	\begin{tabular*}{.8\textwidth}{@{\extracolsep{\fill}}llrrr}
+		\toprule
+		No. & Name & Order $n$ & Subdiagonals $m_l$ & Superdiagonals $m_u$ \\ \midrule
+		1 & A-126-20 & 126{,}000 & 2{,}001 & 2{,}001 \\ 
+		2 & A-126-09 & 126{,}000 & 902 & 902 \\ 
+		3 & A-055-10 & 55{,}650 & 1{,}052 & 1{,}052 \\ 
+		4 & A-052-10 & 52{,}500 & 1{,}052 & 1{,}052 \\ 
+		5 & A-137-44 & 137{,}826 & 4{,}448 & 4{,}448 \\ 
+		6 & A-117-02 & 117{,}092 & 239 & 239 \\ 
+		7 & A-798-05 & 798{,}624 & 565 & 565 \\ \bottomrule
+	\end{tabular*}
+\end{table}
+
+ \medskip
+
+\emph{Solution Times on Different Architectures.}  
+Table~\ref{KhimichTab2} presents solution times for selected SLAEs using:
+
+\begin{itemize}
+	\item a personal computer (PC) with an Intel Core i7 4-core processor,
+	\item a node of the SKIT-5 cluster with 192 AMD EPYC 7642 cores, 256~GB RAM, and one NVIDIA Tesla A100 GPU (peak performance 100~TFLOPs),
+	\item three algorithms: serial (1 thread), parallel CPU (32 threads), and hybrid CPU--GPU.
+\end{itemize}
+
+\begin{table}[!h]
+	\centering
+	\caption{Solution times for selected SLAEs on different architectures.}
+	\label{KhimichTab2}
+	\begin{tabular}{p{.15\linewidth}p{.23\linewidth}p{.3\linewidth}p{.25\linewidth}}
+		\toprule
+		Matrix & Serial (1 thread, PC) & Parallel (32 threads, SKIT-5) & Hybrid (1 GPU, SKIT-5) \\ \midrule
+		A-126-20 & $\approx$ 2{,}240 & 52.32 & 12.03 \\ 
+		A-126-09 & $\approx$ 660 & 10.13 & 9.23 \\ 
+		A-055-10 & $\approx$ 170 & 4.08 & 6.01 \\ 
+		A-052-10 & $\approx$ 210 & 12.28 & 7.05 \\ 
+		A-137-44 & $\approx$ 7{,}080 & 185.70 & 13.04 \\ 
+		A-117-02 & $\approx$ 60 & 2.70 & 0.76 \\ 
+		A-798-05 & $\approx$ 800 & 35.00 & 23.03 \\ \bottomrule
+	\end{tabular}
+\end{table}
+
+These results show that parallel computing substantially accelerates the solution process, reducing computation time by approximately 15--60 times compared to the serial implementation.
+
+ \medskip
+
+\emph{Speedup Analysis.}  
+Figure~\ref{KhimichFig3} illustrates the speedup versus number of threads for two representative matrices (A-126-09 and A-055-10). These correspond to problems of determining the critical load of a thick-walled pipeline element with a wall-thinning defect. 
+
+The SLAEs were solved on a single node of the SKIT cluster using the developed software modules. Speedup values were calculated relative to the serial Gaussian elimination time on the PC.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.64\textwidth]{KhimichFig3}
+	\caption{Speedup of the developed software modules for selected banded SLAEs.}
+	\label{KhimichFig3}
+\end{figure}
+
+The experimental results confirm the efficiency of the developed parallel and hybrid algorithms for large, nonsymmetric banded SLAEs, demonstrating their potential for practical applications in the numerical assessment of welded structures.
+
+
+\section{Conclusions}
+
+The conducted research demonstrates the effectiveness of integrating advanced physical models with high-performance numerical methods for predicting the stress--strain state and residual service life of critical welded structures. 
+
+The developed computational framework is based on continuum damage mechanics, incorporating thermomechanical coupling and nonlinear plasticity. This allows for detailed simulation of damage initiation and accumulation processes, including void nucleation, growth, and coalescence.
+
+ \medskip
+
+\emph{Algorithmic Achievements.}  
+To solve the resulting high-dimensional, nonlinear problems with millions of degrees of freedom:
+
+\begin{itemize}
+	\item specialized algorithms were developed for LU factorization of large, sparse, nonsymmetric band matrices;
+	\item these algorithms were optimized for modern supercomputing platforms, including multicore CPUs, GPU accelerators, and hybrid CPU--GPU systems;
+	\item by exploiting block structure and parallelism, the solution time was reduced by up to 60$\times$ compared to sequential implementations.
+\end{itemize}
+
+ \medskip
+
+\emph{Practical Implications.}  
+The results confirm that:
+
+\begin{itemize}
+	\item efficient block-parallel and hybrid algorithms are essential for practical solutions of large-scale engineering problems in structural mechanics;
+	\item their scalability, numerical stability, and adaptability make them suitable for real-time or near-real-time simulation and evaluation tasks;
+	\item this work provides a robust computational basis for expert assessment and predictive maintenance of welded structures under demanding operating conditions.
+\end{itemize}
+
+The proposed methods improve the accuracy of damage state evaluation, enhancing structural safety and reliability throughout the full service life of critical infrastructure.
+
+ \medskip
+
+\emph{Future Directions.}  
+Addressing computational challenges in the life-cycle modeling of welded structures can be further enhanced by:
+
+\begin{itemize}
+	\item applying artificial intelligence (AI) techniques, particularly machine learning methods;
+	\item using artificial neural networks (ANNs) for predictive modeling and pattern recognition in damage evolution;
+	\item combining physics-based simulations with data-driven approaches to accelerate decision-making in structural health monitoring and maintenance.
+\end{itemize}
+
+
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{Chapter17}

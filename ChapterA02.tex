@@ -1,0 +1,972 @@
+% !TeX root = BookN.tex
+
+\title{Advanced Calculation Method for Assessing Crack Development Under Cyclic Loading Using Scattered Damage Parameters}
+\titlerunning{Crack Development Under Cyclic Loading}
+
+\author{
+	Pavlo Hontarovskyi,
+	Sergiy Ugrimov,
+	Iryna Melezhyk,
+	Nataliia Garmash, and
+	Tetiana Protasova
+}
+
+\authorrunning{Pavlo Hontarovskyi et al.}
+
+\institute{
+	Pavlo Hontarovskyi \at
+	\AffPowerMachines \\
+	\email{gontarpp@gmail.com}
+	\and
+	Sergiy Ugrimov \at
+	\AffPowerMachines \\
+	\email{sugrimov@ipmach.kharkov.ua}
+	\and
+	Iryna Melezhyk \at
+	\AffPowerMachines \\
+	\email{melezhyk81@gmail.com}
+	\and
+	Nataliia Garmash \at
+	\AffPowerMachines \\
+	\email{garm.nataly@gmail.com}
+	\and
+	Tetiana Protasova \at
+	\AffPowerMachines \\
+	\email{tatyprotasova@gmail.com}
+}
+
+\maketitle
+
+\graphicspath{{A02_Hontarovskyi/}}
+
+\abstract{An advanced method is proposed for calculating crack growth in plate-like and axisymmetric structural elements under cyclic loading within an elastic--plastic formulation based on the concept of distributed damage accumulation in the material. In the crack tip region, the processes of alternating elastic--plastic deformation and material crack resistance are modeled using data obtained from fatigue tests on smooth (artificially undamaged) specimens. The thermal and stress--strain states of the structure are determined by the finite element method for different loading regimes. 
+	\newline
+	To evaluate the accumulated damage caused by low-cycle fatigue, an improved assessment procedure is applied. The ranges of equivalent elastic--plastic strains are determined according to Neuber's rule, while damage is evaluated using low-cycle fatigue curves based on the hypothesis of linear damage accumulation. Crack propagation during both the tensile and compressive stages of loading is taken into account, including the possible contact between crack faces. When the accumulated damage at the crack tip reaches a critical value, the material is assumed to fail locally and the crack advances stepwise. 
+	\newline
+	Several computational examples are presented. The obtained results are compared with those calculated using the Paris equation and the Newman formula.}
+
+\section{Introduction}
+
+The reliable operation of structural elements in aviation, transport equipment, and power machines is closely related to ensuring the durability of their components. Under modern operating conditions, aviation, military transport, and power equipment often operate under near-maximum loads, which significantly reduces their service life. Therefore, the assessment of residual durability requires the development of new approaches and the improvement of existing methods for analyzing the behavior of structures and the initiation and propagation of damage under multimode cyclic loading. Modern advances in the mechanics of material deformation and in the solution of boundary-value problems make it possible to develop improved methods for predicting the behavior of cracked structures under complex loading conditions.
+
+One of the most important tasks in the design and manufacture of aviation, transport, and power-engineering structures is to increase their strength and reliability under cyclic loading. Ensuring reliable operation requires a calculated assessment of the thermal stability and durability of structural components based on advanced computational models. Such models must account for a number of important factors, including material damageability, heterogeneity of material properties, non-stationary temperature fields, and the presence of cracks. Among the most hazardous defects affecting operational safety are the initiation and growth of cracks. Changes in crack position during rotation, as well as intermittent contact between crack faces (so-called crack “breathing”), can lead to structural failure and emergency situations.
+
+The calculated survivability of components of power equipment, aviation, and transport systems plays an important role in determining their service life and the intervals between maintenance inspections \cite{Hontarovskyi1}. Kinetic diagrams of fatigue fracture and the governing equations describing them are widely used to evaluate crack growth kinetics under cyclic loading. Determination of the crack resistance parameters included in these equations (for example, in the Paris law) requires extensive testing of special specimens with pre-existing cracks \cite{Hontarovskyi2,Hontarovskyi3,Hontarovskyi4,Hontarovskyi5,Hontarovskyi6}. This significantly complicates the analysis of structural durability when experimental data on cracked specimens are limited.
+
+It should also be noted that classical fracture mechanics assumes that the size of the plastic zone at the crack tip is small compared with the crack length, which is not always the case in real structures. In addition, it is commonly assumed that crack propagation does not occur during the compressive half-cycle of loading, and calculations are therefore often performed for a zero stress ratio cycle \cite{Hontarovskyi7,Hontarovskyi8}. However, a number of experimental and numerical studies \cite{Hontarovskyi2,Hontarovskyi9,Hontarovskyi10} have demonstrated that the compressive half-cycle can also influence crack growth under alternating loading.
+
+Therefore, it is important to develop a method for calculating crack growth kinetics in structural elements subjected to multimode asymmetric cyclic loading within an elastic-plastic formulation. Such an approach can be based on the concept of accumulation of scattered damage in the material and on fatigue failure diagrams obtained from conventional cylindrical specimens.
+
+\section{Method for Calculating Crack Kinetics Accounting for the Crack Closure Effect}
+
+Taking into account the survivability of equipment components containing cracks is important when assessing their reliable operation. Usually, crack growth kinetics under cyclic loading is evaluated using the principles of linear fracture mechanics based on the stress intensity factor (SIF) $K_I$ and the Paris law
+
+\begin{equation}
+	\frac{dl}{dN} = C(\Delta K_I)^n
+	\label{HontarovskyiEq1}
+\end{equation}
+%
+where $l$ is the crack length, $N$ is the number of loading cycles, and $C$ and $n$ are material constants. The quantity
+\[
+\Delta K_I = K_{I\max} - K_{I\min}
+\]
+is the range of the SIF in a loading cycle, where $K_{I\max}$ and $K_{I\min}$ are the maximum and minimum values of the SIF, respectively.
+
+Kinetic diagrams of fatigue fracture are determined from numerous experimental tests on special specimens containing cracks under operating temperatures and loading conditions. Such experiments require complex equipment and considerable testing time.
+
+In practice, the fracture resistance characteristics of materials required for service-life calculations are often unavailable in reference data. In classical fracture mechanics it is assumed that the size of the plastic zone at the crack tip is small compared with the crack length. However, as demonstrated in many studies discussed below, this assumption does not always correspond to real structural conditions.
+
+The crack growth rate, in addition to the amplitude $\Delta K_I$, also depends on the load cycle asymmetry coefficient $R$,
+
+\begin{equation*}
+	R = \frac{K_{I\min}}{K_{I\max}},
+\end{equation*}
+%
+which is taken into account in refined Paris-type relations \cite{Hontarovskyi4}.
+
+The SIF is determined from solutions of elasticity theory problems, and its sign corresponds to the sign of the stresses that open the crack. In classical fracture mechanics it is assumed that compressive stresses do not influence the kinetics of fatigue crack growth \cite{Hontarovskyi3,Hontarovskyi4}. According to this assumption, compressive forces cause the crack faces to close along their entire length, and therefore calculations are usually performed for a zero stress ratio cycle ($R=0$). A similar approach is adopted in the ASME recommendations \cite{Hontarovskyi7}. 
+
+According to elasticity theory, tensile stresses cause the crack faces to separate, whereas compressive stresses lead to their convergence. In the case of compressive stresses the SIF becomes $K_I=0$, and crack propagation does not occur. However, experimental studies \cite{Hontarovskyi8,Hontarovskyi10} have shown that the compressive stage of the loading cycle also influences crack growth under cyclic loading, although to a lesser extent than the tensile stage. When the crack faces interpenetrate under compressive stresses, the SIF may take negative values. If the full range $\Delta K_I$ is used in the Paris equation, the calculated service life of the material is underestimated. The error is smaller for the case of a zero stress ratio cycle, although in this case the predicted life may be slightly overestimated.
+
+Due to plastic deformation near the crack tip, the crack faces may remain partially open even after tensile stresses are fully removed, while compressive stresses appear in the crack-tip region. This phenomenon has been referred to in some studies as crack ``closure'' \cite{Hontarovskyi8}. In a number of works \cite{Hontarovskyi10,Hontarovskyi11,Hontarovskyi12,Hontarovskyi13,Hontarovskyi14,Hontarovskyi15,Hontarovskyi16,Hontarovskyi17}, relations are proposed that take into account the load asymmetry coefficient $R$ and are based on the crack closure concept. However, the term ``closure'' is not entirely accurate in this context, since only compressive stresses occur at the crack tip and the crack faces do not necessarily come into contact.
+
+Experimental data \cite{Hontarovskyi8,Hontarovskyi10} also show that negative stresses at the crack tip may occur even under tensile loading. Therefore, Paris-type relations often use the effective range of the SIF:
+
+\begin{align}
+	\frac{dl}{dN} &= C_N(\Delta K_{I\mathrm{eff}})^n
+	\label{HontarovskyiEq2}
+\\
+	\Delta K_{I\mathrm{eff}} &= K_{I\max} - K_{I\mathrm{op}} = U\,\Delta K_I
+	\label{HontarovskyiEq3}
+\end{align}
+%
+where $K_{I\mathrm{op}}$ is the SIF corresponding to crack opening. When $K_{I\mathrm{op}}>0$, tensile stresses are present at the crack tip ($U<1$), and $U$ is a correction factor.
+
+Figure~\ref{HontarovskyiFig1} shows a schematic diagram used to determine the influence of crack closure. In this scheme, $K_{I\mathrm{th}}$ is the threshold value of the SIF corresponding to normal crack opening at which crack growth begins; $\Delta K_{I\mathrm{th}}$ is the threshold range of the SIF for normal separation; and $\Delta K_{I\mathrm{th,eff}}$ is the threshold value of the effective SIF range.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.5\textwidth]{HontarovskyiFig1.png}
+	\caption{Scheme for determining the effect of crack closure.}
+	\label{HontarovskyiFig1}
+\end{figure}
+
+Thus, methods \cite{Hontarovskyi8,Hontarovskyi10,Hontarovskyi11,Hontarovskyi12,Hontarovskyi13,Hontarovskyi14,Hontarovskyi15,Hontarovskyi16} employ Paris-type relations such as (\ref{HontarovskyiEq2}), in which only part of the SIF range is used, with a corresponding increase in the coefficient $C_N$.
+
+The most widely accepted method, confirmed by experimental data, was proposed by Newman \cite{Hontarovskyi13}. It is used in the present work for comparison with the obtained results. In (\ref{HontarovskyiEq2}) and (\ref{HontarovskyiEq3}), when calculating the effective range $\Delta K_{I\mathrm{eff}}$, in addition to the cycle asymmetry coefficient $R$, the conditional yield strength $\sigma_{0.2}$ and the ultimate tensile strength $\sigma_{\max}$ of the material are taken into account, since the size of the plastic zone at the crack tip depends on these parameters. The following relations are used to determine the correction factor for the effective SIF range:
+
+\[
+U=\frac{1-\gamma}{1-R},
+\]
+%
+where $\gamma=K_{I\mathrm{op}}/K_{I\max}$ is the crack-opening parameter determined by the ratio of the SIF at crack opening $K_{I\mathrm{op}}$ to the maximum SIF in the loading cycle $K_{I\max}$. The parameter $\gamma$ is determined by the following relations:
+
+\begin{align*}
+\gamma &= A_0 + A_1 R + A_2 R^2 + A_3 R^3, \qquad R\ge 0,
+\\
+\gamma &= A_0 + A_1 R, \qquad -3\le R <0.
+\end{align*}
+%
+The coefficients are defined as
+
+\begin{align*}
+A_0&=(0.825-0.34\alpha+0.05\alpha^2)
+\left[\cos\!\left(\frac{\pi\sigma_{\max}}{2\sigma_0}\right)\right]^{1/\alpha},
+\\
+A_1&=(0.415-0.071\alpha)\frac{\sigma_{\max}}{\sigma_0},
+\quad
+A_2=1-A_0-A_1-A_3,
+\quad
+A_3=2A_0+A_1-1,
+\end{align*}
+%
+where $\alpha\approx1.7$ and
+\[
+\sigma_0=\frac{\sigma_{0.2}+\sigma_B}{2}.
+\]
+%
+Here $\sigma_{\max}$ is the nominal stress in the crack plane.
+
+To apply methods based on the effective SIF range $\Delta K_{I\mathrm{eff}}$, it is necessary to know the parameters $C_N$ and $n$, which are determined from long-term experimental tests on special specimens containing cracks.
+
+Another approach to calculating crack growth kinetics is based on evaluating the accumulation of scattered damage in the material during elastic--plastic cyclic deformation and creep, using data obtained from tests on smooth specimens. This approach relies on the characteristics of the elastic--plastic behavior of the material and the accumulation of damage in the crack-tip region along the crack propagation path. These quantities are determined numerically using the finite element method (FEM) with mesh refinement in the crack-tip region \cite{Hontarovskyi9,Hontarovskyi18}.
+
+In the proposed method, the thermal and stress--strain state of the structure is determined using FEM for different loading modes. To evaluate the accumulated damage of the metal due to low-cycle fatigue, the procedure recommended in \cite{Hontarovskyi1,Hontarovskyi19} for assessing the service life of rotors and turbine casings is applied. Low-cycle fatigue damage is estimated using the maximum value of local elastic stresses reduced to the design temperature, which is taken as the maximum temperature in the considered region under steady operating conditions. The ranges of equivalent elastic--plastic strains are determined according to Neuber's rule \cite{Hontarovskyi20}. 
+
+According to this approach, the number of cycles to crack initiation is obtained from experimental fatigue curves corresponding to an isothermal symmetric loading cycle. Damage accumulation under multimode cyclic loading is evaluated using the linear damage summation hypothesis \cite{Hontarovskyi21}. When the damage parameter in one of the elements approaches unity, this element is excluded from further consideration. It is assumed that the element fails and that the crack propagates stepwise across its entire length. At the same time, the accumulated damage in the remaining structural elements is recorded.
+
+The stress--strain state of the structure is then recalculated for the new crack length, and the structure is subjected to further multimode cyclic loading. During this process, the accumulation of damage in all elements along the crack propagation path is evaluated and added to the damage previously accumulated in these elements during earlier stages of failure. When critical damage is reached in the next element, it is removed from the model, and the above calculation procedure is repeated. This process continues until avalanche-like failure of the structure occurs.
+
+The calculation procedure is outlined below. For all loading modes, the stress state in the crack propagation region is determined using FEM in a linear elastic formulation for several possible crack lengths.
+
+Finite element discretization is performed with mesh refinement in the crack-tip region. The minimum element size is taken as 0.05~mm, which corresponds to previous studies on the convergence of numerical results. The crack is modeled as a notch with a width of 0.1~mm. Haywood's experiments \cite{Hontarovskyi22} show that a crack-tip radius of curvature smaller than 0.1~mm does not influence the fatigue strength. Therefore, to determine the stress--strain state near the crack tip with sufficient accuracy, the characteristic size of the smallest finite elements should be within the range 0.1--0.2~mm. 
+
+Figure~\ref{HontarovskyiFig2} shows a fragment of the finite element discretization in the crack-tip region.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.3\textwidth]{HontarovskyiFig2}
+	\caption{Finite element discretization in the vicinity of the crack tip: $l$ is the crack length; $x_m$ is the distance from the crack tip to the centers of the finite elements.}
+	\label{HontarovskyiFig2}
+\end{figure}
+
+To solve the crack growth kinetics problem using FEM with such a fine discretization near the crack tip, significant computational effort is required. Based on the obtained values of the maximum and minimum equivalent stresses in a loading cycle, $\sigma_{e\max j}(l_k,x_l)$ and $\sigma_{e\min j}(l_k,x_l)$, corresponding to the $j$-th loading mode for cracks of length $l_k$, the stress distribution is determined in the crack-tip region. Here $x_l$ ($l=1,2,\ldots,k$) denotes the distance from the crack tip to the centers of the finite elements.
+
+The stress distribution at equidistant points $x_i$ with a crack growth increment $d_l$ (approximately $d_l=0.1$--$0.5$~mm) is obtained by quadratic interpolation. The resulting stresses are then transformed into dimensionless form and reduced to the design temperature $T_r$ according to the relations
+
+\begin{align*}
+\bar{\sigma}_{e\max j}(l_k,x_i)
+&=
+\frac{\sigma_{e\max j}(l_k,x_i)\,E(T_r)}
+{E(T_{\max j})\,\sigma_{02}^{A}(T_{\max j})},
+\\
+\bar{\sigma}_{e\min j}(l_k,x_i)
+&=
+\frac{\sigma_{e\min j}(l_k,x_i)\,E(T_r)}
+{E(T_{\min j})\,\sigma_{02}^{A}(T_{\min j})},
+\end{align*}
+%
+where
+\[
+\sigma_{02}^{A}(T)=0.8\,\sigma_{0.2}(T),
+\]
+%
+$T_{\max j}$ and $T_{\min j}$ are the temperatures corresponding to the maximum and minimum equivalent stresses in the $j$-th loading cycle, respectively. The quantities $E(T)$ and $\sigma_{0.2}(T)$ are the temperature-dependent modulus of elasticity and the conditional yield strength under cyclic loading \cite{Hontarovskyi23}.
+
+Based on the current crack length $l_t$, which at the initial stage is equal to $l_1$, the diagrams of maximum and minimum equivalent stresses $\bar{\sigma}_{e\max j}(l_t,x_i)$ and $\bar{\sigma}_{e\min j}(l_t,x_i)$ are determined using quadratic interpolation from the previously obtained distributions $\bar{\sigma}_{e\max j}(l_k,x_i)$ and $\bar{\sigma}_{e\min j}(l_k,x_i)$ corresponding to the nearest crack lengths $l_k$.
+
+Using the ranges of the dimensionless elastic stresses, the auxiliary parameter $C_j(x_i)$ is calculated \cite{Hontarovskyi23}:
+
+\[
+C_j(x_i)=
+\frac{
+	\left(\bar{\sigma}_{e\max j}(l_t,x_i)-\bar{\sigma}_{e\min j}(l_t,x_i)\right)^2
+	\left(\sigma_{02}^{A}(T_{\max j})+\sigma_{02}^{A}(T_{\min j})\right)
+}{
+	4.616\,E(T_p)\,
+	\left(\varepsilon_{02}^{A}(T_{\max j})+\varepsilon_{02}^{A}(T_{\min j})\right)
+}.
+\]
+
+According to Neuber's rule, the dimensionless ranges of elastic–plastic strains $\Delta\bar{\varepsilon}_j(x_i)$ are then determined. Here
+
+\[
+\varepsilon_{02}^{A}(T)=
+\frac{\sigma_{02}^{A}(T)}{1.154\,E(T_r)}+0.002.
+\]
+
+In this case, the material deformation diagram expressed in dimensionless quantities $\bar{\sigma}_{ei}(\bar{\varepsilon}_{ei})$ is used for the design temperature, where $\bar{\varepsilon}_{ei}=\varepsilon_{ei}/\varepsilon_{02}^{A}$.
+
+The reduction to deformation amplitudes corresponding to a symmetric loading cycle is performed using the relation \cite{Hontarovskyi23}:
+
+\[
+\varepsilon_{ai}(x_i)=
+\frac{\Delta\bar{\varepsilon}_j(x_i)\,\Delta\varepsilon_{02}^{A}}{2}
++
+\frac{\sigma_{-1}(T_r)\left(1+r_j(x_i)\right)}
+{1.157\,E(T_r)\left(4-2r_j(x_i)\right)},
+\]
+%
+where
+\[
+r_j(x_i)=
+\frac{\bar{\sigma}_{e\min j}(l_t,x_i)}
+{\bar{\sigma}_{e\max j}(l_t,x_i)}
+\]
+are the cycle asymmetry coefficients.
+
+When using the generalized Neuber rule \cite{Hontarovskyi23}, the auxiliary quantity for determining elastic--plastic deformations is written as
+\[
+C(\bar{\varepsilon}_{ei},m)=
+\bar{\sigma}_{ei}^{\,m}(\bar{\varepsilon}_{ei})\,
+\bar{\varepsilon}_{ei}^{\,2-m},
+\]
+where $m$ is an exponent taking values in the range $0\le m\le2$. In the classical Neuber rule, $m=1$.
+
+The plasticity theory with isotropic hardening provides satisfactory results only for active loading. However, when evaluating the service life of structures, repeated or alternating loads are often encountered. Under deep unloading or cyclic loading, secondary plastic deformations of the opposite sign may occur. For a correct evaluation of the elastic--plastic strain range that determines the number of cycles to failure, it is necessary to take into account the Bauschinger effect, which manifests itself as a decrease in the yield strength during load reversal compared with the level reached during prior hardening.
+
+In this work, the deformation theory with the use of the Masing principle is applied to solve elastic--plastic problems \cite{Hontarovskyi24}.
+
+If the stresses and strains during the initial loading stage are related by the equation $\sigma'=\Phi(\varepsilon')$, then upon load reversal of opposite sign the stress difference $\bar{\sigma}=\sigma'-\sigma''$ and the strain difference $\bar{\varepsilon}=\varepsilon'-\varepsilon''$ satisfy the relation
+\[
+\bar{\sigma}=2\Phi\!\left(\frac{\bar{\varepsilon}}{2}\right)
+\]
+(see Fig.~\ref{HontarovskyiFig3}).
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.4\textwidth]{HontarovskyiFig3.png}
+	\caption{Masing cyclic deformation diagram.}
+	\label{HontarovskyiFig3}
+\end{figure}
+
+
+The software package developed by the authors for solving plane and axisymmetric problems using the FEM \cite{Hontarovskyi25} makes it possible to analyze elastic–plastic problems under alternating loading. The boundary-value problem is solved using a step-by-step procedure with respect to loading time.
+
+The selected crack propagation direction is divided into small equal segments $d_l$, which represent the increments of stepwise crack growth. A generalized loading cycle is introduced that averages the damage contributions from all loading modes. Each $j$-th loading mode is characterized by the range of elastic–plastic strains determined at the points $x_i$ (centers of the segments $d_l$) by quadratic interpolation of their values obtained at the centers of the finite elements along the crack propagation direction. The number of cycles to failure $N_{pj}$ for the $j$-th loading mode is determined from fatigue curves corresponding to the given temperature.
+
+The damage increment from the $j$-th loading mode in the generalized cycle is calculated as
+\[
+\Delta \Pi_j(x_i)=\frac{1}{N_{pj}(x_i)}\,d_{Nj},
+\]
+where
+\[
+d_{Nj}=\frac{N_j}{N}
+\]
+is the relative fraction of cycles corresponding to the $j$-th mode in the total number $N$ of cycles in the generalized cycle.
+
+The total damage increment per generalized cycle from all loading modes is
+\[
+\Delta \Pi(x_i)=\sum_{j=1}^{K_N}\Delta \Pi_j(x_i).
+\]
+
+The number of cycles to failure of the element $d_l$ closest to the crack tip for the current crack length $l_t$ is determined as
+\[
+N_i=\frac{1-\Pi(x_1)}{\Delta \Pi(x_1)},
+\]
+where $\Pi(x_1)$ is the accumulated damage at the crack tip corresponding to the crack length $l_t$. The total number of cycles during which the crack reaches the depth $l_t$ is determined as
+\[
+N(l_t)=\sum N_i .
+\]
+
+The damage at other points $x_{i+1}$ along the crack propagation path after failure of the next element $d_l$ is updated according to
+\[
+\Pi(x_{i+1})=\Pi(x_{i+1})+\Delta \Pi(x_{i+1})\,N_i .
+\]
+
+The calculation is then repeated for the crack length
+\[
+l_t=l_t+d_l,
+\]
+until the next increment of crack growth occurs.
+
+The proposed methodology was tested through a series of numerical evaluations of crack propagation in structural elements of simple geometry under various cyclic loading conditions.
+
+\section{Assessment of Crack Development under Cyclic Loading of Plate Elements}
+
+The crack growth kinetics in a plate 10~cm wide and 24~cm long is evaluated \cite{Hontarovskyi23}. A crack with an initial length of 2~cm is located on one side of the plate at its center (Fig.~\ref{HontarovskyiFig4}). The plate is subjected to zero stress-ratio cycles with maximum tensile stresses $\sigma_{\max}=120$, $100$, and $60$~MPa.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.64\textwidth]{HontarovskyiFig4}
+	\caption{Scheme of a plate with a crack.}
+	\label{HontarovskyiFig4}
+\end{figure}
+
+The ranges of elastic--plastic strain per loading cycle for a crack with depth $l$ are given in Table~\ref{HontarovskyiTab1}.
+
+The crack growth kinetics calculations were performed for a plate made of heat-resistant and relaxation-resistant steel 25Kh1M1F (an analog of 21CrMoV5-7) at a temperature of 535~$^\circ$C. The obtained results are compared with the crack growth rate (in mm/cycle) according to the Paris equation \cite{Hontarovskyi19}:
+
+\[
+v = 7.67\times10^{-10}\,\Delta K^{3.846},
+\]
+%
+where $\Delta K$ is the SIF amplitude. For cracks with depths of 2, 3, 4, and 5~cm, its values are 34.24, 50.81, 74.73, and 112.04~MPa$\cdot$m$^{1/2}$, respectively. The parameters in this relation correspond to 25Kh1M1F steel at a temperature of 535~$^\circ$C.
+
+\begin{table}[t]
+	\centering
+	\caption{Values of deformation intensity amplitudes}
+	\label{HontarovskyiTab1}
+	\begin{tabular*}{.9\textwidth}{@{\extracolsep{\fill}}lccccc}
+		\toprule
+		$x_m$, mm & \multicolumn{5}{c}{Amplitudes of strain intensities $\varepsilon_{ia}$, \%} \\
+		\cmidrule(lr){2-6}
+		& $l=20$ mm & $l=30$ mm & $l=40$ mm & $l=45$ mm & $l=50$ mm \\
+		\midrule
+		0.0500 & 0.7410 & 1.2570 & 1.9900 & 2.4978 & 2.8560 \\
+		0.1500 & 0.2833 & 0.5200 & 0.8560 & 1.0993 & 1.1890 \\
+		0.2500 & 0.1317 & 0.2480 & 0.4040 & 0.5302 & 0.5580 \\
+		0.3722 & 0.0905 & 0.1460 & 0.2220 & 0.2821 & 0.3050 \\
+		0.5456 & 0.0680 & 0.1030 & 0.1540 & 0.1870 & 0.2110 \\
+		0.7883 & 0.0535 & 0.0820 & 0.1220 & 0.1478 & 0.1730 \\
+		1.1281 & 0.0430 & 0.0670 & 0.0990 & 0.1212 & 0.1460 \\
+		1.6039 & 0.0355 & 0.0545 & 0.0820 & 0.0998 & 0.1220 \\
+		2.2699 & 0.0299 & 0.0445 & 0.0680 & 0.0831 & 0.1020 \\
+		3.2023 & 0.0255 & 0.0365 & 0.0555 & 0.0688 & 0.0840 \\
+		4.5077 & 0.0230 & 0.0310 & 0.0450 & 0.0559 & 0.0650 \\
+		6.3353 & 0.0210 & 0.0265 & 0.0365 & 0.0446 & 0.0550 \\
+		8.8939 & 0.0195 & 0.0230 & 0.0295 & 0.0349 & 0.0425 \\
+		11.6887 & 0.0190 & 0.0210 & 0.0245 & 0.0277 & 0.0325 \\
+		14.8932 & 0.0185 & 0.0200 & 0.0215 & 0.0227 & 0.0250 \\
+		\bottomrule
+	\end{tabular*}
+\end{table}
+
+The low-cycle fatigue curves for 25Kh1M1F steel at different temperatures, adjusted for deformation at failure under a single load, are shown in Fig.~\ref{HontarovskyiFig5}. Since these curves were obtained from specimens with a diameter of 10~mm, the scale factor \cite{Hontarovskyi26} is taken into account by reducing the amplitude of elastic--plastic strains by 10\%.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.6\textwidth]{HontarovskyiFig5.png}
+	\caption{Low-cycle fatigue curves for 25Kh1M1F steel at different temperatures.}
+	\label{HontarovskyiFig5}
+\end{figure}
+
+Figure~\ref{HontarovskyiFig6} shows the crack growth kinetics in the plate obtained using the proposed method (solid lines) and according to the Paris equation (dashed lines).
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.6\textwidth]{HontarovskyiFig6.png}
+	\caption{Comparison of crack growth kinetics in the plate obtained using the proposed method and according to the Paris equation.}
+	\label{HontarovskyiFig6}
+\end{figure}
+
+In Fig.~\ref{HontarovskyiFig6}, curves 1, 2, and 3 correspond to the results obtained for maximum stresses in the loading cycle of 120, 100, and 60~MPa, respectively.
+
+As the crack depth increases, the plastic deformation zone at the crack tip also increases. Consequently, the crack growth rate decreases compared with the results obtained using the Paris equation, in which the growth rate increases approximately linearly with crack depth.
+
+\section{Calculated Assessment of the Development of Two Symmetrically Located Cracks in a Plate under Cyclic Loading}
+
+A plate 6~cm wide with cracks growing symmetrically from both edges is considered \cite{Hontarovskyi18}. The initial crack depth is 0.4~cm (Fig.~\ref{HontarovskyiFig7}). Crack growth kinetics are calculated for zero stress-ratio cyclic loading with maximum tensile stress $\sigma_{z\max}=300$~MPa. 
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.4\textwidth]{HontarovskyiFig7.png}
+	\caption{Scheme of a plate with symmetrically located cracks.}
+	\label{HontarovskyiFig7}
+\end{figure}
+
+For the cases of plane strain and plane stress, the computational model corresponds to one quarter of the plate with symmetry boundary conditions: 
+
+\begin{align*}
+	&u_z=0,\quad \tau_{xz}=0\quad \text{at} \quad y=0, 
+	\\
+	&u_x=0,\quad \tau_{zx}=0\quad \text{at} \quad z=0.
+\end{align*}
+
+For the three-dimensional formulation, the computational domain consists of one eighth of the plate with symmetry conditions applied on the mid-plane $y=0$.
+
+The elastic properties of the plate material are: Young's modulus $E=200$~GPa and Poisson's ratio $\nu=0.3$. The material deformation diagram is presented in Table~\ref{HontarovskyiTab2}.
+
+\begin{table}[!h]
+	\centering
+	\caption{Material deformation diagram}
+	\label{HontarovskyiTab2}
+	\begin{tabular*}{.6\textwidth}{@{\extracolsep{\fill}}lccc}
+		\toprule
+		$\sigma_i$, MPa & 400 & 500 & 600 \\
+		\midrule
+		$\varepsilon_i$, \% & 0.01730 & 0.04213 & 0.12600 \\
+		\bottomrule
+	\end{tabular*}
+\end{table}
+
+Data on low-cycle fatigue of steels 25Kh1M1FA (R2MA), 20Kh3M3FA (\mbox{EI-415A}), and 15Kh1M1FA are stored in the software package in the form of special tables and can be supplemented with data for new materials. The data for R2MA steel, depending on temperature and deformation intensity amplitude, are presented in Table~\ref{HontarovskyiTab3}.
+
+\begin{table}[!h]
+	\centering
+	\caption{Number of cycles to failure $N(T,\varepsilon_{ia})$}
+	\label{HontarovskyiTab3}
+	\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccccc}
+		\toprule
+		$T$, $^\circ$C & \multicolumn{9}{c}{Deformation intensity amplitudes $\varepsilon_{ia}$, \%} \\
+		\cmidrule(lr){2-10}
+		& 0.0675 & 0.0712 & 0.081 & 0.09 & 0.108 & 0.135 & 0.18 & 0.32 & 9.0 \\
+		\midrule
+		20  & $6\cdot10^{8}$ & $2\cdot10^{8}$ & $2\cdot10^{7}$ & $4\cdot10^{6}$ & $1\cdot10^{6}$ & $9\cdot10^{5}$ & $3\cdot10^{4}$ & 8000 & 1.50 \\
+		400 & $1\cdot10^{8}$ & $2\cdot10^{7}$ & $4\cdot10^{6}$ & $1\cdot10^{6}$ & $3\cdot10^{5}$ & $6.8\cdot10^{4}$ & $1.5\cdot10^{4}$ & 4500 & 1.25 \\
+		450 & $2\cdot10^{7}$ & $6\cdot10^{6}$ & $1\cdot10^{6}$ & $5\cdot10^{5}$ & $1\cdot10^{5}$ & $3\cdot10^{4}$ & 6500 & 2400 & 1.10 \\
+		500 & $3\cdot10^{6}$ & $1\cdot10^{6}$ & $3\cdot10^{5}$ & $1\cdot10^{5}$ & $2.5\cdot10^{4}$ & 8000 & 3600 & 1500 & 0.90 \\
+		550 & $1\cdot10^{6}$ & $2\cdot10^{5}$ & $4\cdot10^{4}$ & $2\cdot10^{4}$ & 8500 & 4500 & 2000 & 900 & 0.80 \\
+		\bottomrule
+	\end{tabular*}
+\end{table}
+
+Linear interpolation is used to determine the number of cycles for a given temperature. Then quadratic interpolation is performed for the number of cycles as a function of the deformation intensity amplitude in logarithmic coordinates.
+
+Table~\ref{HontarovskyiTab4} presents the results of solving elastic--plastic problems using FEM for the cases of plane strain and plane stress \cite{Hontarovskyi25}. The amplitudes of deformation intensity along the crack propagation path are shown. The first column gives the coordinates $x_m$ of the centers of the finite elements measured from the crack tip, while the following columns contain the amplitudes of deformation intensity (in \%) for three initial crack depths for the cases of plane strain and plane stress.
+
+\begin{table}[!h]
+	\centering
+	\caption{Amplitudes of deformation intensity at the centers of finite elements along the crack growth path}
+	\label{HontarovskyiTab4}
+	\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+		\toprule
+		$x_m$, cm & \multicolumn{3}{c}{Plane strain} & \multicolumn{3}{c}{Plane stress} \\
+		\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+		& $l=0.4$ cm & $l=0.8$ cm & $l=1.2$ cm & $l=0.4$ cm & $l=0.8$ cm & $l=1.2$ cm \\
+		\midrule
+		0.00500 & 0.4717 & 0.7848 & 1.1165 & 1.0750 & 1.7150 & 2.3196 \\
+		0.01550 & 0.0788 & 0.1276 & 0.1930 & 0.5090 & 0.8373 & 1.1339 \\
+		0.02704 & 0.0632 & 0.0648 & 0.0968 & 0.3840 & 0.6543 & 0.8937 \\
+		0.03975 & 0.0643 & 0.0571 & 0.0641 & 0.2920 & 0.5117 & 0.7021 \\
+		0.05264 & 0.0623 & 0.0564 & 0.0573 & 0.2350 & 0.4237 & 0.5833 \\
+		0.06731 & 0.0668 & 0.0569 & 0.0499 & 0.1940 & 0.3561 & 0.4925 \\
+		0.08712 & 0.0707 & 0.0572 & 0.0477 & 0.1530 & 0.2946 & 0.4074 \\
+		0.13860 & 0.0617 & 0.0571 & 0.0460 & 0.1048 & 0.2394 & 0.3272 \\
+		0.15000 & 0.0577 & 0.0595 & 0.0477 & 0.0725 & 0.1868 & 0.2530 \\
+		0.19868 & 0.0530 & 0.0624 & 0.0556 & 0.0644 & 0.1193 & 0.1877 \\
+		0.26470 & 0.0510 & 0.0551 & 0.0657 & 0.0594 & 0.0684 & 0.1236 \\
+		0.35530 & 0.0516 & 0.0534 & 0.0641 & 0.0551 & 0.0686 & 0.0714 \\
+		0.45700 & 0.0531 & 0.0504 & 0.0576 & 0.0548 & 0.0746 & 0.0619 \\
+		\bottomrule
+	\end{tabular*}
+\end{table}
+
+
+It can be seen that the deformation intensity in the case of plane stress is significantly higher than the amplitude of deformation intensity in the case of plane strain at the same stresses $\sigma_z$ applied at the plate edges.
+
+The number of loading cycles $N(l)$ as a function of crack depth from 4 to 12~mm for the cases of plane strain and plane stress is presented in Table~\ref{HontarovskyiTab5}, where $\Delta N(l)$ is the number of cycles corresponding to a crack increment of 0.1~mm.
+
+\begin{table}[!h]
+	\centering
+	\caption{Number of load cycles}
+	\label{HontarovskyiTab5}
+	\begin{tabular*}{.7\textwidth}{@{\extracolsep{\fill}}lcccc}
+		\toprule
+		$l$, mm & \multicolumn{2}{c}{Plane strain} & \multicolumn{2}{c}{Plane stress} \\
+		\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+		& $\Delta N(l)$ & $N(l)$ & $\Delta N(l)$ & $N(l)$ \\
+		\midrule
+		4   & 418.9 & 418.9  & 78.50 & 78.5 \\
+		4.5 & 355.1 & 2312   & 41.30 & 318 \\
+		5   & 305.5 & 3935   & 33.60 & 501 \\
+		5.5 & 265.2 & 5338   & 28.90 & 654 \\
+		6   & 232.0 & 6562   & 25.10 & 786 \\
+		6.5 & 204.5 & 7638   & 22.10 & 903 \\
+		7   & 181.5 & 8589   & 19.60 & 1006 \\
+		7.5 & 162.0 & 9437   & 17.50 & 1097 \\
+		8   & 145.3 & 10196  & 15.80 & 1179 \\
+		8.5 & 130.9 & 10878  & 14.30 & 1254 \\
+		9   & 118.5 & 11495  & 13.10 & 1322 \\
+		9.5 & 107.6 & 12054  & 12.00 & 1384 \\
+		10  & 98.1  & 12563  & 11.10 & 1441 \\
+		10.5& 89.7  & 13028  & 10.30 & 1494 \\
+		11  & 82.3  & 13454  & 9.57  & 1543 \\
+		11.5& 75.8  & 13920  & 8.93  & 1589 \\
+		12  & 69.9  & 14206  & 8.37  & 1632 \\
+		\bottomrule
+	\end{tabular*}
+\end{table}
+
+In the case of plane strain, the stress--strain state at the crack tip is close to a triaxial tensile state (the spherical component of the stress tensor is significant). Therefore, the stress intensity is noticeably smaller than the corresponding tensile stress, and crack growth kinetics are influenced not only by shear deformations but also significantly by separation deformations. Thus, the type of stress state has a substantial effect on the material fracture process.
+
+The number of loading cycles $N(l)$ as a function of crack growth from 4 to 12~mm for plates with thicknesses $h=2.8$~mm and $h=10$~mm is given in Table~\ref{HontarovskyiTab6}.
+
+\begin{table}[!h]
+	\centering
+	\caption{Number of load cycles $N(l)$ depending on crack growth}
+	\label{HontarovskyiTab6}
+	\begin{tabular*}{.9\textwidth}{@{\extracolsep{\fill}}lcccccc}
+		\toprule
+		$l$, mm & \multicolumn{3}{c}{$h=2.8$ mm} & \multicolumn{3}{c}{$h=10$ mm} \\
+		\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+		& $y=0.1$ mm & $y=0.5$ mm & $y=1.4$ mm & $y=0.1$ mm & $y=0.7$ mm & $y=5$ mm \\
+		\midrule
+		4   & 369  & 220  & 179  & 439  & 265  & 289 \\
+		4.5 & 1827 & 1015 & 900  & 2219 & 1267 & 1571 \\
+		5   & 3073 & 1672 & 1491 & 3776 & 2106 & 2675 \\
+		5.5 & 4126 & 2231 & 1981 & 5151 & 2833 & 3629 \\
+		6   & 5048 & 2709 & 2381 & 6381 & 3468 & 4457 \\
+		6.5 & 5852 & 3119 & 2706 & 7487 & 4029 & 5180 \\
+		7   & 6552 & 3472 & 2974 & 8490 & 4529 & 5812 \\
+		7.5 & 7166 & 3778 & 3198 & 9403 & 4977 & 6369 \\
+		8   & 7706 & 4045 & 3390 & 10238 & 5382 & 6860 \\
+		8.5 & 8184 & 4281 & 3557 & 11007 & 5750 & 7295 \\
+		9   & 8608 & 4489 & 3703 & 11717 & 6087 & 7682 \\
+		9.5 & 8987 & 4674 & 3833 & 12375 & 6396 & 8027 \\
+		10  & 9327 & 4840 & 3949 & 12988 & 6683 & 8335 \\
+		10.5& 9632 & 4988 & 4054 & 13560 & 6949 & 8611 \\
+		11  & 9906 & 5122 & 4148 & 14095 & 7197 & 8857 \\
+		11.5& 10151& 5241 & 4234 & 14597 & 7428 & 9077 \\
+		12  & 10371& 5349 & 4312 & 15070 & 7646 & 9274 \\
+		\bottomrule
+	\end{tabular*}
+\end{table}
+
+\section{Modelling the Growth of a Ring Crack in a Cylindrical Structural Element}
+
+The kinetics of a ring crack in a solid cylinder with radius $r = 10$~cm and height $H = 24$~cm (Fig.~\ref{HontarovskyiFig8}) made of 25Kh1M1F steel ($T = 535^{\circ}$C) is investigated. The initial crack length is $l = 2$~cm.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.45\textwidth]{HontarovskyiFig8}
+	\caption{Scheme of a cylinder with an annular crack}
+	\label{HontarovskyiFig8}
+\end{figure}
+
+A cyclic load with a maximum tensile stress $\sigma_{z,\max}=100$~MPa is applied to the cylinder. The following loading cases with different cycle asymmetry coefficients were considered:
+\[
+R=\frac{\sigma_{z,\min}}{\sigma_{z,\max}}=0.5,\;0.2,\;0,\;-0.2,\;-0.5,\;-1,
+\]
+where $\sigma_{z,\min}$ is the minimum stress in the loading cycle.
+
+In the case of a compressive half-cycle of loading, the possible contact between the crack faces is taken into account by solving a contact problem. In this case, a thermocontact finite element~\cite{Hontarovskyi25} is used, which allows modelling the interaction between contacting bodies depending on the stress state, as well as the magnitude and distribution of the contact pressure in the joint.
+
+The amplitudes of elastic--plastic deformations obtained at the centers of finite elements $x_m$ along the crack propagation path for a symmetrical loading cycle are given in Table~\ref{HontarovskyiTab7}.
+
+\begin{table}[!h]
+	\centering
+	\caption{Values of deformation intensity amplitudes}
+	\label{HontarovskyiTab7}
+	\begin{tabular*}{.9\textwidth}{@{\extracolsep{\fill}}lccccc}
+		\toprule
+		$x_m$, mm & \multicolumn{5}{c}{Amplitudes of strain intensities $\varepsilon_{ia}$, \%} \\
+		\cmidrule(lr){2-6}
+		& $l=20$~mm & $l=30$~mm & $l=40$~mm & $l=45$~mm & $l=50$~mm \\
+		\midrule
+		0.0250 & 1.5559 & 2.3268 & 3.3879 & 4.1835 & 5.3839 \\
+		0.0750 & 0.6190 & 0.9717 & 1.4810 & 1.8831 & 2.4908 \\
+		0.1250 & 0.2858 & 0.4528 & 0.7085 & 0.9268 & 1.2611 \\
+		0.1800 & 0.1682 & 0.2464 & 0.3678 & 0.4758 & 0.6482 \\
+		0.2550 & 0.1238 & 0.1644 & 0.2327 & 0.2863 & 0.3726 \\
+		0.3722 & 0.1027 & 0.1245 & 0.1659 & 0.2038 & 0.2545 \\
+		0.5456 & 0.0891 & 0.1062 & 0.1277 & 0.1567 & 0.2002 \\
+		0.7883 & 0.0781 & 0.0948 & 0.1106 & 0.1249 & 0.1603 \\
+		1.1281 & 0.0675 & 0.0830 & 0.0990 & 0.1082 & 0.1250 \\
+		1.6039 & 0.0582 & 0.0723 & 0.0877 & 0.0961 & 0.1080 \\
+		2.2699 & 0.0519 & 0.0628 & 0.0773 & 0.0846 & 0.0962 \\
+		3.2023 & 0.0482 & 0.0550 & 0.0678 & 0.0753 & 0.0851 \\
+		4.5077 & 0.0459 & 0.0496 & 0.0591 & 0.0671 & 0.0754 \\
+		6.3353 & 0.0444 & 0.0464 & 0.0521 & 0.0588 & 0.0669 \\
+		8.8939 & 0.0436 & 0.0446 & 0.0473 & 0.0515 & 0.0594 \\
+		11.6887 & 0.0431 & 0.0435 & 0.0448 & 0.0469 & 0.0534 \\
+		14.8932 & 0.0431 & 0.0430 & 0.0438 & 0.0449 & 0.0495 \\
+		\bottomrule
+	\end{tabular*}
+\end{table}
+
+Low-cycle fatigue diagrams for the material 25Kh1M1F at different temperatures are shown in Fig.~\ref{HontarovskyiFig5}~\cite{Hontarovskyi19}.
+
+The obtained results are compared with the data calculated using the Newman method~\cite{Hontarovskyi13}, which accounts for the asymmetry of the loading cycle and the material properties that characterize the plastic zone at the crack tip. Accordingly, the calculation formula for the crack growth rate in the considered case is
+\begin{equation}
+	\frac{dl}{dN} = 42.691 \cdot 10^{-10} K^{3.846}.
+	\label{HontarovskyiEq5}
+\end{equation}
+
+Here $\Delta K$ is the amplitude of the SIF, which is calculated using the FEM based on the distributions of stresses and displacements in the vicinity of the crack tip~\cite{Hontarovskyi19}. For cracks with lengths of 2, 3, 4, and 5~cm, the values of $\Delta K$ are 31.59, 42.65, 76.67, and 109.07~MPa$\sqrt{\mathrm{m}}$, respectively, for a zero loading cycle.
+
+Figure~\ref{HontarovskyiFig9} shows the growth of the ring crack in the cylinder under loading with positive (Fig.~\ref{HontarovskyiFig9a}) and negative (Fig.~\ref{HontarovskyiFig9b}) cycle asymmetry coefficients. The solid lines correspond to the results obtained using the proposed method, while the dashed lines represent the results calculated by the Newman method.
+
+The obtained results are generally consistent with those predicted by the Newman method. The observed differences can be explained by the influence of various factors. In particular, the characteristics of the steels used to determine the parameters of both methods may differ due to variations in heat treatment conditions and chemical composition.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}{0.51\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{HontarovskyiFig9a}
+		\caption{Crack growth for positive cycle asymmetry coefficients ($R=0$, $R=0.2$, $R=0.5$).\newline}
+		\label{HontarovskyiFig9a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.46\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{HontarovskyiFig9b}
+		\caption{Crack growth for negative cycle asymmetry coefficients ($R=-1$, $R=-0.5$, $R=-0.2$).}
+		\label{HontarovskyiFig9b}
+	\end{subfigure}
+	\caption{Growth of the ring crack in the cylinder under cyclic loading. }
+	\label{HontarovskyiFig9}
+\end{figure}
+
+\section{Calculated Assessment of Crack Development with Contacting Faces in a Thick Plate}
+
+The kinetics of a crack in a thick plate 10~cm wide and 24~cm long subjected to cyclic loading is considered~\cite{Hontarovskyi9}. A surface crack with an initial length $l=2$~cm is located at the center of the plate (Fig.~\ref{HontarovskyiFig4}).
+
+The plate material is 25Kh1M1F steel at $T=535^{\circ}$C. The dependence of the stress intensity $\sigma_i$ on the deformation intensity $\varepsilon_i$ during cyclic deformation ($\sigma_{0.2}^{A}=0.8\,\sigma_{0.2}$) is given in Table~\ref{HontarovskyiTab8}. The parameters of cyclic loading are $R=0.5,\;0.2,\;0,\;-0.2,\;-0.5,\;-1$, with a maximum stress in the cycle $\sigma_{z,\max}=100$~MPa.
+
+\begin{table}[!h]
+	\centering
+	\caption{Diagram of material deformation under cyclic loading}
+	\label{HontarovskyiTab8}
+	
+	\begin{tabular*}{.8\textwidth}{@{\extracolsep{\fill}}lccccccc}
+		\toprule
+		$\varepsilon_i \cdot 10^{3}$ 
+		& 0.69 & 1.38 & 1.73 & 2.07 & 2.76 & 3.45 & 5.18 \\
+		\midrule
+		$\sigma_i$, MPa 
+		& 121.6 & 243.2 & 261.44 & 273.6 & 291.8 & 304.0 & 322.2 \\
+		\bottomrule
+	\end{tabular*}
+	
+	\vspace{4mm}
+	
+	\begin{tabular*}{.8\textwidth}{@{\extracolsep{\fill}}lccccccc}
+		\toprule
+		$\varepsilon_i \cdot 10^{3}$ 
+		& 6.91 & 10.36 & 13.81 & 20.72 & 27.62 & 41.43 & 55.24 \\
+		\midrule
+		$\sigma_i$, MPa 
+		& 334.4 & 352.6 & 364.8 & 383.0 & 395.2 & 413.4 & 425.6 \\
+		\bottomrule
+	\end{tabular*}
+	
+\end{table}
+
+The amplitudes of elastic--plastic strain under a symmetrical loading cycle for a crack of length $l$ at the centers of the finite elements $x_m$ are given in Table~\ref{HontarovskyiTab9}.
+
+\begin{table}[!h]
+	\centering
+	\caption{Values of deformation intensity amplitudes under a symmetrical loading cycle}
+	\label{HontarovskyiTab9}
+	
+	\begin{tabular*}{.9\textwidth}{@{\extracolsep{\fill}}lccccc}
+		\toprule
+		$x_m$, mm & \multicolumn{5}{c}{Amplitudes of strain intensities $\varepsilon_{ia}$, \%} \\
+		\cmidrule(lr){2-6}
+		& $l=20$ mm & $l=30$ mm & $l=40$ mm & $l=45$ mm & $l=50$ mm \\
+		\midrule
+		0.0025 & 1.4331 & 2.2692 & 3.6470 & 4.8262 & 6.8068 \\
+		0.0075 & 0.6036 & 1.0140 & 1.5894 & 2.2822 & 3.5438 \\
+		0.0125 & 0.2895 & 0.4983 & 0.8343 & 1.1734 & 1.7314 \\
+		0.0180 & 0.1751 & 0.2749 & 0.4355 & 0.6133 & 0.9053 \\
+		0.0255 & 0.1280 & 0.1881 & 0.2687 & 0.3552 & 0.5024 \\
+		0.03722 & 0.1008 & 0.1467 & 0.2014 & 0.2502 & 0.3286 \\
+		0.05456 & 0.0836 & 0.1186 & 0.1683 & 0.2024 & 0.2567 \\
+		0.07883 & 0.0719 & 0.0974 & 0.1455 & 0.1745 & 0.2187 \\
+		0.11281 & 0.0623 & 0.0831 & 0.1210 & 0.1506 & 0.1915 \\
+		0.16039 & 0.0544 & 0.0721 & 0.1022 & 0.1277 & 0.1675 \\
+		0.22699 & 0.0482 & 0.0632 & 0.0874 & 0.1072 & 0.1443 \\
+		0.32023 & 0.0442 & 0.0556 & 0.0755 & 0.0908 & 0.1223 \\
+		0.45077 & 0.0419 & 0.0493 & 0.0654 & 0.0774 & 0.1023 \\
+		0.63353 & 0.0406 & 0.0449 & 0.0569 & 0.0661 & 0.0856 \\
+		0.88939 & 0.0400 & 0.0421 & 0.0494 & 0.0564 & 0.0705 \\
+		1.16887 & 0.0397 & 0.0405 & 0.0436 & 0.0481 & 0.0577 \\
+		1.48932 & 0.0398 & 0.0397 & 0.0402 & 0.0420 & 0.0480 \\
+		\bottomrule
+	\end{tabular*}
+	
+\end{table}
+
+
+Figures~\ref{HontarovskyiFig10} and~\ref{HontarovskyiFig11} show the plastic zone in the crack tip region during the tensile and compressive (or unloading) stages in the analyzed plate for crack lengths of 3~cm and 4.5~cm, as well as the deformed state of the plate fragment near the crack under compressive stresses. The figures present the results for the symmetrical part of the plate. For clarity, the displacements in Fig.~\ref{HontarovskyiFig11} for crack lengths of 3~cm and 4.5~cm are magnified by factors of 300 and 150, respectively.
+
+The solution of the elastic--plastic problem for the case of plane strain of a symmetrical part of a plate with a crack shows that when the load is removed, compressive stresses arise in the crack tip region due to residual stresses, while no contact between the crack faces occurs.
+
+After the load is removed (Fig.~\ref{HontarovskyiFig10}, $R=0$), a zone of repeated compressive plastic deformation appears near the crack tip, which is significantly smaller than the plastic zone at maximum load. At the same time, the crack faces remain open even after unloading, and the larger the plastic zone at the crack tip, the greater the crack opening. As the compressive forces increase, the plastic zone with compressive deformation at the crack tip grows (Fig.~\ref{HontarovskyiFig10}, $R<0$, $R=-0.2$, $R=-1$).
+
+When the plate is subjected to compressive loading, contact between the crack faces occurs. As the compressive force increases, the contact zone propagates from the crack mouth toward the crack tip (Fig.~\ref{HontarovskyiFig11}). However, even under symmetrical alternating loading, contact along the entire crack length is not observed (Fig.~\ref{HontarovskyiFig11}, $R=-1$).
+
+\begin{figure}[t]
+	\centering
+	
+	\begin{subfigure}{0.315\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{HontarovskyiFig10a}
+		\caption{}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.34\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{HontarovskyiFig10b}
+		\caption{}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.315\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{HontarovskyiFig10c}
+		\caption{}
+	\end{subfigure}
+	
+	\vspace{2mm}
+	
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{HontarovskyiFig10d}
+		\caption{}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{HontarovskyiFig10e}
+		\caption{}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{HontarovskyiFig10f}
+		\caption{}
+	\end{subfigure}
+	
+	\caption{Plastic zones for crack lengths of 3~cm (a--c) and 4.5~cm (d--f).}
+	\label{HontarovskyiFig10}
+	
+\end{figure}
+
+\begin{figure}[t]
+	\centering
+	
+	\begin{subfigure}{0.17\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{HontarovskyiFig11a}
+		\caption{}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}{0.17\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{HontarovskyiFig11b}
+		\caption{}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}{0.17\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{HontarovskyiFig11c}
+		\caption{}
+	\end{subfigure}
+	
+	\vspace{2mm}
+	
+	\begin{subfigure}{0.19\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{HontarovskyiFig11d}
+		\caption{}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}{0.175\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{HontarovskyiFig11e}
+		\caption{}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}{0.17\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{HontarovskyiFig11f}
+		\caption{}
+	\end{subfigure}
+	
+	\caption{Deformed state of a plate fragment with a crack length of 3~cm (a--c) and 4.5~cm (d--f).}
+	\label{HontarovskyiFig11}	
+\end{figure}
+
+The crack growth kinetics for different cycle asymmetry coefficients were calculated using the proposed method and the Newman method. The constants in \eqref{HontarovskyiEq5} are as follows: $C_{N}=42.69\times10^{-10}$, $n=3.845$, $\sigma_{0.2}=304$~MPa, and $\sigma_{b}=344$~MPa.
+
+Figure~\ref{HontarovskyiFig12} shows the crack growth in the plate for positive and negative load cycle asymmetry coefficients. The solid lines correspond to the results obtained using the proposed method, whereas the dashed lines represent the results obtained using the Newman method.
+
+\begin{figure}[b]
+	\centering
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{HontarovskyiFig12a}
+		\caption{Positive load cycle asymmetry coefficients}
+		\label{HontarovskyiFig12a}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{HontarovskyiFig12b}
+		\caption{Negative load cycle asymmetry coefficients}
+		\label{HontarovskyiFig12b}
+	\end{subfigure}
+	\caption{Crack growth in the plate under cyclic loading with different cycle asymmetry coefficients.}
+	\label{HontarovskyiFig12}
+\end{figure}
+
+It should be noted that the results obtained by the proposed method are in good agreement with those obtained using the Newman method.
+
+Many factors can influence the predicted crack growth kinetics. In particular, the characteristics of the steels used to determine the parameters of both methods may differ due to variations in heat treatment or chemical composition. The coefficients $C$ and $n$ in the Paris equation were obtained from experiments on cracked specimens of 25Kh1M1F steel at $T=535^{\circ}$C, whereas the coefficients in the Newman equation were determined under conditions for which the calculated results coincide with those of the Paris equation for a zero loading cycle.
+
+\section{Investigation of Crack Kinetics under Multi-Mode Cyclic Loading with Contact between Crack Faces and Elastic--Plastic Deformation in the Crack Tip Zone}
+
+Real structural elements of power equipment, transport systems, and military aviation operate under complex multi-mode loading conditions. The developed method makes it possible to assess the accumulation of damage in the material under such conditions.
+
+The growth of a surface crack with an initial length $l=2$~cm in a strip (Fig.~\ref{HontarovskyiFig3}) subjected to loads whose patterns are shown in Fig.~\ref{HontarovskyiFig13} (conventionally denoted as Type~I and Type~II) is investigated. The loading cycles are identified using the rainflow counting method~\cite{Hontarovskyi1}. Here $\sigma_{1z,\max}$ and $\sigma_{1z,\min}$ denote the maximum and minimum stresses in the first loading cycle, while $\sigma_{2z,\max}$ and $\sigma_{2z,\min}$ are the corresponding stresses in the second loading cycle.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{HontarovskyiFig13a}
+		\caption{Type I loading}
+		\label{HontarovskyiFig13a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{HontarovskyiFig13b}
+		\caption{Type II loading}
+		\label{HontarovskyiFig13b}
+	\end{subfigure}
+	\caption{Loading schemes for the plate.}
+	\label{HontarovskyiFig13}
+\end{figure}
+
+Tables~\ref{HontarovskyiTab10} and~\ref{HontarovskyiTab11} present the amplitudes of strain intensity for Type~I and Type~II loading, respectively. In these tables, the numerators correspond to the first loading cycle, whereas the denominators correspond to the second loading cycle (Fig.~\ref{HontarovskyiFig13}).
+
+\begin{table}[t]
+	\centering
+	\caption{Values of strain intensity amplitudes $\varepsilon_{ia}$ for Type~I loading of the plate}
+	\label{HontarovskyiTab10}
+	
+	\begin{tabular*}{.8\textwidth}{@{\extracolsep{\fill}}lccccc}
+		\toprule
+		$x_m$, mm & \multicolumn{5}{c}{Amplitudes of strain intensities $\varepsilon_{ia}$, \%} \\
+		\cmidrule(lr){2-6}
+		& $l=20$ mm & $l=30$ mm & $l=40$ mm & $l=45$ mm & $l=50$ mm \\
+		\midrule
+		0.0250 & $\dfrac{1.3185}{1.3381}$ & $\dfrac{2.2391}{2.3388}$ & $\dfrac{3.6169}{4.1192}$ & $\dfrac{4.5826}{5.6135}$ & $\dfrac{5.4757}{8.4311}$ \\[1em]
+		0.0750 & $\dfrac{0.5167}{0.5200}$ & $\dfrac{0.9398}{0.9768}$ & $\dfrac{1.6122}{1.8492}$ & $\dfrac{2.1041}{2.6082}$ & $\dfrac{3.1732}{4.0691}$ \\[1em]
+		0.1250 & $\dfrac{0.2375}{0.2385}$ & $\dfrac{0.4398}{0.4536}$ & $\dfrac{0.7892}{0.9092}$ & $\dfrac{1.0619}{1.3307}$ & $\dfrac{2.0218}{2.1734}$ \\[1em]
+		0.1800 & $\dfrac{0.1405}{0.1462}$ & $\dfrac{0.2392}{0.2446}$ & $\dfrac{0.4074}{0.4680}$ & $\dfrac{0.5452}{0.6857}$ & $\dfrac{1.2383}{1.1457}$ \\[1em]
+		0.2550 & $\dfrac{0.1028}{0.1104}$ & $\dfrac{0.1614}{0.1619}$ & $\dfrac{0.2510}{0.2844}$ & $\dfrac{0.3178}{0.3938}$ & $\dfrac{0.7079}{0.6296}$ \\[1em]
+		0.3722 & $\dfrac{0.0821}{0.0903}$ & $\dfrac{0.1217}{0.1219}$ & $\dfrac{0.1826}{0.1942}$ & $\dfrac{0.2217}{0.2683}$ & $\dfrac{0.4054}{0.3934}$ \\[1em]
+		0.5456 & $\dfrac{0.0662}{0.0768}$ & $\dfrac{0.0974}{0.1031}$ & $\dfrac{0.1446}{0.1432}$ & $\dfrac{0.1754}{0.2094}$ & $\dfrac{0.2709}{0.2912}$ \\[1em]
+		0.7883 & $\dfrac{0.0531}{0.0646}$ & $\dfrac{0.0811}{0.0911}$ & $\dfrac{0.1182}{0.1221}$ & $\dfrac{0.1447}{0.1674}$ & $\dfrac{0.2140}{0.2399}$ \\[1em]
+		1.1281 & $\dfrac{0.0428}{0.0538}$ & $\dfrac{0.0677}{0.0788}$ & $\dfrac{0.0983}{0.1088}$ & $\dfrac{0.1193}{0.1327}$ & $\dfrac{0.1735}{0.2018}$ \\[1em]
+		1.6039 & $\dfrac{0.0352}{0.0462}$ & $\dfrac{0.0554}{0.0676}$ & $\dfrac{0.0829}{0.0957}$ & $\dfrac{0.0997}{0.1142}$ & $\dfrac{0.1415}{0.1699}$ \\[1em]
+		2.2699 & $\dfrac{0.0296}{0.0416}$ & $\dfrac{0.0450}{0.0574}$ & $\dfrac{0.0695}{0.0837}$ & $\dfrac{0.0842}{0.1015}$ & $\dfrac{0.1146}{0.1393}$ \\[1em]
+		3.2023 & $\dfrac{0.0256}{0.0389}$ & $\dfrac{0.0368}{0.0490}$ & $\dfrac{0.0573}{0.0725}$ & $\dfrac{0.0707}{0.0891}$ & $\dfrac{0.0906}{0.1144}$ \\[1em]
+		4.5077 & $\dfrac{0.0228}{0.0373}$ & $\dfrac{0.0308}{0.0432}$ & $\dfrac{0.0463}{0.0621}$ & $\dfrac{0.0583}{0.0778}$ & $\dfrac{0.0715}{0.0978}$ \\[1em]
+		6.3353 & $\dfrac{0.0208}{0.0364}$ & $\dfrac{0.0264}{0.0398}$ & $\dfrac{0.0370}{0.0524}$ & $\dfrac{0.0467}{0.0661}$ & $\dfrac{0.0541}{0.0837}$ \\[1em]
+		8.8939 & $\dfrac{0.0195}{0.0359}$ & $\dfrac{0.0231}{0.0378}$ & $\dfrac{0.0296}{0.0444}$ & $\dfrac{0.0362}{0.0540}$ & $\dfrac{0.0407}{0.0698}$ \\[1em]
+		11.6887 & $\dfrac{0.0189}{0.0357}$ & $\dfrac{0.0209}{0.0365}$ & $\dfrac{0.0244}{0.0390}$ & $\dfrac{0.0280}{0.0443}$ & $\dfrac{0.0372}{0.0575}$ \\[1em]
+		14.8932 & $\dfrac{0.0187}{0.0357}$ & $\dfrac{0.0197}{0.0359}$ & $\dfrac{0.0212}{0.0361}$ & $\dfrac{0.0224}{0.0381}$ & $\dfrac{0.0417}{0.0474}$ \\
+		\bottomrule
+	\end{tabular*}
+\end{table}
+
+The plate material is 25Kh1M1F steel. Low-cycle fatigue diagrams for this material at various temperatures are shown in Fig.~\ref{HontarovskyiFig5}.
+
+
+\begin{table}[t]
+	\centering
+	\caption{Values of strain intensity amplitudes $\varepsilon_{ia}$ for Type II loading of the plate}
+	\label{HontarovskyiTab11}
+	
+	\begin{tabular*}{.8\textwidth}{@{\extracolsep{\fill}}lccccc}
+		\toprule
+		$x_m$, mm & \multicolumn{5}{c}{Amplitudes of strain intensities $\varepsilon_{ia}$, \%} \\
+		\cmidrule(lr){2-6}
+		& $l=20$ mm & $l=30$ mm & $l=40$ mm & $l=45$ mm & $l=50$ mm \\
+		\midrule
+		0.0250 & $\dfrac{1.3381}{1.7387}$ & $\dfrac{2.3388}{2.9580}$ & $\dfrac{4.1192}{5.0219}$ & $\dfrac{5.6135}{6.9438}$ & $\dfrac{8.4311}{10.2975}$ \\[1em]
+		
+		0.0750 & $\dfrac{0.5200}{0.6985}$ & $\dfrac{0.9768}{1.2711}$ & $\dfrac{1.8492}{2.3107}$ & $\dfrac{2.6082}{3.2929}$ & $\dfrac{4.0691}{5.0373}$ \\[1em]
+		
+		0.1250 & $\dfrac{0.2385}{0.3228}$ & $\dfrac{0.4536}{0.6015}$ & $\dfrac{0.9092}{1.1645}$ & $\dfrac{1.3307}{1.7188}$ & $\dfrac{2.1734}{2.7327}$ \\[1em]
+		
+		0.1800 & $\dfrac{0.1462}{0.1874}$ & $\dfrac{0.2446}{0.3164}$ & $\dfrac{0.4680}{0.5969}$ & $\dfrac{0.6857}{0.8946}$ & $\dfrac{1.1457}{1.4652}$ \\[1em]
+		
+		0.2550 & $\dfrac{0.1104}{0.1336}$ & $\dfrac{0.1619}{0.2073}$ & $\dfrac{0.2844}{0.3464}$ & $\dfrac{0.3938}{0.4989}$ & $\dfrac{0.6296}{0.8073}$ \\[1em]
+		
+		0.3722 & $\dfrac{0.0903}{0.1030}$ & $\dfrac{0.1219}{0.1580}$ & $\dfrac{0.1942}{0.2411}$ & $\dfrac{0.2683}{0.3229}$ & $\dfrac{0.3934}{0.4923}$ \\[1em]
+		
+		0.5456 & $\dfrac{0.0768}{0.0930}$ & $\dfrac{0.1031}{0.1272}$ & $\dfrac{0.1432}{0.1919}$ & $\dfrac{0.2094}{0.2465}$ & $\dfrac{0.2912}{0.3525}$ \\[1em]
+		
+		0.7883 & $\dfrac{0.0646}{0.0771}$ & $\dfrac{0.0911}{0.1044}$ & $\dfrac{0.1221}{0.1613}$ & $\dfrac{0.1674}{0.2062}$ & $\dfrac{0.2399}{0.2861}$ \\[1em]
+		
+		1.1281 & $\dfrac{0.0538}{0.0711}$ & $\dfrac{0.0788}{0.0935}$ & $\dfrac{0.1088}{0.1349}$ & $\dfrac{0.1327}{0.1750}$ & $\dfrac{0.2018}{0.2374}$ \\[1em]
+		
+		1.6039 & $\dfrac{0.0462}{0.0605}$ & $\dfrac{0.0676}{0.0785}$ & $\dfrac{0.0957}{0.1123}$ & $\dfrac{0.1142}{0.1474}$ & $\dfrac{0.1699}{0.1990}$ \\[1em]
+		
+		2.2699 & $\dfrac{0.0416}{0.0513}$ & $\dfrac{0.0574}{0.0689}$ & $\dfrac{0.0837}{0.0938}$ & $\dfrac{0.1015}{0.1226}$ & $\dfrac{0.1393}{0.1683}$ \\[1em]
+		
+		3.2023 & $\dfrac{0.0389}{0.0450}$ & $\dfrac{0.0490}{0.0614}$ & $\dfrac{0.0725}{0.0888}$ & $\dfrac{0.0891}{0.1028}$ & $\dfrac{0.1144}{0.1410}$ \\[1em]
+		
+		4.5077 & $\dfrac{0.0373}{0.0406}$ & $\dfrac{0.0432}{0.0551}$ & $\dfrac{0.0621}{0.0724}$ & $\dfrac{0.0778}{0.0879}$ & $\dfrac{0.0978}{0.1164}$ \\[1em]
+		
+		6.3353 & $\dfrac{0.0364}{0.0389}$ & $\dfrac{0.0398}{0.0471}$ & $\dfrac{0.0524}{0.0637}$ & $\dfrac{0.0661}{0.0761}$ & $\dfrac{0.0837}{0.0936}$ \\[1em]
+		
+		8.8939 & $\dfrac{0.0359}{0.0389}$ & $\dfrac{0.0378}{0.0410}$ & $\dfrac{0.0444}{0.0553}$ & $\dfrac{0.0540}{0.0653}$ & $\dfrac{0.0698}{0.0885}$ \\[1em]
+		
+		11.6887 & $\dfrac{0.0357}{0.0392}$ & $\dfrac{0.0365}{0.0387}$ & $\dfrac{0.0390}{0.0492}$ & $\dfrac{0.0443}{0.0553}$ & $\dfrac{0.0575}{0.0677}$ \\[1em]
+		
+		14.8932 & $\dfrac{0.0357}{0.0394}$ & $\dfrac{0.0359}{0.0387}$ & $\dfrac{0.0361}{0.0438}$ & $\dfrac{0.0381}{0.0474}$ & $\dfrac{0.0474}{0.0579}$ \\
+		
+		\bottomrule
+	\end{tabular*}
+	
+\end{table}
+
+The obtained crack growth results are compared with those calculated using the Newman method. The constants in \eqref{HontarovskyiEq2} were taken as follows: \mbox{$C_{N}=42.69\times10^{-10}$} and $n=3.8457$. The SIF ranges $\Delta K_{I}$ are equal to 34.24, 50.81, 74.73, and 112.04~MPa$\sqrt{\mathrm{m}}$ for cracks with lengths of 2, 3, 4, and 5~cm, respectively.
+
+Figure~\ref{HontarovskyiFig14} shows the crack growth in the strip under Type~I loading (Fig.~\ref{HontarovskyiFig14a}) and Type~II loading (Fig.~\ref{HontarovskyiFig14b}). The solid lines correspond to the results obtained using the present methodology, whereas the dashed lines represent the results obtained using the Newman method.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}{0.51\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{HontarovskyiFig14a}
+		\caption{Type I loading}
+		\label{HontarovskyiFig14a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{HontarovskyiFig14b}
+		\caption{Type II loading}
+		\label{HontarovskyiFig14b}
+	\end{subfigure}
+	\caption{Crack growth in the strip under multi-mode cyclic loading. Solid lines correspond to the present methodology; dashed lines correspond to the Newman method.}
+	\label{HontarovskyiFig14}
+\end{figure}
+
+The results obtained using the proposed method and the Newman method are in satisfactory agreement. The discrepancies between the results can be attributed to differences in the material properties used to determine the kinetic and fatigue diagrams, as well as to differences in the material failure models adopted in the respective calculation methods.
+
+The proposed method for calculating crack growth, based on the concept of accumulated scattered damage, can be used to assess the service life of components of power equipment and aviation technology.
+
+\section{Conclusions}
+
+An improved calculation method has been developed for assessing crack growth in structures under multi-mode cyclic loading. The method accounts for load-cycle asymmetry, crack closure, changes in crack geometry, and the dependence of the mechanical properties of the material on temperature. It is based on determining the amplitudes of elastic--plastic strains in the crack tip region using the finite element method (FEM) together with low-cycle fatigue curves obtained from conventional cylindrical specimens. This makes the approach particularly useful for investigating the durability of structures made of materials for which experimental data for cracked specimens are unavailable.
+
+The proposed method for evaluating crack kinetics under cyclic loading using scattered damage parameters takes into account the amplitudes of plastic deformation near the crack tip during contact interaction of the crack faces. To calculate crack kinetics in planar and axisymmetric structures, low-cycle fatigue curves obtained from conventional crack-free specimens are used, while the plastic deformation zones are determined using the FEM.
+
+The predicted crack growth rates for different cycle asymmetry coefficients are consistent with the results obtained using the Paris equation and the Newman method, both of which rely on experimentally determined constants for cracked specimens.
+
+The presented method also makes it possible to account for the stage of crack initiation from a stress concentrator, which is important for assessing the service life of structural components.
+
+The developed method has significant advantages for plane and axisymmetric problems, since it does not impose restrictions on the size of the plastic zone or on the small depth of the crack. Its application can reduce the cost of designing new equipment, improve the assessment of structural survivability, ensure operational reliability, reduce the amount of experimental testing required, and contribute to increasing the competitiveness of domestic equipment~\cite{Hontarovskyi27}. The results obtained can be useful in the design of structures for power equipment and aircraft engineering~\cite{Hontarovskyi28}.
+
+The method will be used in computational investigations of the residual durability of an aircraft engine fan disk when varying the parameters of an initial crack under multi-mode cyclic loading within the framework of the IEMS-2025/3 project of the Specialized Scientific and Technical Programme of Defence Research of the National Academy of Sciences of Ukraine.
+
+\bibliographystyle{unsrtnat}
+\bibliography{ChapterA02}

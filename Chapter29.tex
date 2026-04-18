@@ -1,0 +1,882 @@
+% !TeX root = BookN.tex
+
+\title{Numerical simulation in fracture mechanics of short-fiber sliding-interfaced composites}
+\titlerunning{Fracture mechanics of short-fiber sliding-interfaced composites}
+
+\author{Viktor Mykhas’kiv and Bohdan Stasyuk}
+
+\institute{%
+	Viktor Mykhas’kiv
+	\at \AffPidstryhach
+	\\
+	\email{mykhaskiv@gmail.com}
+	\and
+	Bohdan Stasyuk
+	\at 
+	\AffLvivPoly
+	\\
+	\email{stasyuk.bohdan.m@gmail.com}
+}
+
+\maketitle
+
+\graphicspath{{29_Mykhas’kiv/}}
+
+\abstract{
+	The fracture behavior of short-fiber composites with imperfect
+	matrix–fiber interfaces is investigated in the presence of an
+	internal planar crack located either near or inside a finite
+	cylindrical inclusion embedded in an elastic matrix. Sliding
+	contact conditions are assumed at the matrix–fiber interface.
+	\newline
+	A boundary integral equation method (BIEM) is developed for the
+	numerical analysis of this problem. The sliding contact conditions
+	are implicitly incorporated into the boundary integral equations
+	posed on the matrix–fiber interface, while the local asymptotic
+	behavior of the solution near the crack front is incorporated into
+	the integral equations on the crack surface.
+		\newline
+	Numerical examples consider the interaction between a penny-shaped
+	crack and a finite cylindrical fiber under uniform remote tensile
+	loading applied to the matrix. The influence of the fiber length,
+	material stiffness contrast, and crack–fiber distance on the stress
+	intensity factors near the crack front is analyzed. The results
+	demonstrate the significant role of interfacial sliding in modifying
+	the fracture behavior of short-fiber composites.
+}
+
+\section{Introduction}
+
+Fiber-reinforced composites are widely recognized for their excellent mechanical performance; however, their fracture behavior is strongly influenced by micromechanical interactions between cracks and reinforcing elements~\cite{MykhaskivRef1,MykhaskivRef2,MykhaskivRef3}.  
+A representative micromechanical configuration involves the interaction between a planar three-dimensional (3D) crack and a short cylindrical fiber embedded in an infinite elastic medium.  
+Depending on the damage scenario, the crack may either originate in the matrix and approach the fiber or initiate within the fiber and extend outward due to imperfect bonding at the interface~\cite{MykhaskivRef4}.  
+In both cases, the nature of the fiber–matrix contact plays a decisive role in determining the mechanical response.
+
+A strong interface can divert a matrix crack around a stiff inclusion, thereby retarding crack growth and enhancing fracture resistance.  
+Conversely, it may also promote fiber breakage through intrafiber cracking, undermining reinforcement efficiency.  
+The addition of even a small volume fraction of short fibers to a polymer matrix can result in crack bridging ahead of the crack front, thereby increasing the critical stress intensity factor (SIF) required for crack propagation~\cite{MykhaskivRef5}.  
+By contrast, a sliding interface may encourage debonding, altering the local stress field near the crack tip; this can dissipate fracture energy and enhance toughness~\cite{MykhaskivRef6,MykhaskivRef7}.  
+Thus, the correlation between crack trajectory and interfacial strength—ranging from perfect adhesion to complete slip—is a key factor in the design of crack-resistant composite structures~\cite{MykhaskivRef8,MykhaskivRef9}.  
+Tailoring interfacial properties has become an intentional strategy in composite optimization~\cite{MykhaskivRef10,MykhaskivRef11}.  
+
+Understanding crack–inclusion interaction is essential for predicting material reliability.  
+Classical analytical solutions for simple inclusion geometries, such as those obtained using series approaches~\cite{MykhaskivRef12}, provide valuable insights into interfacial effects.  
+These solutions indicate that soft interphases or imperfect bonding reduce the shielding capacity of inclusions.  
+However, fully three-dimensional analytical solutions are feasible only for highly idealized cases.  
+For more general crack–inclusion configurations, numerical methods are indispensable.
+
+Among various computational approaches, the boundary integral equation method (BIEM), also known as the boundary element method (BEM), and the finite element method (FEM) are most frequently used in 3D composite fracture analysis.  
+BEM is especially advantageous for problems involving unbounded domains and localized stress concentrations.  
+Boundary integral formulations have been applied to systems comprising an infinite matrix containing a planar crack of arbitrary orientation and a disk-shaped~\cite{MykhaskivRef13} or spherical~\cite{MykhaskivRef14,MykhaskivRef15} inclusion.  
+These studies have shown that an inclusion may either increase or decrease the SIF depending on its distance from the crack and the contrast in elastic properties.  
+The extended finite element method (XFEM)~\cite{MykhaskivRef16} allows discontinuities, such as cracks and inclusions, to be modeled without conforming the mesh to the crack geometry.  
+XFEM analyses have revealed significant effects of crack length, fiber orientation, and multiple inclusions on the stress distribution near the crack tip, highlighting the sensitivity of local stress fields to geometric and material parameters.  
+These findings reinforce the necessity for precise numerical simulations in the development of damage-tolerant composite structures.
+
+Experimental studies~\cite{MykhaskivRef5,MykhaskivRef6,MykhaskivRef17} confirm the decisive influence of interfacial bonding on crack trajectories, providing both qualitative and quantitative validation of theoretical predictions.  
+Fracture tests on unidirectional composites indicate that, under weak bonding, cracks tend to deflect or propagate along the fiber–matrix interface, whereas in composites with strong interfaces, intrafiber cracking is more common.  
+Nonetheless, experimental validation of 3D crack–inclusion interaction models remains limited due to the inherent difficulty of directly observing microcrack evolution.  
+This underscores the need for comprehensive numerical investigations to bridge the gap between theoretical models and observed behavior.
+
+The present work employs the BIEM, or its numerical counterpart BEM, to advance theoretical and computational modeling of crack behavior in composite materials, with a focus on designing damage-resistant structures.  
+This method offers several practical advantages:  
+(i)~the problem dimensionality is reduced since only the crack and inclusion boundaries are discretized, which is especially beneficial for infinite domains where the fundamental BEM solutions inherently satisfy the far-field boundary conditions;  
+(ii)~the formulation naturally accounts for the singular stress field near crack tips and accurately represents interfacial transmission conditions, enabling precise SIF computation without the extensive mesh refinement typically required in FEM~\cite{MykhaskivRef18}; and  
+(iii)~the approach readily handles multi-domain systems and complex inclusion geometries, ensuring consistent coupling across interfaces via boundary conditions~\cite{MykhaskivRef19,MykhaskivRef20}.
+
+\section{Statement of the Problem and Its Reduction to BIEs}
+
+Consider an infinite three-dimensional isotropic elastic matrix $\Omega_{1}$ containing a planar crack occupying the domain $S^{C}$, together with an isotropic elastic inclusion $\Omega_{2}$ in the form of a finite fiber of total length $H$. 
+The geometry of the fiber surface $S^{F}$ consists of a cylindrical central segment of length $H-2R$ and two hemispherical ends of radius $R$. 
+The crack may be located either in the matrix (Configuration~I, Fig.~\ref{MykhaskivFig1a}) or inside the inclusion itself (Configuration~II, Fig.~\ref{MykhaskivFig1b}).
+
+To describe the spatial configuration, a Cartesian coordinate system $O\,x_{1}\,x_{2}\,x_{3}$ is introduced with its origin at the geometric center of the crack. 
+In this coordinate system, the crack lies entirely in the plane $x_{3}=0$, while the center of the inclusion is located at a distance $d$ from the origin in a direction defined by the direction cosines $e_{j}$. 
+Throughout the analysis, Latin indices take values from $1$ to $3$, and the Einstein summation convention is assumed for repeated indices.
+
+The mechanical properties of the matrix are characterized by the shear modulus $G^{(1)}$ and Poisson’s ratio $\nu^{(1)}$, whereas the inclusion is described by the corresponding parameters $G^{(2)}$ and $\nu^{(2)}$. 
+The interface $S^{F}$ between the matrix and the inclusion is assumed to be imperfect and allows tangential displacement discontinuities, corresponding to sliding contact conditions. 
+These interface conditions can be written as
+\begin{equation}
+	\begin{aligned}
+		u_{\mathbf{n}^{F}}^{(1)}(\mathbf{x}) &= u_{\mathbf{n}^{F}}^{(2)}(\mathbf{x}) = u_{\mathbf{n}^{F}}(\mathbf{x}),\\
+		t_{\mathbf{n}^{F}}^{(1)}(\mathbf{x}) &= -\,t_{\mathbf{n}^{F}}^{(2)}(\mathbf{x}) = t_{\mathbf{n}^{F}}(\mathbf{x}),\\[2pt]
+		t_{\mathbf{h}}^{(1)}(\mathbf{x}) &= t_{\mathbf{h}}^{(2)}(\mathbf{x}) = 0,\\
+		t_{\mathbf{k}}^{(1)}(\mathbf{x}) &= t_{\mathbf{k}}^{(2)}(\mathbf{x}) = 0,
+	\end{aligned}
+	\label{MykhaskivEq1}
+\end{equation}
+where $\mathbf{h}$ and $\mathbf{k}$ are mutually orthogonal unit tangent vectors to the interface surface $S^{F}$ (Fig.~\ref{MykhaskivFig1}), and $\mathbf{\mathbf{n}}^{F}$ is the outward unit normal to this surface. 
+The quantities $t_{j}{}^{(m)}(\mathbf{x})$ and $u_{j}{}^{(m)}(\mathbf{x})$, for $\mathbf{x}\in S^{F}$, denote the components of the traction and displacement vectors, respectively, describing the mechanical interaction between the matrix $(m=1)$ and the fiber $(m=2)$.
+
+The composite system is subjected to external loading applied at infinity. 
+This loading is characterized by the displacement field $u_{j}^{0}(\mathbf{x})$ that would arise in a homogeneous matrix in the absence of cracks or inclusions. 
+The crack faces forming the surface $S^{C}$ are assumed to be traction-free, i.e., no external loads act directly on these surfaces.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{MykhaskivFig1a}
+		\caption{Matrix crack (Configuration I)}
+		\label{MykhaskivFig1a}
+	\end{subfigure}
+	\vspace{1em}
+	\begin{subfigure}[t]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{MykhaskivFig1b}
+		\caption{Fiber crack (Configuration II)}
+		\label{MykhaskivFig1b}
+	\end{subfigure}
+	\caption{Problem geometry with (a) a crack in the matrix and (b) a crack in the fiber, together with the boundary element discretization.}
+	\label{MykhaskivFig1}
+\end{figure}
+
+Based on the subdomain solution technique and employing the Somigliana identity together with the superposition principle, the displacement components $u_{j}^{(m)}$ in the matrix $(m=1)$ and in the fiber $(m=2)$ for Configuration~I $(\beta=1)$ and Configuration~II $(\beta=2)$ can be represented in the following integral form~\cite{MykhaskivRef21}:
+%
+\begin{align}
+	\notag
+	u_{j}^{(\beta)}(\mathbf{x}) &= 
+	\begin{multlined}[t]		
+		k^{(\beta)}
+		\iint_{S^{F}}
+		\left[
+		U_{jp}^{(\beta)}(\mathbf{x},\mathbf{y})\,t_{p}^{(\beta)}(\mathbf{y})
+		-
+		T_{jp}^{(\beta)}(\mathbf{x},\mathbf{y},\mathbf{n}^{F})\,u_{p}^{(\beta)}(\mathbf{y})
+		\right] dS_{\mathbf{y}}
+		\\
+		+
+		\iint_{S^{C}}
+		T_{jp}^{(\beta)}(\mathbf{x},\mathbf{y},\mathbf{n}^{C})
+		\,\Delta u_{p}^{(\beta)}(\mathbf{y})\,dS_{\mathbf{y}}
+		+
+		f_{j}^{(\beta)}(\mathbf{x}),
+	\end{multlined}
+	\\ \label{MykhaskivEq2}
+		u_{j}^{(3-\beta)}(\mathbf{x}) &=
+		\begin{multlined}[t]		
+		k^{(3-\beta)}
+		\iint_{S^{F}}
+		\Big[
+		U_{jp}^{(3-\beta)}(\mathbf{x},\mathbf{y})\,t_{p}^{(3-\beta)}(\mathbf{y})	
+		\\
+			-
+		T_{jp}^{(3-\beta)}(\mathbf{x},\mathbf{y},\mathbf{n}^{F})\,u_{p}^{(3-\beta)}(\mathbf{y})
+		\Big] dS_{\mathbf{y}}
+		+
+		f_{j}^{(3-\beta)}(\mathbf{x}),
+	\end{multlined}
+\end{align}
+%
+	where
+	\[
+	k^{(\beta)}=
+	\begin{cases}
+		-1, & \beta=1,\\
+		\phantom{-}1, & \beta=2,
+	\end{cases}
+	\qquad
+	f_{j}^{(\beta)}(\mathbf{x})=
+	\begin{cases}
+		u_{j}^{0}(\mathbf{x}), & \beta=1,\\
+		0, & \beta=2 ,
+	\end{cases}
+	\]
+%
+and $\mathbf{x}$ denotes the position vector of the field point, while the quantities $t_{j}^{(\beta)}$ represent the traction components induced by the interaction between the fiber and the matrix. 
+The quantities
+\[
+\Delta u_{p}^{(\beta)}(\mathbf{x})=
+\left.u_{p}^{(\beta)}\right|_{x_{3}\to+0}
+-
+\left.u_{p}^{(\beta)}\right|_{x_{3}\to-0}
+\]
+are the crack opening displacements (CODs) corresponding to cracks located in the matrix $(\beta=1)$ or in the fiber $(\beta=2)$. 
+These displacements are resolved into the normal $(p=3)$ and tangential $(p=1,2)$ directions with respect to the crack plane.
+
+The unit vector $\mathbf{n}^{F}$ denotes the outward normal to the fiber surface $S^{F}$ at the source point (see Fig.~\ref{MykhaskivFig1}), while $\mathbf{n}^{C}$ is the unit normal to the crack surface with components $n_{j}^{C}=\delta_{j3}$, where $\delta_{ij}$ is the Kronecker delta.
+
+The functions $U_{jp}^{(\beta)}$ and $T_{jp}^{(\beta)}$ $(\beta=1,2)$ are the fundamental solutions of three-dimensional isotropic elasticity and are given by
+%
+\begin{align}
+	U_{jp}^{(\beta)}(\mathbf{x},\mathbf{y})
+	&=
+	\frac{1}{16\pi G^{(\beta)}(1-\nu^{(\beta)})\,r}
+	\left[
+	(3-4\nu^{(\beta)})\,\delta_{jp}+r_{,j}r_{,p}
+	\right],
+	\label{MykhaskivEq3}
+\\
+	T_{jp}^{(\beta)}(\mathbf{x},\mathbf{y},\mathbf{n})
+	&=
+	\begin{multlined}[t]
+	\frac{1}{8\pi(1-\nu^{(\beta)})\,r^{2}}
+	\Big\{
+	\left[
+	(1-2\nu^{(\beta)})\delta_{jp}+3r_{,j}r_{,p}
+	\right]r_{,m}n_{m}
+	\\
+	-
+	(1-2\nu^{(\beta)})
+	\left[
+	r_{,j}n_{p}-r_{,p}n_{j}
+	\right]
+	\Big\},
+	\end{multlined}
+	\label{MykhaskivEq4}
+\end{align}
+%
+where
+\[
+r=|\mathbf{x}-\mathbf{y}|, \qquad
+r_{,j}=\frac{x_{j}-y_{j}}{r}.
+\]
+
+Substituting the displacement representations~(\ref{MykhaskivEq2}) into Hooke’s law and accounting for the stress field $\sigma_{jm}{}^{0}$ associated with the remote displacement field $u_{j}{}^{0}$ yields the following boundary-integral representation for the stress components $\sigma_{jm}{}^{(\beta)}$ in the matrix $(\beta=1)$ and in the fiber $(\beta=2)$:
+%
+\begin{multline}
+		\sigma_{jm}^{(\beta)}(\mathbf{x}) =
+		k^{(\beta)}
+		\iint_{S^{F}}
+		\left[
+		S_{jmp}^{(\beta)}(\mathbf{x},\mathbf{y})\,t_{p}^{(\beta)}(\mathbf{y})
+		-
+		D_{jmp}^{(\beta)}(\mathbf{x},\mathbf{y},\mathbf{n}^{F})\,u_{p}^{(\beta)}(\mathbf{y})
+		\right] dS_{\mathbf{y}}
+		\\
+		\iint_{S^{C}}
+		D_{jmp}^{(\beta)}(\mathbf{x},\mathbf{y},\mathbf{n}^{C})
+		\,\Delta u_{p}^{(\beta)}(\mathbf{y})\,dS_{\mathbf{y}}
+		+
+		g_{jm}^{(\beta)}(\mathbf{x}),
+	\label{MykhaskivEq5}
+\end{multline}
+%
+where
+\begin{equation*}
+	g_{jm}^{(\beta)}(\mathbf{x})=
+	\begin{cases}
+		\sigma_{jm}^{0}(\mathbf{x}), & \beta=1,\\
+		0, & \beta=2 .
+	\end{cases}
+\end{equation*}
+%
+In Eq.~(\ref{MykhaskivEq5}), the kernels $S_{jmp}^{(\beta)}$ and $D_{jmp}^{(\beta)}$ denote the second-order fundamental solutions of the three-dimensional elasticity equations. Their explicit expressions are given by
+%
+\begin{equation}
+	\begin{aligned}
+	S_{jmp}^{(\beta)}(\mathbf{x},\mathbf{y})
+	&=
+	\begin{multlined}[t]
+	\frac{1}{8\pi\!\left(1-\nu^{(\beta)}\right) r^{2}}
+	\Big\{
+	\big(1-2\nu^{(\beta)}\big)
+	\big(
+	r_{,j}\delta_{mp}
+	+
+	r_{,m}\delta_{pj}
+	\\
+	-
+	r_{,p}\delta_{jm}
+	\big)
+	+
+	3 r_{,j} r_{,m} r_{,p}
+	\Big\},
+	\end{multlined}
+\\
+		D_{jmp}^{(\beta)}(\mathbf{x},\mathbf{y},\mathbf{n})
+		&=
+		\begin{multlined}[t]
+		-\frac{G^{(\beta)}}{4\pi(1-\nu^{(\beta)})\,r^{3}}
+		\Big\{
+		3 r_{,s} n_{s}
+		\Big[
+		\big(1-2\nu^{(\beta)}\big)\delta_{jm} r_{,p}
+		\\
+		-5 r_{,j} r_{,m} r_{,p}+\nu^{(\beta)}
+		\left(
+		\delta_{mp} r_{,j}
+		+
+		\delta_{jp} r_{,m}
+		\right)
+		\Big]
+		\\
+		+3\Big[
+		\nu^{(\beta)}
+		\left(
+		n_{j} r_{,m} r_{,p}
+		+
+		n_{m} r_{,j} r_{,p}
+		\right)
+		\\
+		+
+		\big(1-2\nu^{(\beta)}\big) n_{p} r_{,j} r_{,m}
+		\Big]
+		+
+		\big(1-2\nu^{(\beta)}\big)
+		\left(
+		\delta_{mp} n_{j}
+		+
+		\delta_{jp} n_{m}
+		\right)
+		\\
+		-
+		(1-4\nu^{(\beta)}) \delta_{jm} n_{p}
+		\Big\}.
+	\end{multlined}
+	\end{aligned}
+	\label{MykhaskivEq6}
+\end{equation}
+
+Applying the limiting procedure to the displacement integral representations~(\ref{MykhaskivEq2}) for both phases of the composite body at the interface $S^{F}$ leads to a system of displacement boundary integral equations (DBIEs) formulated in terms of the unknown interfacial displacements and tractions. The resulting equations take the form
+%
+\begin{align}
+	\begin{multlined}[b]
+		\frac{1}{2}u_{j}^{(\beta)}(\mathbf{x})
+		-
+		k^{(\beta)}
+		\iint_{S^{F}}
+		\Big[
+		U_{jp}^{(\beta)}(\mathbf{x},\mathbf{y})\,t_{p}^{(\beta)}(\mathbf{y})
+		\\
+		-
+		T_{jp}^{(\beta)}(\mathbf{x},\mathbf{y},\mathbf{n}^{F})\,u_{p}^{(\beta)}(\mathbf{y})
+		\Big]\,dS_{\mathbf{y}}
+		\\
+		-
+		\iint_{S^{C}}
+		T_{jp}^{(\beta)}(\mathbf{x},\mathbf{y},\mathbf{n}^{C})
+		\,\Delta u_{p}^{(\beta)}(\mathbf{y})\,dS_{\mathbf{y}}
+		\end{multlined}
+		&=
+		f_{j}^{(\beta)}(\mathbf{x}),
+	\label{MykhaskivEq7}
+\\
+	\begin{multlined}[b]
+		\frac{1}{2}u_{j}^{(3-\beta)}(\mathbf{x})
+		-
+		k^{(3-\beta)}
+		\iint_{S^{F}}
+		\Big[
+		U_{jp}^{(3-\beta)}(\mathbf{x},\mathbf{y})\,t_{p}^{(3-\beta)}(\mathbf{y})
+		\\
+		-
+		T_{jp}^{(3-\beta)}(\mathbf{x},\mathbf{y},\mathbf{n}^{F})
+		\,u_{p}^{(3-\beta)}(\mathbf{y})
+		\Big]\,dS_{\mathbf{y}}
+		\end{multlined}
+		&=
+		f_{j}^{(3-\beta)}(\mathbf{x}),
+	\label{MykhaskivEq8}
+\end{align}
+%
+where $\mathbf{x}\in S^{F}$.
+
+To implicitly incorporate the interfacial sliding conditions~(\ref{MykhaskivEq1}), 
+the original system of DBIEs~(\ref{MykhaskivEq7})–(\ref{MykhaskivEq8}) is reformulated by augmenting the displacement $u_j^{(2)}$ on the inclusion boundary with additional unknowns: the normal traction component $t_{\mathbf{n}^{F}}$ and the jumps in tangential displacements $\Delta u_\mathbf{h}$ and $\Delta u_\mathbf{k}$ across the interface $S^{F}$. 
+The resulting boundary integral equations can be written as
+%
+\begin{align}
+	\begin{multlined}[b]
+		\frac{1}{2}\widetilde{u}_j^{(\beta)}(\mathbf{x})
+		-
+		k^{(\beta)}
+		\iint_{S^{F}}
+		\Big[
+		U_{jp}^{(\beta)}(\mathbf{x},\mathbf{y})\,n_p^{F}\,t_{\mathbf{n}^{F}}(\mathbf{y})
+		\\
+		-
+		T_{jp}^{(\beta)}(\mathbf{x},\mathbf{y},\mathbf{n}^{F})
+		\,\widetilde{u}_p^{(\beta)}(\mathbf{y})
+		\Big]\,dS_{\mathbf{y}}
+		\\
+		-
+		\iint_{S^{C}}
+		T_{jp}^{(\beta)}(\mathbf{x},\mathbf{y},\mathbf{n}^{C})
+		\,\Delta u_p^{(\beta)}(\mathbf{y})\,dS_{\mathbf{y}}
+	\end{multlined}
+		&=
+		f_j^{(\beta)}(\mathbf{x}),
+	\label{MykhaskivEq9}
+\\
+	\begin{multlined}[b]
+		\frac{1}{2}\widetilde{u}_j^{(3-\beta)}(\mathbf{x})
+		-
+		k^{(3-\beta)}
+		\iint_{S^{F}}
+		\Big[
+		U_{jp}^{(3-\beta)}(\mathbf{x},\mathbf{y})\,n_p^{F}\,t_{\mathbf{n}^{F}}(\mathbf{y})
+		\\
+		-
+		T_{jp}^{(3-\beta)}(\mathbf{x},\mathbf{y},\mathbf{n}^{F})
+		\,\widetilde{u}_p^{(3-\beta)}(\mathbf{y})
+		\Big]\,dS_{\mathbf{y}}
+	\end{multlined}
+	&=
+		f_j^{(3-\beta)}(\mathbf{x}),
+	\label{MykhaskivEq10}
+\end{align}
+%
+Here $\mathbf{x}\in S^{F}$ and the modified displacement vectors are defined as
+\[
+\widetilde{\mathbf{u}}^{(2)}=\mathbf{u}^{(2)}, 
+\qquad
+\widetilde{\mathbf{u}}^{(1)}=\mathbf{u}^{(2)}+\mathbf{h}\,\Delta u_\mathbf{h}+\mathbf{k}\,\Delta u_\mathbf{k},
+\qquad
+\Delta\mathbf{u}^{(\beta)}=\mathbf{h}\,\Delta u_\mathbf{h}+\mathbf{k}\,\Delta u_\mathbf{k} .
+\]
+
+By substituting~(\ref{MykhaskivEq5}) into the boundary conditions 
+$\sigma_{j3}^{(\beta)}=0$ prescribed on the crack surface, three traction boundary integral equations (TBIEs) are obtained for both configurations. These equations take the form
+%
+	\begin{multline}
+		k^{(\beta)}
+		\iint_{S^{F}}
+		\Big[
+		S_{j3p}^{(\beta)}(\mathbf{x},\mathbf{y})\,n_p^{F}\,t_{\mathbf{n}^{F}}(\mathbf{y})
+		-
+		D_{j3p}^{(\beta)}(\mathbf{x},\mathbf{y},\mathbf{n}^{F})
+		\,\widetilde{u}_p(\mathbf{y})
+		\Big]\,dS_{\mathbf{y}}
+		\\
+		+
+		\iint_{S^{C}}
+		D_{j3p}^{(\beta)}(\mathbf{x},\mathbf{y},\mathbf{n}^{C})
+		\,\Delta u_p^{(\beta)}(\mathbf{y})\,dS_{\mathbf{y}}
+		=
+		-\,g_{j3}^{(\beta)}(\mathbf{x}),
+		\qquad
+		\mathbf{x}\in S^{C}.
+			\label{MykhaskivEq11}
+	\end{multline}
+%
+In this formulation, the DBIEs involve strongly singular kernels $T_{jp}{}^{(\beta)}$ $(\beta=1,2)$ and weakly singular kernels $U_{jp}{}^{(\beta)}$ $(\beta=1,2)$ over the interface $S^{F}$, while the contributions from $S^{C}$ remain regular due to the spatial separation between the source and integration points. 
+In contrast, the TBIEs contain hypersingular kernels $D_{jmp}{}^{(\beta)}$ $(\beta=1,2)$ over the crack surface $S^{C}$, whereas the contributions from $S^{F}$ remain regular for the same geometric reason.
+
+The formulation defined by~(\ref{MykhaskivEq9})--(\ref{MykhaskivEq11}) results in a system of nine coupled boundary integral equations governing the mechanical fields both at the matrix--inclusion interface and along the crack surface. 
+These equations determine the displacements on the inclusion boundary, the tangential interfacial displacement jumps, the normal tractions at the matrix--fiber interface, and the crack opening displacements on the crack surface.
+
+\section{Regularization and Discretization of BIEs}
+
+Accurate and stable numerical implementation of the BIE system 
+(\ref{MykhaskivEq9})--(\ref{MykhaskivEq11}) requires regularization of the 
+integrals containing weak $(r^{-1})$, strong $(r^{-2})$, and hypersingular 
+$(r^{-3})$ kernels at the collocation point $\mathbf{y}=\mathbf{x}$, as well as 
+the incorporation of the correct asymptotic behavior of the crack opening 
+displacement (COD) functions.
+
+The regularization procedure is performed at both the pre- and 
+post-discretization stages of the BIE formulation. At the pre-discretization 
+stage, the regularization of the DBIEs~(\ref{MykhaskivEq9}) and 
+(\ref{MykhaskivEq10}), defined along the fiber--matrix interface, employs the 
+generalized Gauss integral approach developed for rigid inclusions, following 
+the methodology proposed by Balas et al.~\cite{MykhaskivRef21}. 
+In accordance with this approach, integrals containing strongly singular 
+kernels are transformed according to
+
+\begin{multline}
+		\iint_{S^{F}}
+		T_{jp}^{(\beta)}(\mathbf{x},\mathbf{y},\mathbf{n}^{F})
+		\,\widetilde{u}_{p}^{(\beta)}(\mathbf{y})\,dS_{\mathbf{y}}
+		=
+		-\frac{1}{2}\widetilde{u}_{j}^{(\beta)}(\mathbf{x})
+		\\
+		+\iint_{S^{F}}
+		T_{jp}^{(\beta)}(\mathbf{x},\mathbf{y},\mathbf{n}^{F})
+		\Big[
+		\widetilde{u}_{p}^{(\beta)}(\mathbf{y})
+		-
+		\widetilde{u}_{p}^{(\beta)}(\mathbf{x})
+		\Big]
+		\,dS_{\mathbf{y}},
+		\qquad
+		\mathbf{x}\in S^{F}.
+	\label{MykhaskivEq12}
+\end{multline}
+
+The requirement that the crack opening displacements (CODs) vanish at the crack front follows directly from their physical meaning. 
+To enforce this condition within the BIE formulation, the crack domain $S^{C}$ is first mapped onto a unit circular domain $\tilde{S}^{C}$ using a coordinate transformation $\mathbf{x}=f(\tilde{\mathbf{x}})$. 
+The COD functions are then reparameterized in terms of auxiliary unknown functions $\alpha_{j}^{(\beta)}$, such that the correct boundary behavior is explicitly incorporated:
+
+\begin{equation}
+	\Delta u_{j}^{(\beta)}\!\left(f(\tilde{\mathbf{x}})\right)
+	=
+	\sqrt{1-\tilde{x}_{1}^{2}-\tilde{x}_{2}^{2}}\;
+	\alpha_{j}^{(\beta)}(\tilde{\mathbf{x}}).
+	\label{MykhaskivEq13}
+\end{equation}
+
+As a consequence of this transformation, the kernels of the modified BIEs on the domain $\tilde{S}^{C}$ take the following form:
+
+\begin{equation}
+\begin{aligned}
+\bar{T}_{jp}^{(\beta)}(\mathbf{x},\mathbf{y},\mathbf{n}^{C})
+&=
+\sqrt{1-y_{1}^{2}-y_{2}^{2}}\;
+T_{jp}^{(\beta)}\!\left(\mathbf{x},f(\mathbf{y}),\mathbf{n}^{C}\right)
+\left|J\!\left(f(\mathbf{y})\right)\right|,
+\\
+	\bar{D}_{j3p}^{(\beta)}(\mathbf{x},\mathbf{y},\mathbf{n}^{C})
+	&=
+	\sqrt{1-y_{1}^{2}-y_{2}^{2}}\;
+	D_{j3p}^{(\beta)}\!\left(f(\mathbf{x}),f(\mathbf{y}),\mathbf{n}^{C}\right)
+	\left|J\!\left(f(\mathbf{y})\right)\right|.
+\end{aligned}
+\label{MykhaskivEq14}
+\end{equation}
+%
+Here $J(f(\mathbf{y}))$ denotes the Jacobian of the coordinate transformation $f(\cdot)$.
+
+In the pre-discretization stage, the treatment of the TBIEs
+(\ref{MykhaskivEq11}) posed on the transformed crack domain
+$\tilde{S}^{C}$ is performed by subtracting the singular part of the
+kernel and evaluating the resulting hypersingular integrals either
+analytically or numerically. This procedure yields the following
+representation:
+
+\begin{multline}
+		\iint_{\tilde{S}^{C}}
+		\overline{D}_{j3p}^{(\beta)}(\mathbf{x},\mathbf{y},\mathbf{n}^{C})
+		\,\alpha_{p}^{(\beta)}(\mathbf{y})\,dS_{\mathbf{y}}
+		=
+		I_{00}(\mathbf{x})\,\alpha_{p}^{(\beta)}(\mathbf{x})
+		+
+		I_{10}(\mathbf{x})
+		\frac{\partial \alpha_{p}^{(\beta)}(\mathbf{x})}{\partial x_{1}}
+		\\
+		+
+		I_{01}(\mathbf{x})
+		\frac{\partial \alpha_{p}^{(\beta)}(\mathbf{x})}{\partial x_{2}}
+		+
+		\frac{1}{2}I_{20}(\mathbf{x})
+		\frac{\partial^{2}\alpha_{p}^{(\beta)}(\mathbf{x})}{\partial x_{1}^{2}}
+		+
+		I_{11}(\mathbf{x})
+		\frac{\partial^{2}\alpha_{p}^{(\beta)}(\mathbf{x})}{\partial x_{1}\partial x_{2}}
+		\\
+		+
+		\frac{1}{2}I_{02}(\mathbf{x})
+		\frac{\partial^{2}\alpha_{p}^{(\beta)}(\mathbf{x})}{\partial x_{2}^{2}}
+		+
+		\iint_{\tilde{S}^{C}}
+		\overline{D}_{j3p}^{(\beta)}(\mathbf{x},\mathbf{y},\mathbf{n}^{C})
+		\Bigg[
+		\alpha_{p}^{(\beta)}(\mathbf{y})
+		-
+		\alpha_{p}^{(\beta)}(\mathbf{x})
+		\\
+		-
+		(y_{1}-x_{1})
+		\frac{\partial\alpha_{p}^{(\beta)}(\mathbf{x})}{\partial x_{1}}
+		-
+		(y_{2}-x_{2})
+		\frac{\partial\alpha_{p}^{(\beta)}(\mathbf{x})}{\partial x_{2}}
+		\\
+		-
+		\frac{1}{2}(y_{1}-x_{1})^{2}
+		\frac{\partial^{2}\alpha_{p}^{(\beta)}(\mathbf{x})}{\partial x_{1}^{2}}
+		-
+		(y_{1}-x_{1})(y_{2}-x_{2})
+		\frac{\partial^{2}\alpha_{p}^{(\beta)}(\mathbf{x})}{\partial x_{1}\partial x_{2}}
+		\\
+		-
+		\frac{1}{2}(y_{2}-x_{2})^{2}
+		\frac{\partial^{2}\alpha_{p}^{(\beta)}(\mathbf{x})}{\partial x_{2}^{2}}
+		\Bigg]
+		dS_{\mathbf{y}},
+		\qquad
+		\mathbf{x}\in \tilde{S}^{C}.
+	\label{MykhaskivEq15}
+\end{multline}
+%
+The last integral on the right-hand side is regular and therefore
+exists in the classical sense. The coefficients $I_{jk}$ are defined as
+
+\begin{equation}
+	I_{jk}(\mathbf{x})
+	=
+	\iint_{\tilde{S}^{C}}
+	\overline{D}_{j3p}^{(\beta)}(\mathbf{x},\mathbf{y},\mathbf{n}^{C})
+	\,(y_{1}-x_{1})^{j}(y_{2}-x_{2})^{k}
+	\,dS_{\mathbf{y}},
+	\qquad
+	\mathbf{x}\in \tilde{S}^{C},
+	\label{MykhaskivEq16}
+\end{equation}
+%
+and are evaluated analytically using integration by parts.
+
+For a penny-shaped crack, integrals of the form
+\begin{equation}
+	I_{jk}(\mathbf{x})
+	=
+	\iint_{\tilde{S}^{C}}
+	\frac{\sqrt{1-y_{1}^{2}-y_{2}^{2}}}{|\mathbf{x}-\mathbf{y}|^{3}}
+	(y_{1}-x_{1})^{j}(y_{2}-x_{2})^{k}
+	\,dS_{\mathbf{y}},
+	\qquad
+	\mathbf{x}\in \tilde{S}^{C},
+	\label{MykhaskivEq17}
+\end{equation}
+admit explicit analytical expressions:
+\begin{equation}
+\begin{aligned}
+&I_{00}=-\pi^{2},
+\quad
+I_{10}(\mathbf{x})=-\frac{\pi^{2}}{2}x_{1},
+\quad
+I_{01}(\mathbf{x})=-\frac{\pi^{2}}{2}x_{2},
+\quad
+I_{11}(\mathbf{x})=\frac{\pi^{2}}{8}x_{1}x_{2},
+\\
+&	I_{20}(\mathbf{x})
+	=
+	\frac{\pi^{2}}{4}
+	\left(
+	1-\frac{x_{1}^{2}}{4}-\frac{3x_{2}^{2}}{4}
+	\right),
+	\quad
+	I_{02}(\mathbf{x})
+	=
+	\frac{\pi^{2}}{4}
+	\left(
+	1-\frac{3x_{1}^{2}}{4}-\frac{x_{2}^{2}}{4}
+	\right).
+\end{aligned}
+\label{MykhaskivEq18}
+\end{equation}
+
+The discretization of the BIE system~(\ref{MykhaskivEq9})--(\ref{MykhaskivEq11}), after applying the pre-discretization modifications~(\ref{MykhaskivEq12})--(\ref{MykhaskivEq16}), is carried out using a modified boundary element procedure. 
+On the inclusion surface $S^{F}$, superparametric boundary elements are employed, as in~\cite{MykhaskivRef19}, whereas the crack surface is discretized using the collocation technique proposed in~\cite{MykhaskivRef20}. 
+The surface integrals in the BIEs are replaced by discrete sums over the boundary elements of the contact interface or over local subdomains surrounding the crack collocation points. 
+These subdomains are generated by a uniform subdivision of the circular domain $\tilde{S}^{C}$ with respect to the polar coordinates $\rho$ and $\varphi$.
+
+The internal coordinates within each boundary element are determined from the nodal coordinates and the mapping shape functions. 
+The unknown quantities $u_{j}^{(2)}$, $\Delta u_{\mathbf{h}}$, $\Delta u_{\mathbf{k}}$, and $t_{\mathbf{n}^{F}}$ are interpolated from their values at the interpolation (corner) nodes using appropriate linear shape functions. 
+A constant approximation is adopted for the crack-surface functions $\alpha_{j}{}^{(\beta)}$.
+
+At the post-discretization stage, weak singularities in the DBIEs are removed when the source point coincides with the integration point at an interpolation node of the boundary element. 
+This is achieved through regularizing non-affine mappings of the triangular integration domain onto the unit square. 
+In this case, the Jacobian of the transformation vanishes at the node mapped to the edge of the square, thereby canceling the polar singularity at that point. 
+For quadrilateral integration domains, two such mappings are applied, since each quadrilateral is first subdivided along a diagonal into two triangles. 
+All regular and regularized integrals are evaluated using a four-point Gauss quadrature rule.
+
+The representation of the CODs in the form~(\ref{MykhaskivEq13}) provides a practical advantage for determining the SIFs near the crack front, since they can be extracted directly from the solution of the formulated BIE system. 
+In particular, for a penny-shaped crack of radius $a$ located either in the matrix $(\beta=1)$ or in the fiber $(\beta=2)$, the mode-I SIF $K_{\mathrm{I}}^{(\beta)}$ is given by~\cite{MykhaskivRef22}
+\begin{equation}
+	K_{\mathrm{I}}^{(\beta)}(\varphi)
+	=
+	-2\pi\sqrt{a\pi}\,
+	\frac{G^{(\beta)}}{1-\nu^{(\beta)}}
+	\alpha_{3}^{(\beta)}(\varphi),
+	\label{MykhaskivEq19}
+\end{equation}
+where $\varphi$ is the angular coordinate of the crack-front point.
+
+\section{Numerical Analysis}
+
+To investigate the influence of imperfect interfacial contact in a
+three-dimensional short-fiber composite on the local stress
+concentration caused by crack-like defects, the SIFs are evaluated along the crack front using the crack
+opening displacement (COD) values obtained at the collocation points.
+
+In the numerical simulations, a uniform remote tensile stress $N_0$
+is applied at infinity in the $x_{3}$ direction. The analyzed matrix
+contains a system consisting of a penny-shaped crack and a
+sphero-cylindrical fiber for both configurations~I and~II. The fiber
+axis is assumed to be perpendicular to the crack plane, and its
+middle cross-section lies in this plane, ensuring geometric and
+loading symmetry (Fig.~\ref{MykhaskivFig2}).
+
+\begin{figure}[t]
+	\centering
+	
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{MykhaskivFig2a}
+		\caption{Configuration I: crack in the matrix}
+	\end{subfigure}
+	\vspace{1em}
+	\begin{subfigure}[t]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{MykhaskivFig2b}
+		\caption{Configuration II: crack in the fiber}
+	\end{subfigure}
+	
+	\caption{Loading scheme for the symmetric fiber–crack configuration.}
+	\label{MykhaskivFig2}
+	
+\end{figure}
+
+The computed mode-I SIFs
+\[
+\bar{K}_{\mathrm{I}}^{(\beta)} =
+\frac{K_{\mathrm{I}}^{(\beta)}}{K_{\mathrm{I}}^{*}}
+\quad (\beta=1,2),
+\]
+are normalized by the analytical solution
+\[
+K_{\mathrm{I}}^{*} = 2N_{0}\sqrt{\frac{a}{\pi}},
+\]
+which corresponds to an isolated penny-shaped crack embedded in an
+infinite elastic solid.
+
+The contrast in the mechanical properties of the phases is described
+by the shear modulus ratio
+\[
+G = \frac{G^{(2)}}{G^{(1)}},
+\]
+where $G=10$ corresponds to a rigid (hard) inclusion, while
+$G=0.1$ corresponds to a soft inclusion.
+Both phases are assumed to have identical Poisson's ratios
+\[
+\nu^{(1)} = \nu^{(2)} = 0.33 .
+\]
+
+Depending on the fiber length, the fiber–matrix interface $S^{F}$
+was discretized using $240$–$352$ boundary elements, while the crack
+surface $S^{C}$ was discretized using $120$ elements.
+
+The numerical analysis was carried out for two configurations.
+In Configuration~I the crack and fiber have equal radii
+$(a = R)$, whereas in Configuration~II the crack radius is
+half of the fiber radius $(a = 0.5R)$.
+
+To capture the pronounced interaction between the crack and
+the fiber surface, the distance between their centers was
+chosen as $d = 2.1R$ for cracks located in the matrix and
+$d = 0.4R$ for cracks embedded in the fiber.
+
+Figures~\ref{MykhaskivFig3} and~\ref{MykhaskivFig4}
+(Configuration~I) and
+Figs.~\ref{MykhaskivFig5} and~\ref{MykhaskivFig6}
+(Configuration~II) present the variation of the normalized
+mode-I SIF as a function of the fiber
+length for both hard and soft inclusions.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.55\textwidth]{MykhaskivFig3}
+	\caption{Normalized mode-I SIF of a matrix penny-shaped crack near a hard finite fiber versus the fiber length for different crack-front points.}
+	\label{MykhaskivFig3}
+\end{figure}
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.55\textwidth]{MykhaskivFig4}
+	\caption{Normalized mode-I SIF of a matrix penny-shaped crack near a soft finite fiber versus the fiber length for different crack-front points.}
+	\label{MykhaskivFig4}
+\end{figure}
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.55\textwidth]{MykhaskivFig5}
+	\caption{Normalized mode-I SIF for a penny-shaped crack embedded in a hard finite fiber versus the fiber length for different crack-front points.}
+	\label{MykhaskivFig5}
+\end{figure}
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.55\textwidth]{MykhaskivFig6}
+	\caption{Normalized mode-I SIF for a penny-shaped crack embedded in a soft finite fiber versus the fiber length for different crack-front points.}
+	\label{MykhaskivFig6}
+\end{figure}
+
+
+
+The loss of axial symmetry of the SIF distribution along the
+crack front relative to the isolated crack case is also taken
+into account. The solid curves correspond to the case of
+sliding contact at the matrix–fiber interface, while the
+dashed curves represent the results obtained under the
+assumption of perfect interfacial bonding, where both
+displacement and traction components are continuous across
+the interface.
+
+The calculations were performed for three characteristic
+points along the crack front: the point closest to the fiber
+surface ($\varphi=0$ for the fiber crack in Configuration~II
+and $\varphi=\pi$ for the matrix crack in Configuration~I),
+the point farthest from the fiber
+($\varphi=\pi$ for the fiber crack in Configuration~II and
+$\varphi=0$ for the matrix crack in Configuration~I),
+and the intermediate point
+$\varphi=\pi/2$.
+
+To illustrate the influence of the fiber stiffness on the
+mode-I SIF of the neighboring penny-shaped crack,
+Fig.~\ref{MykhaskivFig7} presents the corresponding
+dependence on the shear modulus ratio $G$.
+In this case the SIF was evaluated at the crack-front point
+closest to the fiber for $H/R = 2$ and $d = 2.1R$.
+The results are compared with those obtained for perfect
+matrix–fiber bonding.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.55\textwidth]{MykhaskivFig7}
+	\caption{Influence of the fiber stiffness on the normalized mode-I SIF of the neighboring matrix crack.}
+	\label{MykhaskivFig7}
+\end{figure}
+
+For the matrix crack, the shielding effect caused by the
+presence of a stiffer inclusion, as well as the SIF increase
+near a more compliant phase (amplification effect typical for
+perfect bonding), persists under conditions of interfacial
+slip. These effects become more pronounced as the fiber
+length increases.
+
+Beyond a certain fiber length the SIF values stabilize and
+become practically insensitive to further increases of the
+parameter $H/R$.
+Sliding contact leads to an increase (decrease) of the SIF
+for the crack located near a hard (soft) fiber
+(Figs.~\ref{MykhaskivFig3} and~\ref{MykhaskivFig4}).
+
+The opposite trend is observed for cracks embedded in the
+fiber itself (Figs.~\ref{MykhaskivFig5} and~\ref{MykhaskivFig6}),
+where stress relaxation inside the inclusion becomes the
+dominant mechanism under sliding conditions.
+
+Finally, there exists a particular combination of fiber and
+matrix stiffness for which the SIF of the penny-shaped crack
+becomes identical for both perfect and sliding interface
+conditions. This situation corresponds to the intersection of
+the curves in Fig.~\ref{MykhaskivFig7}.
+
+\section{Conclusions}
+
+An advanced boundary integral equation method (BIEM)–based
+numerical technique has been developed for the computation of
+stress intensity factors for a penny-shaped crack embedded in a
+composite system consisting of an infinite matrix and a finite
+cylindrical fiber under conditions of interfacial sliding contact.
+An implicit incorporation of imperfect interface conditions into
+the BIE formulation has been proposed, which enables an accurate
+simulation of the mechanical interaction in the system
+``short-fiber cylindrical inclusion -- penny-shaped crack.''
+
+Numerical investigations were performed for the case of axial
+tension of the matrix with the crack located either in the matrix
+or inside the fiber. The influence of the matrix–fiber interface
+quality on the stress intensity factors near the crack front was
+analyzed depending on the fiber length, the contrast in material
+stiffness, and the distance between the crack and the fiber.
+The results reveal pronounced shielding or amplification effects
+depending on the stiffness mismatch between the phases.
+
+The study demonstrates that sliding contact at the
+matrix–fiber interface significantly alters the fracture behavior
+of short-fiber composites and can either increase or reduce the
+crack driving force depending on the mechanical properties of the
+inclusion.
+
+The developed BIEM framework can also be applied to mixed-mode
+fracture problems and may be extended to more complex composite
+microstructures involving multiple inclusions or interacting
+crack systems.
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{Chapter29}

@@ -1,0 +1,892 @@
+% !TeX root = BookN.tex
+
+\title{Microstructure-Based Model of Fatigue Fracture of Metal Materials}
+\titlerunning{Microstructure-Based Model of Fatigue Fracture of Metal Materials}
+
+\author{Oleh Herasymchuk and Oleh Kononuchenko}
+
+\institute{%
+	Oleh Herasymchuk
+	\at  \AffPisarenko
+	\\
+	\email{o.gerasimus@gmail.com}
+	\and
+	Oleh Kononuchenko
+	\at \AffPisarenko
+	\\
+	\email{koleg70@gmail.com}
+}
+
+\maketitle
+
+\graphicspath{{16_Herasymchuk/}}
+
+\abstract{
+	This chapter presents the development of a microstructure-based model for high-cycle fatigue fracture that accounts for the distinct stages of fatigue damage. The model enables the calculation of the number of cycles until the initiation of a fatigue crack from a notch and its subsequent growth to a critical size in metallic specimens or structural elements subjected to cyclic loading with a constant stress range and varying load ratios. Besides the loading conditions and geometric characteristics of the notch and structure, the only required input data are the monotonic tensile properties and microstructural parameters of the base material. To validate the proposed model, high-cycle fatigue tests were performed on specimens made of 0.45\%C steel. The calculated fatigue life showed good agreement with the experimental results, confirming the model’s reliability.
+}
+
+\section{Introduction}
+
+The fatigue fracture process is commonly divided into two stages: fatigue crack initiation (Stage 1) and subsequent crack growth leading to failure (Stage 2). This distinction reflects the significant differences in damage mechanisms at each stage. In homogeneous metallic materials lacking prominent macroscopic defects, fatigue cracks typically initiate at the material's surface~\cite{Herasymchuk14}.
+
+Fatigue damage in Stage 1, particularly under high-cycle loading, can generally be attributed to several concurrent processes within the surface layer of the metal. These include~\cite{Herasymchuk13}: localized plastic deformation in surface grains that are favorably oriented for shear; formation of persistent slip bands (PSBs) within these grains; development of characteristic surface relief features such as extrusions and intrusions; and ultimately, the growth of one of the intrusions to a critical size sufficient to initiate a planar crack from its tip, propagating along the PSB.
+
+In contrast, Stage 2 damage is defined by the presence and propagation of a fatigue crack. Accordingly, damage accumulation during this stage is equated with the crack's growth.
+
+For the mathematical modeling of fatigue failure—specifically in the form of fatigue life equations under cyclic loading conditions—it is crucial to treat Stages 1 and 2 separately. This is because certain factors significantly influence crack initiation but are negligible during crack growth (e.g., crystallographic texture, surface defects), or have opposing effects at each stage (e.g., grain size).
+
+The transition between the two stages is not sharply defined and depends heavily on the sensitivity of the crack detection methods used. Experimental determination of this boundary is challenging, as crack initiation often originates from the tip of an intrusion beneath the surface. This delineation becomes more tractable in specimens with stress concentrators. Advances in detection techniques, such as atomic force microscopy, now permit the measurement of crack sizes smaller than 100~nm~\cite{Herasymchuk4}. Nonetheless, identifying such small cracks remains difficult and is not always practical or necessary.
+
+Thus, the availability of reliable and relatively simple fatigue life equations for each stage is essential for assessing the service life of machine components subjected to variable loading conditions.
+
+The aim of this article is to develop a computational model for predicting fatigue life, enabling estimation of the number of loading cycles until crack initiation from a notch and its subsequent growth to failure in specimens or structural elements subjected to a constant range of nominal uniaxial stresses. The model relies not only on loading parameters and geometrical dimensions of the specimen and notch, but also on the static strength and microstructural characteristics of the base material. To validate the proposed model, fatigue life predictions were made for specimens with a blind hole in 0.45\%C steel and compared against high-cycle fatigue test results obtained at different constant levels of cycle stress range.
+
+\section{Basic Relations and Problem Formulation}
+
+The total fatigue life \( N_{\text{total}} \) of a specimen or structural element under constant cycle stress range \( \Delta \sigma \) is calculated as the sum of the number of load cycles until crack initiation \( N_{\text{in}} \) (duration of Stage 1), and the number of cycles for crack propagation until failure \( N_{\text{FCG}} \) (duration of Stage 2):
+\begin{equation}
+	N_{\text{total}} = N_{\text{in}} + N_{\text{FCG}}.
+	\label{HerasymchukEq1}
+\end{equation}
+
+\textit{Duration of Stage 1}. To estimate the duration of Stage 1, the following fatigue life equation until crack initiation is used as a basis. This relation, previously developed in slightly different form~\cite{Herasymchuk1, Herasymchuk5}, is given by:
+\begin{equation}
+	N_{\text{in}} = \left( \frac{\beta}{\Delta \sigma - \Delta \sigma_{R,e}} \right)^{\alpha},
+	\label{HerasymchukEq2}
+\end{equation}
+where the parameter \( \beta \) is defined as:
+\begin{equation}
+	\beta = \frac{40\, E M}{\xi (1 + \nu)\sqrt{\pi(1 - \nu)}},
+	\label{HerasymchukEq3}
+\end{equation}
+Here, \( N_{\text{in}} \) is the number of load cycles until the end of Stage~1, i.e., until the appearance of a crack. The parameter \( E \) denotes Young’s modulus, \( \nu \) is the Poisson’s ratio, and \( M \) is the Taylor’s factor. The applied stress range of the cycle \( \Delta \sigma \) is defined as
+\[
+\Delta \sigma = 2 \sigma_a = \sigma_{\max}(1 - R),
+\]
+where \( \sigma_a \) is the cycle stress amplitude, \( \sigma_{\max} \) is the maximum cycle stress, and \( R = \sigma_{\min}/\sigma_{\max} \) is the load ratio. The endurance limit \( \Delta \sigma_{R,e} \) represents the lower bound of the fatigue strength of smooth specimens under load ratio \( R \), and is a material characteristic obtained by calculation. The parameter \( \xi \), referred to as the critical intrusion acuity, is also a calculated material characteristic and is given by
+\[
+\xi = \frac{V_i}{\rho_i},
+\]
+where \( V_i \) is the intrusion depth and \( \rho_i \) is the intrusion tip radius. The exponent \( \alpha \) is a calculated material parameter, and the number 40 appears as a universal constant in the formulation. To apply \eqref{HerasymchukEq2} and \eqref{HerasymchukEq3}, the values of \( E \) and \( \nu \) must be obtained from monotonic tensile tests, while \( M \) is determined from microstructure analysis. The remaining parameters in the equations are computed based on the monotonic strength and microstructural properties of the material.
+
+
+\textit{Duration of Stage 2}. The number of loading cycles associated with fatigue crack growth until failure, denoted \( N_{\text{FCG}} \), is determined by numerically integrating the crack growth rate equation \( dl/dN \) from the initial crack length \( l = 0 \) to a critical crack length \( l = l_t \), where \( l_t \) is the final crack length taken as the fatigue failure criterion:
+
+\begin{equation}
+	N_{\text{FCG}} = \int_0^{l_t} \left( \frac{dl}{dN} \right)^{-1} \, dl,
+	\label{HerasymchukEq4}
+\end{equation}
+where the crack growth rate is defined as:
+
+\begin{equation}
+	\frac{dl}{dN} = \frac{v_0}{\left( \Delta K_{\text{th,in}} \right)^m}
+	\left[ \left( \Delta K_e \right)^m - \left( \Delta K_{\text{th,in}} \right)^m \right],
+	\label{HerasymchukEq5}
+\end{equation}
+
+and the effective stress intensity factor (SIF) range is given by:
+
+\begin{equation}
+	\Delta K_e = \Delta K - \Delta K_r.
+	\label{HerasymchukEq6}
+\end{equation}
+
+Here,
+\begin{itemize}
+	\item \( \Delta K_e \) is the effective driving force of the fatigue crack;
+	\item \( \Delta K \) is the applied stress intensity factor (SIF) range — a calculated parameter representing the external driving force;
+	\item \( \Delta K_r \) is the SIF range representing the resistance force, which accounts for material resistance to crack growth due to the development of crack closure;
+	\item \( v_0 \) is the minimum crack growth rate, defined as the interatomic spacing \( b \) in the direction of the Burgers vector \( \vec{b} \), per load cycle;
+	\item \( \Delta K_{\text{th,in}} \) is the internal threshold SIF range~\cite{Herasymchuk2}, a material-specific parameter representing the minimum effective driving force required for crack propagation;
+	\item \( m \) is the exponent — a material characteristic and calculated parameter.
+\end{itemize}
+
+Thus, to calculate fatigue life until failure using \eqref{HerasymchukEq1}–\eqref{HerasymchukEq6}, the following tasks must be addressed:
+
+\begin{itemize}
+	\item Determine the parameters \( \Delta \sigma_{R,e} \), \( \xi \), \( \alpha \), \( \Delta K \), \( \Delta K_r \), \( \Delta K_{\text{th,in}} \), and \( m \) based on the static strength and microstructural characteristics of the base material;
+	\item Use the concept of critical distance to derive a formula for evaluating the local maximum and minimum cycle stress at the notch tip.
+\end{itemize}
+
+The following hypotheses and assumptions are adopted in solving these problems:
+
+\begin{enumerate}
+	\item Fatigue crack initiation occurs from the tip of an intrusion on the free surface (smooth or with a stress concentrator) of the metallic material, propagating along the persistent slip band (PSB) in a single surface grain. The initiation moment marks the end of Stage 1 and the beginning of Stage 2 of fatigue failure.
+
+	\item The criterion for the completion of Stage 1 is the attainment of a critical intrusion acuity necessary for crack initiation.
+
+	\item A crack that initiates and grows is modeled as a planar surface semicircular crack when it originates from a smooth surface, and as a planar angular quarter-circular crack when initiated from a hole.
+
+	\item The minimum crack growth rate corresponding to the threshold SIF range is equal to the interatomic spacing in the direction of the Burgers vector, per cycle.
+
+	\item Kinetic curves of fatigue crack growth rates for different load ratios—plotted in logarithmic coordinates as crack growth rate vs. SIF range using the applied, effective, and internal SIF parameters—converge at a common point with coordinates: \(10^{-5}~\text{m/cycle}\), SIF at fracture.
+
+	\item The proposed model is applicable to uniaxial cyclic tension-compression (\( R = -1 \)), tension-tension loading (\( 1 > R \geq 0 \)), and to both symmetric and asymmetric cyclic bending.
+
+	\item The model does not account for the influence of loading frequency, temperature, or environmental conditions. It is therefore valid under normal temperature in air within the frequency range \(0 \text{–} 100\ \text{Hz}\), as fatigue resistance parameters of most structural alloys remain nearly constant in this range.
+\end{enumerate}
+
+\section{Experimental Procedures}
+\label{HerasymchukSect3}
+
+Plane specimens with a blind hole of diameter \( 2\rho = 0.6\,\text{mm} \) were used for experimental studies~\cite{Herasymchuk6}. Fatigue tests under various constant nominal stress ranges were performed using a RUMUL Testronic 50\,kN magnetic resonance machine in both tension–compression (\( R = -1 \)) and tension–tension (\( R = 0.1 \)) loading modes, at a frequency of 75\,Hz under laboratory conditions.
+
+The experimental data were processed to obtain fatigue crack growth life curves on both sides of the hole on the specimen surface. These curves are represented in the coordinates: crack length \( l_1, l_2 \) versus the number of load cycles \( N \). A typical example for a single specimen is shown in Fig.~\ref{HerasymchukFig1a}. Figure~\ref{HerasymchukFig1b} shows the variation in the resonant frequency \( f \) of the force-loading circuit during the test.
+
+The number of load cycles \( N^{\text{exp}}_{\text{in},0} \), which reflects the end of Stage 1, was determined at the time of the final observation prior to the detection of a crack.
+
+The specimens were made of medium carbon steel (0.45\%\,C) in the as-received condition. Metallographic analysis revealed a ferrite–pearlite microstructure, with pearlite colonies interwoven with a ferrite network (Fig.~\ref{HerasymchukFig2a}). The material exhibited no distinct crystallographic texture. The average grain size was \( d = 50\,\upmu\text{m} \) (Fig.~\ref{HerasymchukFig2b})~\cite{Herasymchuk6}.
+
+\begin{figure}[!h]
+	\centering
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig1a.jpg}
+		\caption{Fatigue life curves showing crack initiation and growth from both sides of the hole on the specimen surface.}
+		\label{HerasymchukFig1a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig1b.jpg}
+		\caption{Change in resonant frequency during the experiment.}
+		\label{HerasymchukFig1b}
+	\end{subfigure}
+	\caption{Typical results of high-cycle fatigue tests.}
+	\label{HerasymchukFig1}
+\end{figure}
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig2a.jpg}
+		\caption{Optical micrograph of the ferrite–pearlite microstructure of 0.45\%C steel.}
+		\label{HerasymchukFig2a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig2b.jpg}
+		\caption{Grain size distribution; average grain size \( d = 50~\upmu\text{m} \).}
+		\label{HerasymchukFig2b}
+	\end{subfigure}
+	\caption{Microstructure of 0.45\%C steel.}
+	\label{HerasymchukFig2}
+\end{figure}
+
+\section{Formulas for Calculating the Parameters of Basic Equations }
+
+\textit{Estimation of the Endurance Limit}. It is assumed that no crack exists during Stage 1. Therefore, the parameter \( \Delta \sigma_{R,e} \) in \eqref{HerasymchukEq2} represents the \textit{lower bound of the fatigue strength}, i.e., the minimum cycle stress range required to initiate a crack.
+
+The fatigue strength of smooth metal specimens can also be defined as the maximum cycle stress range at which they do not fail due to fatigue, or as the minimum cycle stress range at which a surface plane semi-elliptical crack—limited in size to the grain diameter \( d \)—can appear without further propagation. This defines the \textit{upper bound of the fatigue strength}, denoted \( \Delta \sigma_R \). A theoretical estimate of this upper bound under high-cycle loading was proposed in~\cite{Herasymchuk7}.
+
+To estimate \( \Delta \sigma_R \), the effective threshold stress intensity factor range \( \Delta K_{\text{th,eff}} \) is used. This quantity characterizes the minimum driving force or the maximum resistance that a microstructurally short crack (MSC) of size \( d \) must overcome to propagate through a grain boundary (see Fig.~\ref{HerasymchukFig3a}). The upper bound of the endurance limit under symmetric tension–compression loading \( \sigma_{-1} \) is calculated from the following system of equations:
+
+\begin{equation}
+	\sigma_{-1} = \frac{ \Delta K_{\text{th,eff}} }{ \sqrt{2\pi F r_e} + Y_1 \sqrt{ \pi F d } },
+	\label{HerasymchukEq7}
+\end{equation}
+
+\begin{equation}
+	F = \frac{1}{2} \left[ \sec \left( \frac{\pi}{2} \cdot \frac{\sigma_{-1}}{\sigma_Y} \right) + 1 \right],
+	\label{HerasymchukEq8}
+\end{equation}
+
+\begin{multline}
+	r_e = \frac{
+		6 \pi (1 - \nu)^2 \sigma_Y \left[ \left( \sqrt{2 \pi F r_e} + Y_1 \sqrt{\pi F d} \right)^2 - d \right]
+	}{
+		16 E
+	}
+\\
+\times \left( \frac{ \sqrt{2F r_e} + Y_1 \sqrt{F d} }{ Y_1 \sqrt{d} } \right)^2 \sec^4 \left( \frac{\theta}{2} \right),
+	\label{HerasymchukEq9}
+\end{multline}
+where:
+\begin{itemize}
+	\item \( \Delta K_{\text{th,eff}} = E \sqrt{b} \)~\cite{Herasymchuk8};
+	\item \( b = \lvert \vec{b} \rvert (2 - \nu)/2 \) is the average magnitude of the Burgers vector \( \vec{b} \) for edge and screw dislocations~\cite{Herasymchuk5};
+	\item \( \sigma_Y = \sigma_{0.2} \) is the macroscopic yield stress (conventional 0.2\% offset yield strength);
+	\item \( Y_1 \) is a geometric factor (e.g., for \( M = 2 \), corresponding to the most favorable shear orientation, \( Y_1 = 0.67 \)~\cite{Herasymchuk5});
+	\item \( \theta \in [0, \pi/4] \) is the grain misorientation angle, with average value \( \theta = \pi/8 \);
+	\item \( F \) is the Dugdale correction factor for plasticity in short cracks;
+	\item \( r_e = \rho_e / 8 \)~\cite{Herasymchuk11}, where \( \rho_e \) is the effective crack tip radius;
+	\item \( \rho_e = \text{CTOD} / 2 \), where the crack tip opening displacement is given by \( \text{CTOD} = 16 r_e \).
+\end{itemize}
+
+For a fully symmetric cycle, the value \( \sigma_{-1} \) represents both the stress amplitude and the maximum cycle stress.
+
+To estimate the lower bound of the endurance limit, a similar approach can be applied by taking the intrusion depth \( V_i \) as the effective crack size. This intrusion is formed from the specimen surface within a surface grain during cyclic loading (see Fig.~\ref{HerasymchukFig3b}), and, following the proposal in~\cite{Herasymchuk11}, it is assumed that \( V_i = r_e \).
+
+In this case, the internal threshold stress intensity factor range \( \Delta K_{\text{th,in}} \) must be used. This value is significantly lower than \( \Delta K_{\text{th,eff}} \) because the crack initiates from the intrusion tip within a grain, at a relatively large distance from the grain boundary, which acts as a strong barrier to crack propagation.
+
+The system of equations for calculating the lower bound of the endurance limit for a symmetric cycle \( \sigma_{-1,e} \) is given by:
+
+\begin{equation}
+	\sigma_{-1,e} = \frac{ \Delta K_{\text{th,in}} }{ \sqrt{2\pi F_i V_i} + Y_1 \sqrt{ \pi F_i V_i } },
+	\label{HerasymchukEq10}
+\end{equation}
+
+\begin{equation}
+	F_i = \frac{1}{2} \left[ \sec \left( \frac{\pi}{2} \cdot \frac{ \sigma_{-1,e} }{ \sigma_Y } \right) + 1 \right],
+	\label{HerasymchukEq11}
+\end{equation}
+
+\begin{equation}
+	V_i = \frac{6 \pi (1 - \nu)^2 \sigma_Y (d - V_i)}{16 E}
+	\cdot \left( \frac{ \sqrt{2F_i} + Y_1 \sqrt{F_i} }{ Y_1 } \right)^2 \cdot \sec^4 \left( \frac{\theta}{2} \right),
+	\label{HerasymchukEq12}
+\end{equation}
+where all variables retain the same meaning as in \eqref{HerasymchukEq7}–\eqref{HerasymchukEq9}, except that they are now applied to the intrusion-based scenario for the lower bound.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig3a.jpg}
+		\caption{Non-propagating microstructurally short crack at the upper bound of the endurance limit of smooth specimens.}
+		\label{HerasymchukFig3a}
+	\end{subfigure}
+    \hspace{1em}
+	\begin{subfigure}[t]{0.43\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig3b.jpg}
+		\caption{Conditions for crack initiation at the lower bound of the endurance limit of smooth specimens.}
+		\label{HerasymchukFig3b}
+	\end{subfigure}
+	\caption{Two-dimensional schematic representation of crack behavior near the endurance limit.}
+	\label{HerasymchukFig3}
+\end{figure}
+
+
+Thus, by solving the system of equations \eqref{HerasymchukEq10}–\eqref{HerasymchukEq12}, the values of \( F_i \), \( V_i \), and \( \sigma_{-1,e} \) can be obtained. In \eqref{HerasymchukEq12}, the size of the cyclic plastic zone, modeled as a strip along the persistent slip band (PSB) ahead of the intrusion tip, is \( d - V_i \). This contrasts with \eqref{HerasymchukEq9}, where the cyclic plastic zone ahead of a single-grain crack tip is given by
+\[
+\left( \sqrt{2 \pi F r_e} + Y_1 \sqrt{\pi F d} \right)^2 - d.
+\]
+
+The endurance limit of smooth specimens under positive load ratios (\( 1 > R \ge 0 \)) can be estimated using a simplified relation proposed in~\cite{Herasymchuk7, Herasymchuk15}. Assuming validity for both the lower and upper bounds, the endurance limit in terms of the maximum cycle stress is given by:
+
+\begin{equation}
+	\sigma_{\max, R, e} = \frac{ \Delta \sigma_{R,e} }{1 - R}
+	= \sigma_{-1,e} \left( \frac{2}{1 - R} \right)^{1/\alpha}.
+	\label{HerasymchukEq13}
+\end{equation}
+
+\textit{Estimation of \( \Delta K_{\rm{th,in}} \)}. The internal threshold stress intensity factor (SIF) range \( \Delta K_{\text{th,in}} \) for alloys with planar dislocation slip is estimated using the following expression~\cite{Herasymchuk2}:
+
+\begin{equation}
+	\Delta K_{\text{th,in}} =
+	\frac{ \sqrt{12} M }{ 8 \sqrt{ \pi } (1 + \nu) }
+	\sqrt{ \frac{ |\vec{b}| }{h} } E \sqrt{b},
+	\label{HerasymchukEq14}
+\end{equation}
+where \( h \) is the slip-plane spacing. For body-centered cubic (bcc) lattices, it is commonly taken as \( h = 0.707 \cdot |\vec{b}| \)~\cite{Herasymchuk2}.
+
+Thus, to evaluate fatigue life, in addition to the previously introduced parameters \( E \), \( \nu \), and \( M \), several additional material characteristics must be included: yield strength \( \sigma_{0.2} \), grain size \( d \), Burgers vector magnitude \( |\vec{b}| \), and grain misorientation angle \( \theta \). These values are determined from monotonic tensile test data and microstructural analysis.
+
+\textit{Calculation of \( \xi \)}. By definition, the critical acuity of an intrusion is the ratio of its depth \( V_i \) to the tip radius \( \rho_i \). This ratio is assumed to be a material-specific property that does not depend on the crack’s driving force. It can be calculated using the following expression:
+
+\begin{equation}
+	\xi = \frac{d}{8 r_e},
+	\label{HerasymchukEq15}
+\end{equation}
+where \( r_e \) is determined from the solution of the system of equations \eqref{HerasymchukEq7}–\eqref{HerasymchukEq9}.
+
+\textit{Calculation of the Exponent \( \alpha \)}. The exponent \( \alpha \) in \eqref{HerasymchukEq2} is evaluated using the relation:
+
+\begin{equation}
+	\alpha = m - 1,
+	\label{HerasymchukEq16}
+\end{equation}
+where \( m \) is the exponent in the equation for the initial growth rate of a newly initiated crack:
+
+\begin{equation}
+	\frac{dl}{dN} = v_0 \left( \frac{\Delta K}{\Delta K_{\text{th,in}}} \right)^m,
+	\label{HerasymchukEq17}
+\end{equation}
+with \( \Delta K = f(\Delta \sigma, l) \) denoting the applied stress intensity factor range.
+
+Equation~\eqref{HerasymchukEq16} expresses the relationship between the exponents of two power-law functions:
+\[
+N = \left( \frac{1}{f_1(\Delta \sigma, l)} \right)^{\alpha}, \quad
+\frac{dl}{dN} = \left( f_2(\Delta \sigma, l) \right)^m,
+\]
+which represent the fatigue life and crack growth rate, respectively, in abstract form.
+
+These power-law relations are derived from different theoretical perspectives. Equation~\eqref{HerasymchukEq2} is based on the energy theory of strength~\cite{Herasymchuk1}, assuming that fatigue failure occurs when the accumulated strain energy equals the specific energy required for crack formation. In contrast, \eqref{HerasymchukEq17} follows from fracture mechanics, in which damage is represented by an explicitly growing fatigue crack.
+
+In this context, the variable \( l \) serves as a generalized measure of fatigue damage. In \eqref{HerasymchukEq17}, this damage is represented by a physical crack, while in \eqref{HerasymchukEq2}, it reflects an implicit form of damage—namely, inelastic residual deformations in the shear plane of a single surface grain and the formation of a surface intrusion from which a crack eventually emerges.
+
+\textit{Calculation of the Exponent \( m \)}. The parameter \( m \) is calculated using the scheme shown in Fig.~\ref{HerasymchukFig4}, under the assumption that curves \textit{1} and \textit{2} intersect at the same crack growth rate \( dl/dN = 10^{-5}~\text{m/cycle} \), at the point with abscissa \( K_F \). The exponent \( m \) is then evaluated using:
+
+\begin{equation}
+	m = 3 \cdot \frac{ \log \left( E \sqrt{b} \right) - \log K_F }{ \log \Delta K_{\text{th,in}} - \log K_F },
+	\label{HerasymchukEq18}
+\end{equation}
+where
+
+\begin{equation}
+	\log K_F = \frac{1}{3} \left[ 3 \log \left( E \sqrt{b} \right) + \log \left( \frac{10^{-5}}{v_0} \right) \right].
+	\label{HerasymchukEq19}
+\end{equation}
+
+\begin{figure}[t]
+	\noindent
+	\begin{minipage}[t]{0.48\textwidth}
+		\vspace{0pt}%
+		\captionof{figure}[Scheme for calculating the exponents in fatigue crack growth rate laws]{%
+			Scheme for calculating the exponents in fatigue crack growth rate laws:
+			\par
+			\textit{1} — graph of \eqref{HerasymchukEq17};
+			\par
+			\textit{2} — graph of the equation
+			\par
+			\( \frac{dl}{dN} = v_0 \left( \frac{\Delta K}{\Delta K_{\text{th,eff}}} \right)^3 \)~\cite{Herasymchuk8};
+			\par
+			\textit{3} — graph of the Paris equation for long cracks:
+			\( \frac{dl}{dN} = v_0 \left( \frac{\Delta K}{\Delta K_{\text{th,R}}} \right)^{m_R} \).
+		}
+		\label{HerasymchukFig4}
+	\end{minipage}%
+	\hfill
+	\begin{minipage}[t]{0.48\textwidth}
+		\vspace{0pt}%
+		\includegraphics[width=\linewidth]{16_Herasymchuk/HerasymchukFig4.jpg}
+	\end{minipage}
+\end{figure}
+
+
+\textit{Estimation of the local stress at the notch.} In the presence of a stress concentrator (e.g., a notch), \eqref{HerasymchukEq2} employs the local cycle stress range \( \Delta \sigma = \Delta \sigma_{\text{loc}} \). However, determining the actual stress distribution near the notch tip is challenging due to localized plastic deformations and partial stress relaxation during cyclic loading.
+
+To address this, simplified methods such as the concept of critical distance are used to estimate \( \Delta \sigma_{\text{loc}} \). According to this concept, the local stress is evaluated at a specific distance from the notch tip:
+\[
+\sigma_{\text{loc}} = \sigma_y(x = l_c),
+\]
+where \( l_c \) is the critical distance, and \( \sigma_y(x) \) represents the elastic stress distribution. The critical distance is assumed to depend on the applied stress level.
+
+For a fully reversed loading cycle (\( R = -1 \)), the critical distance \( l_{c,-1} \) at the endurance limit \( \sigma_{-1} \) is given by:
+
+\begin{equation}
+	l_{c,-1} = \frac{E^2 b}{\sigma_{-1}^2},
+	\label{HerasymchukEq20}
+\end{equation}
+where \( b \) is the Burgers vector magnitude and \( E \) is Young's modulus.
+
+Using \eqref{HerasymchukEq13}, the critical distance under positive load ratios \( l_{c,R} \) can be obtained via a transformation:
+
+\begin{equation}
+	l_{c,R} = l_{c,-1} \left( \frac{\sigma_{\max, R}}{\sigma_{-1}} \right)^{1/\alpha},
+	\label{HerasymchukEq21}
+\end{equation}
+
+The same endurance limit \( \sigma_{-1} \) corresponds to the elastic local stress at distance \( l_{c,-1} \) from the free surface under symmetric cyclic bending, as illustrated in Fig.~\ref{HerasymchukFig5a}. In general, the nominal stress \( \sigma_{\max, R}^{\text{nom}} \), i.e., the surface stress calculated using elasticity theory and reported as the endurance limit in tests, is denoted \( \sigma_{\max, R}^{\text{bend}} \) under bending and can be expressed as:
+
+\begin{equation}
+	\sigma_{\max, R}^{\text{bend}} = \frac{ \sigma_{\max, R}^{\text{tens}} }{1 - 2 l_{c,R}/t},
+	\label{HerasymchukEq22}
+\end{equation}
+where \( \sigma_{\max, R}^{\text{tens}} \) is the endurance limit under cyclic tension, and \( t \) is the specimen thickness. For cyclic tension, the relation \( \sigma_{\max, R}^{\text{nom}} = \sigma_{\max, R}^{\text{loc}} \) holds true (Fig.~\ref{HerasymchukFig5b}).
+
+As evident from \eqref{HerasymchukEq22}, the endurance limit in cyclic bending is always greater than or approximately equal to that in cyclic tension. This is due not only to the stress gradient but also to the grain size, which influences the size of the critical distance. Calculations show that for materials with grain sizes in the range of 10–20\,\textmu m, the difference becomes negligible when the specimen thickness exceeds 4\,mm.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.37\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig5a.jpg}
+		\caption{Presence of a stress gradient.}
+		\label{HerasymchukFig5a}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}[t]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig5b.jpg}
+		\caption{Absence of a stress gradient.}
+		\label{HerasymchukFig5b}
+	\end{subfigure}
+	\caption{Schematic representation of the relationship between local and nominal cycle stresses.}
+	\label{HerasymchukFig5}
+\end{figure}
+
+
+To estimate the applied range of local cycle stresses \( \Delta \sigma_{\text{loc}} \), it is necessary to determine the extent of their relaxation during cyclic loading. This can be achieved by analyzing the damage accumulation kinetics during Stage 1.
+
+The damage accumulation \( D \) during Stage 1, where \( 0 \leq D \leq 1 \), is described by the following power-law equation:
+
+\begin{equation}
+	D = \left( \frac{N}{N_{\text{in}}} \right)^{m_D},
+	\label{HerasymchukEq23}
+\end{equation}
+where \( N \) is the number of load cycles, \( N_{\text{in}} \) is the number of cycles until the end of Stage 1, and \( m_D \) is the damage accumulation exponent.
+
+To estimate \( m_D \), we consider the kinetics of the resonant frequency \( f \) drop, which is assumed to mirror the kinetics of fatigue damage accumulation (see Fig.~\ref{HerasymchukFig1b}). As observed in Fig.~\ref{HerasymchukFig1b}, the curvature of the \( f(N) \) plot changes near the point with abscissa \( N^{\text{exp}}_{\text{in},0} \). This suggests that the damage accumulation rates during Stages 1 and 2 are inversely proportional, implying that the corresponding exponents have opposite signs.
+
+In Stage 2, damage is directly related to the measurable crack length. In contrast, Stage 1 involves no visible crack, and damage arises from a more complex mechanism—primarily, the formation of a surface intrusion. However, since the damage at this stage ultimately results in an intrusion of critical dimensions, we can conditionally treat this damage as analogous to crack length. Based on this equivalence, the exponent \( m_D \) can be derived from the exponent \( m \) in the crack growth rate law, computed from \eqref{HerasymchukEq18}.
+
+By rewriting \eqref{HerasymchukEq23} to express \( N \) as a function of the intrusion length \( l \), we obtain:
+
+\begin{equation}
+	N = N_{\text{in}} \cdot l^{1 / m_D},
+	\label{HerasymchukEq24}
+\end{equation}
+The derivative of \eqref{HerasymchukEq24} with respect to \( l \) yields:
+
+\begin{equation}
+	\frac{dN}{dl} = \frac{1}{m_D} N_{\text{in}} \cdot l^{1 / m_D - 1},
+	\label{HerasymchukEq25}
+\end{equation}
+and inverting \eqref{HerasymchukEq25} gives the general form:
+
+\begin{equation}
+	\frac{dl}{dN} = C_1 \cdot l^{1 - 1 / m_D},
+	\label{HerasymchukEq26}
+\end{equation}
+where \( C_1 \) is a constant.
+
+The equation for the crack growth rate at Stage 2 can be rewritten in a general form as:
+
+\begin{equation}
+	\frac{dl}{dN} = C \cdot (\Delta K)^m = C \cdot \left( \Delta \sigma Y \sqrt{\pi l} \right)^m = C_2 \cdot l^{m/2},
+	\label{HerasymchukEq27}
+\end{equation}
+where \( C \), \( C_1 \), and \( C_2 \) are constants.
+
+By comparing the exponents in \eqref{HerasymchukEq26} and \eqref{HerasymchukEq27}, and recognizing that they must be of opposite sign (due to inverse proportionality of damage accumulation during Stages 1 and 2), we obtain:
+
+\begin{equation}
+	m_D = \frac{1}{1 + m/2}.
+	\label{HerasymchukEq28}
+\end{equation}
+
+The distribution of local elastic stresses from the notch tip can be evaluated using either the finite element method (FEM) or approximation formulas. For a circular hole, the Klesnil–Lukas equation~\cite{Herasymchuk10} provides a suitable approximation:
+
+\begin{equation}
+	\sigma_y(x) = \frac{K_t \sigma_{\text{nom}}}{\sqrt{1 + 4.5 x / \rho}},
+	\label{HerasymchukEq29}
+\end{equation}
+where \( \rho \) is the notch tip radius, \( K_t \) is the theoretical stress concentration factor defined as \( K_t = \sigma_y(x = 0)/\sigma_{\text{nom}} \), and \( \sigma_{\text{nom}} \) is the applied nominal stress.
+
+Accordingly, the relaxation of the local stress—i.e., the plasticity correction to estimate the critical distance where the elastic stress is evaluated—can be expressed as (see Fig.~\ref{HerasymchukFig6}):
+
+\begin{equation}
+	l_{c,R,\text{max}} = l_{c,R} \left(
+	\frac{ {K_t \sigma^{\text{nom}}_{\max}}\big/{\sqrt{1 + 4.5 l_{c,R} / \rho}} }{ \sigma_{\max, R} }
+	\right)^{\alpha \cdot m_D},
+	\label{HerasymchukEq30}
+\end{equation}
+
+Then, the local maximum cycle stress used in the calculation in \eqref{HerasymchukEq2} is given by:
+
+\begin{equation}
+	\sigma^{\text{loc}}_{\max} =
+	\frac{K_t \sigma^{\text{nom}}_{\max}}{\sqrt{1 + 4.5 l_{c,R,\text{max}} / \rho}}.
+	\label{HerasymchukEq31}
+\end{equation}
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.64\textwidth]{16_Herasymchuk/HerasymchukFig6.jpg}
+	\caption{Schematic distribution of: (1) elastic and (2) elastic–plastic stresses.}
+	\label{HerasymchukFig6}
+\end{figure}
+
+\textit{Estimation of \( \Delta K_r \)}. To calculate the resistance force \( \Delta K_r \), the following piecewise formulation is proposed (see Fig.~\ref{HerasymchukFig7a}):
+
+\begin{equation}
+	\Delta K_r =
+	(\Delta K_{\text{th,R}} - \Delta K_{\text{th,in}})
+	\left[ (1 - e^{-k_1}) + (1 - e^{-k_2}) \right], \quad \text{for } l_r > d,
+	\label{HerasymchukEq32}
+\end{equation}
+
+\begin{equation}
+	\Delta K_r =
+	(\Delta K_{\text{th,R}} - \Delta K_{\text{th,in}})
+	(1 - e^{-k_2}), \quad \text{for } l_r \leq d,
+	\label{HerasymchukEq33}
+\end{equation}
+where \( \Delta K_{\text{th,R}} \) is the threshold SIF for long cracks, calculated as:
+
+\begin{equation}
+	\Delta K_{\text{th,R}} = 0.73 \Delta \sigma_R \sqrt{\pi l_s},
+	\label{HerasymchukEq34}
+\end{equation}
+and the characteristic length \( l_s \) is defined by~\cite{Herasymchuk5}:
+
+\begin{equation}
+	l_s = \frac{8^2 \cdot \pi (1 + \nu)^2 h}{12 M^2 b} \cdot d,
+	\label{HerasymchukEq35}
+\end{equation}
+where \( h \) is the slip-plane spacing, \( \nu \) is Poisson’s ratio, \( M \) is the Taylor’s factor, \( b \) is the Burgers vector magnitude, and \( d \) is the grain size.
+
+\begin{figure}[t]
+	\centering
+    \begin{subfigure}[t]{0.47\textwidth}
+		\centering
+        \includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig7a.jpg}
+		\caption{Dependence of the driving and resistance forces on crack size under constant cycle stress range:
+            \\
+			\textit{1}—resistance from \eqref{HerasymchukEq32},
+            \\
+			\textit{2}—resistance from \eqref{HerasymchukEq33}.}
+		\label{HerasymchukFig7a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.49\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig7b.jpg}
+		\caption{Kitagawa–Takahashi diagram:
+            \\
+			\textit{1}—\( \Delta \sigma = \frac{\Delta K_{\text{th,R}}}{0.73\sqrt{\pi l}} \),
+            \\
+			\textit{2}—\( \Delta \sigma = \frac{\Delta K_{\text{th,R}}}{Y\sqrt{\pi l}} \),
+            \\
+			\textit{3}—El Haddad model curve.}
+		\label{HerasymchukFig7b}
+	\end{subfigure}
+	\caption{Schematic illustrations related to crack resistance and threshold behavior.}
+	\label{HerasymchukFig7}
+\end{figure}
+
+
+The parameters \( k_1 \) and \( k_2 \) in \eqref{HerasymchukEq32} describe the rate of development of the crack closure effect due to two distinct mechanisms. The first mechanism (\( k_1 \)) arises from the roughness of the fracture surfaces and the resulting accumulation of fretting corrosion products behind the crack tip. The second mechanism (\( k_2 \)) originates from plastic deformation of the fracture surfaces.
+
+In high-cycle fatigue conditions, crack growth initially occurs along the crystallographic slip planes of individual grains. During this early phase, the crack closure effect is primarily governed by surface roughness and fretting-induced debris—especially in alloys without pronounced texture. Simultaneously, plastic deformation at the crack surfaces begins to accumulate. As the crack transitions to propagation in a plane normal to the applied tensile stress, the surface-roughness-driven closure mechanism ceases, and plastic deformation becomes the dominant contributor to crack closure (see Fig.~\ref{HerasymchukFig7a}).
+
+Accordingly, as the crack grows, the resistance force \( \Delta K_r \) gradually increases and eventually stabilizes at \( \Delta K_r = \Delta K_{\text{th,R}} \). Both parameters \( k_1 \) and \( k_2 \) depend on the applied stress range and the crack length. As the applied stress range \( \Delta \sigma \) increases, the rate of crack closure development also increases—consistent with the trends shown in the Kitagawa–Takahashi diagram (\( \Delta \sigma \) vs. \( l \)), especially beyond the range \( \Delta \sigma > \Delta \sigma_R \) (Fig.~\ref{HerasymchukFig7b}).
+
+It is proposed that the first mechanism of crack closure be quantified using the expression:
+
+\begin{equation}
+	k_1 = \frac{l - d}{l_r},
+	\label{HerasymchukEq36}
+\end{equation}
+where
+
+\begin{equation}
+	l_r = l_H \left( \frac{ \Delta \sigma_R }{ \Delta \sigma } \right)^2,
+	\label{HerasymchukEq37}
+\end{equation}
+and \( l_H \) is the El Haddad correction to the effective crack length for short cracks~\cite{Herasymchuk8}:
+
+\begin{equation}
+	l_H = l_s \left( \frac{0.73}{Y} \right)^2.
+	\label{HerasymchukEq38}
+\end{equation}
+
+For the second crack closure mechanism—governed by plastic deformation of the fracture surfaces—the parameter \( k_2 \) is proposed to be estimated as:
+
+\begin{equation}
+	k_2 = \frac{l - d}{l_p},
+	\label{HerasymchukEq39}
+\end{equation}
+where \( l_p \) is the characteristic length beyond which the cyclic plastic zone at the crack tip exceeds the grain size \( d \), and the crack can thus be considered long~\cite{Herasymchuk5, Herasymchuk3}.
+
+Under plane strain conditions, and considering that for a symmetric loading cycle (\( R = -1 \)) the size of the cyclic plastic zone is four times smaller than for positive load ratios~\cite{Herasymchuk9}, the parameter \( l_p \) is estimated using the following expressions:
+
+\begin{equation}
+	l_p = 12 d \left( \frac{ \sigma_Y }{ Y \sigma_{\max} } \right)^2, \quad \text{for } R = -1,
+	\label{HerasymchukEq40}
+\end{equation}
+
+\begin{equation}
+	l_p = 3 d \left( \frac{ \sigma_Y }{ Y \sigma_{\max} } \right)^2, \quad \text{for } 1 > R \geq 0,
+	\label{HerasymchukEq41}
+\end{equation}
+where \( \sigma_Y \) is the macroscopic yield strength, \( \sigma_{\max} \) is the maximum cycle stress, \( Y \) is a geometric factor, and \( d \) is the grain size.
+
+\textit{Calculation of the applied SIF range \( \Delta K \).} Since the crack is initially short, Dugdale’s correction \( F \) for plasticity can be used to determine the applied stress intensity factor (SIF) range \( \Delta K \). The expression for \( \Delta K \) is given by~\cite{Herasymchuk11}:
+
+\begin{equation}
+	\Delta K = \Delta \sigma \left( \sqrt{2\pi F r_e} + Y \sqrt{ \pi F l } \right),
+	\label{HerasymchukEq42}
+\end{equation}
+where \( \Delta \sigma \) is the applied stress range, \( r_e \) is the crack tip distance used in the elastic-plastic transition estimate, \( Y \) is a geometric factor, and \( l \) is the crack length.
+
+The correction factor \( F \) is defined as:
+
+\begin{equation}
+	F = \frac{1}{2} \left[ \sec \left( \frac{\pi}{2} \cdot \frac{ \sigma_{\max} }{ \sigma_Y } \right) + 1 \right],
+	\label{HerasymchukEq43}
+\end{equation}
+where \( \sigma_{\max} \) is the maximum cycle stress, and \( \sigma_Y \) is the macroscopic yield strength.
+
+The effective crack tip radius \( r_e \) is computed from:
+
+\begin{equation}
+	r_e = \frac{1}{2\pi F_e} \left( \frac{ E \sqrt{b} }{ \Delta \sigma_R } - Y_1 \sqrt{ \pi F_e d } \right)^2,
+	\label{HerasymchukEq44}
+\end{equation}
+where \( F_e \) is the value of \( F \) evaluated at \( \sigma_{\max} = \sigma_{\max, R} \), \( E \) is Young’s modulus, \( b \) is the Burgers vector magnitude, \( Y_1 \) is a geometric factor, \( d \) is the grain size, and \( \Delta \sigma_R \) is the fatigue endurance limit.
+
+
+Notably, the full range of cyclic stresses \( \Delta \sigma = \sigma_{\max} (1 - R) \) is used for any load ratio \( R \) when calculating the duration of Stage 1. However, this full range is used in Stage 2 calculations only for positive load ratios, i.e., when \( 1 > R \geq 0 \).
+
+For fully reversed loading (\( R = -1 \)), only the positive portion of the loading cycle is assumed to contribute to crack growth in Stage 2. In this case, the effective stress range is taken as:
+
+\[
+\Delta \sigma = \sigma_{\max},
+\]
+meaning that the crack is assumed to propagate only during the tensile half of the loading cycle.
+
+\section{Validation of the Proposed Model}
+
+To validate the proposed model, calculations were performed for specimens made of 0.45\%C steel and compared with experimental fatigue test results (see Section~\ref{HerasymchukSect3}). The nominal stress \( \sigma_{\text{nom}} \) in the working section of the specimen was calculated by:
+
+\begin{equation}
+	\sigma_{\text{nom}} = \frac{P}{2B \cdot t - S},
+	\label{HerasymchukEq45}
+\end{equation}
+where \( P \) is the applied loading force, \( 2B \) and \( t \) are the dimensions of the rectangular cross-section, and \( S \) is the cross-sectional area of the hole in the diametric plane.
+
+The initial data used for validation were:
+\[
+\begin{aligned}
+	& E = 2.1 \cdot 10^5~\text{MPa}, \quad
+	\sigma_Y = \sigma_{0.2} = 468~\text{MPa}, \quad
+	\nu = 0.3, \\
+	& |\vec{b}| = 2.48 \cdot 10^{-10}~\text{m}, \quad
+	b = |\vec{b}| \cdot \frac{2 - \nu}{2} = 2.108 \cdot 10^{-10}~\text{m}, \\
+	& h = 0.707 \cdot |\vec{b}| = 1.753 \cdot 10^{-10}~\text{m}, \quad
+	d = 50 \cdot 10^{-6}~\text{m}, \quad
+	M = 2, \\
+	& \theta = \pi / 8, \quad
+	\rho = 0.3 \cdot 10^{-3}~\text{m}, \quad
+	K_t = 2.88.
+\end{aligned}
+\]
+
+To calculate the geometric factor \( Y \) for angular quarter-elliptical cracks growing from both sides of the hole (see Fig.~\ref{HerasymchukFig8}), the following empirical formula~\cite{Herasymchuk12} was used:
+
+\begin{equation}
+	Y = \frac{1}{\sqrt{Q}} \left[ M_1 + M_2 \left( \frac{l}{t} \right)^2 + M_3 \left( \frac{l}{t} \right)^4 \right]
+	g_1 g_2 g_3 f_\varphi f_W,
+	\label{HerasymchukEq46}
+\end{equation}
+where the coefficients apply to the case of an angular quarter-circular crack with \( a = c = l \) and \( \varphi = 0 \) (see Fig.~\ref{HerasymchukFig8b}), and are defined as:
+\[
+\begin{aligned}
+	& Q = 2.464, \quad M_1 = 1.04, \quad M_2 = 0.2017, \quad M_3 = -0.106, \\
+	& f_\varphi = 1, \quad g_1 = 1.01 + 0.35 \left( \frac{l}{t} \right)^2, \\
+	& \lambda = \frac{1}{1 + l / \rho}, \quad
+	g_2 = \frac{1 - 0.15 \lambda + 3.46 \lambda^2 - 4.47 \lambda^3 + 3.52 \lambda^4}{1 + 0.13 \lambda^2}, \\
+	& g_3 = 1.04 \left( 0.8 + 0.2 (l / t)^{1/4} \right), \quad
+	 f_W = \left\{ \sec \left( \frac{\pi \rho}{2B} \right)
+	\cdot \sec \left( \frac{\pi(\rho + l)}{2B} \sqrt{ \frac{l}{t} } \right) \right\}^{1/2}.
+\end{aligned}
+\]
+For this case, the cross-sectional dimensions of the specimen (see Fig.~\ref{HerasymchukFig8a}) are:
+\[
+2B = 10 \cdot 10^{-3}~\text{m}, \quad t = 3 \cdot 10^{-3}~\text{m}.
+\]
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.47\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig8a.jpg}
+		\caption{Angular cracks on both sides of the hole.}
+		\label{HerasymchukFig8a}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}[t]{0.36\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig8b.jpg}
+		\caption{Coordinate system for determining the angle \( \varphi \).}
+		\label{HerasymchukFig8b}
+	\end{subfigure}
+	\caption{Schematic of the specimen's cross-section~\cite{Herasymchuk12}.}
+	\label{HerasymchukFig8}
+\end{figure}
+
+
+Equation~\eqref{HerasymchukEq46}, which was obtained in~\cite{Herasymchuk12} using the finite element method (FEM), also incorporates the influence of the local stress distribution near the hole. Therefore, in the expression for the stress intensity factor (SIF) range given by \eqref{HerasymchukEq42}, the nominal cycle stress range can be used together with the corresponding geometric factor \( Y \) calculated from \eqref{HerasymchukEq46}.
+
+The values of all relevant parameters for 0.45\%C steel—computed using the above equations and assumptions—are summarized in Table~\ref{HerasymchukTab1}.
+
+\begin{table}[!h]
+	\caption{Calculated values of the parameters for 0.45\%C steel}
+	\label{HerasymchukTab1}
+	\centering
+	\renewcommand{\arraystretch}{1.2}
+	\begin{tabular*}{.99\textwidth}{@{\extracolsep{\fill}}ccccccccccc}
+		\hline
+		\( R \) & \( m \) & \( \alpha \) & \( m_D \) & \( \xi \) &
+		\( \Delta K_{\text{th,in}} \) & \( \Delta K_{\text{th,R}} \) &
+		\( l_{c,R} \) & \( \sigma_{\max, R} \) &
+		\( \sigma_{\max, R, e} \) & \( \sigma^{\text{exp}}_{\max, R} \) \\
+		& & & & & [MPa\( \sqrt{\text{m}} \)] & [MPa\( \sqrt{\text{m}} \)] &
+		[\textmu m] & [MPa] & [MPa] & [MPa] \\
+		\hline
+		–1 & 2.406 & 1.406 & 0.454 & 22 & 1.256 & 5.625 & 145 & 253.3 & 242.6 & 250 \\
+		\hline
+		0.1 & 2.406  & 1.406  & 0.454 & 22 & 1.256 & 8.935 & 220 & 447.1 & 428.1 & 450 \\
+		\hline
+	\end{tabular*}
+\end{table}
+
+To confirm the assumption used for determining the exponent \( m_D \) in the damage accumulation equation~\eqref{HerasymchukEq23}, Fig.~\ref{HerasymchukFig9} presents representative examples of damage accumulation kinetics \( D \) during Stage 1 for specimens with a blind hole made of 0.45\%C steel under various applied nominal maximum cycle stress levels.
+
+The current damage values \( D_i \) were computed from the experimentally determined current values of resonant frequency \( f_i \) using the following relation:
+
+\begin{equation}
+	D_i = \frac{ {f_1}/{f_i} - 1 }{ {f_1}/{f_k} - 1 },
+	\label{HerasymchukEq47}
+\end{equation}
+where \( i = 1, 2, \dots, k \); \( f_1 \) is the initial resonant frequency; \( f_k \) is the final frequency corresponding to \( N^{\text{exp}}_{\text{in},0} \), i.e., the end of Stage 1.
+
+As shown in Fig.~\ref{HerasymchukFig9}, the agreement between the experimental approximation (dots, curve 1: \( D = P_1 N^{P_2} \)) and the values computed from the proposed model (curve 2 using \eqref{HerasymchukEq23}) is quite satisfactory.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.5\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig9a.jpg}
+		\caption{}
+		\label{HerasymchukFig9a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.47\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig9b.jpg}
+		\caption{}
+		\label{HerasymchukFig9b}
+	\end{subfigure}
+
+	\vspace{1em}
+
+	\begin{subfigure}[t]{0.5\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig9c.jpg}
+		\caption{}
+		\label{HerasymchukFig9c}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig9d.jpg}
+		\caption{}
+		\label{HerasymchukFig9d}
+	\end{subfigure}
+	\caption{Comparison of typical fatigue damage accumulation kinetics \( D \) calculated by \eqref{HerasymchukEq23} (curve \textit{2}) with the experimental approximation (dots, curve \textit{1}: \( D = P_1 N^{P_2} \)) at Stage 1 for 0.45\%C steel specimens with a 0.6 mm blind hole under uniaxial cyclic loading.}
+	\label{HerasymchukFig9}
+\end{figure}
+
+
+Figure~\ref{HerasymchukFig10} shows the kinetic curves of crack growth rate calculated using \eqref{HerasymchukEq5} for various constant nominal maximum stress levels. These are plotted in logarithmic coordinates of crack growth rate \( dl/dN \) versus crack length \( l \) from the hole edge. Experimental data from opposite sides of the hole are also shown.
+
+On the right of Fig.~\ref{HerasymchukFig10}, damage accumulation curves during Stage 2 are plotted in terms of crack length \( l \) versus number of load cycles \( N \), using \eqref{HerasymchukEq4}. The experimental measurements of crack length versus cycles are overlaid. The damage curves originate at \( N = N^{\text{exp}}_{\text{in},0} \), i.e., at the end of Stage 1.
+
+The calculated crack growth rate and damage accumulation kinetics from the model are in good agreement with the experimental data.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig10a.jpg}
+		\caption{}
+		\label{HerasymchukFig10a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.49\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig10b.jpg}
+		\caption{}
+		\label{HerasymchukFig10b}
+	\end{subfigure}
+
+	\vspace{1em}
+
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig10c.jpg}
+		\caption{}
+		\label{HerasymchukFig10c}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.49\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig10d.jpg}
+		\caption{}
+		\label{HerasymchukFig10d}
+	\end{subfigure}
+
+	\caption{Comparison of calculated kinetic curves of (left) crack growth rate and (right) damage accumulation at Stage 2 with experimental data for 0.45\%C steel specimens with a 0.6 mm blind hole. Dots indicate measured crack growth from opposite sides of the hole; numbers denote specimen identifiers.}
+	\label{HerasymchukFig10}
+\end{figure}
+
+
+Figure~\ref{HerasymchukFig11} presents a comparison between calculated and experimental fatigue life parameters for twelve specimens of 0.45\%C steel with a blind hole of diameter 0.6 mm.
+
+Specifically, the number of cycles until crack initiation \( N^{\text{calc}}_{\text{in},0} \), calculated using \eqref{HerasymchukEq2}, is compared with the experimentally observed value \( N^{\text{exp}}_{\text{in},0} \), representing the duration of Stage 1.
+
+Likewise, the number of cycles \( N^{\text{calc}}_{\text{FCG}} \) during crack growth from \( l = 0 \) to the final observed crack size \( l_t \) is calculated using \eqref{HerasymchukEq4} and compared with the experimental Stage 2 duration \( N^{\text{exp}}_{\text{FCG}} \).
+
+Finally, the total fatigue life \( N^{\text{calc}}_{\text{total}} \), computed using \eqref{HerasymchukEq1}, is compared to the total measured life \( N^{\text{exp}}_{\text{total}} \) for each specimen.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig11a.jpg}
+		\caption{Stage 1 duration}
+		\label{HerasymchukFig11a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig11b.jpg}
+		\caption{Stage 2 duration}
+		\label{HerasymchukFig11b}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{16_Herasymchuk/HerasymchukFig11c.jpg}
+		\caption{Total fatigue life}
+		\label{HerasymchukFig11c}
+	\end{subfigure}
+	\caption{Comparison of calculated fatigue life with experimental data for twelve 0.45\%C steel specimens with a 0.6 mm blind hole.}
+	\label{HerasymchukFig11}
+\end{figure}
+
+
+As shown in Fig.~\ref{HerasymchukFig11}, the discrepancy between the calculated and experimental durations of Stage 2 falls within the range of –26\% to +7\%. A slightly larger deviation is observed for Stage 1, with errors ranging from –11\% to +61\%.
+
+This greater variability in Stage 1 is expected, as it is strongly influenced by microstructural characteristics—particularly the orientation and misorientation of grains relative to the loading direction, and the condition of the material surface. Consequently, Stage 1 is responsible for the majority of the scatter observed in fatigue test results for smooth specimens, where Stage 1 typically occupies a dominant portion of the total fatigue life.
+
+In contrast, the comparison of total fatigue life for notched specimens shows a smaller error range of –14\% to +6\%, which reflects the larger relative contribution of Stage 2 to the total life in such geometries.
+
+Overall, discrepancies between the experimental and predicted fatigue lives within the range of \( 10^4 \) to \( 10^6 \) cycles can be considered very small.
+
+The proposed model is therefore suitable for predicting the fatigue life of specimens and structural elements under cyclic loading with variable cycle stress ranges, provided that appropriate corrections are made to account for the sequence and magnitude of stress range variations.
+
+\section{Conclusions}
+
+An analytical, microstructure-based model of high-cycle fatigue fracture has been developed, accounting for the two distinct stages of the fatigue process. The model enables, in a straightforward and engineering-practical manner, prediction of the number of cycles until the initiation of a fatigue crack from a notch (Stage 1) and its subsequent growth to a critical size (Stage 2) in specimens or structural elements subjected to cyclic loading with a constant stress range.
+
+\textit{Scientific novelty and significance.} The proposed model introduces theoretical (non-experimental) methods for evaluating the following parameters:
+
+\begin{itemize}
+	\item Endurance limits of smooth specimens under uniaxial cyclic tension–compression or cyclic bending, across various load ratios;
+	\item The relationship between the exponent in the fatigue life equation for crack initiation and the exponent in the crack growth rate equation;
+	\item Parameters in the power-law equations governing the kinetics of damage accumulation during both stages of fatigue failure;
+	\item The magnitude of partial relaxation of local elastic maximum cycle stresses at the notch tip due to plastic shear deformations, which depends nonlinearly on the applied nominal maximum cycle stress;
+	\item The critical intrusion acuity required for crack initiation;
+	\item A short crack growth resistance curve that depends on the load level and incorporates both major crack closure mechanisms.
+\end{itemize}
+
+\textit{Advantages.} A key advantage of the proposed model is that it eliminates the need for time-consuming and labor-intensive fatigue testing of specimens or components. Besides load parameters and geometric dimensions of the notch and the structural body, the only required inputs are:
+
+\begin{itemize}
+	\item Mechanical properties: Young’s modulus \( E \), Poisson’s ratio \( \nu \), and yield strength \( \sigma_{0.2} \), obtained from standard monotonic tensile tests;
+	\item Microstructural properties: Taylor factor \( M \), grain size \( d \), Burgers vector magnitude \( b \), and grain misorientation angle \( \theta \), obtained from microstructural analysis.
+\end{itemize}
+
+\textit{Reliability.} The model has been validated against high-cycle fatigue test results for 0.45\%C steel specimens, demonstrating good agreement between calculated fatigue lives and experimental observations.
+
+\textit{Practical significance.} The model can be applied to estimate the service life of metal machine components subjected to cyclic loading, regardless of whether the presence of cracks of certain sizes is permitted or must be avoided.
+
+\bibliographystyle{unsrtnat}
+\bibliography{Chapter16}

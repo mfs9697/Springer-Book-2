@@ -1,0 +1,620 @@
+% !TeX root = BookN.tex
+
+\title{Prediction of Structural Materials Failure under Creep Considering Damage and Hardening}
+\titlerunning{Failure Prediction of Structural Materials under Creep}
+
+\author{Volodymyr Poshyvalov}
+
+\institute{%
+	Volodymyr Poshyvalov
+	\at \AffITM; \AffSSA
+	\\
+	\email{vposhivalov@gmail.com}
+}
+
+\maketitle
+
+\abstract{ An approach for predicting the long-term strength of structural materials under uniaxial stationary creep is proposed, based on a system of kinetic equations that enables a probabilistic interpretation of creep and failure criteria. A stochastic model has been developed to estimate the probability distribution of the time to failure, given specified stress and temperature conditions, along with experimental creep data. Using known experimental results for corrosion-resistant steel 12Kh18N10T, the main probabilistic characteristics of time-to-failure distribution were computed. The adequacy of the proposed stochastic models has been validated against experimental observations, showing good agreement in terms of both the mean time to failure and its standard deviation.
+}
+
+\section{Introduction}
+
+At present, the development of reliable methods for predicting the long-term strength of structural materials is of particular importance for the well-founded assessment of the service life of structures operating under extreme conditions. In this context, the constitutive relations used to describe the creep behavior of materials should be, on the one hand, physically justified and, on the other hand, sufficiently simple and convenient for engineering calculations.
+
+A natural way to describe the variability of the time to failure of structural materials under creep conditions is the construction of physically adequate stochastic models and the use of methods of statistical physics. However, this approach is associated with considerable difficulties due to the complexity and multiscale heterogeneity of the structural elements of solids. As a result, the possibilities of obtaining quantitative durability characteristics of modern technical materials using such approaches remain limited.
+
+From a practical point of view, it is often more effective to apply statistical methods based directly on experimental data on the distribution of time to failure and to construct relatively simple probabilistic models of material failure during creep. Most known stochastic models are obtained by generalizing deterministic creep models. However, due to the inconsistency of these models and the corresponding calculation procedures with real loading processes, systematic errors may arise in the estimation of long-term strength and durability characteristics.
+
+Therefore, reliable estimates of these characteristics and an assessment of their accuracy should preferably be obtained using probabilistic–statistical methods that lead to a unified probabilistic failure criterion \cite{PoshyvalovRef8}. Within this approach, experimental data are used to perform a statistical analysis of the influence of various factors on the initial indicators of long-term strength, which makes it possible to evaluate the probability of non-failure of the material under given conditions.
+
+The scientific novelty of the proposed approach lies in the construction of a generalized stochastic model of structural material failure during creep that simultaneously accounts for both strengthening and damage accumulation in the material. The approach also introduces a mixed failure criterion combining parametric and deformation criteria, which allows the influence of both the damage parameter and creep deformation on the time to failure to be taken into account. In addition, a method for identifying creep constants of the material is developed based on statistical processing of a family of experimental creep curves using linear and nonlinear regression analysis.
+
+
+\section{Mechanical and Kinetic Theories of Creep}
+
+Under uniaxial stress conditions, the laws of material creep have been established based on tests conducted at constant loads and temperatures. In practice, however, creep must often be predicted under variable loads, temperature fluctuations, and complex stress states. Analytical approaches are typically used to address such challenges.
+
+The main difficulty lies in specifying the equations of state. The creep rate depends on the stress $\sigma$, temperature $T$, time $t$, accumulated plastic strain $\varepsilon^{p}$, and a set of material-specific parameters $q_i$, $i = 1, \dots, n$, which define the structural state of the material:
+\begin{equation} \label{Poshyvalov2Eq1}
+	\frac{d\varepsilon^{c}}{dt} = F\left(\sigma, T, \varepsilon^{p}, t, q_{1}, q_{2}, \dots, q_{n} \right).
+\end{equation}
+
+The exact form of the function $F$ is extremely difficult to establish, so various hypotheses have been proposed. The most well-known theoretical frameworks in engineering practice include the theories of aging, flow, hardening, and heredity \cite{PoshyvalovRef1, PoshyvalovRef2}. A notable development in the mid-20th century was the introduction of so-called \emph{determining relations}—functional dependencies identified through experiments involving creep at constant stress levels. However, these relations are not generally valid when extended to other types of loading.
+
+To describe deformation in structurally stable materials, equations based on the theory of hardening are often employed. A useful approximation for solving engineering problems is the assumption that the creep rate depends uniquely on the applied stress and accumulated strain, regardless of the loading history. Therefore, the theories of aging, flow, and hardening may be used to describe one or two characteristic phases of a typical creep curve—but not the accelerated creep stage in the tertiary phase.
+
+For the uniaxial stress state, when damage is characterized by a single structural parameter, the creep behavior of structural materials can be described by the following system of kinetic equations: a kinetic equation of state and a kinetic damage evolution equation \cite{PoshyvalovRef1}:
+\begin{align}
+	\dot{\varepsilon} &= \dot{\varepsilon}\left(t, \sigma, T, \omega, c_1, c_2, \dots, c_n \right), \label{Poshyvalov2Eq2} \\
+	\dot{\omega}      &= \dot{\omega}\left(t, \sigma, T, \omega, c_1, c_2, \dots, c_n \right). \label{Poshyvalov2Eq3}
+\end{align}
+where $\sigma$ is the applied stress, $T$ is the temperature, $\omega$ is a scalar structural damage parameter, $\varepsilon$ is the creep strain, $t$ is time, and $c_1, c_2, \dots, c_n$ are creep constants specific to the material.
+
+The material is assumed to be isotropic, with microcracks and pores uniformly distributed throughout the volume. Under these assumptions, damage is represented by a scalar quantity $\omega$, consistent with the hypothesis of isotropic degradation of material properties. In the analysis that follows, both stress and temperature are assumed to remain constant during creep.
+
+We now proceed to consider three different criteria for failure of structural materials due to creep.
+
+\section{Description of Plastic Loosening in Microdeformation Theory}
+
+In this section, we adopt a failure criterion based on the damage parameter $\omega$ reaching a critical value of 1. The time evolution of $\omega$ is obtained by integrating the kinetic damage equation \eqref{Poshyvalov2Eq3}, and the time to failure, denoted by $t_p$, is defined as the solution to the equation $\omega(t) = 1$.
+
+According to this criterion, the distribution function of the time to failure at any point in time $t$ is given by the probability that the time to failure is less than $t$:
+\begin{equation} \label{Poshyvalov2Eq4}
+	F_{t_p}(t) = P\left\{ t_p < t \right\}.
+\end{equation}
+
+In general, once the distribution of the random variable $t_p$ is known for a fixed stress level, the probability of non-failure (or survival) of the sample at time $t$ can be expressed as \cite{PoshyvalovRef3,PoshyvalovRef4,PoshyvalovRef5,PoshyvalovRef6}:
+\begin{equation} \label{Poshyvalov2Eq5}
+	P_{t_p}(t) = 1 - F_{t_p}(t).
+\end{equation}
+
+The required design resource $t^*$ corresponding to a specified survival probability level $\alpha$ can then be determined by solving the equation
+\[
+P_{t_p}(t^*) = \alpha
+\]
+with respect to $t$.
+
+\section{Deformation Criterion of Failure}
+
+An alternative failure criterion considers the attainment of a critical creep deformation value $\varepsilon^*$ as the condition for failure. The time-dependent creep strain $\varepsilon(t)$ is determined by integrating the kinetic equation of state \eqref{Poshyvalov2Eq2}. The creep strain at the moment of failure, denoted by $\varepsilon_{t_p}$, corresponds to the value $\varepsilon(t)$ at the failure time $t = t_p$, where $t_p$ is obtained using the parametric failure criterion \cite{PoshyvalovRef3,PoshyvalovRef4}.
+
+The maximum allowable creep strain $\varepsilon^*$ is taken as the $\alpha$-quantile of the distribution of the creep strain at failure time $\varepsilon_{t_p}$:
+\begin{equation} \label{Poshyvalov2Eq6}
+	F_{\varepsilon_{t_p}}(t) = \alpha,
+\end{equation}
+where $\alpha$ is a prescribed confidence probability level.
+
+Since creep deformation is a non-decreasing function of time, the probability of survival (non-failure) at time $t$ is given by \cite{PoshyvalovRef7}:
+\begin{align} \label{Poshyvalov2Eq7}
+	P_{t_p}(t) &= P\{t_p > t\} \notag\\
+	&= P\left\{ \varepsilon(\tau) \in \left(0, \varepsilon^* \right), \; \forall \tau \in [0, t] \right\} \notag \\
+	&= P\left\{ \varepsilon(t) \in \left(0, \varepsilon^* \right) \right\}.
+\end{align}
+
+We assume that the random process $\varepsilon(t)$ is Gaussian. Then the survival probability \eqref{Poshyvalov2Eq7} takes the form:
+\begin{equation} \label{Poshyvalov2Eq8}
+	P_{t_p}(t) = \frac{1}{\sqrt{2\pi D[\varepsilon(t)]}} \int_0^{\varepsilon^*} \exp\left\{ -\frac{\left(x - M[\varepsilon(t)]\right)^2}{2D[\varepsilon(t)]} \right\} \, dx,
+\end{equation}
+where $M[\varepsilon(t)]$ and $D[\varepsilon(t)]$ denote the mean and variance of the creep deformation at time $t$.
+
+Consequently, the time-to-failure distribution function under this deformation-based criterion is:
+\begin{equation} \label{Poshyvalov2Eq9}
+	F_{t_p}(t) = 1 - P_{t_p}(t) = 1 - \Phi\left(\frac{\varepsilon^* - M[\varepsilon(t)]}{\sqrt{D[\varepsilon(t)]}} \right) - \Phi\left(\frac{M[\varepsilon(t)]}{\sqrt{D[\varepsilon(t)]}} \right),
+\end{equation}
+where $\Phi(\cdot)$ is the standard normal (Laplace) distribution function.
+
+\section{Mixed Failure Criterion}
+
+In this section, we consider a composite failure criterion: failure occurs upon the first occurrence of either of the following events:
+
+\begin{itemize}
+	\item The damage parameter reaches the critical value: $\omega(t) = 1$,
+	\item The creep deformation reaches the maximum permissible value: $\varepsilon(t) = \varepsilon^*$ \cite{PoshyvalovRef4,PoshyvalovRef5}.
+\end{itemize}
+
+This criterion simultaneously accounts for both the evolution of material damage and the accumulation of creep deformation. The time to failure $t_p$ is defined as the minimum of the times associated with each of the two individual criteria:
+\begin{equation} \label{Poshyvalov2Eq10}
+	t_p = \min \left\{ t_{p1}, \; t_{p2} \right\},
+\end{equation}
+where
+\[
+t_{p1} = \min \left\{ t : \omega(t) \ge 1 \right\}, \quad
+t_{p2} = \min \left\{ t : \varepsilon(t) \ge \varepsilon^* \right\}.
+\]
+
+The distribution function of the time to failure according to this mixed criterion is given by:
+\begin{equation} \label{Poshyvalov2Eq11}
+	F_{t_p}(x) = 1 - \left[ 1 - F_{t_{p1}}(x) \right] \left[ 1 - F_{t_{p2}}(x) \right],
+\end{equation}
+where $F_{t_{p1}}(x)$ is the distribution function corresponding to the parametric failure criterion, and $F_{t_{p2}}(x)$ is the distribution function associated with the deformation-based failure criterion.
+
+\section{Probabilistic Model of Structural Materials Failure During Creep Based on Reliability Theory}
+
+We assume that under constant load, the failure of a sample is governed by a functional relationship between the accumulated creep deformation $\varepsilon(t)$ and the probability $P(t)$ of survival (i.e., no failure) at time $t$. In reliability theory, the \textit{failure rate} function $\lambda(t)$ is commonly used and relates to the probability of survival as follows \cite{PoshyvalovRef8}:
+\begin{equation} \label{Poshyvalov2Eq12}
+	P(t) = \exp\left[-\int_0^t \lambda(\tau)\, d\tau \right].
+\end{equation}
+
+Typically, $\lambda(t)$ exhibits a non-monotonic, U-shaped profile over time. Interestingly, the creep strain rate $\dot{\varepsilon}(t)$ also follows a similar trend. Therefore, $\lambda(t)$ can be approximated (up to a scaling constant) by:
+\begin{equation} \label{Poshyvalov2Eq13}
+	\lambda(t) = \mu \cdot \dot{\varepsilon}(t),
+\end{equation}
+where $\mu$ is a constant.
+
+Substituting this approximation into \eqref{Poshyvalov2Eq12}, and using $\varepsilon(0) = 0$, we obtain:
+\[
+P(t) = \exp\left[-\mu \cdot \varepsilon(t)\right].
+\]
+Introducing a parameter $m = -\ln P_*$, where $P_*$ is the desired survival probability, leads to the relation:
+\begin{equation} \label{Poshyvalov2Eq14}
+	P(t) = \exp\left[-\frac{m \cdot \varepsilon(t)}{\varepsilon_*} \right],
+\end{equation}
+where $\varepsilon_*$ is a reference strain associated with $P_*$.
+
+The mean time to failure $\{ t_* \}$ and the standard deviation $\{\sigma_t\}$ can be calculated via the first and second moments of $P(t)$ \cite{PoshyvalovRef9}:
+\begin{align}
+	\{ t_* \} &= \int_0^{\infty} P(t)\, dt, \label{Poshyvalov2Eq15} \\
+	\{ \sigma_t \} &= \left\{ 2\int_0^{\infty} t\, P(t)\, dt - \left( \int_0^{\infty} P(t)\, dt \right)^2 \right\}^{1/2}. \label{Poshyvalov2Eq16}
+\end{align}
+
+
+The following constitutive equations describe creep and damage evolution, accounting for transverse necking during deformation:
+\begin{align}
+	\dot{\varepsilon} \cdot \varepsilon^{\alpha} &= a \cdot \sigma_0 \cdot \exp(n \varepsilon) \cdot (1 - \omega)^{-q}, \label{Poshyvalov2Eq17} \\
+	\dot{\omega} &= c \cdot \sigma_0^k \cdot \exp(k \varepsilon) \cdot (1 - \omega)^{-r}. \label{Poshyvalov2Eq18}
+\end{align}
+where $a$, $c$, $n$, $k$, $q$, $r$, and $\alpha$ are material constants, and $\sigma_0$ is the nominal stress based on the initial cross-sectional area.
+
+These parameters are generally treated as random variables, with statistical estimates obtained from a sufficient number of experimental creep tests. In the following analysis, their mean values are used.
+
+Dividing Eq.~\eqref{Poshyvalov2Eq17} by Eq.~\eqref{Poshyvalov2Eq18} and integrating under the initial condition $\varepsilon(0) = 0$, we obtain:
+\begin{multline} \label{Poshyvalov2Eq19}
+	1 - \omega = \bigg\{ 1 - \frac{A(r - q + 1)}{a} \cdot \sigma_0^{-(n - k)} 
+	\\
+	\times \int_0^{\varepsilon} \varepsilon^{\alpha} \exp\left[ - (n - k)\varepsilon \right] d\varepsilon \bigg\}^{1/(r - q + 1)}.
+\end{multline}
+
+Substituting Eq.~\eqref{Poshyvalov2Eq14} into Eq.~\eqref{Poshyvalov2Eq15} and incorporating Eq.~\eqref{Poshyvalov2Eq19}, we obtain the expressions for the expected failure time and its standard deviation:
+\begin{align}
+	\{ t_* \} &= n t_1 \int_0^{\varepsilon_0} \varepsilon^{\alpha} 
+	\exp\left[ -\left(n + \frac{m}{\varepsilon_*} \right) \varepsilon \right] f(\varepsilon)\, d\varepsilon, 
+	\label{Poshyvalov2Eq20} \\
+	\{ \sigma_t \} &= n t_1 \Bigg\{ 
+	2 \int_0^{\varepsilon_0} \left[ \int_0^{\varepsilon} \varepsilon^{\alpha} 
+	\exp(-n \varepsilon) f(\varepsilon)\, d\varepsilon \right] \varepsilon^{\alpha} 
+	\notag \\
+	&\qquad \times \exp\left[ -\left(n + \frac{m}{\varepsilon_*} \right) \varepsilon \right] f(\varepsilon)\, d\varepsilon 
+	\notag \\
+	&\qquad - \left( \int_0^{\varepsilon_0} \varepsilon^{\alpha} 
+	\exp\left[ -\left(n + \frac{m}{\varepsilon_*} \right) \varepsilon \right] f(\varepsilon)\, d\varepsilon \right)^2 
+	\Bigg\}^{1/2}. 
+	\label{Poshyvalov2Eq21}
+\end{align}
+%
+where
+\[
+f(\varepsilon) = \left(1 - \frac{n - k}{\nu} \int_0^{\varepsilon} \varepsilon^{\alpha} \exp\left[-(n - k)\varepsilon \right] d\varepsilon \right)^{\lambda - 1},
+\]
+\[
+\lambda = \frac{r + 1}{r - q + 1}, \quad \nu = \frac{n - k}{r - q + 1} \cdot \frac{a}{c} \cdot \sigma_0^{n - k} = \frac{1 + r}{n} \cdot \frac{n - k}{r - q + 1} \cdot \frac{t_2}{t_1},
+\]
+\[
+t_1 = \frac{1}{a n \sigma_0^n}, \quad t_2 = \frac{1}{c(1 + r)\sigma_0^k},
+\]
+represent the characteristic times of ductile and brittle failure, respectively.
+
+There are two distinct solutions to the problem depending on the chosen long-term strength criterion.
+
+\textbf{Option 1.} The creep deformation grows indefinitely. In this case, from Eq.~\eqref{Poshyvalov2Eq19}, a finite value of damage at failure $\omega = \omega_*$ is obtained:
+\begin{multline} \label{Poshyvalov2Eq22}
+	\omega_* = 1 - \bigg(1 - \frac{c(r - q + 1)}{a} \cdot \sigma_0^{-(n - k)}
+	\\
+	\times \int_0^{\infty} \varepsilon^{\alpha} \exp\left[-(n - k) \varepsilon\right] d\varepsilon \bigg)^{1 / (r - q + 1)}.
+\end{multline}
+For integer values of the parameter $\alpha$, the integral simplifies to:
+\begin{equation} \label{Poshyvalov2Eq23}
+	\omega_* = 1 - \left(1 - \frac{\alpha!}{\nu (n - k)^{\alpha}} \right)^{1 / (r - q + 1)}.
+\end{equation}
+In this case, the expected failure time and standard deviation become:
+\begin{equation} \label{Poshyvalov2Eq24}
+	\{ t_* \} = n t_1 \int_0^{\infty} \varepsilon^{\alpha} \exp(-n \varepsilon) f(\varepsilon)\, d\varepsilon,
+\end{equation}
+\begin{equation} \label{Poshyvalov2Eq25}
+	\{ \sigma_t \} = 0.
+\end{equation}
+
+\textbf{Option 2.} The failure condition is met at a finite creep strain $\varepsilon_*$, determined from:
+\begin{equation} \label{Poshyvalov2Eq26}
+	\frac{a \sigma_0^{n - k}}{c(r - q + 1)} = \int_0^{\varepsilon_0} \varepsilon^{\alpha} \exp\left[-(n - k)\varepsilon\right] d\varepsilon.
+\end{equation}
+
+From Eq.~\eqref{Poshyvalov2Eq26}, we determine the critical strain $\varepsilon_*$ at failure, then use Eqs.~\eqref{Poshyvalov2Eq20} and \eqref{Poshyvalov2Eq21} to compute the expected time to failure and its standard deviation. For integer $\alpha$, the brittle fracture condition becomes:
+\begin{equation} \label{Poshyvalov2Eq27}
+	\sigma_0 < \left[ \frac{c(r - q + 1)\alpha!}{a(n - k)^{\alpha + 1}} \right]^{1 / (n - k)} = \sigma_0',
+\end{equation}
+which defines a threshold stress $\sigma_0'$.
+
+As shown in \cite{PoshyvalovRef9}, if the material does not harden during creep ($\alpha = 0$), the deterministic failure time for $\sigma_0 > \sigma_0'$ ($\nu > 1$) is:
+\begin{equation} \label{Poshyvalov2Eq28}
+	\frac{\{ t_* \}}{t_2} = \lambda \int_{\xi_*}^{1} \left(1 - \nu + \xi \nu \right)^{\mu} \xi^{\lambda - 1} d\xi,
+\end{equation}
+where $\mu ={k}/({n - k})$ and $\xi_* = {(\nu - 1)}/{\nu}$.
+
+For the case $\sigma_0 < \sigma_0'$ ($\nu > 1$), the expressions are:
+\begin{equation} \label{Poshyvalov2Eq29}
+	\frac{\{ t_* \}}{t_2} = \lambda \int_{\xi_*}^{1} \left(1 - \nu + \xi \nu \right)^{\mu - m / \ln(1 - \nu)} \xi^{\lambda - 1} d\xi,
+\end{equation}
+\begin{multline} \label{Poshyvalov2Eq30}
+	\frac{\{ \sigma_t \}}{t_2} = \lambda \bigg\{ 2 \int_0^1 \left[ \int_{\xi}^{1} \left(1 - \nu + \xi \nu \right)^{\mu} \xi^{\lambda - 1} d\xi \right] 
+	\\
+	 \times \left(1 - \nu + \xi \nu \right)^{\mu - m / \ln(1 - \nu)} \xi^{\lambda - 1} d\xi 
+	 \\
+	 - \left[ \int_0^1 \left(1 - \nu + \xi \nu \right)^{\mu - m / \ln(1 - \nu)} \xi^{\lambda - 1} d\xi \right]^2 \bigg\}^{1/2}.
+\end{multline}
+The integrals in Eqs.~\eqref{Poshyvalov2Eq29} and \eqref{Poshyvalov2Eq30} are generally evaluated numerically. For small $\nu$, approximations yield:
+\begin{align}
+	\frac{\{ t_* \}}{t_2} &= 1 - \frac{[\mu - m / \ln(1 - \nu)] \nu}{\lambda + 1}, \label{Poshyvalov2Eq31} \\
+	\frac{\{ \sigma_t \}}{t_2} &= -\frac{\nu m / \ln(1 - \nu)}{2\lambda + 1} 
+	\left\{1 + \frac{2\lambda + 1}{(\lambda + 1)^2} [\mu - m / \ln(1 - \nu)] \nu \right\}. \label{Poshyvalov2Eq32}
+\end{align}
+
+If $m = 0$, Eqs.~\eqref{Poshyvalov2Eq29}–\eqref{Poshyvalov2Eq32} reduce to the solution provided in \cite{PoshyvalovRef2}. Furthermore, if the creep Eq.~\eqref{Poshyvalov2Eq17} does not depend on the damage parameter $\omega$ (i.e., $q = 0$), then Eqs.~\eqref{Poshyvalov2Eq29} and \eqref{Poshyvalov2Eq30} can be integrated analytically (in quadratures).
+
+A comparison of theoretical predictions with the results of long-term strength tests was performed for specimens of corrosion-resistant steel 12Kh18N10T tested at a temperature of 850\textdegree{}C \cite{PoshyvalovRef10}. The material constants were identified from corresponding creep and long-term strength experiments.
+
+Table~\ref{Poshyvalov2Tab1} presents both the experimental data (columns 3 and 4) and the theoretical predictions (columns 5 and 6) for the time to failure and its standard deviation. The calculations were performed using Eqs.~\eqref{Poshyvalov2Eq29} and \eqref{Poshyvalov2Eq30}.
+
+\begingroup
+\setlength{\tabcolsep}{9pt}
+\begin{table}[ht]
+	\centering
+	\caption{Experimental and calculated values of time to failure for the model \eqref{Poshyvalov2Eq17}--\eqref{Poshyvalov2Eq18}, based on data for corrosion-resistant steel 12Kh18N10T at $T = 850^\circ$C}
+	\label{Poshyvalov2Tab1}
+	\begin{tabular}{cccccc}
+		\toprule
+		$N$ & $\sigma_0$ [MPa] & $t_*$ [h] & $\sigma_t$ [h] & $\{t_*\}$ [h] & $\{\sigma_t\}$ [h] \\
+		\midrule
+		10 & 39.24 & 51.3 & 14.5 & 52.3 & 16.1 \\
+		11 & 49.05 & 21.8 & 5.1  & 26.0 & 8.0  \\
+		6  & 58.86 & 16.4 & 5.0  & 14.7 & 4.5  \\
+		2  & 78.48 & 6.0  & 0.0  & 6.0  & 1.8  \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+In Table~\ref{Poshyvalov2Tab1}, $N$ indicates the number of tested samples at a fixed stress level $\sigma_0$, measured in MPa. The experimental time to failure $t_*$ and its standard deviation $\sigma_t$ are given in hours, as are the theoretical predictions $\{t_*\}$ and $\{\sigma_t\}$.
+
+From the comparison, it is evident that the theoretical model provides good agreement with the experimental results, both in terms of mean failure time and its variability. However, it should be noted that the model \eqref{Poshyvalov2Eq17}--\eqref{Poshyvalov2Eq18} does not account for temperature dependence and assumes average values for the material parameters instead of incorporating their distributions. This simplification imposes limitations on the model’s probabilistic accuracy.
+
+\section{Prediction of Durability of Structural Materials Under Isothermal Creep}
+
+To describe the creep behavior of structural materials under isothermal conditions, we consider the kinetic equation of state in the form of a power-law dependence on stress $\sigma$:
+\begin{equation} \label{Poshyvalov2Eq33}
+	\dot{\varepsilon} = \frac{a \sigma^n}{(1 - \omega)^n},
+\end{equation}
+and the kinetic damage equation in two alternative forms:
+\begin{itemize}
+	\item Power-law dependence on stress:
+	\begin{equation} \label{Poshyvalov2Eq34}
+		\dot{\omega} = \frac{b \sigma^k}{(1 - \omega)^k},
+	\end{equation}
+	\item Exponential dependence on stress \cite{PoshyvalovRef11}:
+	\begin{equation} \label{Poshyvalov2Eq35}
+		\dot{\omega} = \frac{b \exp(\sigma / c)}{(1 - \omega)^n}.
+	\end{equation}
+\end{itemize}
+
+Here, $a$, $b$, $n$, $k$, and $c$ are material-specific creep constants. We treat $n$, $k$, and $c$ as deterministic parameters, while $a$ and $b$ are assumed to be independent normally distributed random variables \cite{PoshyvalovRef12}, such that:
+\[
+a \sim \mathcal{N}(\mu_a, s_a^2), \quad b \sim \mathcal{N}(\mu_b, s_b^2),
+\]
+with $\mu_a$, $\mu_b$ the means and $s_a^2$, $s_b^2$ the variances.
+
+\subsection{Implementation of a Stochastic Model Using the Parametric Failure Criterion}
+
+Integrating Eqs.~\eqref{Poshyvalov2Eq34} and \eqref{Poshyvalov2Eq35}, we obtain the following expressions for the damage variable $\omega(t)$ for the two models:
+\begin{align}
+	\omega_I(t) &= 1 - \left[ 1 - (k + 1)\, b\, \sigma^k\, t \right]^{1/(k + 1)}, \label{Poshyvalov2Eq36} \\
+	\omega_{II}(t) &= 1 - \left[ 1 - (n + 1)\, b\, \exp\left( \frac{\sigma}{c} \right) t \right]^{1/(n + 1)}. \label{Poshyvalov2Eq37}
+\end{align}
+Using the initial condition $\omega(0) = 0$ and the failure condition $\omega(t_p) = 1$, we obtain the time to failure for each model:
+\begin{equation} \label{Poshyvalov2Eq38}
+	t_{pI} = \frac{1}{b (k + 1) \sigma^k},
+\end{equation}
+\begin{equation} \label{Poshyvalov2Eq39}
+	t_{pII} = \frac{1}{b (n + 1) \exp(\sigma / c)}.
+\end{equation}
+The corresponding cumulative distribution functions (CDFs) for time to failure are given by:
+\begin{align}
+	F_{t_{pI}}(x) &= 
+	\begin{cases}
+		0, & x \le 0, \\
+		1 - \int_0^{\frac{1}{x (k + 1) \sigma^k}} f_b(t)\, dt, & x > 0,
+	\end{cases} \label{Poshyvalov2Eq40} \\[1.5ex]
+	F_{t_{pII}}(x) &= 
+	\begin{cases}
+		0, & x \le 0, \\
+		1 - \int_0^{\frac{1}{x (n + 1) \exp(\sigma / c)}} f_b(t)\, dt, & x > 0,
+	\end{cases} \label{Poshyvalov2Eq41}
+\end{align}
+where $f_b(t)$ is the probability density function (PDF) of the random variable $b$.
+Differentiating these CDFs, we obtain the PDFs of the time to failure for each model:
+\begin{align}
+	f_{t_{pI}}(x) &=
+	\begin{cases}
+		0, & x \le 0, \\
+		\displaystyle\frac{1}{(k + 1)\, \sigma^k} \cdot \frac{1}{x^2} \cdot f_b\left( \frac{1}{x (k + 1) \sigma^k} \right), & x > 0,
+	\end{cases} \label{Poshyvalov2Eq42} \\[1.5ex]
+	f_{t_{pII}}(x) &=
+	\begin{cases}
+		0, & x \le 0, \\
+		\displaystyle\frac{1}{(n + 1)\, \exp(\sigma / c)} \cdot \frac{1}{x^2} \cdot f_b\left( \frac{1}{x (n + 1)\, \exp(\sigma / c)} \right), & x > 0.
+	\end{cases} \label{Poshyvalov2Eq43}
+\end{align}
+
+
+\subsection{Implementation of a Stochastic Model Using the Deformation Criterion for Failure}
+
+Integrating the kinetic equation of state \eqref{Poshyvalov2Eq33} and using the relationships \eqref{Poshyvalov2Eq36}--\eqref{Poshyvalov2Eq37}, we obtain the expressions for creep deformation $\varepsilon(t)$ for each of the two damage models:
+\begin{align}
+	\varepsilon_I(t) = \frac{a \sigma^{n - k}}{b(k + 1 - n)} &\left[ 1 - (1 - x)^\gamma \right], \label{Poshyvalov2Eq44} \\
+	x &= b(k + 1)\sigma^k t, \quad \gamma = \frac{k + 1 - n}{k + 1}, \notag \\[1.5ex]
+	\varepsilon_{II}(t) = \frac{a \sigma^n}{b \exp(\sigma / c)} &\left[ 1 - (1 - x)^\gamma \right], \label{Poshyvalov2Eq45} \\
+	x &= b(n + 1) \exp(\sigma / c) t, \quad \gamma = \frac{1}{n + 1}. \notag
+\end{align}
+
+
+The strain at the moment of failure $t_p$ for each model is then:
+\begin{align}
+	\varepsilon_{t_{pI}} &= \varepsilon(t_{pI}) = \frac{a \sigma^{n - k}}{b(k + 1 - n)}, \label{Poshyvalov2Eq46} \\
+	\varepsilon_{t_{pII}} &= \varepsilon(t_{pII}) = \frac{a \sigma^n}{b \exp(\sigma / c)}. \label{Poshyvalov2Eq47}
+\end{align}
+
+As seen from Eqs.~\eqref{Poshyvalov2Eq44} and \eqref{Poshyvalov2Eq45}, creep deformation is a nonlinear stochastic function with respect to the random variables $a$ and $b$.
+
+To evaluate the main statistical characteristics of $\varepsilon(t)$ at a given time $t$, we approximate the nonlinear function $(1 - x)^\gamma$ using a power polynomial of the form:
+\begin{equation} \label{Poshyvalov2Eq48}
+	P_n(x) = \sum_{i = 1}^{n} p_i x^i,
+\end{equation}
+where $p_i$ are coefficients to be determined.
+The polynomial degree $n$ is chosen to satisfy a prescribed approximation error:
+\begin{equation} \label{Poshyvalov2Eq49}
+	\delta = \sqrt{ \int_0^1 \left[ (1 - x)^\gamma - P_n(x) \right]^2 dx }.
+\end{equation}
+To ensure $\delta \le 10^{-2}$, a fourth-degree polynomial is typically sufficient. The coefficients $p_0, \dots, p_4$ are found by minimizing:
+\begin{equation} \label{Poshyvalov2Eq50}
+	f(p_0, p_1, p_2, p_3, p_4) = \int_0^1 \left[ (1 - x)^\gamma - P_4(x) \right]^2 dx.
+\end{equation}
+Using this approximation, the creep deformation becomes:
+\begin{align}
+	\varepsilon_I(t) &= \frac{a \sigma^{n - k}}{k + 1 - n} \left[ (1 - p_0) b^{-1} - \sum_{j = 1}^4 p_j b^{j - 1} (k + 1)^j \sigma^{k j} t^j \right], \label{Poshyvalov2Eq51} \\
+	\varepsilon_{II}(t) &= \frac{a \sigma^n}{\exp(\sigma / c)} \left[ (1 - p_0) b^{-1} - \sum_{j = 1}^4 p_j b^{j - 1} (n + 1)^j \exp\left( \frac{j \sigma}{c} \right) t^j \right]. \label{Poshyvalov2Eq52}
+\end{align}
+The mean and variance of $\varepsilon(t)$ are calculated as:
+\begin{align}
+	M[\varepsilon(t)] &= \sum_{i = 1}^5 M[x_i] \cdot L_i, \label{Poshyvalov2Eq53} \\
+	D[\varepsilon(t)] &= \sum_{i = 1}^5 D[x_i] \cdot L_i^2 + 2 \sum_{1 \le i < j \le 5} L_i L_j K_{x_i, x_j}. \label{Poshyvalov2Eq54}
+\end{align}
+where $x_i \in \{ ab^{-1}, a, ab, ab^2, ab^3 \}$, and $L_i$ are deterministic coefficients defined in terms of $t$, $\sigma$, and the polynomial coefficients.
+
+The cumulative distribution function of strain at failure time $t_p$ is:
+\begin{equation} \label{Poshyvalov2Eq55}
+	F_{\varepsilon_{t_p}}(z) = 
+	\begin{cases}
+		0, & z \le 0, \\
+		P\left\{ \varepsilon_{t_p} < z \right\}, & z > 0.
+	\end{cases}
+\end{equation}
+For $z > 0$, we write:
+\begin{align} \label{Poshyvalov2Eq56}
+	F_{\varepsilon_{t_p}}(z) &= P\left\{ \frac{a}{b} K(\sigma) < z \right\} \notag 
+	\\
+	&= \iint_{\frac{x}{y} K(\sigma) < z} f_{a,b}(x, y)\, dx\, dy,
+\end{align}
+where $f_{a,b}(x, y)$ is the joint probability density of $a$ and $b$, and:
+\[
+K_I(\sigma) = \frac{\sigma^{n - k}}{k + 1 - n}, \quad K_{II}(\sigma) = \frac{\sigma^n}{\exp(\sigma / c)}.
+\]
+Transforming Eq.~\eqref{Poshyvalov2Eq56}, we obtain:
+\begin{multline} \label{Poshyvalov2Eq57}
+	F_{\varepsilon_{t_p}}(z) = \int_{\frac{z y}{K(\sigma)}}^{+\infty} \left[ \int_{-\infty}^{0} f_{a,b}(x, y)\, dy \right] dx 
+	\\
+	+ \int_{-\infty}^{\frac{z y}{K(\sigma)}} \left[ \int_0^{+\infty} f_{a,b}(x, y)\, dy \right] dx.
+\end{multline}
+The corresponding probability density function is:
+\begin{multline} \label{Poshyvalov2Eq58}
+	f_{\varepsilon_{t_p}}(z) = \frac{1}{K(\sigma)} \bigg[ \int_0^{+\infty} y f_{a,b}\left( \frac{z y}{K(\sigma)}, y \right) dy 
+	\\
+	- \int_{-\infty}^{0} y f_{a,b}\left( \frac{z y}{K(\sigma)}, y \right) dy \bigg].
+\end{multline}
+Assuming that $a$ and $b$ are independent, we write:
+\begin{align} 
+	f_{a,b}(x, y) &= f_a(x) f_b(y) \notag
+	\\ &= \frac{1}{2 \pi s_a s_b} \exp\left\{ -\frac{1}{2} \left[ \left( \frac{x - \mu_a}{s_a} \right)^2 + \left( \frac{y - \mu_b}{s_b} \right)^2 \right] \right\}.\label{Poshyvalov2Eq59}
+\end{align}
+
+The time-to-failure distribution function based on the deformation criterion is finally written as:
+\begin{equation} \label{Poshyvalov2Eq60}
+	F_{t_p}(t) = 1 - \Phi\left( \frac{\varepsilon^* - M[\varepsilon(t)]}{\sqrt{D[\varepsilon(t)]}} \right) - \Phi\left( \frac{M[\varepsilon(t)]}{\sqrt{D[\varepsilon(t)]}} \right),
+\end{equation}
+where $\Phi(\cdot)$ is the standard normal distribution function, and $M[\varepsilon(t)]$, $D[\varepsilon(t)]$ are given by Eqs.~\eqref{Poshyvalov2Eq53} and \eqref{Poshyvalov2Eq54}.
+
+\subsection{Model Implementation Using the Example of a Mixed Failure Criterion}
+
+The time-to-failure distribution function for the mixed criterion is defined as:
+\begin{equation} \label{Poshyvalov2Eq61}
+	F_{t_p}(x) = 1 - \left[1 - F_{t_{p1}}(x)\right] \cdot \left[1 - F_{t_{p2}}(x)\right],
+\end{equation}
+where $F_{t_{p1}}(x)$ is the distribution function corresponding to the parametric failure criterion (given by Eqs.~\eqref{Poshyvalov2Eq40} or \eqref{Poshyvalov2Eq41}, depending on the model), and $F_{t_{p2}}(x)$ is the distribution function based on the deformation criterion (given by Eq.~\eqref{Poshyvalov2Eq60}).
+
+\subsection{Methodology for Identifying Material Creep Constants}
+
+For steady-state creep, the following relationship is used:
+\begin{equation} \label{Poshyvalov2Eq62}
+	\dot{\varepsilon}_0 = a \sigma^n.
+\end{equation}
+Taking the natural logarithm of both sides, we obtain:
+\begin{equation} \label{Poshyvalov2Eq63}
+	\ln \dot{\varepsilon}_0 = \ln a + n \cdot \ln \sigma.
+\end{equation}
+Applying the method of least squares (LMS) to experimental data $\dot{\varepsilon}_{0e}$ and $\sigma_e$, the estimates $\hat{n}$ and $\hat{a}$ for the parameters $n$ and $a$ are determined using \cite{PoshyvalovRef13,PoshyvalovRef14,PoshyvalovRef15}:
+\begin{align}
+	\hat{n} &= \frac{N \sum_{i=1}^{N} \ln \sigma_{ei} \ln \varepsilon_{0ei} - \sum_{i=1}^{N} \ln \sigma_{ei} \sum_{i=1}^{N} \ln \varepsilon_{0ei}}{N \sum_{i=1}^{N} \ln^2 \sigma_{ei} - \left( \sum_{i=1}^{N} \ln \sigma_{ei} \right)^2}, \label{Poshyvalov2Eq64} \\
+	\hat{a} &= \exp\left( \frac{1}{N} \left[ \sum_{i=1}^{N} \ln \varepsilon_{0ei} - \hat{n} \sum_{i=1}^{N} \ln \sigma_{ei} \right] \right). \label{Poshyvalov2Eq65}
+\end{align}
+Assuming $n = \hat{n}$, we compute the individual estimate:
+\begin{equation} \label{Poshyvalov2Eq66}
+	\tilde{a} = \frac{\dot{\varepsilon}_0}{\sigma^n}.
+\end{equation}
+
+Next, using Eqs.~\eqref{Poshyvalov2Eq38} and \eqref{Poshyvalov2Eq39}, we estimate parameters $b$ and $k$ (for the power-law damage model), and $b$ and $c$ (for the exponential model), using the LMS and the experimental pairs $(t_{pe}, \sigma_e)$:
+\begin{align}
+	\hat{b}_I &= \frac{1}{k + 1} \exp\left( -\frac{1}{N} \left[ \sum_{i=1}^{N} \ln t_{pei} + k \sum_{i=1}^{N} \ln \sigma_{ei} \right] \right), \label{Poshyvalov2Eq67} \\
+	\hat{k} &= \frac{ -N \sum_{i=1}^{N} \ln \sigma_{ei} \ln t_{pei} + \sum_{i=1}^{N} \ln \sigma_{ei} \sum_{i=1}^{N} \ln t_{pei} }{ N \sum_{i=1}^{N} \ln^2 \sigma_{ei} - \left( \sum_{i=1}^{N} \ln \sigma_{ei} \right)^2 }, \label{Poshyvalov2Eq68} \\
+	\hat{b}_{II} &= \frac{1}{n + 1} \exp\left( -\frac{1}{N} \left[ \sum_{i=1}^{N} \ln t_{pei} + \frac{1}{c} \sum_{i=1}^{N} \sigma_{ei} \right] \right), \label{Poshyvalov2Eq69} \\
+	\hat{c} &= \frac{ N \sum_{i=1}^{N} \sigma_{ei} - \left( \sum_{i=1}^{N} \sigma_{ei} \right)^2 }{ \sum_{i=1}^{N} \sigma_{ei} \sum_{i=1}^{N} \ln t_{pei} - N \sum_{i=1}^{N} \sigma_{ei} \ln t_{pei} }. \label{Poshyvalov2Eq70}
+\end{align}
+Assuming $k = \hat{k}$ and $c = \hat{c}$, the following expressions yield point estimates of $b$:
+\begin{equation} \label{Poshyvalov2Eq71}
+	\tilde{b}_I = \frac{1}{t_p (k + 1) \sigma^k}, \quad
+	\tilde{b}_{II} = \frac{1}{t_p (n + 1) \exp(\sigma / c)}.
+\end{equation}
+Unbiased estimates of the mean and variance of the random variables $a$ and $b$ for a fixed stress level $\sigma$ are calculated as:
+\begin{align}
+	\hat{\mu}_{a,\sigma} &= \frac{1}{N_\sigma} \sum_{i=1}^{N_\sigma} a_i, \label{Poshyvalov2Eq73} \\
+	\hat{s}^2_{a,\sigma} &= \frac{1}{N_\sigma - 1} \sum_{i=1}^{N_\sigma} (a_i - \hat{\mu}_{a,\sigma})^2, \label{Poshyvalov2Eq74} \\
+	\hat{\mu}_{b,\sigma} &= \frac{1}{N_\sigma} \sum_{i=1}^{N_\sigma} b_i, \label{Poshyvalov2Eq75} \\
+	\hat{s}^2_{b,\sigma} &= \frac{1}{N_\sigma - 1} \sum_{i=1}^{N_\sigma} (b_i - \hat{\mu}_{b,\sigma})^2, \label{Poshyvalov2Eq76}
+\end{align}
+where $N_\sigma$ is the number of experiments at a given stress level $\sigma$.
+
+Finally, estimates of the overall mean and variance of $a$ and $b$ across all stress levels are given by:
+\begin{align}
+	\hat{\mu}_a &= \frac{1}{N(\sigma)} \sum_{i=1}^{N(\sigma)} \hat{\mu}_{a,\sigma}, \label{Poshyvalov2Eq77} \\
+	\hat{s}^2_a &= \frac{1}{N(\sigma)} \sum_{i=1}^{N(\sigma)} \hat{s}^2_{a,\sigma}, \label{Poshyvalov2Eq78} \\
+	\hat{\mu}_b &= \frac{1}{N(\sigma)} \sum_{i=1}^{N(\sigma)} \hat{\mu}_{b,\sigma}, \label{Poshyvalov2Eq79} \\
+	\hat{s}^2_b &= \frac{1}{N(\sigma)} \sum_{i=1}^{N(\sigma)} \hat{s}^2_{b,\sigma}, \label{Poshyvalov2Eq80}
+\end{align}
+where $N(\sigma)$ denotes the number of distinct experimental stress levels.
+
+\section{Analysis of Results}
+
+To evaluate the applicability of the proposed stochastic fracture model, theoretical predictions are compared with long-term strength test results for corrosion-resistant steel 12Kh18N10T at a temperature of $T = 850^\circ$C and four different stress levels $\sigma = \{ 39.24,\, 49.05,\, 58.86,\, 78.48 \}$ MPa \cite{PoshyvalovRef10}.
+
+Tables~\ref{Poshyvalov2Tab2} and \ref{Poshyvalov2Tab3} present the estimates of deterministic model parameters and the statistical distributions of the random variables $a$ and $b$.
+
+\begin{table}[ht]
+	\centering
+	\caption{Estimates of deterministic model parameters}
+	\label{Poshyvalov2Tab2}
+	\begin{tabular}{cc}
+		\toprule
+		Model Parameter & Estimated Value \\
+		\midrule
+		$n$ & 3.02 \\
+		$k$ & 3.10 \\
+		$c$ & 17.8 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+	\centering
+	\caption{Distributions of random variables $a$ and $b$}
+	\label{Poshyvalov2Tab3}
+	\begin{tabular}{ccc}
+		\toprule
+		Model Type & $a$ Distribution & $b$ Distribution \\
+		\midrule
+		Power Law & $\mathcal{N}(1.38 \times 10^{-8},\, 2.78 \times 10^{-9})$ & $\mathcal{N}(5.72 \times 10^{-8},\, 1.3 \times 10^{-8})$ \\
+		Exponential & --- & $\mathcal{N}(6.0 \times 10^{-4},\, 1.4 \times 10^{-4})$ \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Table~\ref{Poshyvalov2Tab4} presents the main probabilistic characteristics of the time-to-failure distribution $t_p$ in hours, including results for three failure criteria: parametric failure criterion (PFC), deformation failure criterion (DFC), and mixed failure criterion (MFC). Each value is presented in two rows: the first row corresponds to the power-law model, and the second row to the exponential model.
+
+\begingroup
+\setlength{\tabcolsep}{6.5pt}
+\begin{table}[ht]
+	\centering
+	\caption{Main probabilistic characteristics of time-to-failure distribution $t_p$ (in hours)}
+	\label{Poshyvalov2Tab4}
+	\begin{tabular}{cccccccccc}
+		\toprule
+		$\sigma$ & $T$ &
+		\multicolumn{2}{c}{PFC} &
+		\multicolumn{2}{c}{DFC} &
+		\multicolumn{2}{c}{MFC} &
+		SM & SSD \\
+		$\mathrm{[MPa]}$ & $\mathrm{[^\circ C]}$ & ME & SD & ME & SD & ME & SD & & \\
+		\midrule
+		\multirow{2}{*}{39.24} & \multirow{2}{*}{850}
+		& 47.51 & 12.96 & 39.10 & 10.21 & 36.28 & 6.23 & \multirow{2}{*}{53.83} & \multirow{2}{*}{4.93} \\
+		& & 53.89 & 14.64 & 44.23 & 11.18 & 41.14 & 7.06 & & \\
+		\midrule
+		\multirow{2}{*}{49.05} & \multirow{2}{*}{850}
+		& 24.49 & 5.05 & 17.39 & 4.70 & 16.56 & 2.99 & \multirow{2}{*}{23.50} & \multirow{2}{*}{4.22} \\
+		& & 31.19 & 7.80 & 22.11 & 4.79 & 21.25 & 3.35 & & \\
+		\midrule
+		\multirow{2}{*}{58.86} & \multirow{2}{*}{850}
+		& 11.04 & 5.90 & 6.95 & 2.20 & 6.83 & 1.72 & \multirow{2}{*}{15.37} & \multirow{2}{*}{5.01} \\
+		& & 16.22 & 8.07 & 7.77 & 2.56 & 7.69 & 2.19 & & \\
+		\midrule
+		\multirow{2}{*}{78.48} & \multirow{2}{*}{850}
+		& 3.40 & 4.15 & 4.53 & 1.06 & 4.24 & 0.84 & \multirow{2}{*}{6.00} & \multirow{2}{*}{0.00} \\
+		& & 5.19 & 4.12 & 5.56 & 1.06 & 5.02 & 0.93 & & \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+\endgroup
+
+
+\emph{Abbreviations used:} 
+PFC – Parametric Failure Criterion; \\
+DFC – Deformation Failure Criterion; \quad
+MFC – Mixed Failure Criterion; \\
+ME – Mathematical Expectation; \quad
+SD – Standard Deviation; \\
+SM – Sample Mean; \quad
+SSD – Sample Standard Deviation.
+
+As seen in Table~\ref{Poshyvalov2Tab4}, the theoretical results generally agree well with the experimental data in both mean time to failure and its variability. Among the models, the exponential stress dependence provides slightly more accurate predictions for the failure time.
+
+Figures~\ref{Poshyvalov2Fig1} and \ref{Poshyvalov2Fig2} illustrate, respectively, the cumulative distribution function and the probability density function of time to failure $t_p$ for the power-law model at $\sigma = 39.24$ MPa and $T = 850^\circ$C.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\textwidth]{33_Poshyvalov/Poshyvalov2Fig1}
+	\caption{Time-to-failure distribution function $F_{t_p}(t)$ at $\sigma = 39.24$ MPa, $T = 850^\circ$C for 12Kh18N10T. \\
+		I – PFC; II – DFC; III – MFC.}
+	\label{Poshyvalov2Fig1}
+\end{figure}
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\textwidth]{33_Poshyvalov/Poshyvalov2Fig1}
+	\caption{Probability density function $f_{t_p}(t)$ at $\sigma = 39.24$ MPa, $T = 850^\circ$C for 12Kh18N10T. \\
+		I – PFC; II – DFC; III – MFC.}
+	\label{Poshyvalov2Fig2}
+\end{figure}
+
+These figures highlight the differences in failure probability predictions associated with each criterion. In most cases, PFC yields the lowest probability of failure at a given time, while MFC predicts the highest. This reflects the increased conservatism of the mixed failure model, which considers both damage accumulation and deformation thresholds.
+
+\section{Conclusions}
+
+A stochastic model for predicting structural material failure during creep, excluding temperature dependence and the hardening stage, has been developed based on three different failure criteria: parametric, deformation-based, and mixed.
+
+Stochastic linearization of creep deformation was performed, enabling analytical determination of the primary probabilistic characteristics of the creep strain distribution at arbitrary time points.
+
+A methodology for identifying the creep constants of a material was proposed. It is grounded in statistical processing of experimental creep curves and employs regression analysis techniques to estimate model parameters.
+
+Theoretical results were compared with experimental data obtained from long-term strength tests of corrosion-resistant steel 12Kh18N10T at a temperature of $T = 850^\circ$C under four different stress levels.
+
+The comparison demonstrated that the predictions of both models (power-law and exponential damage evolution) are in satisfactory agreement with experimental data, particularly in terms of time to failure and its standard deviation.
+
+The developed stochastic modeling approach is general and can be extended to predict the durability of other structural materials under creep conditions.
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{Chapter33}

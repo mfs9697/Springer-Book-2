@@ -1,0 +1,1214 @@
+% !TeX root = BookN.tex
+
+\title{Strength of Layered Shells in the Presence of Damage at the Interfaces}
+
+\titlerunning{Strength of Layered Shells with Interfacial Damage}
+
+\author{Mykhaylo Marchuk, Bogdan Drobenko, Mykola Khomyak, and Vira Pakosh}
+
+\institute{Mykhaylo Marchuk
+	\at
+	\AffPidstryhach
+	\\
+	\email{mv_marchuk@ukr.net}
+	\and
+	Bogdan Drobenko
+	\at
+	\AffPidstryhach
+	\\
+	\email{drobenko@ukr.net}
+	\and
+	Mykola Khomyak
+	\at
+	\AffPidstryhach
+	\\
+	\email{khomnick98@gmail.com}
+	\and
+	Vira Pakosh
+	\at
+	\AffPidstryhach
+	\\
+	\email{v.pakosh@ukr.net}
+}
+
+\maketitle
+
+\abstract{
+	We present a versatile finite-element framework for analysing layered composite
+	shells when bonding imperfections or delamination occur at the interfaces.
+	Starting from the three-dimensional linear-elastic equations for an orthotropic
+	layer in orthogonal curvilinear coordinates, we apply the $\{m,n\}$-approximation
+	to condense the problem through the thickness into refined two-dimensional shell
+	equations that retain transverse shear and normal stresses.  A layer-wise
+	variational formulation is built, and the total potential energy of an
+	$N$-layer structure is assembled by summing layer contributions.  Interfacial
+	conditions—either ideal continuity of displacements and stresses or prescribed
+	displacement jumps representing damage—are enforced with Lagrange multipliers,
+	yielding a mixed functional that is positive definite in the displacement field
+	and negative definite in the interlayer stress field.  The resulting mixed FEM
+	is derived explicitly for the $\{1,2\}$- and $\{1,0\}$-approximations and can be
+	implemented in Cartesian, cylindrical, or other curvilinear systems without
+	difficulty.  Verification studies on two- and three-layer cylindrical panels
+	subjected to uniform external pressure show very good agreement between 5×5- and
+	10×10-element meshes and highlight typical edge effects and tensile zones where
+	delamination may initiate.  The method therefore provides a reliable tool for
+	strength assessment and damage prediction in multilayer shell components.
+}
+
+
+\graphicspath{{27_Marchuk/}}
+
+\section{Introduction}
+
+Composite shell elements of engineering structures, often characterized by complex shapes
+and geometries, are widely utilized in high-tech industries such as automotive, shipbuilding,
+aerospace, defense, and sports equipment manufacturing~\cite{MarchukRef36, MarchukRef37}.
+These structures, functioning as mechanically loaded three-dimensional components,
+are subjected to a variety of operational loads throughout their service life.
+Such loading conditions may lead to the initiation and propagation of local damage,
+including cracks and delamination. Consequently, the assessment and prediction of the
+structural integrity and strength of composite shells under these conditions
+represent a significant challenge from both practical and theoretical perspectives.
+This has led to the active development of advanced modeling approaches, particularly
+those based on the finite element method (FEM), which aim to accurately account
+for interlayer defects and the degradation of contact between layers.
+
+The advantages of multilayered composite materials include a high strength-to-weight ratio~\cite{MarchukRef13},
+the ability to tailor the overall structure of the composite, and the flexibility to select the properties
+of individual layers (e.g., anisotropy of stiffness in different directions, damage resistance, thermal insulation,
+and corrosion protection). These features allow for the design of materials and structural elements that meet
+specific operating requirements and life cycle demands~\cite{MarchukRef3, MarchukRef30}.
+
+The main characteristics of multilayer composites (laminates) include:
+\begin{enumerate}
+	\item the physical and mechanical properties of individual layers and their constituents
+	(particularly the relative content of matrix and reinforcing fibers);
+	\item the reinforcement scheme, which, in the simplest case, is defined by fiber orientation in unidirectional reinforcement;
+	\item the geometric parameters, such as the thicknesses of individual layers and of the laminate as a whole,
+	as well as the layup sequence; and
+	\item the type of interlayer interaction, including the presence or potential
+	for delamination and interlayer slippage~\cite{MarchukRef16, MarchukRef17}.
+\end{enumerate}
+
+An adequate mathematical model (balance and constitutive equations) must account for key mechanical effects,
+such as susceptibility to transverse shear and/or compressive deformations and nonlinear behavior,
+as these significantly influence the computed stress--strain fields, strength predictions, and fracture resistance.
+
+Depending on the ratio of the thickness of an individual layer to the total thickness of the laminate,
+as well as on the characteristic in-plane dimensions of the structural element under consideration
+(e.g., the span-to-thickness ratio), the layers are typically treated as thin spatial two-dimensional objects---
+plates or shells. Specific cases include (ultra)thin membranes, surface coatings, or core layers
+such as those found in sandwich structures, which, due to their relative thickness or material role,
+may need to be modeled as full three-dimensional solid bodies.
+
+Modern theories for the analysis of layered structures are commonly classified according to the level
+of detail with which individual layers are represented, ranging from simplified to more refined
+and computationally intensive models. Linear elastic models, apart from 3D-elasticity,
+include the First-order or High-order Shear Deformation Theory,
+and various formulations, such as Reissner--Mindlin--Reddy type theories based on Timoshenko's
+kinematic hypothesis for plates and shells, represent the current state of the art in structural modeling.
+Furthermore, zigzag and layer-wise approaches account for the distinct properties and responses
+of individual layers~\cite{MarchukRef10, MarchukRef12, MarchukRef15, MarchukRef22, MarchukRef26, MarchukRef41}.
+
+One of the most basic approaches is the Effective Single Layer Theory (ESLT),
+which models the entire laminate as a single equivalent layer composed of a hypothetical material.
+The properties of this material are obtained by averaging the mechanical characteristics of the individual layers,
+typically based on a chosen homogenization or mixing rule.
+A widely used example is the Classical Laminate Theory (CLT), which involves the averaging
+of membrane and bending stiffnesses. For laminates with balanced and symmetric stacking sequences,
+the resulting equivalent material is often modeled as orthotropic,
+with effective elastic constants representing the laminate's global behavior.
+
+Layer-wise theories (LWT), unlike ESLT, explicitly model each layer of the laminate individually,
+without averaging their properties. A characteristic feature of such approaches is
+the use of specific approximation functions in the thickness direction, such as
+piecewise-linear or zigzag displacement distributions, which more accurately reflect
+the discontinuities of transverse shear strains at layer interfaces.
+A notable example is the generalized theory of Reddy~\cite{MarchukRef34},
+in which the through-thickness variation of displacements, stresses, and strains is postulated
+using enriched polynomial or zigzag-type functions. This approach allows
+for a more accurate representation of interface stresses and deformation mechanisms.
+
+The FEM is a standard tool for modeling multilayer structures~\cite{MarchukRef7, MarchukRef11, MarchukRef21},
+applied at various levels---from micro- to macromechanics and large structural elements.
+Often, modeling is performed using 2D finite elements based on the classical principle
+of virtual displacements (VD), adapted to refined shell theories.
+Additionally, hybrid and mixed variational formulations are employed
+to better capture through-the-thickness stress distributions and to ensure accurate enforcement
+of interlayer boundary conditions~\cite{MarchukRef2, MarchukRef6, MarchukRef8, MarchukRef25, MarchukRef32}.
+
+When combined with eXtended Finite Element Methods (XFEM), Virtual Crack Closure Technique (VCCT),
+or Cohesive Zone Model (CZM), layer-wise models are further developed
+to analyze non-ideal interlayer contact, including damage evolution and interlaminar cracks~\cite{MarchukRef5, MarchukRef20, MarchukRef31, MarchukRef42}.
+
+It is clear that the term ``layer'' in a modeling context does not always directly
+correspond to a single physical ply of the composite package. For instance:
+\begin{enumerate}
+	\item Multiple adjacent physical layers can be grouped and treated as a single macro-layer
+	with an effective thickness and averaged properties.
+	\item Two plies with symmetric fiber orientations may be modeled as a single orthotropic layer,
+	with its equivalent stiffness parameters computed using standard transformation (rotation)
+	formulas~\cite{MarchukRef1, MarchukRef18, MarchukRef35}.
+\end{enumerate}
+
+Conversely, a single physical layer containing a planar (in-plane) crack may be
+more accurately represented as two numerical layers separated by a virtual interfacial surface,
+on which special interaction conditions such as cohesive laws or contact/fracture criteria are imposed.
+This virtual interface captures the mechanical behavior of the crack zone,
+including potential delamination, slip, or opening between the newly defined layers.
+
+By combining two or more adjacent physical layers into a macro-layer with effective properties,
+it becomes possible to formulate multiple layer-wise models for the same structure.
+These models differ in the number of discrete layers represented and thus
+in their computational complexity. A rational model selection involves choosing the one that,
+while maintaining lower complexity, still provides sufficient accuracy for engineering applications.
+Such a model should:
+\begin{enumerate}
+	\item adequately capture key deformation mechanisms of the laminate as a whole,
+	\item verify or reproduce existing theoretical results, whether analytical or
+	high-fidelity numerical benchmarks, and
+	\item agree with available experimental data or in-service measurements
+	from physical testing or operational structures.
+\end{enumerate}
+
+This trade-off between model simplicity and accuracy is essential
+in the practical application of finite element modeling for layered composites.
+
+An important aspect in the modeling of multilayer composite structures
+is the correct formulation of boundary conditions, particularly on loaded surfaces---a factor that becomes especially significant for non-thin (i.e., moderately thick or thick) layers.
+In addition, it is necessary to account for the boundary conditions applied to individual layers or
+to the structure as a whole. Of particular relevance is the consideration
+of interlayer damage, which may occur along the interfaces between adjacent layers.
+In this context, we distinguish between ideal and non-ideal interlayer contact,
+depending on the assumed continuity (or discontinuity) of displacements and
+stresses across the interface. These distinctions directly affect the formulation
+of compatibility and equilibrium conditions at the interfaces and, consequently,
+influence the overall accuracy and applicability of the computational model.
+
+This work aims to present a general approach to approximating
+the three-dimensional stress--strain state and assessing the strength of
+layered shells with damage localized at the contact between layers.
+It also introduces a mixed FEM scheme based on displacements and interlayer contact stresses
+and verifies the approach through numerical experiments for typical benchmark problems.
+
+\section{Boundary Value Problem for an Elastic 3D-Layer}
+
+We begin with the strong (differential) form of the boundary–value problem (BVP) for an orthotropic composite layer, as treated in the framework of linear elasticity. The system of governing equations can be found
+in many classical modern studies~\cite{MarchukRef9, MarchukRef33, MarchukRef43}.
+
+The notation used here follows that of the monographs~\cite{MarchukRef27, MarchukRef29},
+where detailed formula derivations, applications, and references are provided.
+Furthermore, a layer-wise approach for multi-layered composites can be developed
+using these mathematical models.
+
+For an elastic 3D-layer located in the volume $V = S \times [-h, h]$, we introduce
+a mixed orthogonal curvilinear coordinate system $(\alpha,\beta,z)$,
+where $\alpha$ and $\beta$ coincide with the principal curvature lines
+on the middle surface $S$ defined at $z = 0$. Such a system aligns material orthotropy with geometric curvature, allowing the governing operators to retain diagonal metric terms and greatly simplifying later series expansions. Lamé's coefficients
+$H_{i} = A_{i} (1 + z k_{i})$, $i \in \{\alpha, \beta\}$, define the metric of the line element
+\[
+dl^{2} = H_{\alpha}^{2} d\alpha^{2} + H_{\beta}^{2} d\beta^{2} + dz^{2},
+\]
+where $A_{i}$ and $k_{i}$ are the coefficients of the first fundamental form
+and the curvatures of $S$, respectively.
+
+The problem statement for a layer in matrix notation is as follows:
+
+\begin{itemize}
+\item Three equilibrium equations:
+\begin{equation}
+	\mathbf{L}_{3D} \, \bm{\upsigma} + H_{\alpha} H_{\beta} \, \mathbf{f} = 0,
+	\label{MarchukEq1}
+\end{equation}
+
+\item Generalized Hooke's law (six equations):
+\begin{equation}
+	\bm{\upsigma} = \mathbf{D}_{3D} \, \mathbf{e},
+	\label{MarchukEq2}
+\end{equation}
+
+\item Six linear kinematic (Cauchy) relations:
+\begin{equation}
+	\mathbf{e} = \mathbf{B}_{3D} \, \mathbf{u},
+	\label{MarchukEq3}
+\end{equation}
+\end{itemize}
+where
+\begin{align*}
+\bm{\upsigma} &=
+[\sigma_{\alpha}, \sigma_{\beta}, \sigma_{z}, \tau_{\beta z}, \tau_{\alpha z}, \tau_{\alpha \beta}]^{\mathrm{T}},
+\\
+\mathbf{e} &=
+[e_{\alpha}, e_{\beta}, e_{z}, e_{\alpha z}, e_{\beta z}, e_{\alpha \beta}]^{\mathrm{T}}
+\end{align*}
+are the stress and strain tensor components in Voigt notation, respectively;
+$\mathbf{f} = [F_{\alpha}, F_{\beta}, F_{z}]^{\mathrm{T}}$
+are the body forces (if any), and $\mathbf{u} = [u_{\alpha}, u_{\beta}, u_{z}]^{\mathrm{T}}$
+is the displacement vector.
+
+The matrices of linear differential operators
+$\mathbf{L}_{3D} = \{ L_{ij} \}$
+and $\mathbf{B}_{3D} = \{ B_{ji} \}$ (for $i = 1 \ldots 3$ and $j = 1 \ldots 6$)
+have the following nonzero entries:
+\[
+\begin{array}{l}
+	L_{11} = \partial_{\alpha}(H_{\beta} *),  \;\;
+	L_{12} = - \partial_{\alpha} H_{\beta},  \;\;
+	L_{15} = \partial_{z}(H_{\alpha} H_{\beta} *),  \;\;
+	L_{16} = \partial_{\beta}(H_{\alpha} *) + \partial_{\beta} H_{\alpha}, \\[4pt]
+	L_{21} = - \partial_{\beta} H_{\alpha},  \;\;
+	L_{22} = \partial_{\beta}(H_{\alpha} *),  \;\;
+	L_{24} = \partial_{z}(H_{\alpha} H_{\beta} *),  \;\;
+	L_{26} = \partial_{\alpha}(H_{\beta} *) + \partial_{\alpha} H_{\beta}, \\[4pt]
+	L_{31} = - H_{\beta} \partial_{z} H_{\alpha},  \;\;
+	L_{32} = - H_{\alpha} \partial_{z} H_{\beta},  \;\;
+	L_{33} = \partial_{z}(H_{\alpha} H_{\beta} *), \\[4pt]
+	L_{34} = \partial_{\beta}(H_{\alpha} *),  \;\;
+	L_{36} = \partial_{\alpha}(H_{\beta} *).
+\end{array}
+\]
+\[
+\begin{array}{l}
+	B_{11} = H_{\alpha}^{-1} \partial_{\alpha} (*),  \;\;
+	B_{12} = (H_{\alpha} H_{\beta})^{-1} \partial_{\beta} H_{\alpha},  \;\;
+	B_{13} = H_{\alpha}^{-1} \partial_{z} H_{\alpha}, \\[4pt]
+	B_{21} = (H_{\alpha} H_{\beta})^{-1} \partial_{\alpha} H_{\beta},  \;\;
+	B_{22} = H_{\beta}^{-1} \partial_{\beta} (*),  \;\;
+	B_{23} = H_{\beta}^{-1} \partial_{z} H_{\beta},  \;\;
+	B_{33} = \partial_{z} (*), \\[4pt]
+	B_{42} = \partial_{z}(*) - H_{\beta}^{-1} \partial_{\beta} H_{\beta},  \;\;
+	B_{43} = H_{\beta}^{-1} \partial_{\beta} (*), \\[4pt]
+	B_{51} = \partial_{z}(*) - H_{\alpha}^{-1} \partial_{\alpha} H_{\alpha},  \;\;
+	B_{53} = H_{\alpha}^{-1} \partial_{\alpha} (*), \\[4pt]
+	B_{61} = H_{\beta}^{-1} \partial_{\beta} (*) - (H_{\alpha} H_{\beta})^{-1} \partial_{\beta} H_{\alpha},  \;\;
+	B_{62} = H_{\alpha}^{-1} \partial_{\alpha} (*) - (H_{\alpha} H_{\beta})^{-1} \partial_{\alpha} H_{\beta}.
+\end{array}
+\]
+
+Assuming, for simplicity, that the orthotropy axes coincide with the axes
+of the coordinate system, we write the stiffness matrix as
+\begin{equation}
+	\label{MarchukEq4}
+	\mathbf{D}_{3D} =
+	\begin{bmatrix}
+		C_{11} & C_{12} & C_{13} & 0 & 0 & 0 \\
+		{} & C_{22} & C_{23} & 0 & 0 & 0 \\
+		{} & {} & C_{33} & 0 & 0 & 0 \\
+		{} & {} & {} & C_{44} & 0 & 0 \\
+		{} & \text{sym} & {} & {} & C_{55} & 0 \\
+		{} & {} & {} & {} & {} & C_{66}
+	\end{bmatrix},
+\end{equation}
+with
+\begin{align*}
+	C_{ii} &= \bar{E}_{i} + \lambda_{i}^{2} \bar{E}_{3}, \quad
+	C_{i3} = C_{3i} = \lambda_{i} \bar{E}_{3}\;\; (i=1,2), \quad
+	C_{33} = \bar{E}_{3},
+	\\
+	C_{12} &= C_{21} = \bar{E}_{1} \nu_{21} + \lambda_{1} \lambda_{2} \bar{E}_{3}, \quad
+	C_{44} = 2G_{23}, \quad
+	C_{55} = 2G_{13}, \quad
+	C_{66} = 2G_{12},
+\end{align*}
+where
+\begin{align*}
+	\bar{E}_{i} &= \frac{E_{i}}{\Delta_{2}}, \quad
+	\lambda_{i} = \frac{\nu_{i2} \nu_{23} + \nu_{i3}}{\Delta_{2}}, \quad
+	\bar{E}_{3} = \frac{\Delta_{2}}{\Delta_{3}} E_{3},
+	\\
+	\Delta_{3} &=
+	\det
+	\begin{bmatrix}
+		1 & -\nu_{21} & -\nu_{31} \\
+		-\nu_{12} & 1 & -\nu_{32} \\
+		-\nu_{13} & -\nu_{23} & 1
+	\end{bmatrix}, \quad
+	\Delta_{2} =
+	\det
+	\begin{bmatrix}
+		1 & -\nu_{21} \\
+		-\nu_{12} & 1
+	\end{bmatrix} = 1 - \nu_{12} \nu_{21}.
+\end{align*}
+Here, the engineering constants are: Young's modulus $E_{i}$,
+shear modulus $G_{ij}$, and Poisson's ratios
+$\nu_{ji} = -e_{ii} / e_{jj} > 0$, with the relation
+$\nu_{ji} E_{i} = \nu_{ij} E_{j}$,
+where the indices $i,j=1,2,3$ are associated with the coordinates
+$\alpha, \beta$, and $z$, respectively.
+
+The equation system \eqref{MarchukEq1}--\eqref{MarchukEq3}
+is completed by Boundary Conditions (BCs) on the sides and faces of the layer,
+$\partial V = S_{+} \cup S_{-} \cup S_{\sigma} \cup S_{u}$:
+
+\begin{itemize}
+\item BCs in stresses on the bottom and top surfaces of the layer:
+\begin{equation}
+	\label{MarchukEq5}
+	\bm{\upsigma}_{3} (\pm h) =
+	[\tau_{\alpha z}^{\pm}, \tau_{\beta z}^{\pm}, \sigma_{z}^{\pm}]^{\mathrm{T}}
+	\quad \text{on} \quad S_{\pm} (z = \pm h);
+\end{equation}
+
+\item Mixed BCs on the edges:
+\begin{equation}
+	\label{MarchukEq6}
+	\begin{cases}
+		\bm{\upsigma}_{\alpha \beta} \, \mathbf{n}_{\alpha \beta} = \bm{\upsigma}_{0}
+		& \text{on } S_{\sigma}, \\
+		\mathbf{u} \cdot \mathbf{n} = \mathbf{u}_{0}
+		& \text{on } S_{u} = S \setminus S_{\sigma},
+	\end{cases}
+\end{equation}
+\end{itemize}
+where $\bm{\upsigma}_{\alpha \beta} = [\sigma_{\alpha}, \sigma_{\beta}, \tau_{\alpha \beta}]^{\mathrm{T}}$
+is the in-plane stress vector, and
+$\bm{\upsigma}_{3} = [\tau_{\alpha z}, \tau_{\beta z}, \sigma_{z}]^{\mathrm{T}}$
+is the out-of-plane stress vector. The vector
+$\mathbf{n} = (\cos \theta_{\alpha}, \cos \theta_{\beta})^{\mathrm{T}}$
+is the unit normal in the tangential plane to the middle surface
+$S = S_{u} \cup S_{\sigma}$,
+where $\theta_{\alpha}$ and $\theta_{\beta}$ are the angles between
+$\mathbf{n}$ and the $\alpha$- and $\beta$-axes, respectively.
+
+
+
+
+The equivalent variational problem (weak form) of the BVP
+\eqref{MarchukEq1}--\eqref{MarchukEq3},
+\eqref{MarchukEq5}--\eqref{MarchukEq6},
+for the field of kinematically admissible displacements satisfying the homogeneous condition
+$\mathbf{u}_{0} = 0$, is written as
+\begin{multline}
+	\label{MarchukEq7}
+	\int_{V}
+	\big(
+	\delta \mathbf{e}(\mathbf{u})^{\mathrm{T}}
+	\mathbf{D}  \mathbf{e}
+	- \mathbf{f}  \delta \mathbf{u}
+	\big) dV
+	- \int_{S_{+}} \bm{\upsigma}_{3}(h)  \delta \mathbf{u}(h)  dS_{+} \\
+	+ \int_{S_{-}} \bm{\upsigma}_{3}(-h)  \delta \mathbf{u}(-h)  dS_{-}
+	- \int_{S_{\sigma}} G_{\sigma}  \bm{\upsigma}  \delta \mathbf{u}  dS_{\sigma} = 0,
+\end{multline}
+where
+\[
+\begin{array}{c}
+	dV = H_{\alpha} H_{\beta}  d\alpha  d\beta  dz,
+	\quad dS = A_{\alpha} A_{\beta}  d\alpha  d\beta,
+	\\
+	\displaystyle\int_{S_{\pm}} \bm{\upsigma}_{3}(\pm h)  \delta \mathbf{u}(\pm h)  dS_{\pm}
+	= \displaystyle\int_{S_{\pm}}
+	\big(
+	\tau_{\alpha z}^{\pm}  \delta u_{\alpha}^{\pm}
+	+ \tau_{\beta z}^{\pm}  \delta u_{\beta}^{\pm}
+	+ \sigma_{z}^{\pm}  \delta u_{z}^{\pm}
+	\big) A_{\alpha} A_{\beta}  d\alpha  d\beta.
+\end{array}
+\]
+
+
+In the following, we assume that a layer can be treated as ``thin''
+in the thickness direction $z$ relative to its other linear dimensions.
+Then the metrics of the middle, bottom, and top surfaces do not differ significantly,
+so that $H_{\alpha} \approx A_{\alpha}$ and $H_{\beta} \approx A_{\beta}$.
+We also choose the positive normal $\boldsymbol{n}$ to the middle surface $S$, with
+$dS_{+} = dS$ and $dS_{-} = -dS$.
+
+To reduce the three-dimensional linear elasticity theory (3D LET) to two-dimensional shell models,
+we employ a series expansion using Legendre polynomials in the thickness direction.
+Legendre polynomials are widely used in various physical applications, particularly
+in the development of refined models for plates and shells~\cite{MarchukRef4, MarchukRef14, MarchukRef11, MarchukRef23, MarchukRef24, MarchukRef38, MarchukRef39, MarchukRef42, MarchukRef43}.
+
+In the classical article~\cite{MarchukRef28}, which dates back nearly half a century,
+a theorem is presented that justifies the optimal way to approximate derivatives of functions---
+specifically, stresses in the context of elasticity theory. This result forms the foundation
+of the so-called $\{ m, n \}$-approximation approach, which enables:
+\begin{enumerate}
+	\item the consistent selection of the number of approximation terms for displacement,
+	strain, and stress components (including both in-plane and out-of-plane shear and normal stresses);
+	\item the incorporation of boundary values of the derivatives---interpreted as stresses---
+	on the upper and lower surfaces of the layer;
+	\item the analytical construction of expansions in the thickness direction $z$,
+	yielding a prescribed order of approximation that exceeds that of standard term-by-term differentiation.
+\end{enumerate}
+
+We approximate the displacements, strains, and stresses as follows~\cite{MarchukRef19, MarchukRef27}:
+\begin{equation}
+	\label{MarchukEq8}
+	\begin{aligned}
+		\begin{Bmatrix}
+			u_{i} \\ e_{ij} \\ \sigma_{ij}
+		\end{Bmatrix} (\alpha, \beta, z)
+		&= \sum_{k=0}^{m}
+		\begin{Bmatrix}
+			u_{i}^{k} \\ e_{ij}^{k} \\ \sigma_{ij}^{k}
+		\end{Bmatrix} (\alpha, \beta) P_{k}\left(\dfrac{z}{h}\right),
+		\quad i,j \in \{ \alpha, \beta \}, \\
+		\begin{Bmatrix}
+			u_{z} \\ e_{iz} \\ \sigma_{iz}
+		\end{Bmatrix} (\alpha, \beta, z)
+		&= \sum_{k=0}^{\{ n, n_{i}, n_{i} \}}
+		\begin{Bmatrix}
+			u_{z}^{k} \\ e_{iz}^{k} \\ \sigma_{iz}^{k}
+		\end{Bmatrix} (\alpha, \beta) P_{k}\left(\dfrac{z}{h}\right), \\
+		& \quad i \in \{ \alpha, \beta, z \}, \quad n_{i} = n + 2 - \delta_{iz}.
+	\end{aligned}
+\end{equation}
+In these series expansions, the coefficients are defined by
+\begin{equation*}
+    \begin{aligned}
+        \left\{ \begin{array}{c} u_{i}^{k} \\[2pt] e_{ij}^{k} \end{array} \right\}
+        &= \frac{2k+1}{2h}
+        \int_{-h}^{h}
+        \left\{ \begin{array}{c} u_{i} \\[2pt] e_{ij} \end{array} \right\}
+        P_{k}\!\left( \dfrac{z}{h} \right)dz,
+        \\
+        \sigma_{ij}^{k}
+        &= \frac{1}{h}
+        \int_{-h}^{h}
+        \sigma_{ij}P_{k}\!\left( \dfrac{z}{h} \right)\,dz.
+    \end{aligned}
+\end{equation*}
+
+The general rule for selecting the number of terms in the Legendre series expansion is $m \le n + 1$.
+In particular, setting $m = 1$ yields a system of shell theory equations analogous
+to those based on Timoshenko's kinematic hypothesis, ensuring first-order accuracy
+in the thickness direction $z$. Such models are classified as First-order Shear Deformation Theories.
+Under this condition, the permissible values of $n$ are $0, 1, 2, \ldots$
+
+The selection of $m$ and $n$ can be guided by the goal of ensuring
+that all terms in the equilibrium equations---such as displacements,
+strains, and stresses---exhibit the same order of approximation accuracy in the thickness direction.
+
+Within this approach, the relationships between displacements on the layer surfaces
+and the interlayer stresses are derived~\cite{MarchukRef27}
+and can be expressed in matrix form as:
+\begin{equation}
+	\label{MarchukEq9}
+	\mathbf{u}_{\pm} = \mathbf{B}_{\pm} \, \mathbf{u}
+	+ \mathbf{C}_{1}^{\pm} \, \bm{\upsigma}_{-}
+	+ \mathbf{C}_{2}^{\pm} \, \bm{\upsigma}_{+},
+\end{equation}
+where
+\[
+\mathbf{u}_{\pm} = \mathbf{u}(\alpha, \beta, \pm h)
+= [u_{\alpha}, u_{\beta}, u_{z}]^{\mathrm{T}},
+\]
+\[
+\bm{\upsigma}_{\pm} = \bm{\upsigma}(\alpha, \beta, \pm h)
+= [\tau_{\alpha z}, \tau_{\beta z}, \sigma_{z}]^{\mathrm{T}},
+\]
+are the vectors of displacements and stresses on the layer surfaces at $z = \pm h$, respectively;
+$\mathbf{B}_{\pm}$ are matrices of differential operators of order not higher than one;
+$\mathbf{C}_{1}^{\pm}$ and $\mathbf{C}_{2}^{\pm}$ are matrices of constants
+that depend on the layer compliances $1 / G_{\alpha z}$, $\alpha \rightarrow \beta$,
+and also on $1 / \bar{E}_{z}$ for $n > 0$, namely in the case of $\{1,2\}$-approximation.
+
+\section{Modeling of Non-Ideal Interlayer Contact and Variational Formulation}
+
+Unlike local contact phenomena, a distinctive feature of layered structures is
+that the characteristic dimensions of interlayer contact are comparable
+to the overall dimensions of the structure. This justifies treating
+the entire interface as a potential zone of interlayer interaction.
+In practice, the interface may exhibit regions of perfect adhesion
+as well as zones of weakened bonding, reflecting the actual nature
+of surface interactions~\cite{MarchukRef17}. In this context, we assume that such
+imperfections do not compromise the overall structural integrity, allowing
+the multilayer system to be considered as a single solid body capable of transmitting
+forces between layers. This force transfer is most effectively realized under conditions
+of ideal mechanical contact. It includes the conditions of equality of displacements
+of opposite points of adjacent layers and continuity of the stress tensor components:
+\begin{equation}
+	\label{MarchukEq10}
+	\mathbf{u}_{+}^{(j)} = \mathbf{u}_{-}^{(j+1)},
+	\quad
+	\bm{\upsigma}_{+}^{(j)} = - \bm{\upsigma}_{-}^{(j+1)} = \bm{\upsigma}^{(j,j+1)}.
+\end{equation}
+
+Ideal contact \eqref{MarchukEq10} is not only the simplest and most computationally
+convenient assumption for implementing finite element schemes, but also serves as
+a foundational model to develop FEM formulations for layered composites with damage.
+In the general case, non-ideal contact allows for displacement discontinuities
+at the interface between the $j$-th and $(j+1)$-th layers:
+\begin{equation}
+	\label{MarchukEq11}
+	[\mathbf{u}]^{(j)} = \mathbf{u}_{-}^{(j+1)} - \mathbf{u}_{+}^{(j)},
+\end{equation}
+subject to additional constraints such as non-penetration and the possibility of delamination,
+\([u_{z}] \ge 0,\) \(\sigma_{z}{}^{(j,j+1)} [u_{z}] = 0.\)
+Moreover, if \([u_{z}] > 0,\) indicating an opening between the layers,
+then
+\(\sigma_{z}{}^{(j)} (+h^{(j)}) = \tau_{iz}{}^{(j)} (+h^{(j)}) = 0,\) \(i \in \{\alpha, \beta\},\)
+that is, both normal and shear stresses vanish within the delamination zone.
+
+An important case, from the methodological standpoint of constructing solutions
+for non-ideal contact, is when the displacement jumps \([\mathbf{u}]^{(j)}\)
+across interfaces are prescribed. These jumps are assumed to be known
+either from prior calculations or based on phenomenological assumptions.
+
+Let us define the functional of the total deformation energy
+of an \(N\)-layer composite shell as the sum of the contributions from each individual layer:
+\begin{equation}
+	\label{MarchukEq12}
+	I_{(m,n)} \bigl( \mathbf{u}^{(j)} \bigr)
+	= \frac{1}{2} \sum_{j=1}^{N}
+	\bigl( \mathbf{A}_{j} \mathbf{u}^{(j)}, \, \mathbf{u}^{(j)} \bigr)
+	- \sum_{j=1}^{N}
+	\bigl( \mathbf{f}^{(j)}, \, \mathbf{u}^{(j)} \bigr),
+\end{equation}
+where the quadratic form
+\((\mathbf{A}_{j} \mathbf{u}^{(j)}, \mathbf{u}^{(j)})\)
+defines the internal energy, and the bilinear form
+\((\mathbf{f}^{(j)}, \mathbf{u}^{(j)})\)
+accounts for the loads on the bottom and top surfaces of each layer.
+The interlayer conditions are enforced via the Lagrange multiplier method,
+with the multipliers representing the corresponding contact stresses in the mechanical sense:
+\begin{multline}
+	\label{MarchukEq13}
+	J_{(m,n)}^{L} \bigl( \mathbf{u}^{(j)}, \bm{\upsigma}^{(j,j+1)} \bigr)
+	= I_{(m,n)} \bigl( \mathbf{u}^{(j)} \bigr)
+	\\
+	- \sum_{j=1}^{N-1} \int_{S^{(j,j+1)}}
+	\bigl( \mathbf{u}_{+}^{(j)} - \mathbf{u}_{-}^{(j+1)} + [\mathbf{u}^{(j)}] \bigr)
+	\bm{\upsigma}^{(j,j+1)} dS^{(j,j+1)}.
+\end{multline}
+In this approach, we seek the extremum of a saddle-point type functional over the set of kinematically admissible displacements that satisfy the conditions
+of ideal mechanical contact. To determine the unknown jump \([\mathbf{u}^{(j)}],\)
+we consider the constraint relations that describe one of the contact mechanisms in damage zones.
+Using the Ostrogradsky--Gauss theorem and incorporating the
+\(\{m, n\}\)-approximation relations \eqref{MarchukEq9},
+the variational formulation \eqref{MarchukEq13} accounting for the interlayer conditions with damage
+can be expressed in terms of scalar products.
+We obtain a quadratic functional with respect to its functional arguments
+\(\mathbf{u} = (\mathbf{u}^{(1)}, \mathbf{u}^{(2)}, \ldots, \mathbf{u}^{(N)})^{\mathrm{T}}\)
+and
+\(\bm{\upsigma} = (\bm{\upsigma}^{(1,2)}, \bm{\upsigma}^{(2,3)}, \ldots, \bm{\upsigma}^{(N-1,N)})^{\mathrm{T}}\)
+(displacements and interlayer stresses, respectively),
+which is convex with respect to \(\mathbf{u}\)
+and concave with respect to \(\bm{\upsigma}\):
+\begin{equation}
+	\label{MarchukEq14}
+	\begin{aligned}
+		J_{(m,n)}^{L}
+		&= \frac{1}{2} \sum_{j=1}^{N} \bigl( \mathbf{A}_{j} \mathbf{u}^{(j)}, \mathbf{u}^{(j)} \bigr)_{\rm I}
+		+ \sum_{j=1}^{N} \bigl( \mathbf{u}^{(j)}, \tilde{\mathbf{D}}_{j}^{+} \bm{\upsigma}^{(j,j+1)} \bigr)_{\rm I} \\
+		&\quad + \sum_{j=1}^{N} \bigl( \mathbf{u}^{(j+1)}, \tilde{\mathbf{D}}_{j+1}^{-} \bm{\upsigma}^{(j,j+1)} \bigr)_{\rm I}
+		+ \sum_{j=1}^{N} \bigl( \bm{\upsigma}^{(j,j+1)}, \mathbf{B}_{-}^{(j+1)} \mathbf{u}^{(j+1)} \bigr)_{\rm II}  \\
+		&\quad + \sum_{j=1}^{N} \bigl( \bm{\upsigma}^{(j,j+1)}, \mathbf{B}_{+}^{(j)} \mathbf{u}^{(j)} \bigr)_{\rm II}
+		- \sum_{j=2}^{N-1} \bigl( \bm{\upsigma}^{(j,j+1)}, \mathbf{C}_{-}^{(j,j+1)} \bm{\upsigma}^{(j-1,j)} \bigr)_{\rm II}  \\
+		&\quad - \sum_{j=2}^{N-1} \bigl( \bm{\upsigma}^{(j-1,j)}, \mathbf{C}_{+}^{(j,j+1)} \bm{\upsigma}^{(j,j+1)} \bigr)_{\rm II}  \\
+		&\quad - \sum_{j=1}^{N-1} \bigl( \bm{\upsigma}^{(j,j+1)},
+		[ \mathbf{C}_{+}^{(j,j+1)} - \mathbf{C}_{-}^{(j+1,j+2)} ] \, \bm{\upsigma}^{(j,j+1)} \bigr)_{\rm II}  \\
+		&\qquad \qquad- \mathbf{L} \bigl( \mathbf{u}, \bm{\upsigma} \bigr)
+		\to \min_{\mathbf{u}} \, \max_{\bm{\upsigma}} .
+	\end{aligned}
+\end{equation}
+The scalar product is denoted by \((\cdot, \cdot),\)
+where the subscript ``I'' refers to the middle surface and ``II'' to the contact surfaces between layers.
+The term \((\mathbf{A}_{j} \mathbf{u}^{(j)}, \mathbf{u}^{(j)})\)
+represents the quadratic form corresponding to the deformation energy of a layer,
+while \(\mathbf{L}(\mathbf{u}, \bm{\upsigma})\)
+denotes the linear part of the functional, accounting for external force effects.
+In the case of thin layers, the difference between type I and type II integration
+on adjacent surfaces can be neglected. Taking this into account,
+the following symmetry conditions hold for the \(\{m, n\}\)-approximation:
+\begin{equation}
+	\label{MarchukEq15}
+	\begin{aligned}
+		&[\tilde{\mathbf{D}}_{-}^{(j+1)} ]^{\mathrm{T}} = \mathbf{B}_{-}^{(j+1)}, \quad
+		[\tilde{\mathbf{D}}_{+}^{(j)} ]^{\mathrm{T}} = \mathbf{B}_{+}^{(j)}, \quad j = 1,2,\ldots ,N, \\
+		&\mathbf{C}_{-}^{(j,j+1)} = \mathbf{C}_{+}^{(j-1,j)}, \quad j = 2,3,\ldots ,N-1, \\
+		&[\mathbf{C}^{(j,j+1)} ]^{\mathrm{T}} = \mathbf{C}^{(j,j+1)}
+		= \mathbf{C}_{+}^{(j,j+1)} - \mathbf{C}_{-}^{(j+1,j+2)}, \quad j = 1,2,\ldots ,N-1.
+	\end{aligned}
+\end{equation}
+Therefore, the calculation scheme for layered structures will be completely determined if
+we specify the integrands for matrix contributions of type
+\(\mathbf{A}, \mathbf{D},\) and \(\mathbf{C}\) from terms like
+\((\mathbf{A} \mathbf{u}, \mathbf{u}),\) \((\mathbf{D} \mathbf{u}, \bm{\upsigma}),\)
+and
+\((\mathbf{C} \bm{\upsigma}, \bm{\upsigma}),\)
+respectively.
+
+
+\section{Finite Element Calculation Scheme Based on Displacements and Interlayer Stresses}
+
+Omitting the superscript indicating layer membership, we denote:
+\[
+m_{A} = A_{\alpha} A_{\beta}, \quad
+\Delta_{1} = m_{A}^{-1} \, \partial_{\alpha} A_{\beta}, \quad
+\Delta_{2} = m_{A}^{-1} \, \partial_{\beta} A_{\alpha},
+\]
+where $A_{\alpha}$ and $A_{\beta}$ are the Lamé coefficients of a layer introduced above.
+
+The structure of a symmetric matrix representing the quadratic form of the strain energy is defined
+by formulas with variable coefficients:
+\begin{equation}
+	\label{MarchukEq16}
+	(\mathbf{A} \mathbf{u}, \mathbf{u})
+	= \sum_{i,k=0}^{n_{\{m,n\}}} \sum_{p,s=0}^{2}
+	\int_{S} a_{ik}^{ps} \,
+	\{ \mathbf{u} \}_{i,p} \, \{ \mathbf{u} \}_{k,s}
+	\, A_{\alpha} A_{\beta} \, d\alpha \, d\beta,
+\end{equation}
+where $n_{\{m,n\}} = 7$ or $n_{\{m,n\}} = 5$ for the
+$\{1,2\}$- or $\{1,0\}$-approximations, respectively,
+\[
+\begin{array}{l}
+	\mathbf{u} =
+	\bigl[
+	\{ u_{\alpha} \}, \,
+	\{ u_{\beta} \}, \,
+	\{ \gamma_{\alpha} \}, \,
+	\{ \gamma_{\beta} \}, \,
+	\{ w_{0} \}, \,
+	\{ w_{1} \}, \,
+	\{ w_{2} \}
+	\bigr]^{\mathrm{T}}, \\[4pt]
+	\{ u_{\alpha} \} =
+	[u_{\alpha}, \partial_{\alpha} u_{\alpha}, \partial_{\beta} u_{\alpha}]^{\mathrm{T}},
+	\quad \alpha \rightarrow \beta, \\[4pt]
+	\{ u_{\alpha}^{1} / h \} =
+	\{ \gamma_{\alpha} \} =
+	[\gamma_{\alpha}, \partial_{\alpha} \gamma_{\alpha}, \partial_{\beta} u_{\alpha}]^{\mathrm{T}},
+	\quad \alpha \rightarrow \beta, \\[4pt]
+	\{ u_{z}^{i} \} =
+	\{ w_{i} \} =
+	[w_{i}, \partial_{\alpha} w_{i}, \partial_{\beta} w_{i}]^{\mathrm{T}}
+	\quad (i=0,1,2).
+\end{array}
+\]
+A non-zero index after the decimal point in the displacement vector component
+$\{ \mathbf{u} \}_{i,p}$ denotes a partial derivative,
+while zero represents the function itself.
+For example, the coefficients $a_{35}^{10}$ or $a_{55}^{22}$
+are associated with the terms $\partial_{\alpha} \gamma_{\alpha} \, w_{0}$
+or $a_{55}^{22} \, (\partial_{\beta} w_{0})^{2}$, respectively.
+
+For an orthotropic material, the under-integral expressions of the quadratic form
+$(\mathbf{A} \mathbf{u}, \mathbf{u})$
+in the $\{1,2\}$-approximation have the structure:
+\begin{equation}
+	\label{MarchukEq17}
+	\mathbf{u}^{\mathrm{T}}
+	\begin{bmatrix}
+		A_{11} & A_{12} & 0      & 0      & A_{15} & A_{16} & A_{17} \\
+		{}     & A_{22} & 0      & 0      & A_{25} & A_{26} & A_{27} \\
+		{}     & {}     & A_{33} & A_{34} & A_{35} & A_{36} & A_{37} \\
+		{}     & {}     & {}     & A_{44} & A_{45} & A_{46} & A_{47} \\
+		\multicolumn{4}{c}{\text{sym}}   & A_{55} & A_{56} & A_{57} \\
+		{}     & {}     & {}     & {}     & {}     & A_{66} & A_{67} \\
+		{}     & {}     & {}     & {}     & {}     & {}     & A_{77}
+	\end{bmatrix}
+	\mathbf{u},
+\end{equation}
+where
+\[
+A_{ij} =
+\begin{bmatrix}
+	a_{ij}^{00} & a_{ij}^{01} & a_{ij}^{02} \\
+	a_{ij}^{10} & a_{ij}^{11} & a_{ij}^{12} \\
+	a_{ij}^{20} & a_{ij}^{21} & a_{ij}^{22}
+\end{bmatrix}.
+\]
+
+\begin{enumerate}
+	\item Diagonal contributions of displacements $\{ u_{\alpha} \}$ or $\{ u_{\beta} \}$:
+	
+	\begin{equation} \label{MixFEM_27_18_}
+		\begin{aligned}
+			& \{ u_{\alpha} \}^{T}
+			\begin{bmatrix}
+				a_{11}^{00} & a_{11}^{01} & a_{11}^{02} \\
+				a_{11}^{10} & a_{11}^{11} & 0 \\
+				a_{11}^{20} & 0 & a_{11}^{22}
+			\end{bmatrix}
+			\{ u_{\alpha} \}
+			,\quad
+			\{ u_{\alpha} \}^{T}
+			\begin{bmatrix}
+				a_{22}^{00} & a_{22}^{01} & a_{22}^{02} \\
+				a_{22}^{10} & a_{22}^{11} & 0 \\
+				a_{22}^{20} & 0 & a_{22}^{22}
+			\end{bmatrix}
+			\{ u_{\beta} \},
+		\end{aligned}
+	\end{equation}
+	where
+	\begin{equation*}
+		\begin{aligned}
+			a_{11}^{00} = B_{\beta}^{\lambda} \Delta_{1}^{2} + B_{\alpha\beta}\Delta_{2}^{2} + k_{\alpha}^{2} \Lambda_{\alpha}, 
+			&\quad a_{11}^{01} = a_{11}^{10} = B_{\alpha\beta}^{\lambda} A_{\alpha}^{-1} \Delta_{1}, 
+			\\
+			a_{11}^{02} = a_{11}^{20} = -B_{\alpha\beta} A_{\beta}^{-1} \Delta_{2},
+			&\quad a_{11}^{11} = B_{\alpha}^{\lambda} A_{\alpha}^{-2}, \quad a_{11}^{22} = B_{\alpha\beta} A_{\beta}^{-2}, 
+			\\[6pt]
+			a_{22}^{00} = B_{\alpha}^{\lambda} \Delta_{1}^{2} + B_{\alpha\beta}\Delta_{2}^{2} + k_{\beta}^{2} \Lambda_{\beta}, 
+			&\quad a_{22}^{01} = a_{22}^{10} = -B_{\alpha\beta} A_{\alpha}^{-1} \Delta_{1}, \\
+			a_{22}^{02} = a_{22}^{20} = B_{\alpha\beta}^{\lambda} A_{\beta}^{-1} \Delta_{2},
+			&\quad a_{22}^{11} = B_{\alpha\beta} A_{\alpha}^{-2}, \quad a_{22}^{22} = B_{\beta}^{\lambda} A_{\beta}^{-2}.
+		\end{aligned}
+	\end{equation*}
+	
+
+	\item {Diagonal contributions of rotations}
+	$\{\gamma_{\alpha}\}$ or $\{\gamma_{\beta}\}$:
+
+    \begin{equation}
+        \label{MarchukEq19}
+        \left\{ \begin{array}{c} \gamma_{\alpha}^{0} \\ \gamma_{\alpha}^{1} \\ \gamma_{\alpha}^{2} \end{array} \right\}^{\!\mathrm{T}}
+            \begin{bmatrix}
+                a_{33}^{00} & a_{33}^{01} & a_{33}^{02} \\
+                a_{33}^{10} & a_{33}^{11} & 0 \\
+                a_{33}^{20} & 0 & a_{33}^{22}
+            \end{bmatrix}
+            \left\{ \begin{array}{c} \gamma_{\alpha}^{0} \\ \gamma_{\alpha}^{1} \\ \gamma_{\alpha}^{2} \end{array} \right\}
+            ,\quad
+            \left\{ \begin{array}{c} \gamma_{\beta}^{0} \\ \gamma_{\beta}^{1} \\ \gamma_{\beta}^{2} \end{array} \right\}^{\!\mathrm{T}}
+            \begin{bmatrix}
+                a_{44}^{00} & a_{44}^{01} & a_{44}^{02} \\
+                a_{44}^{10} & a_{44}^{11} & 0 \\
+                a_{44}^{20} & 0 & a_{44}^{22}
+            \end{bmatrix}
+            \left\{ \begin{array}{c} \gamma_{\beta}^{0} \\ \gamma_{\beta}^{1} \\ \gamma_{\beta}^{2} \end{array} \right\},
+    \end{equation}
+    where
+    \[\begin{array}{ll}
+        a_{33}^{00} = D_{\beta}^{\lambda} \Delta_1^2 + D_{\alpha\beta} \Delta_2^2
+        + \Lambda_{\alpha} \Big( 1 + \delta_{n2} \left( \frac{k_{\alpha} h}{2} \right)^2 \Big),  & \quad
+        a_{33}^{01} = a_{33}^{10} = D_{\alpha\beta}^{\lambda} A_{\alpha}^{-1} \Delta_1,
+        \\[4pt]
+        a_{33}^{02} = a_{33}^{20} = -D_{\alpha\beta} A_{\beta}^{-1} \Delta_2,\quad
+        a_{33}^{11} = D_{\alpha}^{\lambda} A_{\alpha}^{-2},
+         & \quad a_{33}^{22} = D_{\alpha\beta} A_{\beta}^{-2},
+        \\[8pt]
+        a_{44}^{00} = D_{\alpha}^{\lambda} \Delta_2^2 + D_{\alpha\beta} \Delta_1^2
+        + \Lambda_{\beta} \Big( 1 + \delta_{n2} \left( \frac{k_{\beta} h}{2} \right)^2 \Big),
+        & \quad a_{44}^{02} = a_{44}^{20} = D_{\alpha\beta}^{\lambda} A_{\beta}^{-1} \Delta_2,
+        \\[4pt]
+        a_{44}^{01} = a_{44}^{10} = -D_{\alpha\beta} A_{\alpha}^{-1} \Delta_1,
+        \quad a_{44}^{11} = D_{\alpha\beta} A_{\alpha}^{-2}, &
+        \quad a_{44}^{22} = D_{\beta}^{\lambda} A_{\beta}^{-2}.
+    \end{array}
+    \]
+
+
+
+	\item Interactions between ${u_{\alpha}}$ and ${u_{\beta}}$ (or between ${\gamma_{\alpha}}$ and ${\gamma_{\beta}}$)
+
+
+	\begin{equation}
+		\label{MarchukEq20}
+		\{ u_{\alpha} \}^{\mathrm{T}}
+            \begin{bmatrix}
+                a_{12}^{00} & a_{12}^{01} & a_{12}^{02} \\
+                a_{12}^{10} & 0           & a_{12}^{12} \\
+                a_{12}^{20} & a_{12}^{21} & 0
+            \end{bmatrix}
+            \{ u_{\beta} \}
+            ,\quad
+            \{ \gamma_{\beta} \}^{\mathrm{T}}
+            \begin{bmatrix}
+                a_{34}^{00} & a_{34}^{01} & a_{34}^{02} \\
+                a_{34}^{10} & 0           & a_{34}^{12} \\
+                a_{34}^{20} & a_{34}^{21} & 0
+            \end{bmatrix}
+            \{ \gamma_{\beta} \},
+    \end{equation}
+    where
+    \begin{align*}
+        a_{12}^{00} = a_{21}^{00} &= (B_{\alpha\beta}^{\lambda} + B_{\alpha\beta})\, m_A^{-2} \Delta_1 \Delta_2, \\
+        a_{12}^{01} = a_{21}^{10} &= -B_{\alpha\beta} A_{\alpha}^{-1} \Delta_2, \quad
+        a_{12}^{10} = a_{21}^{01} = B_{\alpha}^{\lambda} A_{\alpha}^{-1} \Delta_2, \\
+        a_{12}^{02} = a_{21}^{20} &= B_{\beta}^{\lambda} A_{\beta}^{-1} \Delta_1, \quad
+        a_{12}^{20} = a_{21}^{02} = -B_{\alpha\beta} A_{\beta}^{-1} \Delta_1, \\
+        a_{12}^{12} = a_{21}^{21} &= B_{\alpha\beta}^{\lambda} m_A^{-1}, \quad
+        a_{12}^{21} = a_{21}^{12} = B_{\alpha\beta} m_A^{-1}, \\[8pt]
+        %
+        a_{34}^{00} = a_{43}^{00} &= (D_{\alpha\beta}^{\lambda} + D_{\alpha\beta})\, m_A^{-2} \Delta_1 \Delta_2, \\
+        a_{34}^{01} = a_{43}^{10} &= -D_{\alpha\beta} A_{\alpha}^{-1} \Delta_2, \quad
+        a_{34}^{10} = a_{43}^{01} = D_{\alpha}^{\lambda} A_{\alpha}^{-1} \Delta_2, \\
+        a_{34}^{02} = a_{43}^{20} &= D_{\beta}^{\lambda} A_{\beta}^{-1} \Delta_1, \quad
+        a_{34}^{20} = a_{43}^{02} = -D_{\alpha\beta} A_{\beta}^{-1} \Delta_1, \\
+        a_{34}^{12} = a_{43}^{21} &= D_{\alpha\beta}^{\lambda} m_A^{-1}, \quad
+        a_{34}^{21} = a_{43}^{12} = D_{\alpha\beta} m_A^{-1}.
+    \end{align*}
+
+    \item  Contributions of the deflections $w_{0}$, $w_{1}$, and $w_{2}$:
+
+    \begin{equation} \label{MarchukEq21}
+        \begin{array}{rl}
+            \{ w_{0} \}^{\mathrm{T}}
+            \begin{bmatrix}
+                a_{55}^{00} & 0 & 0 \\
+                0 & a_{55}^{11} & 0 \\
+                0 & 0 & a_{55}^{22}
+            \end{bmatrix}
+            \{ w_{0} \}
+            , &\quad
+            \{ w_{1} \}^{\mathrm{T}}
+            \begin{bmatrix}
+                a_{66}^{00} & 0 & 0 \\
+                0 & a_{66}^{11} & 0 \\
+                0 & 0 & a_{66}^{22}
+            \end{bmatrix}
+            \{ w_{1} \}
+            \\[16pt]
+            \{ w_{0} \}^{\mathrm{T}}
+            \begin{bmatrix}
+                a_{56}^{00} & 0 & 0 \\
+                0 & 0 & 0 \\
+                0 & 0 & 0
+            \end{bmatrix}
+            \{ w_{1} \}
+            , &\quad
+            \{ w_{0} \}^{\mathrm{T}}
+            \begin{bmatrix}
+                0 & 0 & 0 \\
+                0 & a_{57}^{11} & 0 \\
+                0 & 0 & a_{57}^{22}
+            \end{bmatrix}
+            \{ w_{2} \}
+            \\[16pt]
+            \{ w_{1} \}^{\mathrm{T}}
+            \begin{bmatrix}
+                a_{67}^{00} & 0 & 0 \\
+                0 & 0 & 0 \\
+                0 & 0 & 0
+            \end{bmatrix}
+            \{ w_{2} \}
+            , &\quad
+            \{ w_{2} \}^{\mathrm{T}}
+            \begin{bmatrix}
+                a_{77}^{00} & 0 & 0 \\
+                0 & a_{77}^{11} & 0 \\
+                0 & 0 & a_{77}^{22}
+            \end{bmatrix}
+            \{ w_{2} \}.
+        \end{array}
+    \end{equation}
+where
+\begin{equation*}
+	\begin{array}{l}
+		a_{55}^{00} = B_{\alpha}^{\lambda} k_{\alpha}^{2} 
+		+ B_{\beta}^{\lambda} k_{\beta}^{2} 
+		+ 2 B_{\alpha\beta}^{\lambda} k_{\alpha} k_{\beta}, 
+		\quad a_{55}^{11} = \Lambda_{\alpha} A_{\alpha}^{-2}, 
+		\quad a_{55}^{22} = \Lambda_{\beta} A_{\beta}^{-2}, \\[2mm]
+		
+		a_{56}^{00} = a_{65}^{00} = \frac{25}{21}(\lambda_{\alpha} k_{\alpha} + \lambda_{\beta} k_{\beta}) \, \Omega \, h^{-1}, \\[2mm]
+		
+		a_{57}^{11} = a_{75}^{11} = -\frac{\Lambda_{\alpha}}{14} A_{\alpha}^{-2}, 
+		\quad a_{57}^{22} = a_{75}^{22} = -\frac{\Lambda_{\beta}}{14} A_{\beta}^{-2}, \\[2mm]
+		
+		a_{66}^{00} = \big(D_{\alpha}^{\lambda} k_{\alpha}^{2} 
+		+ D_{\beta}^{\lambda} k_{\beta}^{2} 
+		+ 2 D_{\alpha\beta}^{\lambda} k_{\alpha} k_{\beta} 
+		+ \frac{25}{21} \Omega h^{-1} \big) h^{-1}, \\
+		a_{66}^{11} = \frac{\Lambda_{\alpha}}{4} A_{\alpha}^{-2}, 
+		\quad a_{66}^{22} = \frac{\Lambda_{\beta}}{4} A_{\beta}^{-2}, \\[2mm]
+		
+		a_{67}^{00} = a_{76}^{00} = (\lambda_{\alpha} k_{\alpha} + \lambda_{\beta} k_{\beta}) \, \Omega \, h^{-1} m_A^{-1}, \\[2mm]
+		
+		a_{77}^{00} = 3 \, \Omega \, h^{-2}, 
+		\quad a_{77}^{11} = \frac{\Lambda_{\alpha}}{7} A_{\alpha}^{-2}, 
+		\quad a_{77}^{22} = \frac{\Lambda_{\beta}}{7} A_{\beta}^{-2}.
+	\end{array}
+\end{equation*}
+Here, the in-plane and bending stiffnesses are defined as
+\begin{equation*}
+	\begin{array}{l}
+		B_{\alpha} = 2 h  \bar{E}_{\alpha}, 
+		\quad D_{\alpha} = \frac{1}{3}B_{\alpha} h^{2}, 
+		\quad \Lambda_{\alpha} = 2 k' h  G_{\alpha z}, 
+		\quad k' = \frac{5}{6}, 
+		\\[2mm]
+		B_{\alpha}^{\lambda} = B_{\alpha} + \frac{25}{21} \lambda_{\alpha}^{2} \Omega, 
+		\quad D_{\alpha}^{\lambda} = D_{\alpha} + \frac{1}{3}\lambda_{\alpha}^{2} \Omega h^{2}, 
+		\quad \alpha \to \beta, 
+		\\[2mm]
+		\Omega = \frac{7}{5}  h  \bar{E}_{z}, \\[2mm]
+		B_{\alpha\beta} = 2 h  G_{\alpha\beta}, 
+		\quad B_{\alpha\beta}^{\lambda} = B_{\alpha} \nu_{\alpha\beta} + \frac{25}{21} \lambda_{\alpha} \lambda_{\beta} \Omega, \\[2mm]	
+		D_{\alpha\beta} = \frac{1}{3}B_{\alpha\beta} h^{2}, 
+		\quad D_{\alpha\beta}^{\lambda} = D_{\alpha} \nu_{\alpha\beta} + \frac{1}{3}\lambda_{\alpha} \lambda_{\beta} \Omega h^{2}.
+	\end{array}
+\end{equation*}
+
+
+\end{enumerate}
+
+Similarly, the bilinear forms of type
+\begin{equation} \label{MarchukEq22}
+	\big( \tilde{\mathbf{D}}_{\pm} \boldsymbol{\sigma}, \mathbf{u} \big)
+	= \sum_{i=1}^{n_{\{m,n\}}} \sum_{k=1}^{3} \sum_{p=0}^{2}
+	\int_{S} \tilde{d}_{ik}^{p0} 
+	\, \big\{ u \big\}_{i,p} \big\{ \sigma \big\}_{k} \,
+	A_\alpha A_\beta \, d\alpha \, d\beta
+\end{equation}
+are defined by the coefficients
+\begin{equation*}
+	\begin{array}{lll}
+		\tilde d_{11}^{00} = \mp 1 - s_{u\tau} k_\alpha h, &
+		\tilde d_{13}^{00} = s_{u\sigma} \lambda_\beta h \Delta_1, &
+		\tilde d_{13}^{10} = s_{u\sigma} \lambda_\alpha h A_\alpha^{-1}, 
+		\\[2pt]
+		\tilde d_{22}^{00} = \mp 1 - s_{u\tau} k_\beta h, &
+		\tilde d_{23}^{00} = s_{u\sigma} \lambda_\alpha h \Delta_2, &
+		\tilde d_{23}^{20} = s_{u\sigma} \lambda_\beta h A_\beta^{-1}, 
+		\\[2pt]
+		\tilde d_{31}^{00} = \big(s_{\gamma\tau} \mp \tfrac{1}{10}\delta_{n2} k_\alpha h\big) h, &
+		\tilde d_{33}^{00} = \pm s_{\gamma\sigma} \lambda_\beta h^2 \Delta_1, &
+		\tilde d_{33}^{10} = \pm s_{\gamma\sigma} \lambda_\alpha h^2 A_\alpha^{-1}, 
+		\\[2pt]
+		\tilde d_{42}^{00} = \big(s_{\gamma\tau} \mp \tfrac{1}{10}\delta_{n2} k_\beta h\big) h, &
+		\tilde d_{43}^{00} = \pm s_{\gamma\sigma} \lambda_\alpha h^2 \Delta_2, &
+		\tilde d_{43}^{20} = \pm s_{\gamma\sigma} \lambda_\beta h^2 A_\beta^{-1}, 
+		\\[2pt]
+		\tilde d_{51}^{10} = s_{u\tau} h A_\alpha^{-1}, &
+		\tilde d_{52}^{20} = s_{u\tau} h A_\beta^{-1}, &
+		\tilde d_{53}^{00} = s_{u\sigma} h(k_\alpha \lambda_\alpha + k_\beta \lambda_\beta) \mp 1, 
+		\\[2pt]
+		\tilde d_{61}^{10} = \pm \frac{1}{10}h A_\alpha^{-1}, &
+		\tilde d_{62}^{20} = \pm \frac{1}{10}h A_\beta^{-1}, &
+		\tilde d_{63}^{00} = \pm \frac{1}{10}h(k_\alpha \lambda_\alpha + k_\beta \lambda_\beta) - \frac{5}{6}, 
+		\\[2pt]
+		\tilde d_{71}^{10} = \frac{1}{15}h A_\alpha^{-1}, &
+		\tilde d_{72}^{20} = \frac{1}{15}h A_\beta^{-1}, &
+		\tilde d_{73}^{00} = \mp \frac{7}{10}.
+	\end{array}
+\end{equation*}
+where for the $\{1,2\}$-approximation:
+\[
+s_{u\tau} = \tfrac{1}{15}, \quad
+s_{u\sigma} = \tfrac{1}{6}, \quad
+s_{\gamma\tau} = -\tfrac{14}{15}, \quad
+s_{\gamma\sigma} = \tfrac{1}{10},
+\]
+and for the $\{1,0\}$-approximation:
+\[
+s_{u\tau} = \tfrac{1}{6}, \quad
+s_{u\sigma} = 1, \quad
+s_{\gamma\tau} = -\tfrac{5}{6}, \quad
+s_{\gamma\sigma} = \tfrac{1}{3}.
+\]
+If $i>5$, then $\tilde d_{ik}^{p0} = 0$ for the $\{1,0\}$-approximation.
+
+Finally, the quadratic forms are written as
+\begin{equation} \label{MarchukEq23}
+	\begin{aligned}
+		\big( C^{(j,j+1)} \boldsymbol{\sigma}^{(j,j+1)}, 
+		\boldsymbol{\sigma}^{(j,j+1)} \big)
+		&= \sum_{k=1}^{3} \int_{S} 
+		C_{kk}  \{\sigma\}_{k}^{2} 
+		A_\alpha A_\beta  d\alpha  d\beta, \\
+		\big( C_{+}^{(j+1,j+2)} \boldsymbol{\sigma}^{(j+1,j+2)}, 
+		\boldsymbol{\sigma}^{(j,j+1)} \big)
+		&= \sum_{k=1}^{3} \int_{S} 
+		C_{kk}^{+}  \{\sigma\}_{k}^{2} 
+		A_\alpha A_\beta  d\alpha  d\beta.
+	\end{aligned}
+\end{equation}
+The coefficients are given by
+\begin{equation*}
+	\begin{aligned}
+		C_{11} &= -
+		c_{11}^{(j)} \frac{h^{(j)}}{G_{\alpha z}^{(j)}}
+		- c_{11}^{(j+1)} \frac{h^{(j+1)}}{G_{\alpha z}^{(j+1)}},
+		&
+		C_{11}^{+} &= c_{11}^{+(j+1)}
+		\frac{h^{(j+1)}}{G_{\alpha z}^{(j+1)}}, 
+		\\[2mm]
+		C_{22} &= C_{11}\big|_{\alpha\to\beta},
+		&
+		C_{22}^{+} &= C_{11}^{+}\big|_{\alpha\to\beta}, 
+		\\[2mm]
+		C_{33} &= -
+		c_{33}^{(j)} \frac{h^{(j)}}{\bar E_{z}^{(j)}}
+		- c_{33}^{(j+1)} \frac{h^{(j+1)}}{\bar E_{z}^{(j+1)}},
+		&
+		C_{33}^{+} &= c_{33}^{+(j+1)}
+		\frac{h^{(j+1)}}{30 \bar E_{z}^{(j+1)}}.
+	\end{aligned}
+\end{equation*}
+Here, for the $\{1,2\}$-approximation
+\[
+c_{11} = c_{22} = \tfrac{1}{12},\quad
+c_{33} = \tfrac{2}{15},\quad
+c_{11}^{+} = c_{22}^{+} = \tfrac{1}{60},\quad
+c_{33}^{+} = \tfrac{1}{30},
+\]
+and for the $\{1,0\}$-approximation
+\[
+c_{11} = c_{22} = \tfrac{1}{4},\quad
+c_{33} = \tfrac{2}{3},\quad
+c_{11}^{+} = c_{22}^{+} = \tfrac{1}{12},\quad
+c_{33}^{+} = \tfrac{1}{3}.
+\]
+
+\section{Numerical Example}
+
+Consider the bending of an $N$‑layer cylindrical shell, represented as a rectangular in‑plane panel, subjected to a uniformly distributed transverse load (Fig.~\ref{MarchukFig1}).
+Simply supported boundary conditions are prescribed along the straight edges, while the two curved edges are free of external loads. The hinged support is assumed to act only on the bottom layer of the shell. Initially, ideal mechanical contact between the layers is assumed.
+
+
+\begin{figure}[b]
+	\centering
+	\includegraphics[width=0.9\textwidth]{MarchukFig1}
+	\caption{
+		The $5 \times 5$ and $10 \times 10$ finite element meshes 
+		of a simply supported cylindrical shell under external pressure.
+	}
+	\label{MarchukFig1}
+\end{figure}
+
+A system of dimensionless coordinates $(\xi,\varphi)$ is introduced on the middle surface of the shell:
+\[
+\xi = \frac{x}{R},
+\]
+where $R$ is the shell radius and $x$ is the coordinate along the generatrix. 
+The angle $\varphi$ is measured along the circumference. 
+Assuming thin‑walled behavior of each layer, the distinction between the coordinate systems of adjacent layers can be neglected; the layer index is therefore omitted. 
+Under these assumptions, the Lame coefficients and the principal curvatures are
+\[
+A_\xi = A_\varphi = R, \quad 
+k_\xi = 0, \quad 
+k_\varphi = \frac{1}{R},
+\]
+which implies
+\[
+\Delta_1 = \Delta_2 = 0.
+\]
+Consequently, the governing relations are obtained directly from the general expressions 
+\eqref{MarchukEq16}--\eqref{MarchukEq23}.
+
+The analysis is restricted to the $\{1,0\}$‑approximation. 
+In this formulation, the vector of generalized displacements consists of five components:
+\[
+\mathbf{u} = [
+	u_x, u_\varphi, \gamma_x, \gamma_\varphi, w_0]^{\rm T}.
+\]
+
+The calculations were performed for the following parameters: 
+Young’s modulus $E = 10^{4}$~kPa, 
+Poisson’s ratio $\nu = 0.3$, 
+and a load parameter $\sigma_{zz}{}^{+}/E = -0.001$. 
+The total shell thickness is $2h/l = 0.2$ with $l = 0.1$~m. 
+A $5 \times 5$ finite element mesh was used, resulting in 96 surface nodes and 1246 and 2016 algebraic equations for the two‑layer and three‑layer shells, respectively. 
+Convergence studies with a $10 \times 10$ mesh showed discrepancies within $1$--$3\%$, 
+confirming that the coarser mesh is sufficient.
+
+The middle surface of the shell $(\xi,\varphi) \in [0,\,b/R] \times [\varphi_0,\,\pi-\varphi_0]$ 
+is projected onto the rectangle $(x,y) \in [0,b]\times[0,b]$ using
+\[
+x = \xi R, \qquad 
+y = \tfrac{1}{2}b - R\cos \varphi.
+\]
+To eliminate tangential displacement ambiguities along $x=0$ and $y=\tfrac{1}{2}b$, the symmetry conditions
+\[
+u_\xi = \gamma_\xi = 0, \qquad 
+u_\varphi = \gamma_\varphi = 0
+\]
+are imposed, respectively.
+
+The isolines of contact stresses indicate a significant redistribution of interlayer stresses 
+compared to a linear‑through‑thickness assumption. 
+This effect is most pronounced in the edge zones and near the corners 
+(Figs.~\ref{MarchukFig2} and \ref{MarchukFig3}). 
+Along the generatrix in the central region, a tensile stress zone 
+$\sigma_{zz}{}^{(1,2)}>0$ is observed, 
+which can trigger delamination under weak interfacial bonding. 
+Elevated tangential and compressive normal stresses appear in the edge‑effect regions 
+and are likely to initiate degradation of the ideal interlayer contact, 
+consistent with the expected failure mechanisms (e.g., local plastic slip).
+
+\begin{figure}[b]
+	\centering
+	\includegraphics[width=0.9\textwidth]{MarchukFig2}
+	\caption{
+		Distribution of interlayer stresses 
+		$\sigma_{z}^{(1,2)}$, 
+		$\tau_{\xi z}^{(1,2)}$, and 
+		$\tau_{\varphi z}^{(1,2)}$ 
+		(from left to right) in the two‑layer cylindrical panel.
+	}
+	\label{MarchukFig2}
+\end{figure}
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=0.9\textwidth]{MarchukFig3}
+	\caption{
+		Interlayer stress distributions 
+		$\sigma_{z}^{(j,j+1)}$, 
+		$\tau_{\xi z}^{(j,j+1)}$, and 
+		$\tau_{\varphi z}^{(j,j+1)}$ 
+		in the three‑layer composite panel with equal layer thicknesses. 
+		\textit{Top}: interface between the upper and middle layers ($j=2$). 
+		\textit{Bottom}: interface between the middle and lower layers ($j=1$).
+	}
+	\label{MarchukFig3}
+\end{figure}
+
+\section{Conclusions} 
+
+To calculate the stress–strain state of layered shell elements in structures 
+with mechanical damage at interlayer contacts, a layer‑wise approach is proposed. 
+The three‑dimensional equations of linear elasticity for an individual layer, 
+which are formulated in orthogonal curvilinear coordinates aligned 
+with the principal curvature directions, are reduced to two‑dimensional 
+refined theories using the $\{ m,n \}$‑approximation. 
+This approach accounts for transverse shear and compressive deformations. 
+A variational formulation is first constructed for a single layer. 
+By summing the contributions from all layers, a total energy functional is 
+defined for the entire $N$‑layer composite structure. 
+Interlayer interaction conditions—both in displacements and in contact stresses— 
+are incorporated using the Lagrange multiplier method, 
+which transforms the problem into a search for a saddle‑point extremum.
+
+Due to the relationships between the displacements on interlayer surfaces 
+and the stresses on adjacent contact surfaces, derived within the 
+$\{ m,n \}$‑approximation, the resulting functional is well‑conditioned:
+
+\begin{enumerate}
+	\item It inherits positive (or non‑negative) definiteness of the quadratic form 
+	$(\mathbf{A u}, \mathbf{u})$ in terms of generalized displacements, 
+	representing the internal strain energy of the layers 
+	(positive definiteness holds if the essential boundary conditions are specified).
+	
+	\item It features negative definiteness of the quadratic form 
+	$(\mathbf{C\sigma}, \boldsymbol{\sigma})$ 
+	with respect to interlayer stresses, while maintaining the overall symmetry of the formulation.
+	
+	\item It explicitly includes displacement jumps 
+	$[\mathbf{u}]$ across the interfaces, 
+	which allows for modelling the presence and mechanisms of damage, 
+	such as delamination or slip, caused primarily by tangential interlayer stresses.
+\end{enumerate}
+
+The mixed finite element method (FEM) in terms of generalized displacements 
+and interlayer stresses for an orthotropic layer material is described in detail 
+through a sequence of ``elementary'' operations, which clearly reveal the structure 
+of the relationships between the degrees of freedom—namely, 
+the generalized displacements and interlayer stresses—and their derivatives.
+
+The proposed method can be readily adapted for the strength analysis 
+of layered shells in commonly used curvilinear coordinate systems. 
+As a verification example, numerical experiments were conducted 
+to simulate the bending behavior of a rectangular cylindrical panel 
+under external pressure, simply supported along its straight edges. 
+The resulting interlayer stress distributions revealed characteristic zones 
+of tensile normal stresses and edge effects, 
+which may serve as potential sites for the initiation and propagation of delamination‑type damages 
+or may cause loss of structural integrity, i.e., a state unsuitable for further operation.
+
+In future work, additional numerical simulations are planned 
+for various configurations of layered shells and loading conditions, 
+with particular emphasis on refining and incorporating 
+different damage initiation criteria.
+
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{Chapter27}

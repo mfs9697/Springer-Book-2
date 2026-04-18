@@ -1,0 +1,497 @@
+% !TeX root = BookN.tex
+
+\title{Numerical Analysis of Stability Loss in Structure of Layered Composite Material under Compression by Surface Load Based on Representative Element}
+\titlerunning{Stability Loss in Layered Composite Material under Compression}
+
+\author{Victor Bystrov, Volodymyr Dekret, and Valeriy Zelensky}
+
+\institute{%
+	Victor Bystrov 
+	\at \AffIMech
+	\\
+	\email{numer@inmech.kyiv.ua}
+	\and
+	Volodymyr Dekret 
+	\at \AffIMech
+	\\
+	\email{dekret@ukr.net}
+	\and Valeriy Zelensky
+	\at \AffIMech
+	\\
+	\email{numer@inmech.kyiv.ua}
+}
+
+\maketitle
+
+\abstract{
+	An approach is proposed for selecting a representative volume element (RVE) of a layered composite material to study failure mechanisms associated with stability loss under compression by surface loading.  
+	The method is based on the numerical solution of the stability problem using the three-dimensional linearized stability theory of deformable bodies, with appropriate conditions defined through computational experiments to determine the RVE.  
+	Using the selected RVE, the failure mechanism related to near-surface stability loss of the reinforcing layers under surface compression is investigated.  
+	The calculation model applies boundary conditions at the edges of a multilayer composite sample consistent with symmetry requirements.  
+	The problem is solved using the numerical grid method in a high-performance computing environment to handle large-scale discrete problems.
+}
+
+
+\graphicspath{{10_Bystrov/}}
+
+\section{Introduction}
+
+The increasing use of composite materials (CM) in the design of modern structural components, particularly in aerospace and rocket–space applications, has stimulated considerable interest in studying how structural parameters inherent to composites influence their strength and load-bearing capacity. This, in turn, has led to the important and challenging task of developing and improving computational models and numerical algorithms for analyzing the stability and failure of CMs at both the micro- and macro-scales under compressive loading. A key objective is to determine the mutual influence between the composite structure and the loading conditions on the critical stability parameters and associated failure mechanisms, especially those related to stability loss within the composite structure.
+
+For modeling damage processes in unidirectional CMs, one effective approach is \emph{computational micromechanics}~\cite{Bystrov23}, which represents the composite microstructure through a representative volume element (RVE). The RVE is defined by bounding surfaces aligned with selected coordinate planes and enclosing a sufficient number of structural components (fibers or layers) to satisfy the representativeness criteria. These bounding surfaces are subjected to prescribed external forces or displacements, depending on whether the loading is singular or combined. Local stress fields within the components and at their interfaces are typically computed using numerical methods such as the finite element or finite difference method, followed by the application of specific failure criteria to assess damage initiation.
+
+When a unidirectional CM is compressed along the direction of its components, one possible failure mechanism is the loss of stability in the reinforcing fibers or layers~\cite{Bystrov12,Bystrov15}. Such instability can lead to a reduction in load-bearing capacity or trigger other damage processes. When modeling the CM as an infinite or semi-infinite medium, the RVE boundary conditions must satisfy periodicity~\cite{Bystrov12} or symmetry~\cite{Bystrov3,Bystrov4,Bystrov5,Bystrov6} requirements.
+
+For numerical stability analysis, the original infinite or semi-infinite model is reduced to a finite-sized domain within the framework of the piecewise-homogeneous medium model, using periodicity conditions for the composite structure and symmetry conditions for its loading. This raises the question of how the number of layers included in the RVE affects the critical stability parameters. In the present study, the buckling modes and critical loads of the CM are evaluated as functions of the calculation domain length in the direction of surface loading, with the number of layers in the multilayer RVE being systematically increased.
+
+The obtained RVE dimensions are compared with the approximate method described in~\cite{Bystrov1}. Based on the RVE, near-surface buckling modes are investigated under various statically equivalent loads applied to the reinforcing layers, covering a wide range of elastic properties for both the reinforcing layers and the matrix. Additionally, a possible correlation is examined between the parameters governing the decay of the end effect in the subcritical state and the decay of the buckling modes.
+
+The analysis is conducted within the framework of the three-dimensional linearized stability theory of deformable bodies (TLSTDB)~\cite{Bystrov9,Bystrov11}, using the piecewise-homogeneous medium model. The numerical implementation employs the net method~\cite{Bystrov8} in combination with parallel algorithms for solving computational mechanics problems~\cite{Bystrov19,Bystrov20}.
+
+\section{Model Design}
+
+For a unidirectional CM under near-surface compression, the dominant failure mechanism may correspond to a stability loss in the near-surface region, where the buckling modes decay with increasing distance from the loaded boundary surface. Typically, such near-surface instability precedes the onset of internal instability. Investigating this phenomenon makes it possible to determine the minimum critical load that leads to the loss of load-bearing capacity of reinforcing components located near the composite surface. This mechanism corresponds to the end-crush fracture of CM specimens and structural elements under compression, and its study represents one of the non-classical problems in the mechanics of composite failure~\cite{Bystrov14}.
+
+The most accurate approach to studying this failure mechanism is based on the TLSTDB~\cite{Bystrov9,Bystrov11}. For a continuum-based formulation, such an approach was presented in~\cite{Bystrov10}, while for the piecewise-homogeneous body model it was developed in~\cite{Bystrov16,Bystrov17}. In both cases, when unidirectional CMs are subjected to compressive surface loading along the reinforcement direction, the only feasible initial-stage failure mechanism is near-surface instability, which precedes internal buckling. These studies assume a uniform or piecewise-uniform initial stress state. The investigation of near-surface instability is complicated by the fact that, under realistic loading configurations, a nonuniform stress–strain state develops in the vicinity of the surface load application zone (the \emph{end effect area}).
+
+For certain combinations of the elastic and geometric properties of the composite components, the end effect area can extend over considerable distances~\cite{Bystrov2,Bystrov18,Bystrov22,Bystrov25,Bystrov26}. This necessitates the analysis of CM stability for a nonuniform initial state, which may significantly influence the failure process in specimens or structural elements. In~\cite{Bystrov3,Bystrov4,Bystrov5,Bystrov6}, a computational model was proposed, based on the TLSTDB and the piecewise-homogeneous body model, for numerical analysis of this problem. The representative element of the CM was taken as a multilayer computational domain, with side boundaries satisfying symmetry conditions. In the present work, that model is further developed and applied to study the combined effects of CM structural parameters and boundary conditions in the surface loading zone on the critical loads and buckling modes, based on the RVE concept.
+
+The CM is modeled as an orthotropic material in the continuum approximation, subjected to compressive surface loading along the layer direction (normal to the surface). The adopted general concept follows~\cite{Bystrov14}:	the initial phase (start) of failure with end crushing is the near-surface loss of stability near the loaded end. For further development of failure, its possible interaction with other failure mechanisms must be considered. The theoretical strength limit for near-surface failure at the loaded end (failure with end crush) is the critical load value obtained within the chosen variant of the TLSTDB.
+
+The main parameters of the computational model, consistent with this concept, are as follows:
+\begin{enumerate}
+	\item The reinforcing components and the matrix are modeled as linear-elastic isotropic materials. This assumption is acceptable for relatively short-term loading at moderate temperatures.
+	\item The second variant of the small subcritical deformation theory of the TLSTDB~\cite{Bystrov9,Bystrov11} is used, in which the initial state is determined from geometrically linear theory. This approach is appropriate for relatively rigid reinforced composites that fail at small deformations.
+	\item External ``dead'' loads are applied, allowing the use of the static (Euler) bifurcation method in the TLSTDB framework.
+	\item Perfect bonding is assumed at the reinforcement–matrix interfaces, ensuring continuity of stress and displacement in both the subcritical and stability analyses.
+	\item The analysis is carried out in a plane strain setting, considering a longitudinal section of the layered composite.
+	\item For periodic reinforcing arrangements, periodicity or symmetry conditions may be applied at the computational domain boundaries. When symmetry conditions are used, the domain size is determined through computational experiments to ensure stable behavior of the investigated parameters with adequate accuracy.
+	\item Stability analysis under symmetry boundary conditions yields higher critical loads than under periodic conditions, and the corresponding buckling modes exhibit ``unidirectional'' behavior~\cite{Bystrov13}.
+	\item The nonuniform initial state region in the RVE is defined by the parameters of end effect decay, including the maximum decay length, geometry of the affected area, and distribution of stresses and strains. These parameters are determined using a quantitative decay criterion~\cite{Bystrov2,Bystrov22}. For symmetry boundary conditions (mixed boundary conditions), the size of this region is smaller than for the case of stress-free lateral boundaries~\cite{Bystrov2}.
+\end{enumerate}
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.63\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BystrovFig1a}
+		\caption{Layered composite material}
+		\label{BystrovFig1a}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}[t]{0.33\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BystrovFig1b}
+		\caption{Representative volume element (RVE)}
+		\label{BystrovFig1b}
+	\end{subfigure}
+	\caption{Layered CM and its RVE used for the near-surface stability loss analysis. 
+		Sym.~1, Sym.~2, Sym.~3 denote axes of symmetry: $x_{1} = 0$, $x_{1} = l_{1}$, $x_{2} = l_{2}$.}
+	\label{BystrovFig1}
+\end{figure}
+
+\section{Problem Statement}
+
+We consider the problem of determining the parameters of end effect decay for the initial stress state, as well as the associated stability problem, for a layered two-component composite with a periodic structure (Fig.~\ref{BystrovFig1a}).  
+The loading scheme corresponds to uniaxial compression of the reinforcing layers along the $Ox_{2}$ axis under a constant surface load $p^{0}$, which typically produces a nonuniform initial state.  
+The applied loading is described by
+\begin{equation} \label{BystrovEq1} 
+	p(x_{1},0) = \sigma_{22}(x_{1},0) =
+	\begin{cases}
+		p^{0}, & -\dfrac{h_{r}}{2} + k h \le x_{1} \le \dfrac{h_{r}}{2} + k h, \quad k \in \mathbb{Z}, \\
+		0,     & \text{otherwise,}
+	\end{cases}
+\end{equation}
+where $h = h_{r} + h_{m}$ is the structural period of the CM, and $h_{r}$ and $h_{m}$ denote the widths of the reinforcing and matrix layers, respectively.  
+At infinity, the load is applied to the reinforcing layers according to the same periodic scheme. Along the $Ox_{3}$ axis, the load value is constant.  
+Owing to the symmetry of the loading and the composite’s periodic structure, both the initial-state and stability problems are solved for the RVE (Fig.~\ref{BystrovFig1b}), which represents a finite computational domain. The outer layers of the RVE are reinforcing layers, with side boundaries subject to symmetry conditions.
+
+According to the second variant of the small subcritical deformation theory of the TLSTDB~\cite{Bystrov9,Bystrov11}, the stability problem is reduced to a generalized eigenvalue problem, in which the smallest eigenvalue $\mu$ corresponds to the critical load, and the associated eigenfunction 
+$\mathbf{u} = (u_{1}, u_{2})$ defines the buckling mode. The analysis is carried out in a two-dimensional setting, assuming plane strain in the $x_{1}Ox_{2}$ plane.
+
+The initial stress state is determined from the governing equations of linear elasticity:
+
+\begin{enumerate}
+	\item \emph{Equilibrium equations:}
+	\begin{equation} \label{BystrovEq2} 
+		\sigma^{0}_{ij,i} = 0, \quad x \in \Omega.
+	\end{equation}
+	
+	\item \emph{Boundary conditions:}
+	\begin{equation} \label{BystrovEq3}
+		\begin{array}{ll}
+			\sigma^{0}_{21} = 0, \quad u^{0}_{2} = 0, & 0 \le x_{1} \le l_{1}, \quad x_{2} = l_{2}, \\[2pt]
+			\sigma^{0}_{12} = 0, \quad u^{0}_{1} = 0, & (x_{1} = 0 \ \vee\  x_{1} = l_{1}), \quad 0 \le x_{2} \le l_{2}, \\[2pt]
+			\sigma^{0}_{22} = p, \quad \sigma^{0}_{21} = 0, & 0 \le x_{1} \le l_{1}, \quad x_{2} = 0.
+		\end{array}
+	\end{equation}
+	
+	
+	\item \emph{Interface conditions between layers:}
+	\begin{equation} \label{BystrovEq4} 
+		[\sigma^{0}_{i1}] = 0, 
+		\quad [u^{0}_{i}] = 0.
+	\end{equation}
+	
+	\item \emph{Constitutive relations:}
+	\begin{equation} \label{BystrovEq5} 
+		\sigma^{0}_{ij} = \delta_{ij} A_{ik} \varepsilon^{0}_{kk} 
+		+ 2 (1 - \delta_{ij}) G \varepsilon^{0}_{ij}, 
+		\quad \varepsilon^{0}_{ij} = \frac{1}{2} 
+		\bigl(u^{0}_{i,j} + u^{0}_{j,i}\bigr),
+	\end{equation}
+	where
+	\begin{align} 
+		A_{11} &= A_{22} = \frac{E (1 - \nu)}{(1 + \nu)(1 - 2\nu)}, 
+		\notag \\
+		\quad A_{12} &= \frac{E \nu}{(1 + \nu)(1 - 2\nu)}, 
+		\quad G = \frac{E}{2(1 + \nu)},
+		\label{BystrovEq6} 
+	\end{align}
+	with $A_{ij}$ elastic constants, $E$ Young’s modulus, $G$ the shear modulus, and $\nu$ Poisson’s ratio of the layers.
+\end{enumerate}
+	
+
+Following~\cite{Bystrov22}, the boundary zone $\Gamma_{\rho}$ and the decay length $\lambda_{\rho}$ of the end effect with precision~$\rho\%$ are defined as:
+\begin{equation} \label{BystrovEq7} 
+	\rho = \tilde{\rho}(x_{1},x_{2}) \big|_{x \in \Gamma_{\rho}},
+\end{equation}
+\begin{equation} \label{BystrovEq8} 
+	\lambda_{\rho} = \max_{x_{1},x_{2} \in \Gamma_{\rho}} (x_{2}),
+\end{equation}
+where the stress decay function is
+\begin{equation} \label{BystrovEq9} 
+	\tilde{\rho} = 100 \, \frac{\sigma_{22}(x) - \sigma_{\rm st}}
+	{p(x_{1},0) - \sigma_{\rm st}}.
+\end{equation}
+Here $\tilde{\rho}(x_{1},x_{2})$ characterizes the change in normal stresses in the end effect area relative to the self-equilibrated loading at $x_{2} = 0$, and $\sigma_{\rm st} = \sigma_{22}(x_{1}, l_{2})$ is the steady stress at the far boundary of the RVE in the direction of decay.
+
+The TLSTDB equations for determining the critical stability parameters are:
+
+\begin{enumerate}
+	\item \emph{Perturbation equations:}
+	\begin{equation} \label{BystrovEq10} 
+		(\sigma_{im} + \mu \, \sigma^{0}_{ik} u_{m,k})_{,i} = 0, 
+		\quad x \in \Omega.
+	\end{equation}
+	
+	\item \emph{Boundary conditions:}
+	\begin{equation} \label{BystrovEq11}
+		\begin{array}{ll}
+			(\sigma_{12} + \mu \sigma^{0}_{22} u_{1,2}) = 0, \;\; u_{2} = 0, &\quad 0 \le x_{1} \le l_{1}, \;\; x_{2} = l_{2}, 
+			\\[2pt]
+			u_{1} = 0, \;\; (\sigma_{12} + \mu \sigma^{0}_{11} u_{2,1}) = 0, &\quad (x_{1} = 0 \ \vee\ x_{1} = l_{1}), \;\; 0 \le x_{2} \le l_{2}, 
+			\\[2pt]
+			(\sigma_{m2} + \mu p u_{m,2}) = 0, &\quad 0 \le x_{1} \le l_{1}, \quad x_{2} = 0.
+		\end{array}
+	\end{equation}
+	
+	
+	\item \emph{Interface conditions between layers:}
+	\begin{equation} \label{BystrovEq12} 
+		[\sigma_{m1} + \mu \sigma^{0}_{1i} u_{m,i}] = 0, 
+		\quad [u_{i}] = 0.
+	\end{equation}
+	
+	\item \emph{Constitutive relations:}  
+	Same as Eqs.~\eqref{BystrovEq5}--\eqref{BystrovEq6}.
+\end{enumerate}
+
+The critical load is computed as
+\begin{equation} \label{BystrovEq13} 
+	p_{\rm cr} = \min |\mu| \; \frac{1}{l_{1}} 
+	\int_{0}^{l_{1}} p(x_{1}) \, dx_{1} 
+	= \min |\mu| \, p^{0} \, \frac{h_{\rm r}}{h},
+\end{equation}
+where $\min|\mu|$ is the smallest absolute eigenvalue of the problem \eqref{BystrovEq10}--\eqref{BystrovEq12}.  
+Equation~\eqref{BystrovEq13} reflects the fact that compression is applied only to the reinforcing layers.
+
+In \eqref{BystrovEq2}--\eqref{BystrovEq6} and \eqref{BystrovEq10}--\eqref{BystrovEq12}, indices take values $1$ and $2$;  
+$\wedge$ and $\vee$ denote logical “and” and “or”.  
+A superscript ``0'' denotes quantities in the initial stress–strain state.  
+For clarity, the index indicating a particular composite layer is omitted.  
+In \eqref{BystrovEq4} and \eqref{BystrovEq12}, the notation
+\[
+[f(x)] = f(x - 0) - f(x + 0)
+\]
+denotes the jump of the function $f(x)$ across an interface.
+
+\section{Representative Element Definition}\label{BystrovSec4}
+
+For the composite material and loading configuration shown in Fig.~\ref{BystrovFig1a}, the transition from a semi-infinite to a finite-size domain, corresponding to the RVE (Fig.~\ref{BystrovFig1b}), is performed by applying the periodicity condition to the composite structure and the symmetry condition to the loading.  
+The RVE selection criterion is that the computed critical loads should converge and remain stable as the number of composite layers in the computational domain increases.
+
+In this work, the influence of the computational domain length $b_{i}$ ($i=1\dots n$), along the surface loading direction is studied for a multilayered RVE of the CM. The number of layers is given by
+\[
+n = \frac{l_{1}}{h}, \quad h = h_{\rm r} + h_{\rm m},
+\]
+where $h_{\rm r}$ and $h_{\rm m}$ are the widths of the reinforcing and matrix layers, respectively. The analysis follows the scheme illustrated in Fig.~\ref{BystrovFig2}.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.3\textwidth]{BystrovFig2}
+	\caption{Scheme for RVE definition. Sym.~1, Sym.~2, and Sym.~3 denote axes of symmetry: $x_{1} = 0$, $x_{1} = l_{1}$, and $x_{2} = l_{2}$.}
+	\label{BystrovFig2}
+\end{figure}
+
+The CM parameters for the study are:
+\[
+\frac{E^{1}}{E^{2}} = 100, \quad \nu^{1} = \nu^{2} = 0.3, \quad c_{\rm r} = \frac{h_{\rm r}}{h} = 0.5,
+\]
+where $E^{1}$, $E^{2}$ and $\nu^{1}$, $\nu^{2}$ are Young’s moduli and Poisson’s ratios of the reinforcing layers and matrix, respectively, and $c_{\rm r}$ is the volume fraction of the reinforcing layers.  
+The computations were performed for $b_{i} = 2 i h$ with $i = 1, \dots, 10$. These sizes are indicated next to the corresponding curves in Fig.~\ref{BystrovFig3}.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\textwidth]{BystrovFig3}
+	\caption{Buckling modes of the middle reinforcing layer of the RVE for different values of the computational domain length along the surface loading direction:  \\
+		1 — $2h$, 2 — $4h$, \\
+		3 — $6h$, 4 — $8h$, \\
+		5 — $10h$, 6 — $12h$, \\
+		7 — $14h$, 8 — $16h$, \\
+		9 — $18h$, 10 — $20h$.}
+	\label{BystrovFig3}
+\end{figure}
+
+In Fig.~\ref{BystrovFig3}, the buckling modes are shown as the normalized perturbation displacement
+\[
+u_{2}^{*}(x_{2}^{*}) = \frac{u_{2}(x_{2} / h)}{u_{2}^{\max}},
+\]
+evaluated at the section $x_{i} = b_{i} / 2$ of the middle reinforcing layer for different computational domain sizes $b_{i}$. Here, $u_{2}^{\max}$ is the maximum displacement perturbation in that section.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BystrovFig4a}
+		\caption{Buckling mode wavelength}
+		\label{BystrovFig4a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BystrovFig4b}
+		\caption{Critical load ratio $p_{\rm cr}/p_{\rm cr}^{\mathrm{est}}$}
+		\label{BystrovFig4b}
+	\end{subfigure}
+	\caption{Dependence of (a) buckling mode wavelength and (b) critical load ratio of the middle reinforcing layer of the RVE on the computational domain length along the surface loading direction: 1 — present study, 2 — approximate method~\cite{Bystrov1}.}
+	\label{BystrovFig4}
+\end{figure}
+
+In Fig.~\ref{BystrovFig4a}, the buckling mode wavelength is plotted as a function of $b_{i}$.  
+In Fig.~\ref{BystrovFig4b}, the normalized critical load $p_{\rm cr} / p_{\rm cr}^{\mathrm{est}}$ is shown, where $p_{\rm cr}^{\mathrm{est}}$ is the critical load for $b_{10} = 20h$ (the maximum size in the computational study).  
+Curves~1 correspond to results obtained in this work using the TLSTDB within the piecewise-homogeneous medium model. Curves~2 correspond to results from~\cite{Bystrov1}, obtained by averaging normal and tangential stiffnesses for a three-layer RVE under uniform surface loading.
+
+The results lead to the following conclusions:
+\begin{itemize}
+	\item As the number of layers and the computational domain size increase, the buckling modes converge, and the dependencies of wavelength and critical load exhibit stable trends.  
+	This allows an RVE size to be specified for meso-scale studies of near-surface stability loss.
+	\item The approximate approach of~\cite{Bystrov1} does not allow such specification, owing to the absence of analytical methods for determining critical stability parameters that incorporate the composite’s internal structure.
+	\item The present results provide a basis for assessing the accuracy of computational schemes related to selecting the RVE size, enabling calculations for CM specimens with controlled precision.
+\end{itemize}
+
+For subsequent investigations of the end effect and near-surface stability of the CM, the RVE length in the $Ox_{1}$ direction was set to $l_{1} = 8h$, based on these findings.
+
+\section{Analysis of Results}
+
+The stability loss in the structure of a layered composite material with a nonuniform initial state, caused by surface compression of the reinforcing layers, is investigated. The decay of end effects and the near-surface buckling modes is studied for different values of the reinforcing layer loading period $b_{n} = n h$. The period was increased sequentially according to:
+\[
+b_{1} = h, \quad k = 0,1,\dots,8; \quad 
+b_{2} = 2h, \quad k = 0,2,4,6,8; \quad
+b_{4} = 4h, \quad k = 0,4,8,
+\]
+for the loading scheme in \eqref{BystrovEq1}.  
+In all cases, the surface load remained statically equivalent by adjusting the intensity $p^{0}$ applied to the reinforcing layers.  
+The computational domain corresponding to the RVE was specified as in Section~\ref{BystrovSec4}, and the loading scheme is shown in Fig.~\ref{BystrovFig5}.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.3\textwidth]{BystrovFig5}
+	\caption{RVE loading scheme for the reinforcing layers.}
+	\label{BystrovFig5}
+\end{figure}
+
+The domain length in the $Ox_{1}$ direction was fixed at $l_{1} = 8h$. The size $l_{2}$ in the $Ox_{2}$ direction was determined through computational experiments, increasing $l_{2}$ until the studied parameters stabilized.  
+Calculations were performed for the following mechanical and geometric parameters:
+\[
+\frac{E_{\rm r}}{E_{\rm n}} = 20, \ 100, \ 500, \ 1000, \ 1500, \quad 
+\nu_{\rm r} = \nu_{\rm n} = 0.3, \quad
+c_{\rm r} = \frac{h_{\rm r}}{h} = 0.5,
+\]
+where $E_{\rm r}$ and $E_{\rm n}$ are Young’s moduli of the reinforcing layers and matrix, $\nu_{\rm r}$ and $\nu_{\rm n}$ are Poisson’s ratios, $c_{\rm r}$ is the volume fraction of reinforcing layers, and $h_{\rm r}$ is the reinforcing layer thickness.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BystrovFig6a}
+		\caption{Buckling modes}
+		\label{BystrovFig6a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BystrovFig6b}
+		\caption{Stress decay function}
+		\label{BystrovFig6b}
+	\end{subfigure}
+	\caption{Middle reinforcing layer of the RVE at $E_{\rm r}/E_{\rm n} = 100$:  
+		(a) normalized buckling modes, (b) stress decay function, for surface load periods: 1 — $h$, 2 — $2h$, 3 — $4h$.}
+	\label{BystrovFig6}
+\end{figure}
+
+Figure~\ref{BystrovFig6} shows the normalized buckling mode
+\[
+u_{2}^{*}\left(l_{1}/2, x_{2}^{*}\right) 
+= \frac{u_{2}\left(l_{1}/2, x_{2}/h\right)}{u_{2}^{\max}},
+\]
+and the stress decay function $\tilde{\rho}(l_{1}/2, x_{2}^{*})$ for the middle reinforcing layer at $E_{\rm r}/E_{\rm n} = 100$.  
+As the surface loading period increases, the end effect area in the initial state becomes longer, while the near-surface buckling mode amplitude decreases with distance from the loaded surface.  
+Both the end effect and buckling mode wavelength decay over distances of about $14$–$18h$, corresponding to an end effect decay of $5$–$10\%$ and a buckling mode decay length of $1$–$1.5\lambda$.
+
+\begin{figure}[h!]
+	\centering
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BystrovFig7a}
+		\caption{Buckling modes}
+		\label{BystrovFig7a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BystrovFig7b}
+		\caption{Stress decay function}
+		\label{BystrovFig7b}
+	\end{subfigure}
+	\caption{Middle reinforcing layer of the RVE for a $2h$ surface load period and various stiffness ratios $E_{\rm r}/E_{\rm n}$:  
+		1 — 20, 2 — 100, 3 — 500, 4 — 1000.}
+	\label{BystrovFig7}
+\end{figure}
+
+Figure~\ref{BystrovFig7} shows that increasing $E_{\rm r}/E_{\rm n}$ slows the decay of both the end effect and the buckling mode, increasing the end effect area length. The decay limits remain approximately the same for both quantities.
+
+\begin{figure}[h!]
+	\centering
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BystrovFig8a}
+		\caption{Critical load}
+		\label{BystrovFig8a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{BystrovFig8b}
+		\caption{End effect decay length $\lambda_{5\%}$}
+		\label{BystrovFig8b}
+	\end{subfigure}
+	\caption{Middle reinforcing layer of the RVE: (a) critical load and (b) end effect decay length $\lambda_{5\%}$ vs.\ $E_{\rm r}/E_{\rm n}$ for surface load periods: 1 — $h$, 2 — $2h$, 3 — $4h$.}
+	\label{BystrovFig8}
+\end{figure}
+
+Figure~\ref{BystrovFig8} presents the critical load and the end effect decay length $\lambda_{5\%}$, determined from Eqs.~\eqref{BystrovEq7}–\eqref{BystrovEq9}.  
+Both quantities increase with $E_{\rm r}/E_{\rm n}$.  
+Increasing the surface loading period increases the end effect length but decreases the critical load.
+
+\medskip
+\textbf{Summary of findings}
+\begin{itemize}
+	\item Increasing the surface loading period enlarges the end effect area and reduces both the near-surface buckling mode amplitude and the critical load.
+	\item End effect and buckling mode decay lengths are comparable to the buckling wavelength.
+	\item Increasing $E_{\rm r}/E_{\rm n}$ increases both the end effect length and the critical load.
+	\item The effect of varying the surface loading period on decay trends is stronger than that of varying $E_{\rm r}/E_{\rm n}$.
+	\item End effect and buckling mode decay limits coincide closely, indicating a direct influence of the nonuniform initial state on the CM’s critical stability parameters.
+\end{itemize}
+
+\section{Numeric Solution}
+
+To solve the problem of determining the initial subcritical state~(\ref{BystrovEq2})--(\ref{BystrovEq6}) and the problem of determining the critical stability parameters~(\ref{BystrovEq10})--(\ref{BystrovEq13}), the net method with the basic schemes concept is used.  
+In this approach, the difference scheme for the computational domain is constructed for each grid node as a sum of the values of the basic scheme, corresponding to a difference scheme obtained by the variational-difference method on a net cell template~\cite{Bystrov8,Bystrov15}.
+
+For the numerical solution using the net method within the computational domain 
+$\overline{\Omega}$, a non-uniform difference grid is introduced, consisting of a set 
+of internal nodes~$\omega$ and boundary nodes~$\gamma$.  
+Based on the net template, the discrete problems~(\ref{BystrovEq14}) and~(\ref{BystrovEq15}), 
+which correspond to~(\ref{BystrovEq2})--(\ref{BystrovEq6}) and~(\ref{BystrovEq10})--(\ref{BystrovEq13}), 
+take the form:
+\begin{align} 
+	\mathbf{A}\,\mathbf{u} &= \boldsymbol{\Phi}, && \mathbf{x} \in \overline{\omega}, \label{BystrovEq14} \\
+	\mathbf{A}\,\mathbf{u} &= \lambda\,\mathbf{B}\,\mathbf{u}, && \mathbf{x} \in \overline{\omega}. \label{BystrovEq15}
+\end{align}
+
+According to the basic schemes concept~\cite{Bystrov8}, the matrices 
+$\mathbf{A}$, $\mathbf{B}$, and the vector~$\boldsymbol{\Phi}$ in 
+Eqs.~(\ref{BystrovEq14})--(\ref{BystrovEq15}) are obtained by summing the 
+matrices~$\mathbf{A}^{q}$, $\mathbf{B}^{q}$, and the vectors~$\boldsymbol{\Phi}^{q}$, 
+corresponding to the basic schemes on the net cell template~$\overline{\omega}$, 
+for all cells~$q = 1, \dots, Q$:
+\begin{equation} \label{BystrovEq16}
+	\begin{aligned}
+		&\mathbf{A} = \sum_{q=1}^{Q} \mathbf{A}^{q}, 
+		&&\mathbf{A}^{q} = \left( A_{ij}^{q} \right)_{2\times 2}, \\
+		&\mathbf{B} = \sum_{q=1}^{Q} \mathbf{B}^{q}, 
+		&&\mathbf{B}^{q} = \left( B_{ij}^{q} \right)_{2\times 2}, \\
+		&\boldsymbol{\Phi} = \sum_{q=1}^{Q} \boldsymbol{\Phi}^{q}, 
+		&&\boldsymbol{\Phi}^{q} = \left( \Phi_{1}^{q}, \Phi_{2}^{q} \right)^{T}.
+	\end{aligned}
+\end{equation}
+
+Expressions for the difference operators represented by 
+$\mathbf{A}$, $\mathbf{B}$, and $\boldsymbol{\Phi}$ are given in~\cite{Bystrov3,Bystrov7}.  
+The direct Cholesky method is applied to determine the initial state 
+by solving the system of linear algebraic equations (SLAE), while the 
+Subspace Iteration method is employed to determine the critical stability 
+parameters by solving the generalized eigenvalue problem (GEP).  
+In the computational experiments, both sequential~\cite{Bystrov24} and 
+parallel~\cite{Bystrov19,Bystrov20,Bystrov21} algorithms are used.
+
+For the numerical study of the initial state and stability of reinforced 
+composites, an algorithm has been developed to perform calculations in 
+a distributed computing environment consisting of a local PC and a 
+supercomputer connected via a global network.  
+A discrete model is first constructed on the local PC to assess the convergence 
+of the discrete problem and to estimate the computational resources required 
+for further calculations.  
+Depending on the problem size, the computations are performed either on the 
+local PC or on parallel computing systems to achieve the required accuracy.
+
+
+According to the computational experiments, small-scale problems can be solved locally using sequential methods for SLAE and GEP, with subsequent data preprocessing and transfer to a supercomputer node for large-scale parallel computations.  
+Parallel algorithms are implemented using MPI technology~\cite{Bystrov27} for MIMD architecture and MPI+CUDA technology~\cite{Bystrov28} for hybrid MIMD/SIMD architectures.  
+Currently, the most efficient systems are hybrid supercomputers combining multi-core CPUs with GPU accelerators.  
+In this work, the calculations were performed using the SKIT supercomputer~\cite{Bystrov29}, specifically on one computing node equipped with two eight-core Xeon E5-2600 series processors and two Tesla M2075 GPUs.
+
+Figure~\ref{BystrovFig9} shows the software components of the distributed computing environment used in the study.  
+These components constitute a problem-oriented set of applications~\cite{Bystrov15} for constructing discrete models, executing local calculations, preparing and processing data, and exchanging information with SKIT via SSH for job submission and data transfer.  
+Specialized software~\cite{Bystrov21} is used to execute parallel computations on the supercomputer.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=\textwidth]{BystrovFig9}
+	\caption{Software components of the distributed computing environment.}
+	\label{BystrovFig9}
+\end{figure}
+
+\section{Conclusions}
+
+An approach is presented for defining a representative volume element (RVE) of a layered composite material (CM) to study failure mechanisms arising from stability loss in the composite structure under compression by surface loads.  
+With this RVE definition, near-surface buckling modes and critical loads are analyzed as functions of the computational domain length along the surface loading direction and the number of layers.  
+The observed convergence of buckling modes with increasing number of layers and domain length, along with the stable trends in buckling wavelength and critical load, make it possible to specify the RVE for meso-scale studies of failure mechanisms caused by near-surface stability loss.  
+Based on this RVE, buckling modes are examined under different statically equivalent loading conditions of the reinforcing layers over a wide range of elastic parameter values for both the reinforcing layers and the matrix.  
+The relationship between the decay parameters of the end effect for a nonuniform initial state and the decay of buckling modes is also investigated.
+
+The problem is formulated using the three-dimensional linearized stability theory of deformed bodies (TLSTDB) within the framework of the piecewise homogeneous medium model and is solved numerically in a high-performance computing environment for large-scale discrete problems.
+
+Based on the results obtained, the following conclusions can be made:
+\begin{enumerate}
+	\item The calculation scheme based on the TLSTDB and the piecewise homogeneous medium model, using a multilayer computational domain with appropriate boundary conditions as the RVE, enables the investigation of failure mechanisms in various CM types and structural elements.
+	\item The results reveal a correlation between the parameters of the end effect decay, caused by a nonuniform initial state, and the critical stability parameters of the CM.  
+	Increasing the surface loading period of the reinforcing layers increases the end effect area in the initial state and leads to decreasing in both the buckling mode amplitude near the boundary surface and the critical load.
+	\item The decay length of the end effect and the near-surface buckling wavelength both increase with the elastic parameter ratio between the reinforcing layers and the matrix.  
+	These decays occur within approximately the same range, indicating a direct link between the two phenomena.
+\end{enumerate}
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{Chapter10}

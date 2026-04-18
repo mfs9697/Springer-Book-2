@@ -1,0 +1,598 @@
+% !TeX root = BookN.tex
+
+\title{Analysis of Modern Gas Turbine Engines Rotor Blades Fatigue Strength Parameters}
+\titlerunning{Fatigue Strength Parameters of Gas Turbine Rotor Blades}
+
+\author{Natalia Smetankina and Serhii Morhun}
+
+\institute{
+	Natalia Smetankina \at
+	\AffPowerMachines
+	\\
+	\email{nsmetankina@ukr.net}
+	\and
+	Serhii Morhun \at
+	\AffShipbuilding 
+	\\
+	\email{serhii.morhun@nuos.edu.ua}
+}
+
+\maketitle
+
+\graphicspath{{A04_Smetankina/}}
+
+\abstract{
+	The fatigue strength of modern gas turbine rotor blades is investigated. A refined mathematical model based on the S\"orensen--Kogaev hypothesis of fatigue damage accumulation and employing curvilinear hexahedral finite elements is developed. The calculated durability of turbine rotor blades is compared with experimental data, and the divergence between numerical and experimental results does not exceed 10\%.
+	\newline
+	The influence of gas flow parameters, blade geometry, and structural damping in the blade bandages on blade durability is analyzed. The obtained results provide a basis for further studies of the overall rotor durability and reliability, as well as for investigations of creep and fracture processes in turbine blades.
+}
+
+\section{Introduction}
+
+With the development of technologies for manufacturing polymer composite materials (PCMs) and the creation of modern equipment for producing large-scale PCM-based structures, composite materials are increasingly used in aerospace engineering, particularly in the manufacture of launch vehicle fairings. The use of PCMs makes it possible to reduce structural weight while providing large internal volumes for payload accommodation \cite{Smetankina1}. The achievements and prospects of using PCMs in the design of launch vehicle fairings are discussed in \cite{Smetankina2,Smetankina3}.
+
+Statistical analyses of failures of turbomachinery components used in power engineering show that fatigue failure of rotor elements accounts for at least 85\% of gas turbine engine failures \cite{Smetankina1}. Moreover, fatigue damage often results in a significantly lower service life of the engine compared with the estimates reported in earlier studies \cite{Smetankina2,Smetankina3}. At the same time, one of the major trends in the development of modern power engineering is the continuous increase in turbine capacity together with strict requirements for reliability and durability. One of the main approaches to achieving higher performance is increasing the temperature of the gas flow at the exit of the combustion chamber \cite{Smetankina4}. 
+
+Two main methodological approaches are typically used to evaluate the fatigue strength of solid bodies.
+
+The first approach is based on fracture mechanics and focuses on modelling the development of defects such as pores and cracks, taking into account changes in boundary conditions during operation \cite{Smetankina6,Smetankina7}. The second approach evaluates the degree of material damage without explicitly modelling the formation and growth of defects \cite{Smetankina2,Smetankina4,Smetankina8,Smetankina9}.
+
+Within the fracture mechanics approach, the fatigue strength of turbomachinery rotor elements is usually determined using crack growth rate equations, such as the Barsom, Paris--Elber, and Nelson relations \cite{Smetankina6,Smetankina7}. Several studies devoted to fatigue strength assessment of turbomachinery elements using this methodology are reported in \cite{Smetankina3,Smetankina4,Smetankina10}. However, the practical applicability of these results is often limited by the boundary conditions adopted in the analysis. In addition, the use of fracture mechanics methods requires information about the initial defect size, the critical crack length leading to failure, and the variation of material properties and the stress--strain state of the structure as cracks develop. Moreover, the calculations require a substantial amount of experimental data.
+
+During operation, the gas turbine rotor is subjected to the simultaneous action of several adverse factors associated with the influence of a high-temperature turbulent gas flow. In \cite{Smetankina11,Smetankina12}, the authors analyzed these factors in detail and determined the distributions of pressure, temperature, as well as mechanical and thermal stresses on the rotor blade surfaces. The obtained results indicate the necessity of further investigations of the thermal fatigue strength of turbine blades.
+
+However, experimental investigations of gas turbine blade fatigue are extremely challenging. Such studies require complex, high-precision, and expensive equipment due to the combined effects of high temperature, high pressure, and rotor rotation. In addition, turbine blades represent structurally inhomogeneous bodies with complex curvilinear geometry, which complicates the installation of strain gauges and thermometric sensors. Therefore, in many practical cases it is more reasonable to employ the second methodological approach. Although this approach does not allow the exact moment of structural failure to be predicted, it provides a practical tool for evaluating fatigue strength.
+
+Within this framework, two main fatigue assessment approaches are commonly used: the strain-based approach and the stress-based approach \cite{Smetankina4,Smetankina9,Smetankina10,Smetankina13}.
+
+The stress-based approach to estimating blade durability is based on determining the maximum equivalent stresses. Such calculations can be performed either in the time domain or in the frequency domain \cite{Smetankina9,Smetankina13,Smetankina14}. In the time domain, fatigue damage accumulation is typically evaluated using modified linear damage hypotheses, such as those proposed by Sorensen--Kogaev, Palmgren--Miner, Haibach, Corten--Dolan, and Marco--Starkey \cite{Smetankina8,Smetankina10,Smetankina15,Smetankina16}. 
+
+In the frequency domain, the fatigue life of turbomachinery components is determined using spectral stress functions together with relations such as the Wirsching, Chaudhury and Dover, Tunna, Hancock, Kam and Dover, Steinberg, Bishop, and Zhihua equations \cite{Smetankina9,Smetankina13,Smetankina15,Smetankina16}. In practice, measured operational parameters (loads, stresses, strains, etc.) are usually expressed as functions of forced vibration frequency. Therefore, for gas turbine blades the fatigue analysis in the frequency domain is often more convenient \cite{Smetankina17,Smetankina18}.
+
+In the present paper, a refined mathematical model is proposed for determining the equivalent stress fields in turbine rotor blades and evaluating their fatigue durability. The input data for the analysis include the results of heat transfer studies between the gas flow and turbine rotor blades obtained in \cite{Smetankina11,Smetankina12}, as well as the dynamic stress fields corresponding to different forced vibration modes reported in \cite{Smetankina16}. To verify the proposed model, the calculated results are compared with experimental data presented in \cite{Smetankina19}. In addition, the obtained stress fields are compared with the results reported in \cite{Smetankina16}, taking into account the contact interaction between impeller elements.
+
+\section{Methodology for the Turbine Blade Fatigue Strength Determination}
+
+For accurate evaluation of the fatigue strength of gas turbine blades, it is necessary to know the parameters characterizing the material resistance to fatigue failure, such as the endurance limit and the fatigue curve parameters \cite{Smetankina20,Smetankina21,Smetankina22}. These parameters are usually obtained from full-factorial fatigue experiments with a complete probability diagram. The construction of such a diagram typically requires testing from 50 to 100 specimens. In many practical cases, however, such experiments are difficult to perform because of their high cost and labor intensity.
+
+Therefore, numerical methods are often used instead. In this study, the mathematical model is based on the statistical similarity theory of fatigue fracture proposed by S\"orensen and Kogaev. An important advantage of this approach is that it allows the influence of stress concentration, scale effects, cross-sectional geometry, loading type, and material resistance to fatigue fracture to be taken into account.
+
+Assuming that the minimum strength of the blade material is equal to zero, the probability distribution of blade failure can be expressed as follows \cite{Smetankina15,Smetankina23}:
+
+\begin{equation}
+	F(\sigma_{\max}) =
+	1 - \exp\left(
+	\int_{\sigma_{\max}\varphi(X,Y,Z)>0}
+	\left[
+	\frac{\sigma_{\max}\varphi(X,Y,Z)}{\sigma_{0}}
+	\right]^{\alpha}
+	\frac{dV}{V_{0}}
+	\right)
+	\label{SmetankinaEq1}
+\end{equation}
+%
+where $V_{0}$ is the unit volume of the blade material specimen, m$^{3}$; 
+$\sigma_{0}$ is the structural strength of the blade material, MPa; 
+$\sigma_{\max}$ is the maximum stress causing blade failure, MPa; 
+$\varphi(X,Y,Z)$ is a dimensionless function of the spatial coordinates of the blade (Fig.~\ref{SmetankinaFig1}); 
+$\alpha$ is the distribution parameter \cite{Smetankina23}.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.35\textwidth]{SmetankinaFig1}
+	\caption{Three-dimensional model of the gas turbine rotor with three impellers}
+	\label{SmetankinaFig1}
+\end{figure}
+
+The mathematical expectation of the fracture stress can be written as
+
+\begin{equation}
+	\bar{\sigma}_{\max}
+	=
+	\sigma_{0}
+	\left(\frac{V_{0}}{V^{*}}\right)^{1/\alpha}
+	\Gamma\!\left(1+\frac{1}{\alpha}\right),
+	\label{SmetankinaEq2}
+\end{equation}
+%
+where 
+\(
+V^{*}=\int_{V}\!\left[\varphi(X,Y,Z)\right]^{\alpha} dV
+\)
+is the reduced volume of the blade, and $\Gamma(\cdot)$ denotes the gamma function.
+
+The ratio of the mathematical expectations for a real blade and for a reference material specimen can be expressed as
+
+\begin{equation}
+	\frac{\bar{\sigma}_{\max 1}}{\bar{\sigma}_{\max 2}}
+	=
+	\left(\frac{V_{2}^{*}}{V_{1}^{*}}\right)^{1/\alpha},
+	\label{SmetankinaEq3}
+\end{equation}
+%
+where $\bar{\sigma}_{\max 1}$ is the average endurance limit of the reference specimen $(\sigma_{-1})$, and $\bar{\sigma}_{\max 2}$ is the average endurance limit of the blade material $(\sigma_{-1})$.
+
+Based on relations \eqref{SmetankinaEq1}--\eqref{SmetankinaEq3}, the endurance limit of the blade material can be determined as
+
+\begin{equation}
+	\sigma_{-1b}
+	=
+	K_{F}K_{V}
+	\left(\frac{V_{0}^{*}}{V_{b}^{*}}\right)
+	\sigma_{-1},
+	\label{SmetankinaEq4}
+\end{equation}
+%
+where $\sigma_{-1b}$ is the blade endurance limit; $K_{F}$ is the coefficient accounting for the quality of the blade surface manufacturing \cite{Smetankina23}; $K_{V}$ is the coefficient accounting for the change in the mechanical properties of the material with increasing volume \cite{Smetankina14,Smetankina23}; $V_{0}^{*}$ is the reduced volume of the reference specimen; and $V_{b}^{*}$ is the reduced volume of the blade.
+
+Gas turbine blades can be considered as three-dimensional solid bodies with pronounced curvature \cite{Smetankina24,Smetankina25}. Therefore, similarly to the approaches used in \cite{Smetankina12,Smetankina16,Smetankina19}, a three-dimensional curvilinear eight-node hexahedral finite element is adopted for the finite element discretization of the blades (Fig.~\ref{SmetankinaFig2}). The reduced volume of the $e$th finite element can then be determined as
+
+\begin{equation}
+	V_{e}
+	=
+	\iiint_{-1}^{1}
+	\left[\varphi_{e}(X,Y,Z)\right]^{\alpha}
+	\det\!\left[J(\varsigma,\xi,\eta)\right]
+	\, d\varsigma\, d\xi\, d\eta,
+	\qquad e=1,\ldots,j,
+	\label{SmetankinaEq5}
+\end{equation}
+%
+where $V_{e}$ is the reduced volume of the finite element; $J$ is the Jacobian matrix; and $j$ is the total number of finite elements.
+
+\begin{figure}[t]
+	\sidecaption
+	\includegraphics[width=0.3\textwidth]{SmetankinaFig2}
+	\caption{Three-dimensional curvilinear eight-node hexahedral finite element}
+	\label{SmetankinaFig2}
+\end{figure}
+
+The dimensionless function of the finite element coordinates can be determined as
+
+\begin{equation}
+	\varphi_{e}(X,Y,Z)
+	=
+	\sum_{i=1}^{n} n_{i}\frac{\sigma_{i}}{\sigma_{\max}},
+	\qquad
+	e=1,\ldots,j,\; i=1,\ldots,8,
+	\label{SmetankinaEq6}
+\end{equation}
+%
+where $\varphi_{e}(X,Y,Z)$ is the coordinate function of the finite element; 
+$n_{i}$ is the shape function at the $i$th node of the finite element; 
+$\sigma_{i}$ is the equivalent stress at the $i$th node of the finite element; 
+and $\sigma_{\max}$ is the maximum dynamic stress in the blade.
+
+After determining the equivalent stresses at the nodes of the finite element model, it becomes possible to identify the most highly loaded regions of the blade that are critical from the fatigue strength point of view. To verify the accuracy and adequacy of the developed mathematical model, the obtained results were compared with experimental data reported in \cite{Smetankina19}, as well as with numerical results obtained using several linear hypotheses of fatigue damage accumulation that account for temperature effects.
+
+\section{Verification of the Developed Mathematical Model}
+
+As noted in the Introduction, several hypotheses of fatigue damage accumulation are commonly used to analyze the durability of solid bodies. Among the most widely applied are the Palmgren--Miner, Haibach, Corten--Dolan, and S\"orensen--Kogaev hypotheses. 
+
+Using the experimental results reported in \cite{Smetankina19}, the developed mathematical model based on the S\"orensen--Kogaev hypothesis was verified. For this purpose, the blade durability was evaluated according to the above hypotheses, and the obtained results were compared with the experimental data. The calculations were performed both with and without damping in the blade contact zone. The results of the calculations and the experimental measurements are presented in Table~\ref{SmetankinaTab1}.
+
+\begin{table}[!h]
+	\caption{Blade durability determined experimentally and according to various hypotheses of fatigue damage accumulation}
+	\label{SmetankinaTab1}
+	\centering
+	\begin{tabular*}{.8\textwidth}{@{\extracolsep{\fill}}lcc}
+		\toprule
+		Hypothesis & \multicolumn{2}{c}{Durability $N$, cycles} \\
+		\cmidrule(lr){2-3}
+		& Taking damping into account & Without damping \\
+		\midrule
+		Haibach            & $0.189\times10^{8}$ & $0.180\times10^{8}$ \\
+		Palmgren--Miner    & $0.212\times10^{8}$ & $0.198\times10^{8}$ \\
+		Corten--Dolan      & $0.196\times10^{8}$ & $0.171\times10^{8}$ \\
+		S\"orensen--Kogaev & $0.184\times10^{8}$ & $0.169\times10^{8}$ \\
+		Experiment         & \multicolumn{2}{c}{$1.73\times10^{7}$} \\
+		\bottomrule
+	\end{tabular*}
+\end{table}
+
+The data presented in Table~\ref{SmetankinaTab1} allow several conclusions to be drawn. First, the smallest deviation from the experimental data is observed when the S\"orensen--Kogaev hypothesis is used. Since the developed mathematical model is based on this hypothesis and on relations \eqref{SmetankinaEq1}--\eqref{SmetankinaEq6}, the model can be considered adequate and verified.
+
+Second, the calculations performed using other commonly applied fatigue damage accumulation hypotheses yield significantly higher durability values. Therefore, the results obtained using these hypotheses cannot be regarded as sufficiently accurate for the considered problem. The largest discrepancy with the experimental data was obtained when applying the Palmgren--Miner hypothesis.
+
+It should also be noted that accounting for damping has a noticeable influence on the accuracy of the results. In particular, when the S\"orensen--Kogaev hypothesis is used, taking the damping effect into account improves the agreement with experimental data by approximately 8.2\%.
+
+The data presented in Table~\ref{SmetankinaTab1} allow several conclusions to be drawn. 
+First, the smallest deviation from the experimental data is obtained when the 
+S\"orensen--Kogaev hypothesis is used for the calculations. Since the developed 
+mathematical model is based on this hypothesis and on relations 
+\eqref{SmetankinaEq1}--\eqref{SmetankinaEq6}, the model can be regarded as 
+adequate and verified.
+
+Second, calculations performed using other commonly applied fatigue damage 
+accumulation hypotheses yield higher durability values. Consequently, the 
+results obtained using these hypotheses cannot be considered sufficiently 
+accurate for the problem under consideration. The largest discrepancy with the 
+experimental data is observed when the Palmgren--Miner hypothesis is used.
+
+It should also be noted that accounting for damping has a noticeable influence 
+on the accuracy of the results. In particular, when the S\"orensen--Kogaev 
+hypothesis is applied, taking the damping effect into account improves the 
+agreement with the experimental data by up to 8.2~\%.
+
+\section{Influence of the Operational and Constructional Parameters on the Blade Fatigue Strength}
+
+\subsection{Centrifugal Force Impact}
+
+The centrifugal force arising during rotor operation depends on its rotation frequency. 
+In \cite{Smetankina12}, when studying the influence of centrifugal forces on the level of maximum dynamic stresses in the gas turbine engine rotor, the rotor rotation frequency was assumed to be constant and equal to 9500~rpm, which corresponds to the nominal operating regime of the gas turbine engine.
+
+To determine the influence of centrifugal force on the fatigue strength of the blades, the rotor rotation frequency is assumed to vary within the range from 7000 to 10000~rpm. This range corresponds to short-term engine operation under transient regimes.
+
+
+The data presented in Table~\ref{SmetankinaTab2} show that an increase in the rotor rotation frequency, and consequently in the centrifugal force, leads to an increase in the maximum equivalent stresses in the blades and to a reduction in their durability. 
+
+\begin{table}[!h]
+	\caption{Dependence of the maximum equivalent stresses in the blades and their durability on the rotor rotation frequency}
+	\label{SmetankinaTab2}
+	\centering
+	\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccc}
+		\toprule
+		Rotor rotation frequency $\Omega$, rpm & Maximum equivalent stress $\bar{\sigma}_{\max}$, MPa & Durability $N$, cycles \\
+		\midrule
+		7000  & 273.86 & $0.243\times10^{8}$ \\
+		7500  & 307.53 & $0.238\times10^{8}$ \\
+		8000  & 339.71 & $0.231\times10^{8}$ \\
+		8500  & 387.96 & $0.225\times10^{8}$ \\
+		9000  & 415.34 & $0.214\times10^{8}$ \\
+		9500  & 439.81 & $0.198\times10^{8}$ \\
+		10000 & 447.26 & $0.192\times10^{8}$ \\
+		\bottomrule
+	\end{tabular*}
+\end{table}
+
+
+Nevertheless, the calculated stresses, even within the rotor operating range of 9500--10000~rpm, remain significantly lower than the long-term strength limit of the blade material, which is approximately 700~MPa. 
+
+It should also be noted that the analysis presented in Table~\ref{SmetankinaTab2} was performed for cooled blades. According to \cite{Smetankina26,Smetankina27}, the walls of the cooling channels act as stiffening elements similar to stringers in shell structures, thereby increasing the overall structural stiffness and strength of the blade.
+
+\subsection{Impact of the Gas Flow Pressure and Temperature}
+
+Let us analyze the influence of turbulent gas flow on the fatigue strength parameters of the turbine blades. According to \cite{Smetankina11,Smetankina28}, the main factors affecting the blades are the high temperature of the gas flow and the flow pressure. In the present study it is assumed that the rotor operates under the nominal operating regime; therefore, the rotor rotation frequency is taken to be 9500~rpm, which corresponds to the conditions considered in the previous analysis.
+
+The temperature distribution over the rotor blade surface and the corresponding thermal stress fields were determined in \cite{Smetankina12}. Based on these results, the maximum equivalent stresses and the durability of the rotor blades were calculated for blade surface temperatures ranging from $300^{\circ}$C to $1000^{\circ}$C and for the first four forced vibration modes.
+
+
+The results presented in Table~\ref{SmetankinaTab3} show that an increase in the gas flow temperature leads to a significant increase in the maximum equivalent stresses in the blades and, consequently, to a rapid decrease in their durability. This tendency becomes particularly pronounced when the gas flow temperature increases from $800^{\circ}$C to $1000^{\circ}$C.
+
+\begin{table}[!h]
+	\caption{Dependence of the maximum equivalent stresses in the blades and their durability on the blade surface temperature}
+	\label{SmetankinaTab3}
+	\centering
+	\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}cccc}
+		\toprule
+		\makecell{Forced vibration\\harmonic index $k$} &
+		\makecell{Forced vibration\\frequency $f$, Hz} &
+		\makecell{Maximum equivalent\\stress $\bar{\sigma}_{\max}$, MPa} &
+		\makecell{Durability $N$,\\cycles} \\
+		\midrule
+		\multicolumn{4}{c}{Blade surface temperature $T=300^{\circ}$C} \\
+		\midrule
+		$k=2$ & 1139.6 & 127.9 & $0.154\times10^{9}$ \\
+		$k=3$ & 2574.2 & 196.4 & --- \\
+		$k=4$ & 2718.5 & 327.9 & --- \\
+		\midrule
+		\multicolumn{4}{c}{Blade surface temperature $T=550^{\circ}$C} \\
+		\midrule
+		$k=2$ & 1065.9 & 267.4 & $0.997\times10^{8}$ \\
+		$k=3$ & 2312.8 & 296.4 & --- \\
+		$k=4$ & 2456.9 & 327.9 & --- \\
+		\midrule
+		\multicolumn{4}{c}{Blade surface temperature $T=800^{\circ}$C} \\
+		\midrule
+		$k=2$ & 992.6 & 384.2 & $0.582\times10^{8}$ \\
+		$k=3$ & 2184.6 & 497.9 & --- \\
+		$k=4$ & 2275.3 & 520.4 & --- \\
+		\midrule
+		\multicolumn{4}{c}{Blade surface temperature $T=1000^{\circ}$C} \\
+		\midrule
+		$k=2$ & 868.2 & 583.9 & $0.128\times10^{8}$ \\
+		$k=3$ & 1876.7 & 676.2 & --- \\
+		$k=4$ & 2090.8 & 752.5 & --- \\
+		\bottomrule
+	\end{tabular*}
+\end{table}
+
+However, the data presented in Table~\ref{SmetankinaTab3} do not account for the influence of cooling air temperature. In practice, the cooling air for turbine blades is supplied from the high-pressure compressor; therefore, its temperature usually lies in the range from $300^{\circ}$C to $450^{\circ}$C. The influence of cooling air temperature on the durability of cooled blades operating at a gas flow temperature of $1000^{\circ}$C is illustrated in Fig.~\ref{SmetankinaFig3}.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\textwidth]{SmetankinaFig3}
+	\caption{Dependence of blade durability on the cooling air temperature}
+	\label{SmetankinaFig3}
+\end{figure}
+
+The dependence shown in Fig.~\ref{SmetankinaFig3} indicates that a decrease in the cooling air temperature leads to an increase in blade durability. In the presence of cooling, the durability of the blades can increase by up to approximately 17\%. Moreover, decreasing the cooling air temperature by every $50^{\circ}$C results in an increase in durability of about $0.58\times10^{7}$ cycles.
+
+At the same time, significant temperature gradients between the blade surface and the cooling air may lead to intensive crack initiation and propagation, which is also undesirable from the standpoint of structural reliability.
+
+The gas flow passing through the impellers generates pressure fields on the blade surfaces. 
+This pressure distribution is non-uniform and decreases from the blade trough to its back surface. 
+The pressure fields acting on the blade surfaces due to the gas flow were determined using computational fluid dynamics analysis and are presented in \cite{Smetankina11}. 
+Based on these data, the influence of gas flow pressure on blade durability and fatigue strength can be evaluated.
+
+The results presented in Table~\ref{SmetankinaTab4} illustrate the patterns of variation of the maximum equivalent stresses in the rotor blades caused by the pressure acting on their surfaces. 
+The obtained stresses show that for the forced vibration mode $k=4$, which is critical from the standpoint of blade resonance \cite{Smetankina10,Smetankina16,Smetankina28}, the maximum equivalent stresses increase rapidly.
+
+\begin{table}[!h]
+	\caption{Dependence of the maximum equivalent stresses in the blades on the blade surface pressure}
+	\label{SmetankinaTab4}
+	\centering
+	\begin{tabular*}{.7\textwidth}{@{\extracolsep{\fill}}ccc}
+		\toprule
+		\makecell{Forced vibration\\harmonic index $k$} &
+		\makecell{Forced vibration\\frequency $f$, Hz} &
+		\makecell{Maximum equivalent\\stress $\bar{\sigma}_{\max}$, MPa} \\
+		\midrule
+		\multicolumn{3}{c}{Blade surface pressure $p=400$ kPa} \\
+		\midrule
+		$k=2$ & 1139.6 & 145.2 \\
+		$k=3$ & 2574.2 & 218.9 \\
+		$k=4$ & 2718.5 & 354.6 \\
+		\midrule
+		\multicolumn{3}{c}{Blade surface pressure $p=600$ kPa} \\
+		\midrule
+		$k=2$ & 1065.9 & 312.6 \\
+		$k=3$ & 2312.8 & 365.8 \\
+		$k=4$ & 2456.9 & 397.3 \\
+		\midrule
+		\multicolumn{3}{c}{Blade surface pressure $p=800$ kPa} \\
+		\midrule
+		$k=2$ & 992.6 & 408.9 \\
+		$k=3$ & 2184.6 & 541.6 \\
+		$k=4$ & 2275.3 & 612.8 \\
+		\bottomrule
+	\end{tabular*}
+\end{table}
+
+It should also be noted that the maximum equivalent stresses obtained when both gas flow pressure and temperature are taken into account are approximately 15\% lower than the maximum dynamic and thermal stresses calculated separately in \cite{Smetankina12,Smetankina16}. 
+This observation should be taken into account in further investigations.
+
+
+
+The influence of gas flow pressure on blade durability is illustrated in Fig.~\ref{SmetankinaFig4}.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\textwidth]{SmetankinaFig4}
+	\caption{Dependence of blade durability on gas flow pressure}
+	\label{SmetankinaFig4}
+\end{figure}
+
+The diagram shown in Fig.~\ref{SmetankinaFig4} demonstrates that an increase in gas flow pressure leads to a significant reduction in blade durability. 
+It should also be noted that a pressure of $800$~kPa on the blade surfaces results in the highest equivalent stresses and the largest forced vibration frequencies.
+
+\subsection{Impact of Blade Geometry}
+
+According to the studies presented in \cite{Smetankina9,Smetankina11,Smetankina12,Smetankina26,Smetankina28}, the blade chord length and twist angle significantly affect the pressure and temperature distribution of the gas flow on the blade surface. Therefore, it is necessary to analyze the influence of variations in these parameters, as well as the blade thickness, on the magnitude of the maximum equivalent stresses in the turbine blades.
+
+It should be noted that variations in the blade chord and twist angle cannot be large, since this may lead to substantial changes in the gas flow velocity distribution and, consequently, to a reduction in the overall turbine efficiency \cite{Smetankina29,Smetankina30,Smetankina31,Smetankina32}.
+
+Let us consider the influence of the main geometric characteristics of the blade, namely the chord length, thickness, and twist angle, on the maximum equivalent stresses in the blade. During the study, the gas flow velocity was allowed to vary by no more than 5\% from the nominal operating regime. Analysis of the graphical dependences shown in Figs.~\ref{SmetankinaFig5}--\ref{SmetankinaFig7} demonstrates that increasing the blade chord (Fig.~\ref{SmetankinaFig5}) leads to an increase in the blade surface area and, consequently, to a decrease in the gas flow pressure acting on the blade surface.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\textwidth]{SmetankinaFig5}
+	\caption{Dependence of the blade maximum equivalent stresses on the blade chord $b$: 
+		1~--- accelerated operating regime; 2~--- nominal operating regime}
+	\label{SmetankinaFig5}
+\end{figure}
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\textwidth]{SmetankinaFig6}
+	\caption{Dependence of the blade maximum equivalent stresses on the blade thickness $c$: 
+		1~--- accelerated operating regime; 2~--- nominal operating regime}
+	\label{SmetankinaFig6}
+\end{figure}
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\textwidth]{SmetankinaFig7}
+	\caption{Dependence of the blade maximum equivalent stresses on the blade twist angle $\alpha$: 
+		1~--- accelerated operating regime; 2~--- nominal operating regime}
+	\label{SmetankinaFig7}
+\end{figure}
+
+An increase in the twist angle (Fig.~\ref{SmetankinaFig7}) results in an increase in the equivalent stresses in the blades. This is explained by the fact that an increase in the twist of the peripheral blade section relative to the root section leads to an increase in the overall blade stiffness.
+
+In contrast, increasing the blade thickness (Fig.~\ref{SmetankinaFig6}) leads to a reduction in stresses because the cross-sectional area of the blade increases.
+
+\begin{figure}[t]
+		\sidecaption[t]
+	\includegraphics[width=0.64\textwidth]{SmetankinaFig8}
+	\caption{Dependence of the blade maximum equivalent stresses on the cooling channel width $b_{ch}$: 
+		1~--- accelerated operating regime; 2~--- nominal operating regime}
+	\label{SmetankinaFig8}
+\end{figure}
+
+In \cite{Smetankina26}, it was shown that when analyzing the influence of blade cooling cavity parameters, such as the cooling channels, their walls can be considered as a system of stringer-type stiffeners similar to those in shell structures. Based on this assumption, it can be concluded that an increase in the height of the channel walls leads to a reduction in the equivalent stresses in the blade (Fig.~\ref{SmetankinaFig9}).
+
+Increasing the thickness of the channel walls (Fig.~\ref{SmetankinaFig8}) also leads to a decrease in the equivalent stresses, since the overall structural stiffness increases and local plastic deformation is reduced.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.648\textwidth]{SmetankinaFig9}
+	\caption{Dependence of the blade maximum equivalent stresses on the cooling channel height $l$: 
+		1~--- accelerated operating regime; 2~--- nominal operating regime}
+	\label{SmetankinaFig9}
+\end{figure}
+
+However, changes in the blade geometric parameters may also lead to an increase in thermal stresses due to modifications in the heat transfer conditions occurring during the cooling process. Therefore, in order to maintain optimal cooling conditions, the thickness of the cooling channel walls should not exceed $5$~mm, while their height should not exceed $15$~mm.
+
+Summarizing the results of the analysis of blade geometry influence on fatigue strength, it can be concluded that increasing the blade chord and thickness generally improves the fatigue strength of the blades. The twist angle should preferably lie within the range of $30^{\circ}$--$35^{\circ}$. As for the geometric parameters of the cooling cavity, increasing the size of the cooling channel walls also contributes to improving the blade fatigue strength \cite{Smetankina33,Smetankina34}. However, compared with the previously analyzed operational parameters, the influence of blade geometry on fatigue strength is less significant. Moreover, modifications of blade geometry are strongly constrained by the requirements of gas dynamics and heat transfer.
+
+\subsection{Impact of Structural Damping in Blade Bandages}
+
+The studies devoted to the influence of the geometric parameters of blade bandages on the forced vibration frequencies of the blades \cite{Smetankina35} have shown that, in addition to their primary function of connecting the blades into an impeller, the bandages also provide structural damping of forced blade vibrations (Fig.~\ref{SmetankinaFig10}). 
+
+Therefore, it is necessary to analyze their influence on the fatigue strength parameters of the blades.
+
+Tables~\ref{SmetankinaTab5}--\ref{SmetankinaTab9} present the values of the maximum equivalent stresses in the blades for the two forced vibration frequencies that are the most critical from the standpoint of resonance, namely $f=1876.7$~Hz and $f=2090.8$~Hz.
+
+\begin{table}[!h]
+	\caption{Dependence of the maximum equivalent stresses in the blades on the bandage length}
+	\label{SmetankinaTab5}
+	\centering
+	\begin{tabular*}{.7\textwidth}{@{\extracolsep{\fill}}ccc}
+		\toprule
+		\makecell{Bandage length\\$l_b$, mm} &
+		\multicolumn{2}{c}{\makecell{Maximum equivalent stress $\bar{\sigma}_{\max}$, MPa}} \\
+		\cmidrule(lr){2-3}
+		& $f=1876.7$ Hz & $f=2090.8$ Hz \\
+		\midrule
+		20.0 & 210.0 & 216.5 \\
+		25.0 & 218.5 & 223.7 \\
+		30.0 & 226.0 & 231.5 \\
+		35.0 & 239.0 & 242.9 \\
+		40.0 & 249.2 & 254.3 \\
+		\bottomrule
+	\end{tabular*}
+\end{table}
+
+\begin{table}[!h]
+	\caption{Dependence of the maximum equivalent stresses in the blades on the bandage width}
+	\label{SmetankinaTab6}
+	\centering
+	\begin{tabular*}{.7\textwidth}{@{\extracolsep{\fill}}ccc}
+		\toprule
+		\makecell{Bandage width\\$b_b$, mm} &
+		\multicolumn{2}{c}{\makecell{Maximum equivalent stress $\bar{\sigma}_{\max}$, MPa}} \\
+		\cmidrule(lr){2-3}
+		& $f=1876.7$ Hz & $f=2090.8$ Hz \\
+		\midrule
+		12.0 & 242.0 & 249.8 \\
+		14.0 & 230.0 & 237.1 \\
+		16.0 & 216.0 & 224.6 \\
+		18.0 & 209.0 & 214.9 \\
+		20.0 & 198.0 & 205.7 \\
+		\bottomrule
+	\end{tabular*}
+\end{table}
+
+\begin{table}[!h]
+	\caption{Dependence of the maximum equivalent stresses in the blades on the bandage thickness}
+	\label{SmetankinaTab7}
+	\centering
+	\begin{tabular*}{.7\textwidth}{@{\extracolsep{\fill}}ccc}
+		\toprule
+		\makecell{Bandage thickness\\$c_b$, mm} &
+		\multicolumn{2}{c}{\makecell{Maximum equivalent stress $\bar{\sigma}_{\max}$, MPa}} \\
+		\cmidrule(lr){2-3}
+		& $f=1876.7$ Hz & $f=2090.8$ Hz \\
+		\midrule
+		1.0 & 199.0 & 203.1 \\
+		2.5 & 211.0 & 216.9 \\
+		3.0 & 220.5 & 225.5 \\
+		4.0 & 232.0 & 236.2 \\
+		5.0 & 240.0 & 245.9 \\
+		\bottomrule
+	\end{tabular*}
+\end{table}
+
+\begin{table}[!h]
+	\caption{Dependence of the maximum equivalent stresses in the blades on the depth of the seal groove}
+	\label{SmetankinaTab8}
+	\centering
+	\begin{tabular*}{.7\textwidth}{@{\extracolsep{\fill}}ccc}
+		\toprule
+		\makecell{Seal groove depth\\$h_b$, mm} &
+		\multicolumn{2}{c}{\makecell{Maximum equivalent stress $\bar{\sigma}_{\max}$, MPa}} \\
+		\cmidrule(lr){2-3}
+		& $f=1876.7$ Hz & $f=2090.8$ Hz \\
+		\midrule
+		1.0 & 241.0 & 245.1 \\
+		1.5 & 232.5 & 239.5 \\
+		2.0 & 227.5 & 232.7 \\
+		3.0 & 219.0 & 225.8 \\
+		\bottomrule
+	\end{tabular*}
+\end{table}
+
+\begin{table}[!h]
+	\caption{Dependence of the maximum equivalent stresses in the blades on the width of the seal groove}
+	\label{SmetankinaTab9}
+	\centering
+	\begin{tabular*}{.7\textwidth}{@{\extracolsep{\fill}}ccc}
+		\toprule
+		\makecell{Seal groove width\\$b_{bl}$, mm} &
+		\multicolumn{2}{c}{\makecell{Maximum equivalent stress $\bar{\sigma}_{\max}$, MPa}} \\
+		\cmidrule(lr){2-3}
+		& $f=1876.7$ Hz & $f=2090.8$ Hz \\
+		\midrule
+		5.0 & 247.0 & 250.1 \\
+		6.0 & 240.0 & 245.8 \\
+		7.0 & 235.0 & 239.7 \\
+		8.0 & 230.0 & 232.5 \\
+		\bottomrule
+	\end{tabular*}
+\end{table}
+
+Analysis of the obtained results (Tables~\ref{SmetankinaTab5} and \ref{SmetankinaTab7}) indicates that increasing the bandage length and height leads to an increase in the maximum equivalent stresses in the blades. An increase in the bandage width (Table~\ref{SmetankinaTab7}) also results in higher stresses because contact between the blade bandages mainly occurs along their side surfaces. In addition, assembly tension is applied to these surfaces.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.35\textwidth]{SmetankinaFig10}
+	\caption{Element of the gas turbine rotor impeller with bandages}
+	\label{SmetankinaFig10}
+\end{figure}
+
+
+
+Increasing the depth and width of the bandage groove seal (Tables~\ref{SmetankinaTab8} and \ref{SmetankinaTab9}) increases the compliance of the impeller connection and consequently reduces the maximum equivalent stresses in the blades.
+
+
+
+
+
+
+\section{Recommendations for Increasing Blade Fatigue Strength}
+
+The results of the comprehensive investigation of gas turbine blade fatigue strength make it possible to formulate several recommendations aimed at increasing blade service life and improving fatigue strength parameters.
+
+To achieve these objectives, the following measures can be applied.
+
+\begin{enumerate}
+	
+	\item \emph{Methods for damping forced blade vibrations.}
+	These include the use of materials with high damping capacity, such as nickel--titanium alloys or other composite materials; the application of structural damping methods in the contact zones between the blades and the disk, and especially in the contact areas of the blade bandages; as well as the use of aerodynamic damping methods.
+	
+	The results of the calculations of the maximum equivalent stresses in the blades, taking into account the influence of structural damping, indicate that changes in the geometric parameters of the blade bandages significantly affect the values of these stresses. In particular, the bandage width and thickness have a noticeable influence (Tables~\ref{SmetankinaTab6} and \ref{SmetankinaTab7}).
+	
+	\item \emph{Methods for reducing heat flux between the gas flow and the blade material.}
+	These methods include the use of heat-shielding coatings made of ceramic materials with low thermal conductivity, coatings that increase the heat resistance of the material (for example, aluminum oxide coatings), and multicomponent metallic coatings that improve heat resistance, such as nickel--chromium--aluminum--yttrium systems.
+	
+	\item \emph{Methods of blade cooling.}
+	In particular, convective cooling can be used by removing heat from the cooling channel surfaces inside the blade cavity by means of an air flow. Some changes in the geometric parameters of the cooling channels are also possible. The optimal design of the blade cooling cavity involves improving the main geometric parameters of the cooling channels (Figs.~\ref{SmetankinaFig8} and \ref{SmetankinaFig9}).
+	
+\end{enumerate}
+
+The use of expensive heat-resistant alloys increases the cost of the material but reduces the need for intensive cooling. Conversely, the use of more complex and efficient cooling systems increases the manufacturing cost but allows the use of less expensive materials. Therefore, the design of an optimal cooling system for gas turbine blades requires a balanced compromise between material properties, cooling efficiency, and overall cost.
+
+If gas turbine blades do not operate in the dynamic resonance region, their fatigue strength becomes significantly higher, and the evaluation of equivalent stresses and durability can be performed using quasi-static analysis methods. Consequently, during the design of gas turbine rotors, resonance phenomena should be avoided, and particular attention should be paid to fatigue strength calculations for critical forced vibration modes.
+
+By modifying the geometric parameters of the blade (within limits that do not contradict aerodynamic requirements), it is possible to reduce the level of maximum equivalent stresses and identify the most dangerous forced vibration modes.
+
+It should also be noted that, when designing gas turbine blades according to the fatigue strength criterion, various linear hypotheses of fatigue damage accumulation may be used to verify the reliability of the developed mathematical model. However, the smallest deviation from experimental data was obtained when the S\"orensen--Kogaev hypothesis was applied.
+
+\section{Conclusion}
+
+The study presents the main principles of an improved mathematical model for determining the fatigue strength and durability of gas turbine engine rotor blades. The proposed model differs from existing approaches by comprehensively accounting for the combined influence of turbulent gas flow pressure and high temperature, blade geometric characteristics, structural damping, and centrifugal forces on the fatigue strength parameters of the blades.
+
+An important advantage of the proposed model is its versatility, which allows it to be applied to the analysis of turbine rotor blades in various types of gas turbine engines regardless of the number of impellers or the geometric characteristics of the blades. The developed mathematical model is based on the S\"orensen--Kogaev hypothesis of fatigue damage accumulation together with the Bugsy equation and combines high accuracy of the obtained results with a relatively simple calculation procedure. This is demonstrated by the comparison of the calculated results with the data obtained using the Corten--Dolan, Palmgren--Miner, and Haibach hypotheses, as well as with experimental results.
+
+The influence of gas flow parameters, in particular temperature and pressure, on blade fatigue strength was also investigated. The results show that the most significant factors affecting blade durability are high gas temperatures and forced vibration. Modern gas turbine engines operate at gas flow temperatures of about $1000^{\circ}$C and higher; therefore, additional investigations related to blade creep behavior are required. The obtained results also confirm that a decrease in the cooling air temperature in the blade cavity leads to a reduction in the maximum equivalent stresses and to an increase in blade durability. However, due to the design features of gas turbine engines, the cooling air temperature usually cannot be lower than approximately $350^{\circ}$C.
+
+The influence of gas flow pressure and centrifugal forces was also analyzed, and the corresponding values of the maximum equivalent stresses in the blades were determined for the flow pressure and rotor rotation speed corresponding to the nominal operating regime of the gas turbine engine.
+
+Additional studies were performed to evaluate the influence of blade geometric parameters on fatigue strength. It was shown that increasing the blade chord and thickness leads to a more uniform distribution of the gas flow pressure over the blade surface and, consequently, to an increase in blade fatigue strength. The influence of structural damping on blade fatigue strength was also investigated in detail. For the two most critical near-resonant forced vibration modes, the influence of the geometric parameters of the blade bandages on fatigue strength was analyzed. As a result, the optimal values of bandage height, width, and thickness, as well as the depth and width of the sealing groove, were determined.
+
+The results indicate that the most significant reduction in the maximum equivalent stresses is achieved by increasing the thickness and width of the bandage shelf. However, the influence of structural damping on blade durability is less pronounced than the influence of gas flow parameters and the geometric characteristics of the blade itself.
+
+\bibliographystyle{unsrtnat}
+\bibliography{ChapterA04}
+

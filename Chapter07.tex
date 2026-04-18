@@ -1,0 +1,571 @@
+\title{Justification of Mechanical Properties for Modern Polymer Materials to Ensure Stability and Insulation of Dual-Purpose Underground Structures}
+\titlerunning{Polymer Properties for Stability of Underground Structures}
+
+\author{Anatolii Bulat, Oleksandr Krukovskyi, Serhii Kurnosov, and Serhii Makeiev}
+
+\institute{
+	Anatolii Bulat 
+	\at 
+	\AffGeoMech
+	 \\
+	\email{bulat@nas.gov.ua}
+	\and
+	Oleksandr Krukovskyi 
+	\at 
+	\AffGeoMech 
+	\\
+	\email{igtm@ukr.net}
+	\and
+	Serhii Kurnosov 
+	\at 
+	\AffGeoMech
+	 \\
+	\email{kurnosov@nas.gov.ua}
+	\and
+	Serhii Makeiev
+	 \at 
+	\AffGeoMech
+}
+\maketitle
+
+\abstract{
+	The physical, mechanical, and insulating properties of polymers synthesized from six different types of two-component resins produced by the German manufacturers MC and Carbo were investigated under laboratory conditions. The experimental methodology enables control over polymer density by adjusting the preparation pressure, simulating various parameters of resin injection into rock masses or the supported gaps of underground structures. Relationships between polymer density and both wave resistance and water impermeability were established. Finite element modeling was employed to evaluate the effectiveness of combined rock support using steel and injection anchors under complex geological and filtration conditions. The results demonstrate that such a system significantly enhances stress distribution and reduces permeability in fractured rock zones. Based on these findings, technological solutions and a construction scheme were proposed to ensure the stability and insulation of underground structures in hard, fractured, water-saturated rocks under both static and dynamic loads. The proposed scheme incorporates combined support and leverages modern polymer resins tailored to geological conditions and structural requirements.
+}
+
+\section{Introduction}
+
+Given the functions of underground dual-purpose structures, their support systems must fulfill three essential objectives: (1) ensure structural stability under static rock pressure, (2) provide effective isolation from groundwater, and	(3) protect against additional dynamic loads caused by explosions of various origins~\citep{Bulat1,Bulat2,Bulat3,Bulat4,Bulat5,Bulat6}.
+
+Explosions of powerful charges—especially those that penetrate into the rock mass before detonation—pose a particular threat~\citep{Bulat7,Bulat8}. 
+An underground explosion (i.e., one occurring in a confined space) induces two distinct zones of rock mass disturbance: a zone of inelastic deformations near the explosion epicenter, and a surrounding zone of elastic deformations. 
+In the inelastic zone, irreversible rock failure occurs~\citep{Bulat9,Bulat10,Bulat11,Bulat12}, while in the elastic zone, soil particles oscillate without compromising the integrity of the rock mass.
+
+The structural stability under dynamic loads from seismic ground motions—whether natural (earthquakes) or anthropogenic (explosions)—is typically assessed using the peak particle velocity (PPV) criterion~\citep{Bulat13,Bulat14}. 
+Long-term tunnel supports are commonly made from metal (anchors, frames, tubing, reinforced components) and concrete (precast segments, shotcrete, etc.). 
+When a stress wave propagates through the rock, it exerts alternating compressive and tensile loads on these systems~\citep{Bulat15}. 
+Concrete, while strong in compression, has a tensile strength roughly an order of magnitude lower~\citep{Bulat16,Bulat17,Bulat18}, making it the weak link. 
+Therefore, the stability of the tunnel lining is more appropriately evaluated in terms of the peak amplitude of stress waves transmitted into the concrete. 
+According to established criteria, the relative strain in concrete should not exceed $2.5 \times 10^{-3}$~1/m~\citep{Bulat19}.
+
+The amplitude of stress waves decays exponentially with distance from the explosion source. 
+There are several approaches to mitigate their impact:
+\begin{enumerate}
+	\item Increasing the depth of the structure to enlarge the distance from potential explosions. While effective, this significantly increases construction and operational costs.
+	\item Increasing the thickness of the concrete lining, which also adds considerable expense.
+	\item Applying a protective layer of elastic polymeric materials in the supported gap between the adjacent rock mass and the concrete lining to dampen the transmission of stress waves~\citep{Bulat20,Bulat21,Bulat22}.
+\end{enumerate}
+
+In denser and harder rocks, stress waves attenuate more slowly, which increases the risk to concrete linings even at larger distances. 
+However, natural fractures in such rocks enhance energy dissipation, accelerating wave attenuation. 
+Therefore, it is advisable to locate underground dual-purpose structures in hard yet fractured rock masses. 
+However, this introduces two engineering challenges: (1) ensuring stability under static rock pressure, which depends strongly on the degree of natural and technological fracturing; and (2) achieving groundwater isolation, as water may infiltrate through extensive crack networks.
+
+Both problems can be addressed through advanced rock reinforcement and water-control techniques~\citep{Bulat23,Bulat24,Bulat25,Bulat26}. 
+One such method is pressure grouting with modern polymer resins. 
+This involves injecting liquid compounds into the rock, which then cure to form a rigid framework that strengthens the surrounding mass and blocks water pathways. 
+The resins used must demonstrate high crack penetrability, strong adhesion to rock surfaces, and substantial post-cure mechanical strength.
+
+Two grouting methods are commonly employed. 
+The first involves injecting resins through boreholes using packers to prevent backflow under pressure. 
+The resin spreads radially and fills nearby cracks. 
+The second uses perforated steel anchors as injection conduits, combining chemical stabilization with mechanical reinforcement~\citep{Bulat27}.
+
+The aim of this research is to determine the appropriate use cases for modern polymeric materials in underground structure protection, based on their mechanical characteristics.
+
+
+
+\section{Methodology for Studying the Polymer Physical and Mechanical Properties}
+
+To ensure the stability and insulation of underground structures, it is proposed to use polymers that are formed as a result of curing of modern two-component resins from German manufacturers, listed in Table~\ref{BulatTab1}.
+
+\begin{table}[h!]
+	\centering
+	\caption{Physical and technical properties of polymer resins}
+	\label{BulatTab1}
+	\resizebox{\textwidth}{!}{%
+		\begin{tabular}{lllllll}
+			\toprule
+			\makecell[l]{Name of \\ polymer resin} &
+			\makecell[l]{Density, \\ kg/dm$^3$} &
+			\makecell[l]{Viscosity, \\ mPa$\cdot$s} &
+			\makecell[l]{Working time, \\ min} &
+			\makecell[l]{Expansion\\ coefficient \\ with water} &
+			\makecell[l]{Application \\ temperature, \\ $^\circ$C} &
+			\makecell[l]{Strength parameters \\ of polymer} \\
+			\midrule
+			
+			\makecell[l]{MC Montan \\Injekt 2300 flow} &
+			1.04 & 55 & 70 & 1.04 & 6--35 &
+			\makecell[l]{Tensile strength: \\ 0.6 MPa} \\
+			\midrule
+			
+			\makecell[l]{MC Montan \\ Injekt 2700} &
+			1.13 & 200 & 0.5 & 1--10 & 6--35 &
+			\makecell[l]{Flexural strength: \\ 65 MPa;\\ Shore hardness: \\ 75} \\
+			\midrule
+			
+			\makecell[l]{MC Montan \\ Injekt DS} &
+			1.13 & 55 & 35 & 4 & 5--40 &
+			\makecell[l]{Tensile strength: \\0.6 MPa} \\
+			\midrule
+			
+			\makecell[l]{MC Montan \\ Injekt FN} &
+			1.13 & 300 & 1 & 2--10 & 6--35 &
+			\makecell[l]{Tensile strength: \\ 65 MPa;\\ Compressive strength: \\ 75 MPa} \\
+			\midrule
+			
+			Carbo Crack Seal H$^+$ &
+			\makecell[l]{0.98 (A)\\1.22 (B)} &
+			\makecell[l]{320 (A)\\60 (B)} &
+			600 & 1 & 10--30 &
+			\makecell[l]{Tensile strength: \\ 0.58 MPa} \\
+			\midrule
+			
+			\makecell[l]{Carbo Pur WF (A)\\Carbo Pur WF (B)} &
+			\makecell[l]{1.03\\1.23} &
+			\makecell[l]{290--550\\200--500} &
+			\makecell[l]{0.7--1.3\\1--2 (water)} &
+			1.1--2.2 & 10--30 &
+			\makecell[l]{Shore hardness: \\ 80} \\
+			\bottomrule
+		\end{tabular}%
+	}
+	\vspace{0.5em}
+	\raggedright
+	\textit{Note: The mixing ratio of all resin components by volume is 1:1.}
+\end{table}
+
+As a result of this research, rational parameters of polymers are established depending on the application conditions (strength, fracturing, moisture content of rocks).
+
+Important parameters for improving the tunnel waterproofness and stability under static loads are the following properties of polymers: density, viscosity, curing time, permeability, compressive and tensile strength, elasticity, expansion ratio during curing, adhesive properties with dry and wet rocks, dynamics of pressure growth during expansion of polymer and rock-polymer samples during their curing, degree of gas and water permeability of the sample.
+
+Ultrasonic studies of polymers are based on a non-destructive method that uses high-frequency sound waves (ultrasound) to study the internal structure and properties of materials. This method allows for the determination of such parameters as the velocity of ultrasound propagation, density, porosity and the presence of cracks.
+
+The velocities of propagation of longitudinal $V_p$ and transverse $V_s$ waves are related to each other by the ratio $V_p > V_s$.
+
+In samples whose dimensions exceed the wavelength $\lambda$, only longitudinal and transverse waves propagate with velocities corresponding to the values of an infinite medium and are determined by the following expressions~\citep{Bulat28,Bulat29}:
+\begin{eqnarray}
+	V_{p} &=& \sqrt{\frac{E}{\rho} \cdot \frac{1 - \nu}{(1 + \nu)(1 - 2\nu)}} \label{BulatEq1} \\
+	V_{s} &=& \sqrt{\frac{G}{\rho}} \label{BulatEq2}
+\end{eqnarray}
+
+\noindent where $E$ is Young's modulus; $\rho$ is the density of the medium; $\nu$ is Poisson's ratio.
+
+Dynamic elastic parameters --- Young's modulus $E$, shear modulus $G$, Poisson's ratio $\nu$, and bulk modulus $K$ --- are determined by the average wave velocities and density using the following equations:
+\begin{eqnarray}
+	\nu &=& \frac{0.5 (V_p / V_s)^2 - 1}{(V_p / V_s)^2 - 1} \label{BulatEq3} \\
+	G &=& \rho V_s^2 \label{BulatEq4} \\
+	E &=& \frac{\rho V_s^2 (3V_p^2 - 4V_s^2)}{V_p^2 - V_s^2} = 2G(1 + \nu) \label{BulatEq5} \\
+	K &=& \nu\left(V_p^2-\dfrac{4}{3}V_s^2\right)=\frac{E}{3(1 - 2\nu)} \label{BulatEq6}
+\end{eqnarray}
+
+According to the above formulas, the measured velocities of longitudinal and transverse waves—obtained via ultrasonic sounding—are used to calculate the dynamic elastic parameters of the tested polymer samples. With the advancement of electronic instrumentation for ultrasonic testing, the pulse method has become widely adopted for evaluating materials with varying properties. This method involves emitting a short burst of high-frequency vibrations and measuring the time it takes to propagate through the sample. By placing the ultrasonic emitter and receiver on opposite ends of the specimen and recording the travel time, the velocities of both longitudinal and transverse waves can be determined. These wave types are typically identified and separated on an oscillogram using standardized signal processing techniques \citep{Bulat28}.
+
+In standard practice, the goal is to measure the \textit{transit time} of the elastic pulse. To do this, \textit{piston-type transducers} (serving as both emitter and receiver) are pressed manually or using fixtures against the polished ends of the specimen. The transducers are aligned such that their axes of maximum sensitivity coincide. A usable signal is achieved when the amplitude of the first wave phase exceeds the noise level by at least a factor of two. Once the signal is captured, the longitudinal wave velocity is calculated using:
+
+\begin{equation}
+	V_p=\dfrac{l}{t_p-t_d},
+\end{equation}
+where $l$ is the distance between transducers (i.e., sample length), $t_p$ is the arrival time of the pulse, and $t_d$ is the instrument’s internal delay, determined by direct contact of the transducers without a specimen.
+
+To isolate and register \textit{transverse waves}, the receiver is rotated around its axis until the longitudinal component is suppressed, allowing the transverse arrival to be clearly distinguished. The arrival time of the transverse wave is then measured using calibrated markers, and the corresponding wave velocity is calculated. Measurement accuracy typically reaches tenths of a microsecond.
+
+Ultrasonic testing of polymer samples can be performed using any standard instrument capable of pulse sounding in the 50–300 kHz frequency range, equipped with transducers featuring conical concentrators. In this study, we employed the UK-10PMS apparatus (Fig.~\ref{BulatFig1}).
+
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.62\textwidth}
+		\includegraphics[width=\textwidth]{07_Bulat/BulatFig1.jpeg}
+		\caption{Test stand for ultrasonic research of polymer samples using the UK-10PMS apparatus}
+		\label{BulatFig1}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.36\textwidth}
+		\includegraphics[width=\textwidth]{07_Bulat/BulatFig2.jpeg}
+		\caption{Research of the insulation properties of a polymer sample using the BB-2 device}
+		\label{BulatFig2}
+	\end{subfigure}
+	\caption{Experimental setups for ultrasonic and insulation testing of polymer samples}
+\end{figure}
+
+The insulation properties of the polymer samples were evaluated using the BB-2 device, which enables accelerated determination of material impermeability (Fig.~\ref{BulatFig2}). The criterion for assessing water impermeability is based on how well the insulation properties of the polymer samples correspond to the concrete water impermeability grade $W$~\citep{Bulat30}.
+
+The key technical specifications of the BB-2 device are as follows:
+\begin{itemize}
+	\item Initial vacuum pressure created inside the chamber: $\geq$ 64~kPa;
+	\item Initial contact pressure of the chamber flange against the concrete surface: 50~kPa;
+	\item Allowable pressure drop after 1 hour for sealed samples: $\leq$ 2~kPa;
+	\item Minimum width of the chamber flange: 25~mm;
+	\item Minimum internal volume of the chamber cavity: 220~cm$^3$;
+	\item Vacuum gauge reading range: 0--100~kPa.
+\end{itemize}
+
+During testing, the BB-2 device is mounted on the surface of the sample using a non-hardening sealing mastic. A vacuum pump is then connected to evacuate the air inside the chamber. Once the desired vacuum level is established, the pump is disconnected, and the pressure drop over time is monitored using a vacuum gauge and stopwatch.
+
+The water impermeability of the sample is determined based on the calibration relationship between pressure drop time and impermeability grade, as presented in Table~\ref{BulatTab2}.
+
+
+\begin{table}[h!]
+	\centering
+	\caption{Determination of sample grade by water impermeability}
+	\label{BulatTab2}
+	\begin{tabular}{c
+			>{\centering\arraybackslash}p{3em}
+			>{\centering\arraybackslash}p{3em}
+			>{\centering\arraybackslash}p{3em}
+			>{\centering\arraybackslash}p{3em}
+			>{\centering\arraybackslash}p{3em}
+			>{\centering\arraybackslash}p{3em}
+			>{\centering\arraybackslash}p{3em}
+			>{\centering\arraybackslash}p{3em}
+			>{\centering\arraybackslash}p{3em}
+			>{\centering\arraybackslash}p{3em}}
+		\toprule
+		\makecell{Time range \\ $t_i$, s} &
+		\makecell{41--\\59} &
+		\makecell{60--\\87} &
+		\makecell{88--\\126} &
+		\makecell{127--\\183} &
+		\makecell{184--\\261} &
+		\makecell{262--\\387} &
+		\makecell{388--\\561} &
+		\makecell{562--\\814} &
+		\makecell{815--\\1181} &
+		\makecell{1182--\\1734} \\
+		\midrule
+		Grade $W$ & 2 & 4 & 6 & 8 & 10 & 12 & 14 & 16 & 18 & 20 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+
+\section{Results of the Study of the Polymer Physical and Mechanical Properties}
+
+Polymer samples were prepared from six types of two-component resins of German origin~\citep{Bulat31}: MC Montan Injekt 2300 flow, MC Montan Injekt 2700, MC Montan Injekt DS, MC Montan Injekt FN, Carbo Crack Seal H$^+$, and Carbo Pur WF (see Table~\ref{BulatTab1}).
+
+The density of the cured samples ranged from 220 to 1140~kg/m$^3$. The results of ultrasonic measurements for the longitudinal ($V_p$) and transverse ($V_s$) wave velocities in these polymers are presented in Fig.~\ref{BulatFig3}. In the graph, black markers represent elastomeric polymers with elastic properties, while white markers correspond to polymers capable of expanding 4--10 times during curing, forming a more rigid cellular structure.
+
+\begin{figure}[b]
+	\centering
+	\includegraphics[width=.8\textwidth]{07_Bulat/BulatFig3.png}
+	\caption{Dependence of longitudinal ($V_p$) and transverse ($V_s$) wave velocities on polymer density. Solid lines: $V_p$; dashed lines: $V_s$;
+	\includegraphics[height=0.9em]{07_Bulat/BulatMarker1.png} -- Carbo Pur WF
+	\includegraphics[height=0.9em]{07_Bulat/BulatMarker2.png} -- MC-2700
+	\includegraphics[height=0.9em]{07_Bulat/BulatMarker3.png} -- MC-FN
+	\includegraphics[height=0.9em]{07_Bulat/BulatMarker4.png} -- MC-DS
+	\includegraphics[height=0.9em]{07_Bulat/BulatMarker5.png} -- Carbo Seal
+	\includegraphics[height=0.9em]{07_Bulat/BulatMarker6.png} -- MC-2300 flow.
+}
+	\label{BulatFig3}
+\end{figure}
+
+Analysis of the graphs reveals that the ratio $V_p / V_s$ remains relatively insensitive to material density and is primarily governed by the Poisson ratio $\nu$ of each polymer~\citep{Bulat32}. This behavior is attributed to varying quantities and sizes of gas bubbles formed during polymer curing. These structural variations are controlled in laboratory conditions~\citep{Bulat33} by adjusting the support pressure, which simulates real injection scenarios in underground structures.
+
+The propagation of stress waves through polymer media is characterized by their \emph{wave resistance}, $Z$, an important parameter in modeling wave reflection and transmission at material boundaries. The wave resistance is calculated as:
+
+\begin{equation}
+	Z = \rho V_p
+	\label{BulatEq8}
+\end{equation}
+where $\rho$ is the polymer density and $V_p$ is the longitudinal wave velocity. The dependence of wave resistance on polymer density is shown in Fig.~\ref{BulatFig4}.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{07_Bulat/BulatFig4.png}
+	\caption{Dependence of wave resistance $Z$ on polymer density $\rho$;
+	\includegraphics[height=0.9em]{07_Bulat/BulatMarker1.png} -- Carbo Pur WF,
+\includegraphics[height=0.9em]{07_Bulat/BulatMarker2.png} -- MC-2700,
+\includegraphics[height=0.9em]{07_Bulat/BulatMarker3.png} -- MC-FN,
+\includegraphics[height=0.9em]{07_Bulat/BulatMarker4.png} -- MC-DS,
+\includegraphics[height=0.9em]{07_Bulat/BulatMarker5.png} -- Carbo Seal,
+\includegraphics[height=0.9em]{07_Bulat/BulatMarker6.png} -- MC-2300 flow.}
+	\label{BulatFig4}
+\end{figure}
+
+The experimental data in Fig.~\ref{BulatFig4} are well approximated by the following linear relation:
+
+\begin{equation}
+	Z = 0.001\rho - 0.305, \qquad R^2 = 0.92
+	\label{BulatEq9}
+\end{equation}
+
+When a stress wave transitions from a polymer (lower $Z$) to concrete (higher $Z$), a substantial portion of its energy is reflected. The larger the impedance mismatch, the greater the reflected amplitude. This reflection effect underpins the protective role of a polymer interlayer in tunnel linings subjected to explosive loads.
+
+The calculated elastic parameters of the studied polymers—Poisson’s ratio $\nu$, shear modulus $G$, Young’s modulus $E$, and bulk modulus $K$—were obtained using \eqref{BulatEq3}--\eqref{BulatEq6}, based on ultrasonic wave velocity measurements and density data.
+
+\section{Results of the Study of the Insulating Properties of Polymers}
+
+To study the gas and water impermeability of various polymers using the BB-2 device (see Fig.~\ref{BulatFig2}), disk-shaped samples with a diameter of 105\,mm and varying densities were prepared.
+
+The results of these studies are shown in Fig.~\ref{BulatFig5}. For samples with densities below 400~kg/m$^3$, the materials exhibited no insulating properties. In the density range from 400~kg/m$^3$ to 850~kg/m$^3$, polymer impermeability increases nearly linearly, as expressed by \eqref{BulatEq10}. Beyond 850~kg/m$^3$, further increases in density produce negligible improvements in impermeability, as modeled by \eqref{BulatEq11}.
+
+At a density of approximately 500~kg/m$^3$, polymer impermeability corresponds to a concrete grade of $W16$ for water resistance (see Table~\ref{BulatTab2}). For polymers with densities above 850~kg/m$^3$, the insulating properties exceed those of the highest-rated concrete grade $W20$ by more than twofold.
+
+\begin{figure}[b]
+	\centering
+	\includegraphics[width=0.8\textwidth]{07_Bulat/BulatFig5.png}
+	\caption{Correspondence of polymer types to concrete grades by water impermeability as a function of density. Symbols: 
+		\includegraphics[height=0.9em]{07_Bulat/BulatMarker1.png} -- Carbo Pur WF,
+		\includegraphics[height=0.9em]{07_Bulat/BulatMarker2.png} -- MC-2700,
+		\includegraphics[height=0.9em]{07_Bulat/BulatMarker3.png} -- MC-FN,
+		\includegraphics[height=0.9em]{07_Bulat/BulatMarker4.png} -- MC-DS,
+		\includegraphics[height=0.9em]{07_Bulat/BulatMarker5.png} -- Carbo Seal,
+		\includegraphics[height=0.9em]{07_Bulat/BulatMarker6.png} -- MC-2300 flow.}
+	\label{BulatFig5}
+\end{figure}
+
+The empirical relationships for pressure drop time $t$ as a function of density $\rho$ are given by:
+
+\begin{align}
+	t &= 7.38\rho - 2961,  \quad & R^2 = 0.99, \quad &\text{for } \rho \in [400, 850]\,\text{kg/m}^3 \label{BulatEq10} \\
+	t &= 0.65\rho + 2749, \quad & R^2 = 0.71, \quad &\text{for } \rho \in [850, 1150]\,\text{kg/m}^3 \label{BulatEq11}
+\end{align}
+
+From the laboratory experiments, the elastic and deformation characteristics of six polymers derived from two-component resins (manufactured by MC and Carbo) were determined, along with their wave resistances.
+
+The materials can be categorized into two groups:
+
+\begin{itemize}
+	\item \emph{Group 1:} MC-DS, Carbo Seal, MC-2300 flow. These exhibit strong elastic properties and can withstand repeated dynamic loading. However, their wave resistance values are fixed by the manufacturer and cannot be modified. These are best suited for creating a protective polymer buffer between the rock mass and the concrete lining, where they serve as dynamic shock absorbers.
+	
+	\item \emph{Group 2:} Carbo Pur WF, MC-2700, MC-FN. These resins expand up to 4–10 times in volume during curing. Their advantages include controllable wave resistance (via flow rate and injection pressure) and strong adhesion to rock and concrete. The cured material can range from porous to dense, with compressive strength exceeding conventional concrete. Due to lower elasticity, they are recommended for consolidating the surrounding rock and improving groundwater drainage, rather than absorbing dynamic impacts.
+\end{itemize}
+
+
+\section{Modeling of the Combined Action of Anchor and Injection Support}
+
+In complex mining, geological, and hydrological conditions, long-term stability and impermeability of underground structures require a combined support system. This system integrates traditional steel anchors with polymer reinforcement in drilled holes~\citep{Bulat34,Bulat35,Bulat36} and injection anchors~\citep{Bulat37,Bulat38}, thus achieving both mechanical stabilization and effective grouting of fractured rock using polymer compositions.
+
+Injection anchors consist of a metal seamless tube with a sealing element through which a two-component polymer mixture is injected at pressures of 6--9\,MPa. Upon mixing, a chemical reaction initiates foaming, resulting in an expansion of 4--10 times. The polymer fills fine fractures and voids, subsequently curing into an elastic, dense, water- and gas-impermeable shell around the anchor. Since the injection tube remains embedded, it enhances the load-bearing capacity of the surrounding medium.
+
+To assess the efficiency of this combined support system, a finite element model was developed~\citep{Bulat39}, incorporating the stress state of the rock, filtration properties, injection pressure, and evolution of mechanical properties during polymer curing. The model assumed that upon polymerization:
+
+\begin{enumerate}
+	\item Young’s modulus increases by 1.7 times,
+	\item compressive strength increases by 1.5 times,
+	\item tensile strength increases by 2 times,
+	\item permeability reduces to zero.
+\end{enumerate}
+
+Two installation sequences were modeled:
+
+\begin{enumerate}
+	\item At iteration $i=3$, seven steel anchors (2.4~m) are installed. Eight injection anchors are added at $i=10$, 5~m behind the excavation face.
+	\item Eight injection anchors are installed first, followed by steel anchors at $i=10$.
+\end{enumerate}
+
+Initial rock properties were representative of disturbed argillites: modulus of elasticity $E = 104$~MPa, compressive strength $\sigma_c = 28$~MPa. In fractured zones, permeability ranged from $k_t = 0.01$~mD to 0.1~mD near crack contacts.
+
+To evaluate the stress state, two parameters were used~\citep{Bulat40}:
+
+\begin{equation} \label{BulatEq12}
+	Q^* = \frac{\sigma_1 - \sigma_3}{\gamma H}, \quad 
+	P^* = \frac{\sigma_3}{\gamma H},
+\end{equation}
+
+\noindent where $\sigma_1$, $\sigma_3$ are the principal stresses, $\gamma$ is the unit weight of overburden (N/m$^3$), and $H$ is depth (m).
+
+Simulation results (Figs.~\ref{BulatFig6}--\ref{BulatFig8}) showed that prior to support installation, zones with $Q^* > 0.8$ developed, indicating high stress heterogeneity, crack propagation, and stratified delamination. Steel anchors rapidly reduced $Q^*$, while injection anchors acted later but provided reinforcement and impermeability.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[b]{0.49\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{07_Bulat/BulatFig6a.png}
+		\caption{$Q^*$ and plastic zones (red)}
+		\label{BulatFig6a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.49\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{07_Bulat/BulatFig6b.png}
+		\caption{Permeability $k$, mD}
+		\label{BulatFig6b}
+	\end{subfigure}
+	\caption{Geomechanical and filtration parameter distribution at $i = 2$}
+	\label{BulatFig6}
+\end{figure}
+
+
+Steel anchors rapidly created zones of triaxial compression ($Q^* < 0.4$) shortly after curing of the bonding agent. Injection anchors became effective only post-polymerization, forming a dense, impermeable reinforcement shell (diameter $\sim$1.5~m). If injection anchors are installed first, filtration improves sooner, but some permeable zones (up to 0.3~mD) remain between the reinforced regions.
+
+\begin{figure}[h!]
+	\centering
+	\begin{subfigure}[b]{0.55\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{07_Bulat/BulatFig7a.png}
+		\caption{$i=4$}
+		\label{BulatFig7a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{07_Bulat/BulatFig7b.png}
+		\caption{$i=6$}
+		\label{BulatFig7b}
+	\end{subfigure}
+	\vskip\baselineskip
+	\begin{subfigure}[b]{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{07_Bulat/BulatFig7c.png}
+		\caption{$i=10$}
+		\label{BulatFig7c}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{07_Bulat/BulatFig7d.png}
+		\caption{$i=20$}
+		\label{BulatFig7d}
+	\end{subfigure}
+	\caption{Distribution of $Q^*$ and plastic zones (red) at time steps for both installation variants.}
+	\label{BulatFig7}
+\end{figure}
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[b]{0.55\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{07_Bulat/BulatFig8a.png}
+		\caption{$i=4$}
+		\label{BulatFig8a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.43\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{07_Bulat/BulatFig8b.png}
+		\caption{$i=6$}
+		\label{BulatFig8b}
+	\end{subfigure}
+	\vskip\baselineskip
+	\begin{subfigure}[b]{0.43\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{07_Bulat/BulatFig8c.png}
+		\caption{$i=10$}
+		\label{BulatFig8c}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.43\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{07_Bulat/BulatFig8d.png}
+		\caption{$i=20$}
+		\label{BulatFig8d}
+	\end{subfigure}
+	\caption{Permeability distribution for both installation variants at various time steps.}
+	\label{BulatFig8}
+\end{figure}
+
+
+At iteration $i=10$, adding the secondary support (steel or injection) compensates for early-stage deficiencies, equalizing $Q^*$ and reducing permeability. By $i=20$ (roughly one day into mining), both variants show comparable geomechanical and filtration outcomes, though with localized differences.
+
+The average parameter trends (Figs.~\ref{BulatFig9}--\ref{BulatFig10}) reveal:
+
+\begin{itemize}
+	\item $Q^*$ decreased by 22\% under combined support,
+	\item $P^*$ increased by 70\%, indicating stabilization,
+	\item permeability reduced by 75\%, particularly due to injection support.
+\end{itemize}
+
+\begin{figure}[h!]
+	\centering
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{07_Bulat/BulatFig9a.png}
+		\caption{$Q^*$}
+		\label{BulatFig9a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{07_Bulat/BulatFig9b.png}
+		\caption{$P^*$}
+		\label{BulatFig9b}
+	\end{subfigure}
+	\caption{Average values of (a) $Q^*$ and (b) $P^*$ in the supported rock zone.}
+	\label{BulatFig9}
+\end{figure}
+
+
+\begin{figure}[h!]
+	\sidecaption[b]
+	\includegraphics[width=0.64\textwidth]{07_Bulat/BulatFig10.png}
+	\caption{Change in average permeability $k$, mD, in the supported rock mass.}
+	\label{BulatFig10}
+\end{figure}
+
+In conclusion, steel anchors are effective for immediate stabilization and wave damping, while injection anchors offer deep consolidation and waterproofing. In cases of high water inflow or hydraulic hazard, early installation of injection anchors is preferred. Under stable conditions, steel anchors with polymer grout are sufficient.
+
+The modeling results validate the effectiveness of this hybrid support strategy and support its application in dual-purpose underground construction projects, particularly in fractured or filtration-active environments.
+
+\section{Scheme of Underground Structure Construction in Hard Fractured Water-Saturated Rocks}
+
+The calculations of the physical and mechanical properties of polymer materials enabled the determination of optimal characteristics for protective layers around underground structures and allowed for the proposal of effective construction schemes~\citep{Bulat18,Bulat19,Bulat20}, one of which is shown in Fig.~\ref{BulatFig11}.
+
+\begin{figure}[h!]
+	\centering
+	\begin{subfigure}[b]{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{07_Bulat/BulatFig11a.png}
+		\caption{General tunnel layout}
+		\label{BulatFig11a}
+	\end{subfigure}
+	\hspace{1cm}
+	\begin{subfigure}[b]{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{07_Bulat/BulatFig11b.png}
+		\caption{Protective layers around tunnels}
+		\label{BulatFig11b}
+	\end{subfigure}
+	\vskip\baselineskip
+	\begin{subfigure}[b]{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{07_Bulat/BulatFig11c.png}
+		\caption{Insulating and damping polymer layer}
+		\label{BulatFig11c}
+	\end{subfigure}
+	\hspace{1cm}
+	\begin{subfigure}[b]{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{07_Bulat/BulatFig11d.png}
+		\caption{Anchor layout}
+		\label{BulatFig11d}
+	\end{subfigure}
+	\caption{Construction scheme for underground storage in fractured water-saturated rocks using polymer resins.}
+	\label{BulatFig11}
+\end{figure}
+
+Construction begins with the sinking of vertical shafts (ventilation and cage) to the design depth, where shaft yards are established with all facilities required for autonomous operation (Fig.~\ref{BulatFig11a}). Several parallel tunnels are then driven and interconnected by flank tunnels and a ring transport network.
+
+Prior to installing the tubing, advance anchoring is carried out in the vault region of the tunnel, alternating steel-polymer and injection anchors in a staggered layout (Fig.~\ref{BulatFig11d}). The inclined positioning of anchors toward the face allows for forming an anchored rock layer equal in thickness to the anchor length. This provides initial contour stability and prevents rock falls.
+
+Grouting is then conducted through the injection anchors using highly permeable resins such as Carbo Pur WF, MC Montan Injekt 2700, or MC Montan Injekt FN. The treated zone becomes a consolidated rock-anchor layer that inhibits crack propagation under explosive stress. This enables tubing installation to lag significantly behind the tunnel face, increasing advance rates.
+
+Crushed rock is deposited in the trough of the tunnel to support tubing segments up to the mid-height of the tunnel (Fig.~\ref{BulatFig11b}). The remaining gap is filled with bulk material and sealed. High-strength polymer resins (e.g., MC Montan Injekt FN or Carbo Pur WF) are injected under pressure, forming an insulating-strengthening rock-polymer layer. This layer protects tubing from chemical attack and corrosion, ensuring long-term waterproofing.
+
+To seal the vault gap between the tubing and consolidated layer, hermetic elastic sleeves are applied (Fig.~\ref{BulatFig11c}). These are pressure-filled with highly elastic polymers (e.g., MC Montan Injekt DS, MC Montan Injekt 2300 flow, or Carbo Seal), forming an insulating-damping layer that both seals and absorbs dynamic energy.
+
+As a result, a multi-component reinforced shell forms around the tunnel consisting of:
+\begin{itemize}
+	\item a consolidated rock-anchor layer,
+	\item an insulating-damping polymer layer,
+	\item an insulating-strengthening rock-polymer layer,
+	\item and the tubing structure.
+\end{itemize}
+
+Each tunnel is equipped with drainage gutters and operational equipment. Railways are installed for transportation, and facilities such as ventilation, power supply, water, drainage, and emergency infrastructure are integrated. The vertical shafts support access to utilities and ensure long-term autonomous functionality.
+
+Thus, this construction scheme enables the creation of a reinforced waterproofing shell for tunnels in fractured water-saturated rocks, improving long-term safety and resilience to explosion-induced loads.
+
+\section{Conclusions}
+
+\begin{enumerate}
+	\item Based on the laboratory investigations, the elastic and deformation properties of polymers synthesized from six types of two-component resins manufactured by MS and Carbo (Germany) were established, and their wave resistance was determined. These materials fall into two categories. The first group exhibits high elasticity, making them suitable for applications involving repeated dynamic loading; however, their wave resistance is fixed by manufacturer specifications and cannot be adjusted. The second group comprises resins capable of expanding their volume by 4 to 10 times during curing. These materials offer adjustable wave resistance—controlled by the injection pressure and flow rate—and demonstrate excellent adhesion to surrounding rock and concrete. The cured structure may range from porous to dense, with compressive strengths up to twice that of conventional concrete. The drawback of this group is their relatively low elasticity.
+	
+	\item Polymer samples with density below 400~kg/m\textsuperscript{3} exhibit no effective insulating properties. When the density increases from 400 to 850~kg/m\textsuperscript{3}, the water impermeability improves linearly. Beyond this range, further density increase does not significantly affect impermeability. At a density of 500~kg/m\textsuperscript{3}, the impermeability of the polymer corresponds to concrete grade W16; for densities above 850~kg/m\textsuperscript{3}, the insulating capacity surpasses that of W20 concrete by more than a factor of two.
+	
+	\item Technological solutions and a construction scheme have been developed to ensure the stability and waterproofing of underground structures in fractured, water-saturated rock. These include multiple configurations of combined support systems based on modern two-component polymer resins, tailored to the geological environment and the functional purpose of the structure.
+\end{enumerate}
+
+\bibliographystyle{unsrtnat}
+\bibliography{Chapter07}

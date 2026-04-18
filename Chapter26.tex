@@ -1,0 +1,859 @@
+% !TeX root = BookN.tex
+
+
+\title{Mathematical Modeling of Residual Stresses in the Anticorrosive Cladding of the WWER-1000 Reactor Pressure Vessel and Their Influence on Brittle Fracture Assessment}
+\titlerunning{Residual Stresses in RPV Cladding and Brittle Fracture}
+
+\author{Leonid Lobanov, Oleh Makhnenko, and Olena Kostenevych}
+
+\institute{Leonid Lobanov \at
+	\AffPaton
+	\\
+	\email{lobanov@nas.gov.ua}
+	\and
+	Oleh Makhnenko \at
+	\AffPaton
+	\\
+	\email{makhnenko@paton.kiev.ua}
+	\and 
+	Olena Kostenevych \at
+	\AffPaton
+	\\
+	\email{alenakostenevich@gmail.com}}
+
+\maketitle
+
+\graphicspath{{26_Lobanov/}}
+
+\abstract{  
+	One of the key challenges in extending the safe operational lifetime of WWER-1000 nuclear power plant reactors is assessing the brittle fracture resistance of the reactor pressure vessel (RPV) while accounting for residual stresses induced by cladding and post-cladding heat treatment. Existing residual stress data for the cladding zone, obtained after arc deposition of a protective anti-corrosion layer and subsequent heat treatment, do not consider possible microstructural phase transformations in the RPV base material.
+	This chapter addresses the problem of determining residual stresses in anti-corrosion cladding zones of WWER-1000 RPVs with explicit consideration of microstructural phase transformations. The influence of these stresses on RPV brittle fracture resistance under a pressurized thermal shock scenario is evaluated.
+	Using mathematical modeling, the kinetic evolution and final microstructural composition of 15Kh2NMFA (2.5Cr–Mo–V) steel were determined for characteristic cladding and welding thermal cycles in different RPV regions. The cylindrical section, clad automatically under flux using strip electrodes, and the DN850 nozzle zone, clad manually with coated electrodes, were both analyzed. Calculations indicate that a bainite–martensitic microstructure forms in the heat-affected zone (HAZ) of the RPV base material during cladding.
+}
+
+\section{Introduction}
+
+The reactor pressure vessel (RPV) of a WWER-1000 nuclear power plant is a welded shell structure manufactured from pearlitic steel of grade 15Kh2NMFA and protected on the inner surface by an anti-corrosion cladding layer. Residual stresses formed during welding, cladding, and subsequent heat treatment may significantly influence the assessment of the structural integrity and brittle fracture resistance of the RPV.
+
+In the framework of structural integrity assessments, particular attention is paid to the zones where technological processes may lead to elevated residual stresses. One of such zones is the region of anti-corrosion cladding, where thermal cycles associated with welding and heat treatment produce complex residual stress distributions in the base metal and in the heat-affected zone (HAZ).
+
+The resistance to brittle fracture (BFR) of the RPV is commonly evaluated for postulated defects, such as underclad cracks located in the vicinity of the cladding layer. In particular, the nozzle zones of the RPV represent potentially critical structural regions. Although these zones are located relatively far from the reactor core and therefore are not subjected to significant radiation embrittlement, they may experience severe thermal loading during emergency scenarios.
+
+One of the most important emergency events considered in safety analysis is the so-called \textit{pressurized thermal shock} (PTS). During such events, cold borated water may enter the reactor vessel through the nozzle pipes, leading to steep temperature gradients and significant thermal stresses. As a result, the nozzle zones of the RPV may become critical with respect to brittle fracture resistance (Fig.~\ref{LobanovFig1a}).
+
+\begin{figure}[b]
+	\centering
+	\begin{subfigure}{0.52\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig1a}
+		\caption{WWER-1000 RPV nozzle zone}
+		\label{LobanovFig1a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.42\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig1b}
+		\caption{Layout of longitudinal underclad cracks}
+		\label{LobanovFig1b}
+	\end{subfigure}
+	
+	\caption{Nozzle zone of the WWER-1000 reactor pressure vessel:  
+		(a) general view of the nozzle region;  
+		(b) scheme of postulated longitudinal underclad cracks, where 1 and 2 denote the calculated crack-tip points.}
+	\label{LobanovFig1}
+\end{figure}
+
+
+The assessment of brittle fracture resistance is often performed for two characteristic regions of the vessel: the cylindrical part of the RPV, where automatic submerged arc cladding with strip electrodes is applied, and the nozzle zones of DN850 pipes, where cladding is typically performed using a manual arc process with coated electrodes.
+
+In structural integrity assessments, the stress intensity factor (SIF) $K_I$ at the tip of a postulated crack (Fig.~\ref{LobanovFig1b}) is usually determined within the framework of linear fracture mechanics. The total stress field acting at the crack tip includes contributions from operational loads during the PTS scenario (Fig.~\ref{LobanovFig2}) as well as residual stresses produced during welding and cladding.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.64\textwidth]{LobanovFig2}
+	\caption{Pressure and temperature loading regimes on the surface of the nozzle zone during the ``pressurized thermal shock'' (LOCA) scenario~\cite{LobanovRef4}.}
+	\label{LobanovFig2}
+\end{figure}
+
+
+Currently, the distribution of residual stresses used in BFR assessments is typically taken from regulatory documents and recommendations such as VERLIFE~\cite{LobanovRef1}, MRK-SXR-2000~\cite{LobanovRef2}, and other sources~\cite{LobanovRef3,LobanovRef5,LobanovRef6}. However, these recommendations provide significantly different residual stress distributions in the cladding zone of the WWER-1000 RPV (Fig.~\ref{LobanovFig3}). The differences concern both the magnitude of stresses and the depth of the tensile stress region in the base metal, which may substantially influence the results of brittle fracture assessments for postulated underclad cracks.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.6\textwidth]{LobanovFig3}
+	\caption{Existing data on circumferential residual stresses in the cladding zone of the WWER-1000 RPV~\cite{LobanovRef1,LobanovRef5,LobanovRef6} (post-cladding heat treatment duration 20~h at $T=650^\circ$C):  
+		1 — \cite{LobanovRef5};  
+		2 — \cite{LobanovRef6};  
+		3 — \cite{LobanovRef1}.}
+	\label{LobanovFig3}
+\end{figure}
+
+
+Experimental and numerical studies for reactor steels such as SA535~\cite{LobanovRef7} and SA508~\cite{LobanovRef8} indicate that microstructural phase transformations occurring during welding and cladding processes may strongly affect residual stress distributions. In particular, the formation of bainite and martensite during cooling may lead to the appearance of compressive stresses in the HAZ followed by a transition to tensile stresses at larger depths.
+
+These observations indicate that microstructural phase transformations in the base material during cladding should be taken into account when evaluating residual stresses and assessing the brittle fracture resistance of WWER-1000 RPVs.
+
+\subsection{Influence of Residual Stresses on the Assessment of Brittle Fracture Resistance}
+
+The influence of initial (residual) stresses on the strength of cracked bodies has been extensively studied in numerous works \cite{LobanovRef9,LobanovRef10,LobanovRef11,LobanovRef12}. In the present study, the effect of residual stresses on the brittle fracture resistance (BFR) of the RPV was evaluated by comparing two stress states: (i) without taking residual stresses into account and (ii) with residual stresses included according to the VERLIFE recommendations \cite{LobanovRef1}. The latter correspond to the residual stress distribution after post-cladding heat treatment with a duration of 20~h at $T=650^\circ$C (Fig.~\ref{LobanovFig4}).
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.45\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig4a}
+		\caption{Cladding RS distribution ($\sigma^{\rm cl}_{\rm res}$).}
+		\label{LobanovFig4a}
+	\end{subfigure}\hfill
+	\begin{subfigure}[t]{0.45\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig4b}
+		\caption{Base-metal RS distribution ($\sigma^{\rm b}_{\rm res}$); $\sigma^{\rm b}_{\rm res}=\sigma^{w}_{res}$.}
+		\label{LobanovFig4b}
+	\end{subfigure}
+	\caption{Schematic RS distributions in the cladding and base metal through the RPV wall after cladding and heat treatment \cite{LobanovRef1}.}
+	\label{LobanovFig4}
+\end{figure}
+
+The analysis was performed for the inner surface of the DN850 nozzle zone, specifically in the fillet region. The SIF $K_I$ was determined for longitudinal underclad cracks with depths $a=7$~mm and $a=15$~mm at the calculated points 1 and 2 shown in Fig.~\ref{LobanovFig1b}.
+
+For all calculated values of the SIF $K_I$ corresponding to the postulated cracks under the pressurized thermal shock loading conditions (Fig.~\ref{LobanovFig2}), the brittle fracture criterion was verified:
+
+\[
+K_I < K_{IC}=\min \left[26+36\exp\bigl(0.02(T-T_k)\bigr),\,200\right],
+\]
+%
+where $T_k=50^\circ$C is the critical brittleness temperature.
+
+When determining the value of $T_k$, the shift of the critical brittleness temperature of the nozzle shell due to radiation embrittlement was not taken into account.
+
+When engineering methods are used to assess brittle fracture resistance (BFR), the stress component acting perpendicular to the crack surface is considered. This stress field is evaluated for the uncracked body, i.e., without explicitly accounting for the presence of the defect.
+
+To describe the stress distribution through the wall thickness (where $x$ is the coordinate in the thickness direction), the stress field is approximated by a fourth-order polynomial~\cite{LobanovRef1}:
+%
+\begin{equation}
+	\label{LobanovEq1}
+	\sigma(x) =
+	\sigma_0
+	+\sigma_1 \frac{x}{s+r}
+	+\sigma_2 \left(\frac{x}{s+r}\right)^2
+	+\sigma_3 \left(\frac{x}{s+r}\right)^3
+	+\sigma_4 \left(\frac{x}{s+r}\right)^4 ,
+\end{equation}
+%
+where $r$ is the cladding thickness, $s$ is the thickness of the reactor vessel wall excluding the cladding, and $\sigma_0 \ldots \sigma_4$ are the approximation coefficients.
+
+For an underclad crack, the SIF $K_I$ is determined using the following expression~\cite{LobanovRef1}:
+%
+\begin{equation}
+	\label{LobanovEq2}
+	K_I =
+	\left(
+	\sigma_0 i_0
+	+\sigma_1 i_1 \frac{a+r}{s+r}
+	+\sigma_2 i_2 \left(\frac{a+r}{s+r}\right)^2
+	+\sigma_3 i_3 \left(\frac{a+r}{s+r}\right)^3
+	+\sigma_4 i_4 \left(\frac{a+r}{s+r}\right)^4
+	\right)\sqrt{\pi a},
+\end{equation}
+%
+where $i_0 \ldots i_4$ are coefficients that account for the dependence of the SIF on the geometry of the semi-elliptical crack, including the crack depth, the cladding thickness, and the ratio of the elastic moduli of the base metal and the cladding. These coefficients are determined using interpolation tables provided in~\cite{LobanovRef1}.
+
+However, the VERLIFE recommendations do not provide interpolation coefficients for sections containing a fillet transition. Therefore, in the present study the SIF for underclad cracks in the nozzle zone was evaluated by approximating the distribution of circumferential stresses $\sigma_{\beta\beta}$ in the base metal using weight functions:
+%
+\begin{equation}
+	\label{LobanovEq3}
+	\sigma_{\beta\beta} = \sum_{i=1}^{n} f_i\,\sigma_i ,
+\end{equation}
+%
+where $f_i$ are approximation coefficients and $\sigma_i$ are the weight functions.
+
+Weight functions for the fillet region of the nozzle zone were taken in the following form:
+\begin{equation}\label{LobanovEq4}
+	\begin{array}{l}
+		\sigma_1 = 1, \quad \sigma_2 = \dfrac{R+a-(R_o+S)}{a-S}, \quad \sigma_3 = 2\varphi,\quad
+		\\[6pt]
+		\sigma_4 = \left(\dfrac{R+a-(R_o+S)}{a-S}\right)^2, \quad \sigma_5 = (2\varphi)^2, \quad \sigma_6 = 2\varphi\,\dfrac{R+a-(R_o+S)}{a-S},
+	\end{array}
+\end{equation}
+%
+where $R$ and $\varphi$ are the polar coordinates of the crack front,
+$S$ is the cladding thickness, and $R_o$ is the fillet radius (Fig.~\ref{LobanovFig1}).
+
+Based on the superposition principle, the SIF is determined as the sum of the contributions corresponding to each weight function:
+\begin{equation}
+	\label{LobanovEq5}
+	K_I = \sum_{i=1}^{n} f_i K_{I,i}
+	= \sum_{i=1}^{n} f_i \sqrt{\pi a}\,\sigma_i .
+\end{equation}
+
+The calculated dependences of the SIF on temperature for different stress states and two crack depths ($a=7$~mm and $a=15$~mm, $a/c=0.3$) in the nozzle zone of the RPV are presented in Fig.~\ref{LobanovFig5}.
+
+\begin{figure}[t]
+	\centering
+	
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig5a}
+		\caption{Point 1, $a=7$ mm}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig5b}
+		\caption{Point 1, $a=15$ mm}
+	\end{subfigure}
+	
+	\vspace{0.3cm}
+	
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig5c}
+		\caption{Point 2, $a=7$ mm}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig5d}
+		\caption{Point 2, $a=15$ mm}
+	\end{subfigure}
+	
+	\caption{Stress intensity factor at points 1 and 2 of a longitudinal underclad crack
+		($a=7$ mm and $a=15$ mm, $a/c=0.3$) during pressurized thermal shock with and
+		without considering residual stresses according to the VERLIFE recommendations~\cite{LobanovRef1}.}
+	\label{LobanovFig5}
+	
+\end{figure}
+
+
+The obtained results show that during a pressurized thermal shock the values of $K_I$ for postulated axial underclad cracks are significantly affected by residual stresses. In particular, the calculated $K_I$ values obtained without considering residual stresses are approximately two to three times smaller than those obtained when residual stresses are included. Therefore, accounting for the SIFs associated with anti-corrosion cladding and post-cladding heat treatment is a necessary condition for a conservative assessment of brittle fracture resistance of the WWER-1000 RPV nozzle zone.
+
+\section{Prediction of Microstructural Phase Composition}
+
+The nozzle zone of the WWER-1000 RPV (Fig.~\ref{LobanovFig1a}) is manufactured by forging. The inner surface of the vessel is protected by an anti-corrosion cladding layer with a total thickness of approximately 9~mm.
+
+Arc cladding of the cylindrical part of the nozzle zone shell is performed under flux using strip electrodes in two layers with preheating and interpass heating to $250^\circ$C. The technological parameters of this process are as follows: strip width $b = 40$--$60$~mm, current $I = 600$--$650$~A, voltage $U = 32$--$36$~V, and cladding speed $v_n = 2$~mm/s~\cite{LobanovRef13,LobanovRef14}.
+
+The inner surface of the DN850 nozzles, including the fillet regions, is clad using manual arc welding with covered electrodes under the following conditions: current $I = 130$--$150$~A, voltage $U = 26$--$32$~V, electrode diameter $\varnothing = 4$--$5$~mm, and cladding speed $v_n = 0.83$~mm/s.
+
+The base material of the vessel and the nozzle zone is low-alloy high-strength pearlitic steel of grade 15Kh2NMFA. Anti-corrosion cladding is deposited using ZIO-8 electrodes for the first layer and EA-898/21B electrodes for the second layer. In the case of strip cladding, austenitic materials Sv-07Kh25N13 (first layer) and Sv-04Kh20N10G2B (second layer), which contain increased chromium and nickel contents, are used.
+
+To determine the temperature distribution and cooling rates in the base metal of the RPV during deposition of the anti-corrosion cladding, the problem of transient heat conduction was solved using models of a moving heat source. For the cylindrical part of the vessel a strip heat source model was used, whereas for the DN850 nozzle surface a point heat source model was adopted~\cite{LobanovRef15,LobanovRef16}.
+
+Microstructural transformations in the HAZ of 15Kh2NMFA steel were modeled using the welding Continuous Cooling Transformation diagram for austenite decomposition corresponding to different cooling rates $w_j$ in the characteristic temperature range of $800$--$500^\circ$C (Fig.~\ref{LobanovFig6}, Table~\ref{LobanovTab1})~\cite{LobanovRef17}.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.6\textwidth]{LobanovFig6}
+	\caption{Continuous cooling transformation diagram of austenite decomposition for 15Kh2NMFA steel under typical welding cooling cycles~\cite{LobanovRef17}.}
+	\label{LobanovFig6}
+\end{figure}
+
+\begin{table}[t]
+	\centering
+	\caption{Numerical data from the CCT diagram of 15Kh2NMFA steel under
+		characteristic welding/cladding thermal cycles
+		\cite{LobanovRef16,LobanovRef17}.}
+	\label{LobanovTab1}
+	
+	\begin{tabular}{ccccccc}
+		\toprule
+		Cooling rate $w_j$ &
+		$B_s$ &
+		$B_f$ &
+		$M_s$ &
+		$M_f$ &
+		$V_b/V_m$ &
+		HV1 \\
+		($^\circ$C/s) & ($^\circ$C) & ($^\circ$C) & ($^\circ$C) & ($^\circ$C) & (\%) & (kgf/mm$^2$) \\
+		\midrule
+		3 & 485 & 315 & 343 & 315 & 98/2 & 383 \\
+		4 & 478 & 343 & 343 & 280 & 80/20 & 380 \\
+		5 & 468 & 425 & 425 & 298 & 10/90 & 426 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Based on the numerical data of the CCT diagram for 15Kh2NMFA steel
+\cite{LobanovRef16,LobanovRef17} (Table~\ref{LobanovTab1}), interpolation
+relations can be obtained for the parameters of the diagram at intermediate
+cooling rates $w$. These parameters include the temperatures of the beginning
+and completion of the bainitic transformation ($B_s$, $B_f$), the beginning
+and completion of the martensitic transformation ($M_s$, $M_f$), as well as
+the maximum volume fractions of martensite $V_{m,\max}$ and bainite
+$V_{b,\max}$.
+
+Using these interpolation relations, the kinetics of phase transformations
+during the cladding process were calculated. The resulting distributions of
+the mass fractions of the individual microstructural phases during cooling,
+as well as the final phase composition in the HAZ of the
+base metal, are presented in Figs.~\ref{LobanovFig7} and~\ref{LobanovFig8}.
+
+\begin{figure}[t]
+	\centering
+	
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig7a}
+		\caption{$b = 15$ mm}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig7b}
+		\caption{$b = 60$ mm}
+	\end{subfigure}
+	
+	\caption{Predicted kinetics of austenite decomposition in the HAZ during
+		arc cladding with preheating to $250^\circ$C for different widths of the
+		cladding passes.}
+	\label{LobanovFig7}
+	
+\end{figure}
+
+
+\begin{figure}[t]
+	\centering
+	
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig8a}
+		\caption{Martensitic microstructure ($w=5^\circ$C/s)}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig8b}
+		\caption{Bainitic microstructure ($w=3^\circ$C/s)}
+	\end{subfigure}
+	
+	\caption{Microstructures of 15Kh2NMFA steel obtained at characteristic
+		cooling rates: (a) martensitic structure at $w=5^\circ$C/s;
+		(b) bainitic structure at $w=3^\circ$C/s (magnification $\times 500$)
+		\cite{LobanovRef17}.}
+	\label{LobanovFig8}
+	
+\end{figure}
+
+
+The calculated results obtained using the experimental CCT diagram of
+austenite decomposition for 15Kh2NMFA steel indicate that different
+cladding technologies lead to substantially different phase compositions
+in the HAZ.
+
+During submerged arc cladding with strip electrodes ($b=60$~mm), heating
+with preheating temperature $T_p=250^\circ$C and cooling rates of
+$3$--$4^\circ$C/s results in the formation of a relatively small amount
+of martensite, not exceeding approximately 15\%~\cite{LobanovRef16}.
+
+In contrast, during manual arc cladding with covered electrodes
+($b=15$~mm), the cooling rate increases to $w=8$--$11^\circ$C/s, and the
+martensite fraction in the final microstructure after cooling may reach
+up to 90\%.
+
+Examples of the characteristic microstructures of 15Kh2NMFA steel at
+typical cooling rates are shown in Fig.~\ref{LobanovFig8}.
+
+The calculated results indicating the formation of a
+bainite--martensite microstructure in the HAZ of the
+RPV during anti-corrosion cladding are consistent
+with experimental observations reported in
+\cite{LobanovRef5,LobanovRef7,LobanovRef8,LobanovRef14,LobanovRef18}.
+
+\section{Numerical Modeling of Residual Stresses Taking into Account Microstructural Phase Transformations}
+
+The large temperature gradients arising during welding, together with the spatial nonuniformity of the volumetric strain function $\varphi(x,y,z,t)$, lead to the development of viscoplastic–elastic strains in the material. According to \cite{LobanovRef15,LobanovRef19}, the total strain tensor $\varepsilon_{ij}(r,\beta,z)$ can be represented as the sum of three components:
+%
+\begin{equation}
+	\label{LobanovEq31}
+	\varepsilon_{ij}
+	=
+	\varepsilon_{ij}^{e}
+	+
+	\varepsilon_{ij}^{p}
+	+
+	\varepsilon_{ij}^{c},
+\end{equation}
+%
+where the superscripts denote elastic ($e$), plastic ($p$), and creep or diffusion plasticity ($c$) strains.
+
+The elastic strain tensor $\varepsilon_{ij}^{e}$ is related to the stress tensor $\sigma_{ij}$ through Hooke's law:
+%
+\begin{equation}
+	\label{LobanovEq32}
+	\varepsilon_{ij}^{e}
+	=
+	\delta_{ij}\varepsilon
+	+
+	\frac{\sigma_{ij}-\delta_{ij}\sigma}{2G},
+\end{equation}
+%
+where $\delta_{ij}$ is the Kronecker delta, $\varepsilon=\sigma/K+\varphi$ is the volumetric strain,
+$K={E}/[{3(1-2\nu)}]$ is the bulk modulus, and
+$G={E}/[{2(1+\nu)}]$ is the shear modulus.
+Here $E$ is Young's modulus, $\nu$ is Poisson's ratio, and $\varphi$ represents the free volumetric strain associated with thermal expansion and structural transformations. In the simplest case
+\[
+\varphi=\alpha (T-T_0),
+\]
+where $\alpha$ is the coefficient of thermal expansion.
+
+The development of plastic strains is described using invariant characteristics of the stress and strain tensors based on the associated flow theory with the von Mises yield criterion:
+%
+\begin{equation}
+	\label{LobanovEq33}
+	d\varepsilon_{ij}^{p}
+	=
+	d\lambda
+	\left(\sigma_{ij}-\delta_{ij}\sigma\right),
+\end{equation}
+%
+where $d\lambda$ is a scalar plastic multiplier determined from the yield condition
+\[
+f=\sigma_i^2-\sigma_S^2(T,V_j).
+\]
+
+The following conditions determine the evolution of plastic deformation:
+
+\[
+\begin{aligned}
+	d\lambda &= 0, && \text{if } f<0, \\
+	d\lambda &= 0, && \text{if } f=0 \text{ and } df<0, \\
+	d\lambda &>0, && \text{if } f=0 \text{ and } df\ge 0, \\
+	f &>0, && \text{inadmissible}.
+\end{aligned}
+\]
+%
+Here $\sigma_i$ is the intensity of the stress deviator, and
+$\sigma_S(T,V_j)$ is the yield strength depending on temperature $T$ and the microstructural phase fractions $V_j$.
+
+For creep strains $\varepsilon_{ij}^{c}$, the flow theory described in
+\cite{LobanovRef15,LobanovRef9} can be applied:
+
+\begin{equation}
+	\label{LobanovEq35}
+	\frac{d\varepsilon_{ij}^{c}}{dt}
+	=
+	\Omega
+	\left(
+	\sigma_{ij}-\delta_{ij}\sigma
+	\right),
+\end{equation}
+%
+where $\Omega=\Omega(\sigma_i,T,\varepsilon_i^{c},V_j)$ is the
+experimental creep function of the material depending on the stress
+state, temperature, microstructural composition, and accumulated creep
+strain.
+
+Taking into account Eqs.~\eqref{LobanovEq32}, \eqref{LobanovEq33}, and
+\eqref{LobanovEq35}, and substituting Eq.~\eqref{LobanovEq31} in
+differential form, the increment of the total strain tensor can be
+written as
+
+\begin{equation}
+	\label{LobanovEq36}
+	d\varepsilon_{ij}
+	=
+	d\left[
+	\frac{\sigma_{ij}-\delta_{ij}\sigma}{2G}
+	+
+	\delta_{ij}
+	\left(
+	\frac{\sigma}{K}+\varphi
+	\right)
+	\right]
+	+
+	d\lambda(\sigma_{ij}-\delta_{ij}\sigma)
+	+
+	\Omega(\sigma_{ij}-\delta_{ij}\sigma)dt .
+\end{equation}
+
+The volumetric strain associated with microstructural phase
+transformations at a point $(r,\beta,z)$ within the temperature
+interval $(T_0,T)$ can be expressed as~\cite{LobanovRef15,LobanovRef20}
+%
+\begin{equation}
+	\label{LobanovEq37}
+	3\varphi =
+	\frac{
+		\sum V_{j}(T,t)\gamma_{j}(T) -
+		\sum V_{j}(T_{0})\gamma_{j}(T_{0})
+	}{
+		\sum V_{j}(T_{0})\gamma_{j}(T_{0})
+	},
+	\qquad
+	j\in\{\mathrm{a},\mathrm{m},\mathrm{f},\mathrm{b},\mathrm{fp}\}.
+\end{equation}
+%
+Here $V_{j}(T,t)$ denotes the volume fraction of the $j$-th phase at
+temperature $T$ and time $t$, while $\gamma_{j}(T)$ is the specific
+volume of a unit mass of that phase at temperature $T$.
+The phase symbols correspond to
+$\mathrm{a}$ — austenite,
+$\mathrm{m}$ — martensite,
+$\mathrm{f}$ — ferrite,
+$\mathrm{b}$ — bainite, and
+$\mathrm{fp}$ — ferrite–pearlite.
+
+For structural steels with carbon content $C$ (wt.\%), the specific
+volumes of the phases may be approximated by the relations
+given in~\cite{LobanovRef21}:
+%
+\begin{equation}
+	\label{LobanovEq38}
+	\begin{aligned}
+		\gamma_{\mathrm{a}} &= 0.12282
+		+ 8.56\times10^{-6}T
+		+ 2.15\times10^{-3}C, \\
+		\gamma_{\mathrm{m}} &= 0.12708
+		+ 4.448\times10^{-6}T
+		+ 2.79\times10^{-3}C, \\
+		\gamma_{\mathrm{b}} &= \gamma_{\mathrm{fp}}
+		= 0.12708
+		+ 5.528\times10^{-6}T ,
+	\end{aligned}
+	\qquad [\mathrm{cm^{3}/g}].
+\end{equation}
+
+The yield stress of the material at temperature $T$, accounting for the
+current phase composition of the microstructure, is evaluated using a
+mixture rule
+%
+\begin{equation}
+	\label{LobanovEq39}
+	\sigma_{T}(T)
+	=
+	\sum
+	\sigma_{j}(T)\,V_{j}(T),
+	\qquad
+	j\in\{\mathrm{a},\mathrm{m},\mathrm{f},\mathrm{b},\mathrm{fp}\}.
+\end{equation}
+%
+where $\sigma_{j}(T)$ is the yield stress of the corresponding
+microstructural phase.
+
+To obtain calculated values of the yield stress in the heat-affected
+zone during welding heating and cooling, regression relations depending
+on the chemical composition of the steel were used
+\cite{LobanovRef15,LobanovRef22}:
+%
+\begin{equation}
+	\label{LobanovEq310}
+	\begin{aligned}
+		\sigma_{y}^{\mathrm{m}}(20^\circ\mathrm{C}) &= 662 + 2150C, \\
+		\sigma_{y}^{\mathrm{b}}(20^\circ\mathrm{C}) &= 500 + 460C - 120C^{2} + 150V, \\
+		\sigma_{y}^{\mathrm{fp}}(20^\circ\mathrm{C}) &= 187 + 926C + 47M\!n + 90V ,
+	\end{aligned}
+\end{equation}
+%
+where $C$, $V$, and $M\!n$ denote the carbon, vanadium, and manganese
+contents of the steel (wt.\%).
+
+To determine the parameters of the creep function used for modeling
+the relaxation of residual stresses in the base material during
+post-cladding heat treatment, the experimental data reported
+in~\cite{LobanovRef1,LobanovRef9} were employed.
+These data (Fig.~\ref{LobanovEq4}) describe the variation of residual stresses in the
+cladded layer and in the base material of the WWER-1000 reactor pressure
+vessel as a function of the holding time at a temperature
+$T = 650^\circ\mathrm{C}$.
+
+For 15Kh2NMFA steel, the creep function can be approximated by the
+power-law relation
+%
+\begin{equation}
+	\label{GrindEQ__3_11_}
+	\Omega = A\,\sigma_i^{\,n},
+\end{equation}
+%
+where $A$ and $n$ are material constants and $\sigma_i$ is the stress
+intensity.
+
+The creep strain increment is then written as
+%
+\begin{equation}
+	\label{GrindEQ__3_12_}
+	d\varepsilon_{ij}^{c}
+	=
+	\Omega(\sigma_{ij}-\delta_{ij}\sigma)\,dt
+	=
+	\Omega\,s_{ij}\,dt
+	=
+	A\,\sigma_i^{\,n}\,s_{ij}\,dt ,
+\end{equation}
+%
+where $s_{ij}$ is the stress deviator.
+
+Substituting Eq.~\eqref{GrindEQ__3_12_} into the definition of the
+equivalent creep strain rate yields
+%
+\begin{equation}
+	\label{GrindEQ__3_13_}
+	d\varepsilon_{\mathrm{eq}}^{c}
+	=
+	\sqrt{\frac{2}{3}\,d\varepsilon_{ij}^{c} d\varepsilon_{ij}^{c}}
+	=
+	\frac{3}{2}\,\Omega\,\sigma_i\,dt
+	=
+	\frac{3}{2}\,A\,\sigma_i^{\,n+1} dt .
+\end{equation}
+
+For the base material the relation takes the form
+\[
+d\varepsilon_{\mathrm{eq}}^{c}
+=
+1.7\times10^{-21}\sigma_i^{6}\,dt,
+\qquad
+(A = 1.7\times10^{-21},\; n = 5),
+\]
+whereas for the cladded material it becomes
+\[
+d\varepsilon_{\mathrm{eq}}^{c}
+=
+1.85\times10^{-18}\sigma_i^{4.819}\,dt,
+\qquad
+(A = 1.85\times10^{-18},\; n = 3.819).
+\]
+
+\section{Results of Numerical Modeling of Residual Stresses}
+\label{LobanovSec4}
+
+The system of thermoviscoplasticity equations was solved using the
+finite element method. The calculated distributions of residual stresses
+are illustrated for the circumferential stress component through the
+thickness of the RPV (cross section taken at the
+middle of the cladding bead).
+
+During the cladding process high residual stresses are formed.
+Compressive stresses reach values of about $-350$~MPa, whereas tensile
+stresses may attain approximately $700$~MPa. Subsequent heat treatment
+according to the high-temperature tempering regime
+($T = 650^\circ\mathrm{C}$ with a holding time of up to $20$~h)
+significantly reduces the level of residual stresses in the base
+material of the RPV.
+
+A comparison of the calculated distributions of residual stresses
+(circumferential component), obtained with account taken of
+microstructural phase transformations, with available published data
+(Fig.~\ref{LobanovFig9}) reveals the following main features:
+
+\begin{itemize}
+	\item formation of compressive stresses in the HAZ
+	of the base material to a depth of about $16$~mm from the cladding
+	surface in both regions of the RPV (the cylindrical shell and the nozzle
+	zone);
+	
+	\item a deeper region of tensile stresses, reaching approximately
+	$43$~mm from the cladding surface in the case of strip cladding in the
+	cylindrical part, compared with about $27$~mm according to the reference
+	data;
+	
+	\item higher tensile stress levels in the base material,
+	approximately $150$--$170$~MPa, compared with about $110$~MPa reported in
+	the literature (for heat treatment at $T = 650^\circ\mathrm{C}$ with a
+	holding time of $20$~h).
+\end{itemize}
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig9a}
+		\caption{Cylindrical part of RPV}
+		\label{LobanovFig9a}
+	\end{subfigure}\hfill
+	\begin{subfigure}[t]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig9b}
+		\caption{Nozzle zone}
+		\label{LobanovFig9b}
+	\end{subfigure}
+	\caption{Distribution of the circumferential residual stress component after cladding and heat treatment of the WWER-1000 RPV:  
+		1 — present finite element method results; 2 — published numerical data \cite{LobanovRef5}; 3 — published experimental data \cite{LobanovRef6}; 4 — VERLIFE recommendations \cite{LobanovRef1}.}
+	\label{LobanovFig9}
+\end{figure}
+
+\section{Assessment of Brittle Fracture Resistance}
+\label{LobanovSec5}
+
+The brittle fracture resistance was evaluated for postulated axial
+underclad cracks located in the cylindrical part of the nozzle zone.
+SIFs were calculated at two characteristic
+points (see Fig.~\ref{LobanovFig1b}) for cracks with depths
+$a = 7$, $15$, and $25$~mm.
+
+The obtained results (Fig.~\ref{LobanovFig10}) indicate that the lowest
+values of the SIF correspond to the case where residual stresses are
+calculated with account taken of microstructural phase transformations.
+At point~2, however, for a crack depth of $a = 25$~mm the calculated
+SIF slightly exceeds the permissible value when the stresses are
+evaluated with consideration of the microstructural transformations.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig10a}
+		\caption{$a=7$ mm, Point 1}
+		\label{LobanovFig10a}
+	\end{subfigure}\hfill
+	\begin{subfigure}[t]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig10b}
+		\caption{$a=7$ mm, Point 2}
+		\label{LobanovFig10b}
+	\end{subfigure}
+	
+	\begin{subfigure}[t]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig10c}
+		\caption{$a=15$ mm, Point 1}
+		\label{LobanovFig10c}
+	\end{subfigure}\hfill
+	\begin{subfigure}[t]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig10d}
+		\caption{$a=15$ mm, Point 2}
+		\label{LobanovFig10d}
+	\end{subfigure}
+	
+	\begin{subfigure}[t]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig10e}
+		\caption{$a=25$ mm, Point 1}
+		\label{LobanovFig10e}
+	\end{subfigure}\hfill
+	\begin{subfigure}[t]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig10f}
+		\caption{$a=25$ mm, Point 2}
+		\label{LobanovFig10f}
+	\end{subfigure}
+	
+	\caption{Stress intensity factor at the tip of postulated underclad axial cracks ($a=7$, $15$, $25$ mm; $a/c=0.3$) during thermal shock in the cylindrical part of the RPV.}
+	\label{LobanovFig10}
+\end{figure}
+
+The assessment performed for three characteristic sizes of postulated
+longitudinal underclad cracks under thermal shock conditions shows that
+the higher level of tensile circumferential residual stresses obtained
+in the present calculations, compared with the VERLIFE
+recommendations, leads to an increase in the SIF at the tip of a deep crack ($a=25$~mm) by about $40\%$.
+At the same time, for cracks with depths up to $a=15$~mm the formation
+of compressive circumferential residual stresses in the heat-affected
+zone (HAZ) of the base material reduces the conservatism of the brittle
+fracture resistance assessment.
+
+\begin{figure}[h!]
+	\centering
+	\begin{subfigure}[t]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig11a}
+		\caption{$a=7$ mm, Point 1}
+		\label{LobanovFig11a}
+	\end{subfigure}\hfill
+	\begin{subfigure}[t]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig11b}
+		\caption{$a=7$ mm, Point 2}
+		\label{LobanovFig11b}
+	\end{subfigure}
+	
+	\begin{subfigure}[t]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig11c}
+		\caption{$a=10$ mm, Point 1}
+		\label{LobanovFig11c}
+	\end{subfigure}\hfill
+	\begin{subfigure}[t]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig11d}
+		\caption{$a=10$ mm, Point 2}
+		\label{LobanovFig11d}
+	\end{subfigure}
+	
+	\begin{subfigure}[t]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig11e}
+		\caption{$a=15$ mm, Point 1}
+		\label{LobanovFig11e}
+	\end{subfigure}\hfill
+	\begin{subfigure}[t]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{LobanovFig11f}
+		\caption{$a=15$ mm, Point 2}
+		\label{LobanovFig11f}
+	\end{subfigure}
+	
+	\caption{Stress intensity factor at the tip of postulated underclad axial cracks ($a=7$, $10$, $15$ mm; $a/c=0.3$) during thermal shock in the DN850 nozzle.}
+	\label{LobanovFig11}
+\end{figure}
+
+The results of the assessment for point~1 in the DN850 nozzle pipe
+(Fig.~\ref{LobanovFig11}) show that the largest SIF values correspond
+to the residual stresses calculated according to the VERLIFE
+recommendations. The smallest SIF values were obtained for the residual
+stresses calculated with account taken of microstructural phase
+transformations, since in this case point~1 is located in the zone of
+compressive residual stresses. A similar tendency is observed for
+point~2 in the case of a crack with depth $a=7$~mm.
+
+For point~2 and a crack depth of $a=10$~mm, the largest SIF values are
+obtained when the residual stresses are calculated with account taken
+of microstructural phase transformations. For a crack with depth
+$a=15$~mm, the calculated SIF exceeds the permissible
+fracture toughness curve $K_{IC}$.
+
+\section{Conclusions}
+
+\begin{enumerate}
+	\item  Accounting for residual stresses formed during anti-corrosion
+cladding and subsequent post-cladding heat treatment is an essential
+condition for assessing the brittle fracture resistance of the
+WWER-1000 reactor pressure vessel (RPV), since these stresses
+significantly influence the conservatism of the assessment.
+
+\item Mathematical modeling based on the experimental CCT diagram of
+austenite decomposition of 15Kh2NMFA steel showed that anti-corrosion
+cladding leads to changes in the initial microstructural phase
+composition in the heat-affected zone (HAZ) of the base material in
+different regions of the WWER-1000 RPV. As a result, bainite–martensite
+microstructures are formed in the cylindrical part of the vessel,
+whereas predominantly martensitic microstructures develop in the DN850
+nozzle zone.
+
+\item A comparison of the calculated circumferential residual stresses,
+obtained with account taken of microstructural phase transformations,
+with available regulatory data revealed the following characteristic
+features. Due to the formation of a bainite–martensitic microstructure
+in the HAZ of the base material, a zone of compressive stresses
+($-200$ to $-300$ MPa) appears up to a depth of about 16~mm from the
+cladding surface. At larger distances (16–40~mm) these stresses change
+to tensile stresses reaching about $150$–$170$ MPa, compared with
+approximately $110$ MPa according to regulatory data for post-cladding
+heat treatment at $T=650^\circ\mathrm{C}$ with a holding time of
+20~h.
+
+\item The use of residual stress distributions obtained from numerical
+modeling with account taken of microstructural phase transformations
+reduces the conservatism of the brittle fracture resistance assessment
+for longitudinal underclad cracks with depths up to 7~mm in the DN850
+nozzle zone and up to 15~mm in the cylindrical part of the RPV. This
+effect is associated with the formation of compressive circumferential
+residual stresses in the HAZ of the base material.
+
+\item At the same time, the higher level of calculated tensile residual
+stresses at distances greater than about 16~mm from the cladding
+surface, compared with regulatory recommendations, leads to an
+increased risk of brittle fracture. In the DN850 nozzle zone this
+increase reaches about 20\% for cracks with a depth of 10~mm and
+about 30\% for cracks with a depth of 15~mm. In the cylindrical part of
+the RPV the increase reaches about 40\% for cracks with a depth of
+25~mm. The critical crack depths ensuring brittle fracture resistance
+of the RPV for axial underclad cracks are approximately 10~mm in the
+nozzle zone and 15~mm in the cylindrical part.
+
+\end{enumerate}
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{Chapter26}

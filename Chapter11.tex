@@ -1,0 +1,641 @@
+% !TeX root = BookN.tex
+
+\title{Fracture and Strength of Structural Low-Alloyed Steels of Hydrogen Energy Infrastructure: Role of Hydrogen Concentration Factor in Metal}
+
+\titlerunning{Fracture and Strength of Low-Alloyed Steels in Hydrogen Infrastructure}
+
+\author{
+	Ihor Dmytrakh and
+	Andriy Syrotyuk
+}
+
+\institute{
+	Ihor Dmytrakh
+	\at
+	\AffKarpenko 
+	\\
+	\email{ihor.dmytrakh@gmail.com} 
+	\and
+	Andriy Syrotyuk
+	\at
+	\AffKarpenko
+	\\
+	\email{asyrotyuk@gmail.com}
+}
+
+\maketitle
+
+\graphicspath{{11_Dmytrakh/}}
+
+\abstract{
+Based on the crucial role of hydrogen concentration in metal, new methodological principles are proposed for assessing the strength and fracture resistance of low-alloy steels under static and cyclic loading in hydrogen-containing environments. 
+It is demonstrated that even short-term exposure to low concentrations of diffusible hydrogen causes irreversible microstructural changes, manifested by a significant increase in defectiveness. The mechanism responsible for the reduction of the yield strength is identified as the hydrogen-induced generation of void-like defects at nano-, micro-, and macro-scales, which facilitate plastic deformation and decrease resistance to fracture. This process leads to a formal reduction in the macroscopic plastic limit.
+Generalized diagrams are constructed that describe the dependence of strength, plasticity, and crack resistance on hydrogen concentration. A new phenomenological concept of hydrogen-induced plasticization and embrittlement of low-alloy steels is formulated. The concept establishes that the governing mechanism of hydrogen influence is determined by the ratio between diffusible and residual (trapped) hydrogen concentrations in the metal.
+}
+
+\section{Introduction}
+
+Hydrogen significantly affects the mechanical properties and fracture resistance of structural metals and alloys. Despite extensive research, a comprehensive understanding of the full spectrum of physical mechanisms governing hydrogen–metal interactions remains incomplete. In particular, the specific conditions under which different mechanisms operate, interact, or coexist are not yet fully clarified. As a result, contradictory interpretations and competing approaches persist in hydrogen materials science, giving rise to several debated issues \cite{Dmytrakh1,Dmytrakh2,Dmytrakh3}.
+
+A major limitation of many previous investigations is the absence of reliable measurements of the actual hydrogen concentration in the metal. In most cases, the degree of hydrogenation was assessed only indirectly. However, both the bulk (volumetric) hydrogen concentration and its local accumulation in regions of elevated stress are critical parameters governing strength, ductility, and crack resistance.
+
+In recent years, the authors, in collaboration with other research groups, have conducted systematic studies of low-alloy pipeline steels intended for hydrogen-containing transportation systems. The main results are summarized in the monograph \cite{Dmytrakh4}. That work provides a comparative assessment of hydrogenation characteristics of pipeline steels with different tensile strengths, partially clarifies the influence of hydrogen concentration near stress concentrators, and establishes a relationship between fatigue crack growth rate and local hydrogen concentration at the crack tip.
+
+The present chapter extends those studies and presents new experimental results \cite{Dmytrakh5,Dmytrakh6,Dmytrakh7,Dmytrakh8,Dmytrakh9,Dmytrakh10}. The distinguishing feature of the current investigations is that testing was performed with known volumetric hydrogen concentrations. This approach enables a direct evaluation of changes in mechanical properties and fracture resistance as explicit functions of hydrogen concentration.
+
+\section{Specificity of Experimental Procedure}
+
+The experimental program was carried out using a typical low-alloy pipeline steel with the nominal chemical composition (wt.\%): 
+0.17--0.24 C, 0.17--0.37 Si, 0.35--0.65 Mn, S $< 0.04$, balance Fe. 
+The material exhibited a ferrite--pearlite microstructure (Fig.~\ref{DmytrakhFig1}).
+
+Standard cylindrical tensile specimens were used (Fig.~\ref{DmytrakhFig2}).
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.6\textwidth]{DmytrakhFig1.png}
+	\caption{Ferrite--pearlite microstructure of pipeline steel (ferrite -- light regions; pearlite -- dark regions), $\times 500$.}
+	\label{DmytrakhFig1}
+\end{figure}
+
+To achieve hydrogen concentrations in the range $C_{H} \approx 0.01$--$10.0$ ppm, specimens were charged with gaseous hydrogen in a sealed chamber at 5.5 MPa and 400$^\circ$C (Fig.~\ref{DmytrakhFig3a}).
+
+Hydrogen concentration was measured using a LECO DH603 analyzer for diffusible and residual hydrogen (Fig.~\ref{DmytrakhFig3b}).
+
+Hydrogen-precharged specimens with prescribed concentration $C_{H}$ were subjected to uniaxial tensile testing to failure using a BISS servo-hydraulic testing machine (Fig.~\ref{DmytrakhFig3c}).
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{DmytrakhFig2a.png}
+		\caption{General view}
+		\label{DmytrakhFig2a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{DmytrakhFig2b.png}
+		\caption{Geometry and dimensions}
+		\label{DmytrakhFig2b}
+	\end{subfigure}
+	\caption{Tensile specimens.}
+	\label{DmytrakhFig2}
+\end{figure}
+
+\begin{figure}[b]
+	\centering
+	\begin{subfigure}[t]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{DmytrakhFig3a.png}
+		\caption{Hydrogen charging chamber}
+		\label{DmytrakhFig3a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{DmytrakhFig3b.png}
+		\caption{LECO DH603 analyzer}
+		\label{DmytrakhFig3b}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{DmytrakhFig3c.png}
+		\caption{BISS testing machine}
+		\label{DmytrakhFig3c}
+	\end{subfigure}
+	\caption{Experimental equipment used in the study.}
+	\label{DmytrakhFig3}
+\end{figure}
+
+During deformation, the load--elongation response was continuously recorded in automatic mode. Engineering stress was calculated over the entire deformation history up to fracture, and stress--strain curves ($\sigma$--$\varepsilon$) were constructed for different hydrogen concentrations $C_{H}$. 
+
+From these diagrams, the yield strength $\sigma_{YS}$, ultimate tensile strength $\sigma_{U}$, and fracture stress $\sigma_{f}$ were determined according to standard procedures.
+
+Fracture surfaces were examined using an EVO-40XVP scanning electron microscope. Because fracture surfaces exhibited complex morphologies due to the simultaneous activation of multiple fracture mechanisms, digital image processing techniques were partially employed \cite{Dmytrakh11,Dmytrakh12}. 
+
+This method is based on the assumption that each fracture mechanism produces characteristic topographical features. In ductile fracture, the surface morphology is dominated by closed, approximately oval contours associated with microvoid coalescence. Image segmentation was therefore performed using a multi-level brightness threshold approach. To minimize information loss, both major and minor peaks in the brightness histogram of the analyzed region were considered.
+
+\section{Formation of Defectiveness in Low-Alloy Steels Under Hydrogen Exposure and Its Effect on the Yield Strength}
+
+Hydrogen concentration in steel is a key parameter governing its physico-mechanical response. In this section, we examine a critical concentration at which the mechanism of hydrogen influence changes.
+
+In our previous study \cite{Dmytrakh5}, a non-monotonic dependence of the yield strength $\sigma_{YS}$ of ferrite--pearlite low-alloy steel on hydrogen concentration $C_H$ was established. A characteristic volumetric concentration $C_{H}^{*}$ was identified, at which the mechanism of hydrogen action changes. Below this concentration, $\sigma_{YS}$ decreases (plasticization regime), whereas above it, $\sigma_{YS}$ increases (embrittlement regime). For the investigated steel, this transition occurs at
+\[
+C_{H}^{*} \approx 0.23~\text{ppm}.
+\]
+
+The present study analyzes microstructural defect evolution at this characteristic concentration, following the sequence:
+\[
+\text{hydrogen concentration} \rightarrow \text{microstructural defectiveness} \rightarrow \text{mechanical properties}.
+\]
+
+Standard cylindrical specimens were first hydrogen-charged to $C_{H}^{*} \approx 0.23~\text{ppm}$ and then fully discharged ($C_H \approx 0$) prior to tensile testing. The charging--discharging cycle was repeated to obtain specimens with different numbers of cycles $N_H = 0$, 2, and 5.
+
+Specimens with various $N_H$, both before and after tensile loading, were examined using scanning electron microscopy (SEM). Selected observations were supplemented by transmission electron microscopy (TEM).
+
+At the initial stage, microstructural changes were analyzed in unloaded specimens ($\sigma = 0$) after different numbers of charging--discharging cycles. To confirm complete hydrogen removal after electrochemical discharge, selected specimens were analyzed using a LECO DH603 hydrogen analyzer. The measured residual hydrogen concentrations are summarized in Table~\ref{DmytrakhTab1}. The results confirm the effective absence of diffusible hydrogen in the tested specimens.
+
+\begin{table}[!h]
+	\centering
+	\caption{Residual hydrogen concentration $C_H$ as a function of the number of charging--discharging cycles $N_H$.}
+	\label{DmytrakhTab1}
+	\begin{tabular*}{.6\textwidth}{@{\extracolsep{\fill}}lccc}
+		\toprule
+		$N_H$, cycles & 0 & 2 & 5 \\
+		\midrule
+		$C_H$, ppm    & 0.0163 & 0.0052 & 0.0107 \\
+		\bottomrule
+	\end{tabular*}
+\end{table}
+
+\begin{figure}[ht]
+	\centering
+	\begin{subfigure}[t]{0.47\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{DmytrakhFig4a.png}
+		\caption{$N_H = 0$}
+		\label{DmytrakhFig4a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.49\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{DmytrakhFig4b.png}
+		\caption{$N_H = 2$}
+		\label{DmytrakhFig4b}
+	\end{subfigure}
+	
+	\vspace{0.5em}
+	
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{DmytrakhFig4c.png}
+		\caption{$N_H = 5$}
+		\label{DmytrakhFig4c}
+	\end{subfigure}
+	
+	\caption{SEM micrographs of unloaded specimens ($\sigma = 0$) after different numbers of charging--discharging cycles $N_H$. Observation area: $33\,516~\mu\text{m}^2$. Magnification $\times 500$.}
+	\label{DmytrakhFig4}
+\end{figure}
+
+SEM examination of the discharged specimens revealed microstructural defects in the form of pores (voids) of various sizes. In Fig.~\ref{DmytrakhFig4}, these defects appear as dark regions.
+
+A clear dependence of defect density on the number of charging--discharging cycles is observed. The number of void-like defects increases with increasing $N_H$, indicating progressive microstructural degradation.
+
+Based on the SEM images, a quantitative assessment of microstructural defectiveness was performed. The results are summarized in Table~\ref{DmytrakhTab2}. The data confirm that diffusible hydrogen promotes the formation and growth of microstructural defects, with a more pronounced effect at higher numbers of charging--discharging cycles.
+
+\begin{table}[!h]
+	\centering
+	\caption{Quantitative characteristics of microstructural defectiveness as a function of the number of charging--discharging cycles $N_H$.}
+	\label{DmytrakhTab2}
+	\begin{tabular}{lcccc}
+		\toprule
+		$N_H$
+		& Observation area $S$ 
+		& Number of defects $n_d$ 
+		& Total defect area $S_d$ 
+		& Average defect area $S_d^{av}$ \\
+		cycles 
+		& $\mu$m$^2$ 
+		& 
+		& $\mu$m$^2$ 
+		& $\mu$m$^2$ \\
+		\midrule
+		0 & 33516 & 45 & 110 & 2.45 \\
+		2 & 33516 & 50 & 131 & 2.62 \\
+		5 & 33516 & 73 & 161 & 2.20 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+
+These findings demonstrate that even short-term exposure to low concentrations of diffusible hydrogen modifies the microstructure of the steel. Importantly, this defect evolution occurs even in the absence of applied stress ($\sigma = 0$), suggesting that hydrogen-induced damage mechanisms are activated independently of external loading.
+
+The second stage of the study aimed to determine the influence of the number of preliminary charging--discharging cycles $N_H$ on both microstructural defectiveness and mechanical characteristics of the low-alloy steel. The analysis was based on the stress--strain curves obtained under uniaxial tensile loading.
+
+As in the previous stage, the specimens were first hydrogen-charged to the characteristic concentration $C_H^{*} \approx 0.23~\text{ppm}$ and subsequently fully discharged. This procedure yielded series of specimens with different numbers of charging--discharging cycles $N_H$ for subsequent tensile testing.
+
+The resulting tensile curves, presented in terms of both engineering and true stresses (Fig.~\ref{DmytrakhFig5}), show that the fracture strain $\varepsilon_f$ increases with increasing $N_H$. This behavior indicates an apparent enhancement of deformability with increasing numbers of hydrogen charging--discharging cycles.
+
+The constructed stress--strain diagrams served as the basis for determining the yield strength $\sigma_{YS}$ as a function of $N_H$. A monotonic decrease in $\sigma_{YS}$ with increasing $N_H$ was observed (Fig.~\ref{DmytrakhFig6}). Notably, the obtained values coincide with those measured in specimens containing diffusible hydrogen during testing \cite{Dmytrakh5}.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.64\textwidth]{DmytrakhFig5.png}
+	\caption{Engineering and true stress--strain curves of low-alloy steel for specimens subjected to different numbers of charging--discharging cycles $N_H$.}
+	\label{DmytrakhFig5}
+\end{figure}
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.5\textwidth]{DmytrakhFig6.png}
+	\caption{Dependence of the true yield strength $\sigma_{YS}$ on the number of charging--discharging cycles $N_H$. Solid triangles -- experimental data from \cite{Dmytrakh5}; solid line -- exponential fit according to Eq.~\eqref{DmytrakhEq1}.}
+	\label{DmytrakhFig6}
+\end{figure}
+
+The results demonstrate that even short-term exposure to low concentrations of diffusible hydrogen causes irreversible structural changes in low-alloy steel. These changes manifest as increased microstructural defectiveness, which in turn leads to measurable alterations in mechanical properties.
+
+The experimental data presented in Fig.~\ref{DmytrakhFig6} can be satisfactorily described by an exponential relationship with a coefficient of determination $R^{2} = 0.98$:
+\begin{equation}
+	\label{DmytrakhEq1}
+	\sigma_{YS} = \sigma_{YS(0)} \exp\left(\alpha N_H\right),
+\end{equation}
+where $\sigma_{YS(0)}$ is the yield strength at $N_H = 0$, and $\alpha$ is a material constant.
+
+For the investigated steel,
+\[
+\sigma_{YS(0)} = 254.5~\text{MPa}, 
+\qquad 
+\alpha = -0.084.
+\]
+
+To evaluate changes in steel defectiveness under fracture conditions, SEM images of specimens fractured at $\sigma = \sigma_f$ were obtained after different numbers of charging--discharging cycles $N_H$ (Fig.~\ref{DmytrakhFig7}). 
+
+Based on these images, a quantitative analysis of microstructural defect evolution was performed. The results are summarized in Table~\ref{DmytrakhTab3}. 
+
+It was found that the defectiveness of fractured specimens increases with increasing $N_H$. In comparison with unloaded material, the average defect area $S_d^{av}$ and the total defect area $S_d$ increase, while the total number of defects $n_d$ decreases. This behavior is attributed to defect growth and coalescence during plastic deformation prior to fracture.
+
+\begin{figure}[ht]
+	\centering
+	\begin{subfigure}[t]{0.49\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{DmytrakhFig7a.png}
+		\caption{$N_H = 0$}
+		\label{DmytrakhFig7a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.47\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{DmytrakhFig7b.png}
+		\caption{$N_H = 2$}
+		\label{DmytrakhFig7b}
+	\end{subfigure}
+	
+	\vspace{0.5em}
+	
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{DmytrakhFig7c.png}
+		\caption{$N_H = 5$}
+		\label{DmytrakhFig7c}
+	\end{subfigure}
+	
+	\caption{SEM micrographs of fractured specimens ($\sigma = \sigma_f$) after different numbers of charging--discharging cycles $N_H$. Observation area: $41\,300~\mu\text{m}^2$. Magnification $\times 500$.}
+	\label{DmytrakhFig7}
+\end{figure}
+
+\begin{table}[ht]
+	\centering
+	\caption{Quantitative characteristics of microstructural defectiveness after tensile fracture ($\sigma = \sigma_f$) as a function of the number of charging--discharging cycles $N_H$.}
+	\label{DmytrakhTab3}
+	\begin{tabular}{lcccc}
+		\toprule
+		$N_H$
+		& Observation area $S$ 
+		& Number of defects $n_d$ 
+		& Total defect area $S_d$ 
+		& Average defect area $S_d^{av}$ \\
+		cycles 
+		& $\mu$m$^2$ 
+		& 
+		& $\mu$m$^2$ 
+		& $\mu$m$^2$ \\
+		\midrule
+		0 & 41300 & 25 & 46  & 1.84 \\
+		2 & 41300 & 41 & 179 & 4.37 \\
+		5 & 41300 & 50 & 194 & 3.90 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.6\textwidth]{DmytrakhFig8.png}
+	\caption{TEM micrograph of a fractured specimen ($\sigma = \sigma_f$) after five charging--discharging cycles ($N_H = 5$).}
+	\label{DmytrakhFig8}
+\end{figure}
+
+For interpretation of the obtained results, we refer to established literature data \cite{Dmytrakh3,Dmytrakh13,Dmytrakh14,Dmytrakh15,Dmytrakh16}, which indicate that hydrogen enhances dislocation emission and increases dislocation density in steels. The accumulation of dislocations leads to the formation of dislocation clusters that act as nanoscale defect precursors. Their interaction and merging promote the formation of nanopores, which may subsequently coalesce into larger void-like defects (micropores) \cite{Dmytrakh17,Dmytrakh18,Dmytrakh19}.
+
+The TEM micrograph shown in Fig.~\ref{DmytrakhFig8}, obtained using a JEOL JEM-140 transmission electron microscope \cite{Dmytrakh20}, supports this mechanism of defect formation. The image confirms the presence of voids at both micro- and nanoscale levels.
+
+In unloaded specimens ($\sigma = 0$), diffusible hydrogen promotes the formation of microdefects with an average area of approximately $2~\mu\text{m}^2$ (Table~\ref{DmytrakhTab2}). After tensile fracture, the average defect area $S_d^{av}$ increases approximately twofold (Table~\ref{DmytrakhTab3}), reflecting defect growth and coalescence during deformation.
+
+The defect density $q_d$ (number of defects per unit area) increases in unloaded specimens with increasing number of charging--discharging cycles $N_H$ (Table~\ref{DmytrakhTab4}). However, under mechanical loading, $q_d$ decreases due to defect coalescence and the formation of dominant fracture paths (Table~\ref{DmytrakhTab4}).
+
+\begin{table}[ht]
+	\centering
+	\caption{Defect density $q_d$ in the microstructure before ($\sigma = 0$) and after tensile fracture ($\sigma = \sigma_f$) as a function of charging--discharging cycles $N_H$.}
+	\label{DmytrakhTab4}
+	\begin{tabular}{p{3em} p{7em} p{7em}}
+		\toprule
+		$N_H$ 
+		& $q_d$ at $\sigma = 0$ 
+		& $q_d$ at $\sigma = \sigma_f$ \\
+		& defects/mm$^2$ 
+		& defects/mm$^2$ \\
+		\midrule
+		0 & 1343 & 606  \\
+		2 & 1492 & 993  \\
+		5 & 2179 & 1211 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.4\textwidth]{DmytrakhFig9.png}
+	\caption{Dependence of the yield strength $\sigma_{YS}$ on the defect density $q_d$ in the steel microstructure.}
+	\label{DmytrakhFig9}
+\end{figure}
+
+These results demonstrate that hydrogen charging--discharging cycles produce persistent microstructural changes in low-alloy steel. Even short-term exposure to low concentrations of diffusible hydrogen leads to irreversible increases in defect density.
+
+The growth of defectiveness enhances plastic deformability and results in a reduction of the macroscopic yield strength $\sigma_{YS}$ (Fig.~\ref{DmytrakhFig9}). Thus, hydrogen-induced microstructural evolution directly governs the observed mechanical response of the material.
+
+\section{Mechanism of Hydrogen Influence on the Strength, Plasticity, and Fracture Characteristics of Low-Alloy Steels}
+
+Since the volumetric hydrogen concentration $C_H$ is the key parameter governing the mechanism of hydrogen action in steels, all experiments were performed at controlled hydrogen concentrations \cite{Dmytrakh4,Dmytrakh8,Dmytrakh9}. The yield strength $\sigma_{YS}$, ultimate tensile strength $\sigma_U$, and fracture stress $\sigma_f$ were determined as explicit functions of $C_H$.
+
+Specimens were pre-hydrogenated within the concentration range
+\[
+C_H \approx 0.01\text{--}10.0~\text{ppm},
+\]
+and the hydrogen content was measured using a LECO DH603 analyzer. The recorded load--displacement ($P$--$\Delta$) curves were converted into stress--strain ($\sigma$--$\varepsilon$) diagrams, from which $\sigma_{YS}$, $\sigma_U$, and $\sigma_f$ were extracted.
+
+The total hydrogen concentration was determined according to \cite{Dmytrakh9} as
+\begin{equation}
+	\label{DmytrakhEq2}
+	C_H^{\text{total}} = C_H^{\text{dif}} + C_H^{\text{res}},
+\end{equation}
+where $C_H^{\text{dif}}$ and $C_H^{\text{res}}$ denote diffusible and residual hydrogen concentrations, respectively.
+
+The measured hydrogen concentrations were used to analyze the functional relationships
+\[
+\sigma_{YS} = F_1(C_H), \qquad
+\sigma_U = F_2(C_H), \qquad
+\sigma_f = F_3(C_H).
+\]
+
+Fracture surfaces were examined using an EVO-40XVP scanning electron microscope in order to correlate mechanical behavior with fracture morphology.
+
+The obtained results reveal a non-monotonic influence of hydrogen concentration on $\sigma_{YS}$, $\sigma_U$, and $\sigma_f$, allowing three characteristic concentration ranges to be identified (Fig.~\ref{DmytrakhFig10}).
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.45\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{DmytrakhFig10a.png}
+		\caption{$\sigma_{YS}(C_H)$}
+		\label{DmytrakhFig10a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.44\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{DmytrakhFig10b.png}
+		\caption{$\sigma_U(C_H)$}
+		\label{DmytrakhFig10b}
+	\end{subfigure}
+	
+	\vspace{0.5em}
+	
+	\begin{subfigure}[t]{0.45\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{DmytrakhFig10c.png}
+		\caption{$\sigma_f(C_H)$}
+		\label{DmytrakhFig10c}
+	\end{subfigure}
+	
+	\caption{Dependence of (a) yield strength $\sigma_{YS}$, (b) ultimate tensile strength $\sigma_U$, and (c) fracture stress $\sigma_f$ on hydrogen concentration $C_H$.}
+	\label{DmytrakhFig10}
+\end{figure}
+
+
+\emph{Zone I} ($C_H \approx 0.01\text{--}0.2~\text{ppm}$):  
+All three strength parameters ($\sigma_{YS}$, $\sigma_U$, $\sigma_f$) decrease with increasing hydrogen concentration. This behavior corresponds to hydrogen-assisted softening (apparent plasticization), facilitating deformation.
+
+\emph{Zone II} ($C_H \approx 0.2\text{--}0.8~\text{ppm}$):  
+A pronounced increase in $\sigma_{YS}$ is observed, while $\sigma_U$ and $\sigma_f$ change only slightly. This regime indicates the onset of hydrogen embrittlement, although it is not yet dominant.
+
+\emph{Zone III} ($C_H \approx 0.8\text{--}10~\text{ppm}$):  
+The yield strength stabilizes, whereas $\sigma_U$ and $\sigma_f$ increase significantly. In this region, hydrogen embrittlement mechanisms become predominant.
+
+Thus, the concentration interval
+\[
+C_H \approx 0.2\text{--}0.8~\text{ppm}
+\]
+represents a transition region in which the governing mechanism of hydrogen influence changes from plasticization to embrittlement. For $C_H \gtrsim 0.8~\text{ppm}$, embrittlement mechanisms dominate the mechanical response under static loading.
+
+
+To interpret the trends shown in Fig.~\ref{DmytrakhFig10}, we analyzed the ratio between diffusible and residual hydrogen in the total hydrogen content of low-alloy steel under different test conditions.
+
+Quantitative measurements of diffusible hydrogen $C_H^{\text{dif}}$, residual hydrogen $C_H^{\text{res}}$, and total hydrogen $C_H^{\text{total}}$ were obtained for tensile specimens (Fig.~\ref{DmytrakhFig11}). The results reveal three characteristic concentration regions.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.5\textwidth]{DmytrakhFig11.png}
+	\caption{Dependence of diffusible hydrogen $C_H^{\text{dif}}$ and residual hydrogen $C_H^{\text{res}}$ on total hydrogen concentration $C_H^{\text{total}}$ in low-alloy steel.}
+	\label{DmytrakhFig11}
+\end{figure}
+
+
+For total hydrogen concentrations
+\[
+C_H \approx 0.01\text{--}0.2~\text{ppm},
+\]
+hydrogen is present predominantly in diffusible form ($C_H^{\text{dif}}$).
+
+Within the interval
+\[
+C_H \approx 0.2\text{--}0.8~\text{ppm},
+\]
+diffusible hydrogen remains significant, while the fraction of residual hydrogen ($C_H^{\text{res}}$) begins to increase.
+
+At
+\[
+C_H \approx 0.8~\text{ppm},
+\]
+a characteristic transition point is observed, where
+\[
+C_H^{\text{dif}} = C_H^{\text{res}}.
+\]
+
+For $C_H > 0.8~\text{ppm}$, the diffusible hydrogen concentration gradually decreases, whereas the residual hydrogen concentration increases sharply.
+
+The boundaries of the concentration regions identified in Fig.~\ref{DmytrakhFig11} closely coincide with those defined in Fig.~\ref{DmytrakhFig10}. This correspondence indicates that the governing mechanism of hydrogen influence depends on the relative contributions of diffusible and residual hydrogen in the material \cite{Dmytrakh9}.
+
+Thus, for the investigated steel, three characteristic hydrogen concentration ranges can be distinguished, each associated with a specific mechanism controlling strength and fracture behavior.
+
+After tensile testing, the fracture surfaces of the specimens were examined using scanning electron microscopy (SEM). The obtained micrographs (Fig.~\ref{DmytrakhFig12}) confirm the mechanical trends discussed above.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=.7\textwidth]{DmytrakhFig12.png}
+	\caption{SEM micrographs of fracture surfaces of low-alloy steel at different hydrogen concentrations $C_H$, illustrating three characteristic regimes of hydrogen influence.\newline
+		Zone I ($C_H \approx 0.01$--$0.2$ ppm): ductile fracture morphology dominated by dimples and void coalescence.\newline
+		Zone II ($C_H \approx 0.2$--$0.8$ ppm): transition regime showing mixed fracture features with emerging quasi-cleavage facets.\newline
+		Zone III ($C_H \approx 0.8$--$10$ ppm): brittle fracture morphology characterized by quasi-cleavage facets and microcracking.\newline
+		Magnification $\times 500$.}
+	\label{DmytrakhFig12}
+\end{figure}
+
+In Zone I ($C_H \approx 0.01\text{--}0.2~\text{ppm}$), where hydrogen is predominantly diffusible, the fracture surface exhibits typical ductile morphology characterized by dimples, cavities, and their coalescence.
+
+At the beginning of Zone II ($C_H \approx 0.227~\text{ppm}$), ductile fracture remains dominant. This corresponds to the decrease in $\sigma_{YS}$, $\sigma_U$, and $\sigma_f$ observed in Fig.~\ref{DmytrakhFig10}. The behavior can be attributed to the increased concentration of diffusible hydrogen $C_H^{\text{dif}}$, which promotes microvoid formation. As shown in Sect.~11.2, even low concentrations of diffusible hydrogen increase microstructural defectiveness, leading to void-like defects that affect macroscopic mechanical behavior \cite{Dmytrakh5}.
+
+At $C_H \approx 0.692~\text{ppm}$, where residual hydrogen becomes significant, features of quasi-cleavage fracture appear (Fig.~\ref{DmytrakhFig12}). This indicates the onset of hydrogen embrittlement mechanisms \cite{Dmytrakh15,Dmytrakh21}. Accordingly, Zone II represents a transition regime characterized by mixed fracture behavior.
+
+Zone III ($C_H \approx 1.592$ and $5.621~\text{ppm}$) is dominated by brittle fracture features, including quasi-cleavage facets and microcracking \cite{Dmytrakh21,Dmytrakh22}. These characteristics prevail throughout the concentration range $C_H \approx 0.8\text{--}10~\text{ppm}$.
+
+Thus, the fracture morphology analysis is fully consistent with the mechanical trends presented in Fig.~\ref{DmytrakhFig10}. The SEM observations provide independent confirmation of the hydrogen concentration ranges at which hydrogen embrittlement initiates and subsequently becomes the dominant fracture mechanism in the investigated low-alloy steel.
+
+
+
+\section{Construction of a Diagram for Assessing the Effect of Hydrogen on the Mechanical Characteristics of Low-Alloy Steel}
+
+\noindent
+
+Hydrogen affects the mechanical behavior of structural metallic materials in different ways, depending primarily on its actual concentration in the metal \cite{Dmytrakh1,Dmytrakh2,Dmytrakh3}. The hydrogen concentration $C_H$ is therefore a critical parameter governing the mechanism of hydrogen influence.
+
+To provide a practical framework for evaluating hydrogen effects under operating conditions, a special diagram was constructed in the coordinates “mechanical characteristics -- hydrogen concentration” (Fig.~\ref{DmytrakhFig13}).
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.5\textwidth]{DmytrakhFig13.png}
+	\caption{Diagram for evaluating the influence of hydrogen concentration $C_H$ on the mechanical characteristics of low-alloy steel.}
+	\label{DmytrakhFig13}
+\end{figure}
+
+The diagram contains three characteristic zones:
+
+\begin{itemize}[leftmargin=1.5em]
+	\item Green zone (ED) — increased deformability caused by low concentrations of diffusible hydrogen, associated with enhanced microstructural defectiveness.
+	\item Yellow zone (ED + HE) — transition region where increased deformability and hydrogen embrittlement mechanisms coexist.
+	\item Pink zone (HE) — dominance of hydrogen embrittlement.
+\end{itemize}
+
+Thus, three distinct mechanisms of hydrogen influence on fracture resistance are identified for this low-alloy steel.
+
+The diagram enables determination of the critical hydrogen concentration $C_{H(\text{critical})}$ at which hydrogen embrittlement becomes dominant. For the steel investigated, this threshold is located within the pink zone, beginning at approximately
+
+\[
+C_{H(\text{critical})} \approx 0.8\;\text{ppm},
+\]
+as indicated by the red boundary in Fig.~\ref{DmytrakhFig13}. This value may be recommended as a reference concentration for assessing the risk of failure in hydrogen-transport pipeline systems.
+
+It should be emphasized that the constructed diagram is valid for the investigated material under fixed environmental and loading conditions. Nevertheless, it provides a general methodological framework for identifying hydrogen concentration ranges corresponding to different deformation and fracture mechanisms. 
+
+Such diagrams may be useful for:
+\begin{itemize}[leftmargin=1.5em]
+	\item design of new hydrogen pipelines,
+	\item development of reliability assessment criteria for existing systems \cite{Dmytrakh23,Dmytrakh24,Dmytrakh25,Dmytrakh26,Dmytrakh27},
+	\item interpretation of diagnostic results for in-service pipelines \cite{Dmytrakh28,Dmytrakh29,Dmytrakh30}.
+\end{itemize}
+
+\section{Concluding Remarks and Scientific Statements Forming the Phenomenological Concept of Embrittlement and Plasticization of Low-Alloy Steels under Hydrogen and Mechanical Loading}
+
+\noindent
+
+Based on the obtained results, their analysis, and additional experimental data, a phenomenological concept of embrittlement and plasticization of low-alloy steels under hydrogen exposure and mechanical loading has been formulated \cite{Dmytrakh9}.
+
+The concept is founded on the key statement that the mechanical response of the investigated steels at a given total hydrogen concentration $C_H$ is governed by the ratio between diffusible hydrogen $C_{H(\text{dif})}$ and residual hydrogen $C_{H(\text{res})}$. The corresponding concentration trends are shown in Fig.~\ref{DmytrakhFig11} for uniaxial quasi-static tensile loading.
+
+To substantiate this statement, an additional macroscopic parameter was analyzed — the total elongation of specimens $\Delta$ after tensile fracture at different hydrogen concentrations. The variation of $\Delta$ with hydrogen content provides a direct indicator of the material response:
+
+\begin{itemize}[leftmargin=1.5em]
+	\item an increase in $\Delta$ indicates plasticization,
+	\item a decrease in $\Delta$ indicates embrittlement.
+\end{itemize}
+
+The experimentally obtained dependences of $\Delta$ on total hydrogen concentration $C_H$ and residual hydrogen concentration $C_{H(\text{res})}$ are presented in Fig.~\ref{DmytrakhFig14}.
+
+\begin{figure}[b]
+	\centering
+	\begin{subfigure}{0.55\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DmytrakhFig14a.png}
+		\caption{$\Delta$ vs. total hydrogen concentration $C_H$.}
+	\end{subfigure}
+	
+	\medskip
+	
+	\begin{subfigure}{0.55\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{DmytrakhFig14b.png}
+		\caption{$\Delta$ vs. residual hydrogen concentration $C_{H(\text{res})}$.}
+	\end{subfigure}
+	
+	\caption{Dependence of elongation $\Delta$ on hydrogen concentration.}
+	\label{DmytrakhFig14}
+\end{figure}
+
+Analysis of Figs.~\ref{DmytrakhFig11} and \ref{DmytrakhFig14} reveals three characteristic hydrogen concentration ranges, whose boundaries coincide along the abscissa axis ($C_H$). Within each range, the ratio between diffusible and residual hydrogen differs substantially.
+
+The evolution of the ratio 
+\[
+\frac{C_{H(\text{dif})}}{C_{H(\text{res})}}
+\]
+as a function of total hydrogen concentration is shown in Fig.~\ref{DmytrakhFig15}.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.45\textwidth]{DmytrakhFig15.png}
+	\caption{Dependence of the ratio $C_{H(\text{dif})}/C_{H(\text{res})}$ on total hydrogen concentration $C_H$ in low-alloy steel.}
+	\label{DmytrakhFig15}
+\end{figure}
+
+\section{Conclusions}
+
+The following fundamental conclusions can be formulated:
+
+\begin{enumerate}[leftmargin=1.5em]
+	\item The influence of hydrogen on the strength and plasticity of low-alloy steels is non-monotonic and depends on the hydrogen concentration range.
+	
+	\item The governing mechanism of hydrogen influence is determined by the ratio between diffusible hydrogen $C_{H(\text{dif})}$ and residual hydrogen $C_{H(\text{res})}$.
+	
+	\item Plasticization is associated with the dominance of diffusible hydrogen, whereas embrittlement becomes prevalent when residual hydrogen concentration increases and exceeds the diffusible fraction.
+\end{enumerate}
+
+These statements form the phenomenological framework describing hydrogen-induced plasticization and embrittlement in the investigated low-alloy steels.
+
+On this basis, the following phenomenological concept of plasticization and embrittlement of low-alloy steels under hydrogen exposure is proposed.
+
+\begin{enumerate}[leftmargin=1.5em]
+	
+	\item \emph{Initial hydrogen absorption.}  
+	At the initial stage of hydrogenation, all absorbed hydrogen is considered diffusible.
+	
+	\item \emph{Zone I: Plasticization regime ($C_H \approx 0.01$--$0.2$ ppm).}  
+	At very low total hydrogen concentrations, all hydrogen remains diffusible, i.e.
+	\[
+	C_H = C_{H(\text{dif})}.
+	\]
+	In this range, hydrogen trapping is negligible. Diffusible hydrogen promotes the formation of nano-, micro- and macro-scale void-like defects (Section~11.3), increasing microstructural defectiveness. This facilitates plastic deformation and leads to a reduction in the macroscopic yield stress $\sigma_{YS}$ — a phenomenon referred to as \emph{hydrogen-induced plasticization}.
+	
+	\item \emph{Zone II: Transition regime ($C_H \approx 0.2$--$0.8$ ppm).}  
+	With increasing total hydrogen concentration, part of the hydrogen remains diffusible, while the concentration of residual (trapped) hydrogen $C_{H(\text{res})}$ increases. This indicates activation of hydrogen trapping mechanisms. The coexistence of diffusible and trapped hydrogen results in competing effects: enhanced deformability and restriction of plastic flow.
+	
+	\item \emph{Onset of embrittlement.}  
+	Hydrogen localized in traps (residual hydrogen) acts as a barrier to dislocation motion and plastic deformation. The increasing fraction of $C_{H(\text{res})}$ marks the beginning of hydrogen embrittlement.
+	
+	\item \emph{Critical transition interval.}  
+	The concentration range $C_H \approx 0.2$--$0.8$ ppm is characteristic because it corresponds to a transition from plasticization-dominated behavior to embrittlement-dominated behavior.
+	
+	\item \emph{Hydrogen trapping intensity.}  
+	The intensity of hydrogen trapping increases with total hydrogen concentration, leading to progressive redistribution between $C_{H(\text{dif})}$ and $C_{H(\text{res})}$.
+	
+	\item \emph{Zone III: Embrittlement regime ($C_H > 0.8$ ppm).}  
+	At higher concentrations, residual hydrogen $C_{H(\text{res})}$ becomes dominant. This redistribution leads to pronounced hydrogen embrittlement, confirmed by the decrease in total elongation $\Delta$ (Fig.~\ref{DmytrakhFig14}) and the transition to quasi-cleavage fracture morphology.
+	
+\end{enumerate}
+
+In summary, the mechanical response of the investigated steels at a given total hydrogen concentration $C_H$ is governed by the ratio
+\[
+\frac{C_{H(\text{dif})}}{C_{H(\text{res})}},
+\]
+which determines whether hydrogen-induced plasticization or embrittlement predominates.
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{Chapter11}

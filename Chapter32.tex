@@ -1,0 +1,567 @@
+% !TeX root = BookN.tex
+
+\title{Damage and Failure of Inelastic Bodies under Complex Loading}
+% \titlerunning{Short Title} 
+\author{Volodymyr Poshyvalov, Yurii Chernyakov, and Pavlo Steblyanko}
+
+\institute{Volodymyr Poshyvalov 
+	\at \AffITM; \AffSSA
+	 \\
+	\email{vposhivalov@gmail.com}
+	\and 
+	Yurii Chernyakov 
+	\at  \AffDnipro 
+	\\ \email{yu.chernyakov@gmail.com}
+	\and
+	Pavlo Steblyanko 
+	\at \AffIMech  \\
+	\email{caf-vmi@ukr.net}
+}
+
+\maketitle
+
+\abstract{
+	Ductile fracture develops through the nucleation and growth of
+	micropores.  Once the population of micro-defects reaches a critical
+	density, an avalanche-type coalescence converts them into macro-cracks
+	and macro-voids, ultimately causing structural failure.  Because these
+	micro-scale processes are latent, their intensity and orientation can be
+	monitored only indirectly, which makes theoretical modelling of damage
+	evolution particularly valuable.
+	Ductile failure is invariably accompanied by significant plastic
+	deformation, and the two phenomena interact: plastic flow accelerates
+	damage accumulation, while evolving porosity alters the material’s
+	constitutive response.  The coupled mechanics of plasticity and damage,
+	especially under complex multiaxial loading paths, remains only
+	partially understood.
+	This work develops new mathematical tools for describing the initiation
+	and evolution of damage in micro-inhomogeneous and functionally graded
+	materials subjected to arbitrary loading trajectories.  The proposed
+	framework unifies plastic deformation and damage accumulation, enabling
+	quantitative assessment of ductile fracture under realistic service
+	conditions.
+}
+
+
+\graphicspath{{32_Poshyvalov/}}
+
+%--------------------------------------------------------------------
+\section{Introduction}\label{PoshyvalovSecIntro}
+
+A wide range of industrial structures operate under service conditions
+in which the stress–strain state varies with time. Accurate
+life-prediction therefore requires reliable models that capture how
+variable loading—or deformation—affects structural integrity.
+Experimental and theoretical investigations of the associated fatigue
+processes date back to the 19\textsuperscript{th} century. Since then,
+many analytical frameworks have been developed to describe fatigue
+damage and to estimate service life; comprehensive surveys can be found
+in
+\cite{Poshyvalov1,Poshyvalov2,Poshyvalov3,Poshyvalov4,%
+	Poshyvalov8,Poshyvalov9,Poshyvalov10,%
+	Poshyvalov17,Poshyvalov23,%
+	Poshyvalov25,Poshyvalov26,Poshyvalov27,Poshyvalov28,%
+	Poshyvalov29,Poshyvalov30,Poshyvalov31}.
+
+Two principal regimes of fatigue failure are usually distinguished by
+the number of cycles to fracture
+\cite{Poshyvalov6,Poshyvalov12,Poshyvalov16,Poshyvalov20,Poshyvalov24}:
+\begin{description}[labelsep=1em,leftmargin=3em,style=nextline]
+	\item[High- or multi-cycle fatigue
+	(\(10^{3}\!-\!10^{6}\) cycles).]
+	Deformation is predominantly elastic, but localised plasticity
+	accumulates in the weakest micro-structural regions and drives
+	gradual crack growth.
+	
+	\item[Low-cycle fatigue
+	(\(<10^{3}\) cycles).]
+	Failure is governed by the build-up of macroscopic plastic
+	strain.
+\end{description}
+
+Because the underlying mechanisms differ, so do the life-prediction
+methodologies. Low-cycle fatigue is commonly characterised through
+uniaxial, strain-controlled tests that yield an empirical relation
+between the plastic (sometimes total) strain amplitude and the number of
+cycles to failure. Extending such approaches to multiaxial loading,
+however, remains non-trivial: experimental data are scarce and existing
+criteria are often difficult to generalise.
+
+A particularly successful generalisation is the strength criterion
+proposed by Novozhilov (1965). The criterion introduces
+\emph{plastic loosening} as a scalar damage measure and is not
+restricted to any specific loading path. Under symmetric, uniaxial
+cycling it reduces to the well-known Coffin law, whereas for monotonic
+tension it converges to the maximum tensile-strain criterion.
+These limiting cases suggest that the Novozhilov formulation should
+retain good predictive accuracy across a broad spectrum of load types.
+
+%--------------------------------------------------------------------
+\section{Phenomenological Approach to the Problem of Damage and Fracture}
+\label{PoshyvalovSecPhen}
+
+Fracture has been investigated experimentally for more than a century,
+yet its theory is still incomplete.  The principal difficulty is the
+multiscale nature of failure: the process starts at the atomic level and
+ends with a crack visible to the naked eye.  Calorimetric measurements
+show that the elastic energy stored in micro-strains can equal—or even
+exceed—the elastic energy of the averaged strain field.  Where such
+micro-stresses peak, micro-pores and micro-cracks nucleate.  Continued
+plastic straining increases both their number and their size; this
+\emph{first stage} of failure is referred to as \emph{damage
+	accumulation} (or \emph{plastic loosening}).  It terminates when several
+micro-defects coalesce into a macroscopic crack.  The \emph{second
+	stage} is propagation of that crack until complete separation.  In
+brittle materials the first stage is negligible, whereas for fatigue or
+creep it dominates life prediction.
+
+The phenomenological description of stage 1 is closely analogous to
+classical plasticity: both processes are irreversible and depend on the
+entire loading history, not merely on the current stress state.
+Traditional strength criteria seem history-independent only because they
+apply—usually implicitly—to \emph{simple loading} paths in which all
+stress components grow proportionally.
+
+History dependence is already standard in the theory of cyclic loading.
+The well-known principle of linear fatigue-damage summation is a
+differential form of such a history rule.  Langer transferred this idea
+to high-cycle fatigue in 1937 \cite{Poshyvalov16}; later it migrated to
+creep, and Kachanov used the same concept to relate stress level to
+creep-rupture time \cite{Poshyvalov13}.
+
+In essentially all of these studies the failure (or wear) state is
+defined by
+\begin{equation}\label{PoshyvalovEq1}
+	\int_{0}^{\lambda_{0}}\!F\,\mathrm d\lambda = 1,
+\end{equation}
+where \(\lambda>0\) is a monotonically increasing scalar that measures
+process duration, \(\lambda_{0}\) its critical value at failure, and
+\(F>0\) a function of the current physical state.
+
+Introducing the accumulated damage
+\[
+v(\lambda)=\int_{0}^{\lambda} F\,\mathrm d\lambda,
+\qquad
+\frac{\mathrm dv}{\mathrm d\lambda}=F,
+\qquad
+v(\lambda_{0})=1,
+\]
+splits Eq.~\eqref{PoshyvalovEq1} into an evolution law and a termination
+condition.
+
+Typical choices of \(\lambda\) are: total shaft rotation (bearing wear),
+elapsed time (creep rupture), or—after Odqvist—the plastic-strain path
+length
+\begin{equation}\label{PoshyvalovEq2}
+	\lambda
+	= \int_{0}^{\boldsymbol{\varepsilon}_{\mathrm p}}
+	\sqrt{\mathrm d\boldsymbol{\varepsilon}_{\mathrm p}:
+		\mathrm d\boldsymbol{\varepsilon}_{\mathrm p}},
+\end{equation}
+with \(\boldsymbol{\varepsilon}_{\mathrm p}\) the plastic-strain tensor.
+
+\smallskip
+A first-order description of micro-stress influence employs the
+\emph{translational flow} rule
+\begin{equation}\label{PoshyvalovEq3}
+	T_{0}\,
+	\frac{\mathrm d\boldsymbol{\varepsilon}_{\mathrm p}}{\mathrm d\lambda}
+	= \mathbf T
+	= \boldsymbol{\sigma}' - \mathbf s,
+	\qquad
+	T_{0}=\sqrt{\mathbf T:\mathbf T}=\text{const},
+\end{equation}
+where \(\boldsymbol{\sigma}'\) is the stress deviator and
+\(\mathbf s\) the back-stress tensor representing the Bauschinger effect
+and, indirectly, micro-stresses.
+
+Assuming that the damage rate is proportional to the equivalent plastic
+strain \(e_{\mathrm p}=\sqrt{\boldsymbol{\varepsilon}_{\mathrm p}':
+	\boldsymbol{\varepsilon}_{\mathrm p}'}\) gives
+\begin{equation}\label{PoshyvalovEq4}
+	\frac{\mathrm dv}{\mathrm d\lambda}=k\,e_{\mathrm p},
+	\qquad k=\text{const}.
+\end{equation}
+
+For fully reversed, symmetric cycling \(\Delta\lambda=4e_{\mathrm p}\);
+integrating Eq.~\eqref{PoshyvalovEq4} and imposing \(v=1\) at failure yields
+the Coffin–Manson form
+\begin{equation}\label{PoshyvalovEq5}
+	N\,e_{\mathrm p}^{2}=\text{const},
+\end{equation}
+where \(N\) is the number of cycles to fracture and \(e_{\mathrm p}\) is
+the plastic-strain amplitude.
+
+\smallskip
+Neither Eq.~\eqref{PoshyvalovEq4} nor the simple condition \(v=1\) accounts
+for stress sign; tension and compression are treated identically.  To
+remove this limitation Novozhilov (1975) proposed the fracture
+criterion
+\begin{equation}\label{PoshyvalovEq6}
+	v = \frac{S_{0}^{2}}{\sigma^{2}} - 1,
+\end{equation}
+where \(S_{0}\) is the stress that destabilises a crack of negligible
+length.  Solving \eqref{PoshyvalovEq6} for \(\sigma\) gives the current
+fracture resistance
+\begin{equation}\label{PoshyvalovEq7}
+	\sigma = \frac{S_{0}}{\sqrt{1+v}}\equiv S.
+\end{equation}
+
+Combining Eqs.~\eqref{PoshyvalovEq4} and \eqref{PoshyvalovEq6} for two
+experimentally important paths gives:
+
+\begin{itemize}[leftmargin=1.5em]
+	\item \emph{Proportional monotonic loading}
+	\begin{equation}\label{PoshyvalovEq8}
+		e_{\mathrm p}^{2}
+		= \frac{2}{k}\left(\dfrac{S_{0}^{2}}{\sigma^{2}}-1\right).
+	\end{equation}
+	
+	\item \emph{Symmetric low-cycle loading}
+	\begin{equation}\label{PoshyvalovEq9}
+		N\,e_{\mathrm p}^{2}
+		= \frac{1}{k}\left(\dfrac{S_{0}^{2}}{\sigma^{2}}-1\right).
+	\end{equation}
+\end{itemize}
+These relations allow experimental determination of \(k\) and
+\(S_{0}\).
+
+\smallskip
+Almost all classical criteria are limited to simple loading.  For
+complex paths Novozhilov proposed
+\begin{equation}\label{PoshyvalovEq10}
+	\varepsilon_{\mathrm p}^{\mathrm eq}
+	= \frac{C}{\operatorname{tr}(\boldsymbol{\varepsilon}_{\mathrm p})},
+\end{equation}
+based on the observed linear link between plastic loosening and the path
+length \(L=\int_{0}^{t}\!\sqrt{\dot{\boldsymbol{\varepsilon}}_{\mathrm p}:
+	\dot{\boldsymbol{\varepsilon}}_{\mathrm p}}\,\mathrm dt\),
+\(\operatorname{tr}(\boldsymbol{\varepsilon}_{\mathrm p})=\alpha L\).
+For symmetric cycling this reduces to
+\begin{equation}\label{PoshyvalovEq11}
+	N_{k}\,\varepsilon_{\mathrm p}^{2} = \frac{4C}{\alpha},
+\end{equation}
+identical in form to Eq.~\eqref{PoshyvalovEq5}.  Collins (1984) noted that Eq.~\eqref{PoshyvalovEq11} fits data even for \(N_{k}=1/4\)
+(monotonic tension).  Taking \(N_{k}=1/4\) in
+Eq.~\eqref{PoshyvalovEq11} gives \(C=\alpha\,\varepsilon_{\mathrm p,\mathrm
+	cr}^{2}\).
+
+Strictly speaking, the analysis above concerns only damage accumulation
+(stage 1); crack propagation (stage 2) must be described with a
+non-linear fracture-mechanics approach.
+
+%--------------------------------------------------------------------
+\section{Description of Plastic Loosening in Micro-Deformation Theory}
+\label{PoshyvalovSecLoose}
+
+\emph{Two-level description.}
+Levin \emph{et al.} (1970) examined polycrystalline aluminium
+(\(99.96\,\%\) Al) after annealing and subjected the material to creep
+and monotonic tension at moderate temperature. Their estimate
+\(\Delta V/V \approx 4\times10^{-5}\) showed that the observed volume
+increase—and hence micro-crack nucleation—is driven mainly by the
+\emph{volumetric} component of plastic strain. Classical plasticity
+treats the plastic-strain tensor as purely deviatoric and therefore
+omits this spherical part, so it cannot predict micro-crack
+accumulation.  
+Because plastic loosening is central to ductile fracture, a
+computational scheme that explicitly tracks volumetric plastic strain is
+required.  We adopt a micro-strain theory that captures the essential
+trends of volumetric deformation.
+
+\medskip
+\emph{Elastic–plastic split.}
+For small strains  
+\[
+\boldsymbol{\varepsilon}_{n}
+=\boldsymbol{\varepsilon}_{en}
++\boldsymbol{\varepsilon}_{pn},\qquad
+\boldsymbol{\sigma}_{n}
+=\mathbf G:\boldsymbol{\varepsilon}_{en},\quad
+\mathbf G=\dfrac{E}{1+\nu}
+\left[\dfrac12\mathbf I
++\dfrac{\nu}{1-2\nu}\mathbf i\mathbf i\right],
+\]
+with \(E\) and \(\nu\) the Young’s modulus and Poisson ratio.  The
+macroscopic plastic strain is the volume average  
+\(
+\boldsymbol{\varepsilon}_{p}
+=\sum_{n=1}^{N}\boldsymbol{\varepsilon}_{pn}\,\Delta\nu_{n},\;
+\sum\Delta\nu_{n}=1.
+\)
+
+\emph{Internal-force split and flow rule.}
+Following Kadashevich \& Chernyakov (1992) \cite{Poshyvalov15},  
+\[
+\boldsymbol{\sigma}_{n}
+=\boldsymbol{\tau}_{n}+\boldsymbol{\rho}_{n},\quad
+\dot{\boldsymbol{\sigma}}_{n}
+=\dot{\boldsymbol{\tau}}_{n}+\dot{\boldsymbol{\rho}}_{n},
+\]
+where \(\boldsymbol{\tau}_{n}\) is dissipative and
+\(\boldsymbol{\rho}_{n}\) the back-stress.  The flow direction is  
+\[
+\boldsymbol{\mu}_{n}
+=\tfrac{1}{\sqrt3}\sin\varphi_{n}\,\mathbf i
++\cos\varphi_{n}\,\boldsymbol{\alpha}_{n},\qquad
+\boldsymbol{\mu}_{n}:\boldsymbol{\mu}_{n}=1,
+\]
+so that \(\operatorname{tr}\dot{\boldsymbol{\varepsilon}}_{pn}\neq0\).
+Active flow requires \(\lVert\boldsymbol{\tau}_{n}\rVert=\tau_{n}\) and
+\(\dot\lambda_{n}>0\); otherwise the response is elastic.  Evolution of
+\(\boldsymbol{\rho}_{n}\) follows the generalized law of
+Chernyakov \& Schneider \cite{Poshyvalov6}.  A Kröner relation connects
+micro-stress and macro-strain, leading to a closed macroscopic flow rule
+that matches experiment for cyclic paths, ratcheting, and
+pressure-sensitive yielding.
+
+\medskip
+\emph{Parameter study and validation.}
+Model constants were fixed once and validated against
+biaxial steel tests by Chen \emph{et al.} (2005) \cite{Poshyvalov5},
+Inconel 718 data by Hassan \emph{et al.} (1992) \cite{Poshyvalov12}, and
+pressure-dependent yielding by Portier \emph{et al.} (2000)
+\cite{Poshyvalov20}.  Figures \ref{PoshyvalovFig1}–\ref{PoshyvalovFig7}
+demonstrate good agreement, including the influence of hydrostatic
+pressure and loading-path dependence of loosening.
+
+\medskip
+\emph{Implications.}
+The micro-strain framework therefore captures volumetric plastic
+strain, ratcheting, and hydrostatic effects, providing a quantitative
+basis for strength calculations in low-cycle fatigue and for stochastic
+creep-rupture models
+\cite{Poshyvalov11,Poshyvalov29,Poshyvalov32}.
+
+\begingroup
+\setlength{\tabcolsep}{9pt}
+\begin{table}[ht]
+	\centering
+	\caption{Loading-path parameters (Chen \emph{et al.} 2005).}
+	\label{PoshyvalovTab1}
+	\begin{tabular}{@{}lcccc@{}}
+		\toprule
+		Trajectory & $\Delta\gamma/2$ (\%) & $\gamma_\text{avg}$ (\%) &
+		$\Delta\sigma/2$ (MPa) & $\sigma_\text{avg}$ (MPa)\\ \midrule
+		1 & 0.866 & 0 &  0 & 100\\
+		2 & 0.866 & 0 & 50 &  50\\
+		3 & 0.866 & 0 & 50 &  50\\ \bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+	\centering
+	\caption{Elastic constants of the steel.}
+	\label{PoshyvalovTab2}
+	\begin{tabular}{@{}lcc@{}}
+		\toprule
+		$E$ (GPa) & $\nu$ & $T$ (MPa)\\ \midrule
+		205 & 0.298 & 220\\ \bottomrule
+	\end{tabular}
+\end{table}
+
+%--------------------------------------------------------------------
+% Fig. 32.1 — loading trajectories
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.64\linewidth]{PoshyvalovFig1.png}
+	\caption{Loading trajectories in the axial-stress–shear-strain plane
+		(numbers correspond to Trajectories 1–3).}
+	\label{PoshyvalovFig1}
+\end{figure}
+
+\begin{figure}[t]
+	\begin{subfigure}[t]{0.48\linewidth}
+		\includegraphics[width=\linewidth]{PoshyvalovFig2a.png}
+		\caption{Trajectory 1}
+		\label{PoshyvalovFig2a}
+	\end{subfigure}\hfill
+	\begin{subfigure}[t]{0.48\linewidth}
+		\includegraphics[width=\linewidth]{PoshyvalovFig2b.png}
+		\caption{Trajectory 2}
+		\label{PoshyvalovFig2b}
+	\end{subfigure}
+	
+	\begin{subfigure}[t]{0.48\linewidth}
+		\includegraphics[width=\linewidth]{PoshyvalovFig2c.png}
+		\caption{Trajectory 3}
+		\label{PoshyvalovFig2c}
+	\end{subfigure}
+	\caption{Experimental points (symbols) and present model (solid line)
+		for biaxial deformation along Trajectories 1–3.}
+	\label{PoshyvalovFig2}
+\end{figure}
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.5\linewidth]{PoshyvalovFig3.png}
+	\caption{Compressive–tensile behaviour under varying hydrostatic
+		pressure.}
+	\label{PoshyvalovFig3}
+\end{figure}
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.5\linewidth]{PoshyvalovFig4.png}
+	\caption{Tensile stress $\sigma$ versus hydrostatic pressure $p$ for
+		$\operatorname{tr}\varepsilon_{\mathrm p}=10^{-5}$ and
+		selected dilation angles.}
+	\label{PoshyvalovFig4}
+\end{figure}
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.5\linewidth]{PoshyvalovFig5.png}
+	\caption{Cycle-by-cycle accumulation of plastic loosening for the
+		three planar loading paths of
+		Fig.~\ref{PoshyvalovFig1}.}
+	\label{PoshyvalovFig5}
+\end{figure}
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.5\linewidth]{PoshyvalovFig6.png}
+	\caption{Present model (line) versus Inconel 718 data
+		\cite{Poshyvalov12}.}
+	\label{PoshyvalovFig6}
+\end{figure}
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.4\linewidth]{PoshyvalovFig7.png}
+	\caption{Relationship between tensile stress $\sigma$ and hydrostatic
+		pressure $p$ at onset of plastic flow; symbols from
+		\cite{Poshyvalov20}, solid line = present model.}
+	\label{PoshyvalovFig7}
+\end{figure}
+
+
+%--------------------------------------------------------------------
+\subsection{Fatigue Failure Criterion in Microstrain Theory}
+\label{PoshyvalovSecFatCrit}
+
+Levin’s micro-strain framework makes it possible to embed the
+Novozhilov strength criterion \eqref{PoshyvalovEq10} directly into
+cyclic-damage calculations.  Figure \ref{PoshyvalovFig8} shows the
+calculated relation between the number of cycles to fracture and the
+plastic-strain amplitude under fully reversed loading
+(\(n=10^{\,10}\);
+$R_{1n}=5960-9.9\tau_{n}$,
+$R_{2n}=R_{3n}=0$,
+$R_{4n}=1$,
+$A_{n}=0$,
+$G=80$ GPa,
+$\nu=0.333$,
+$\tau_{n}\!\in[400,600]$ MPa).
+In the low-cycle regime the curve follows Coffin’s power law with an
+exponent close to two; in the high-cycle regime the exponent rises
+toward ten, mirroring experimental data \cite{Poshyvalov24}.
+
+%--------------------------------------------------------------------
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.5\linewidth]{PoshyvalovFig8.png}
+	\caption{Number of cycles to failure as a function of plastic-strain
+		amplitude (fully reversed loading).}
+	\label{PoshyvalovFig8}
+\end{figure}
+
+For loading paths that produce \emph{ratcheting} (non-zero mean stress)
+the accumulated quasi-static strain accelerates damage.  The combined
+criterion predicts shorter life, as illustrated in
+Fig.~\ref{PoshyvalovFig9}.  The deviation from a simple power law
+increases with cycle count.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.5\linewidth]{PoshyvalovFig9.png}
+	\caption{Cycles to failure versus plastic-strain amplitude in the
+		presence of ratcheting deformation.}
+	\label{PoshyvalovFig9}
+\end{figure}
+
+%--------------------------------------------------------------------
+\subsection{Fatigue Failure Under Complex Loading}
+\label{PoshyvalovSecComplex}
+
+Hassan \emph{et al.} \cite{Poshyvalov12} studied fatigue life under
+non-proportional biaxial loading.  The five strain paths used in their
+tests are reproduced in Fig.\,\ref{PoshyvalovFig10}.  Figure
+\ref{PoshyvalovFig11} compares the present criterion (grey columns) with
+their experimental results (black) and the analytical estimates
+originally proposed in \cite{Poshyvalov12} (white).  The agreement
+demonstrates that the micro-strain criterion can be employed for
+durability assessment under complex multiaxial histories.
+
+%--------------------------------------------------------------------
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[t]{0.16\linewidth}
+		\includegraphics[width=\linewidth]{PoshyvalovFig10a.png}
+		\caption{Path a}
+	\end{subfigure}\hfill
+	\begin{subfigure}[t]{0.18\linewidth}
+		\includegraphics[width=\linewidth]{PoshyvalovFig10b.png}
+		\caption{Path b}
+	\end{subfigure}\hfill
+	\begin{subfigure}[t]{0.18\linewidth}
+		\includegraphics[width=\linewidth]{PoshyvalovFig10c.png}
+		\caption{Path c}
+	\end{subfigure}\hfill
+		\begin{subfigure}[t]{0.18\linewidth}
+		\includegraphics[width=\linewidth]{PoshyvalovFig10d.png}
+		\caption{Path d}
+	\end{subfigure}\hfill
+	\begin{subfigure}[t]{0.18\linewidth}
+		\includegraphics[width=\linewidth]{PoshyvalovFig10e.png}
+		\caption{Path e}
+	\end{subfigure}
+	\caption{Biaxial deformation trajectories used by
+		Hassan \emph{et al.} \cite{Poshyvalov12}.}
+	\label{PoshyvalovFig10}
+\end{figure}
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.62\linewidth]{PoshyvalovFig11.png}
+	\caption{Fatigue lives for the paths in
+		Fig.\,\ref{PoshyvalovFig10}: present criterion (grey),
+		experiment (black), estimates of
+		\cite{Poshyvalov12} (white).}
+	\label{PoshyvalovFig11}
+\end{figure}
+
+Failure onset at a material point can be checked either via the damage
+scalar \(v\) or by comparing the equivalent stress with a critical
+strength.  Alternative damage measures—e.g.\ those in
+\cite{Poshyvalov11,Poshyvalov29}—can be embedded in the same numerical
+scheme, as can constitutive branches for phase transitions
+\cite{Poshyvalov31}.  Practical solution of the
+thermo-viscoplastic boundary-value problem follows the iterative
+procedure detailed in \cite{Poshyvalov32}.
+
+%--------------------------------------------------------------------
+\section{Conclusions}\label{PoshyvalovSecConcl}
+
+The study presents a micro-strain framework that consistently accounts
+for volumetric plastic strain—or \emph{plastic loosening}—during cyclic
+loading.  Within this framework the Novozhilov strength criterion was
+embedded to formulate a coupled plasticity–damage model that also
+captures the progressive change of elastic moduli in the course of
+deformation.
+
+A hydrostatic-pressure–sensitive variant of the micro-strain theory was
+constructed and shown to reproduce experimentally observed differences
+between tensile and compressive behaviour.  Applied together with the
+Novozhilov fatigue criterion, the model predicts fatigue life under
+non-proportional multiaxial loading with satisfactory accuracy.
+
+Finally, a stochastic representation of creep rupture was developed.
+Given stress, temperature, and basic creep data, the model yields the
+probability distribution of failure time for structural alloys, thus
+linking deterministic micro-mechanical evolution to engineering‐scale
+reliability assessment.
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{Chapter32}

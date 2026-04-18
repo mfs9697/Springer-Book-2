@@ -1,0 +1,423 @@
+% !TeX root = BookN.tex
+
+\title{Methods for Determining the Residual Life of Structural Elements under Cyclic Loading, Corrosive, and Hydrogen Environments}
+\titlerunning{Residual Durability of Structural Elements under Various Environments}
+
+\author{Oleksandr Andreikiv and Iryna Dolinska}
+
+\institute{%
+	Oleksandr Andreikiv \at \AffKarpenko \\
+	\email{oleksandr.andreykiv@gmail.com}
+	\and
+	Iryna Dolinska \at \AffKarpenko \\
+	\email{ira\_dolinska@ukr.net}
+}
+
+\maketitle
+
+\abstract{
+	An energy-based approach for evaluating the residual durability of structural elements containing cracks has been developed by applying a mechanical analog of the first law of thermodynamics to fracture processes. Within this framework, three mathematical models have been formulated to describe fatigue crack growth under: (i) pure cyclic loading of thin-walled elements; (ii) combined action of cyclic loading and corrosion; and (iii) cyclic loading in the presence of hydrogen-induced degradation. These models enable the prediction of residual life by relating crack propagation to crack tip opening parameters, accounting for both mechanical and environmental influences. The proposed methodology has been used to assess the residual durability of thin plates with through cracks and a pressurized gas pipeline containing a semi-elliptical defect. The results demonstrate the applicability of the approach for practical durability assessment of structural components operating under aggressive service conditions.
+}
+
+\section{Introduction}
+
+Fatigue fracture remains one of the primary causes of failure in structural elements operating under variable loading conditions. Although fatigue cracks typically initiate under relatively low stress levels~\cite{Andreikiv1, Andreikiv2}, their progressive propagation can ultimately result in catastrophic failure, often without any noticeable signs of plastic deformation. Therefore, predicting structural durability and ensuring reliability requires the development of adequate mathematical models that accurately describe both the initiation and propagation of fatigue cracks.
+
+Since the classical works of Wöhler, Basquin, Paris, and Erdogan~\cite{Andreikiv3, Andreikiv4, Andreikiv5}, two principal approaches have been established for studying fatigue fracture: the phenomenological approach, which relies on experimental $\sigma$--\textit{N} curves, and the fracture mechanics approach, where the stress intensity factor and the Paris law for crack growth rate are central. Subsequent studies~\cite{Andreikiv6} have enhanced the understanding of the transition from crack initiation to propagation by incorporating effects such as material microstructure, hysteresis behavior, and cumulative damage. The development of fatigue fracture models has significantly progressed through the application of Continuum Damage Mechanics (CDM), initiated by the work of Lemaitre and Chaboche~\cite{Andreikiv7, Andreikiv8}. In parallel, multiscale models that account for micro- and mesostructural features, along with the stochastic nature of fatigue, have become increasingly common~\cite{Andreikiv9}. The use of numerical methods—particularly the Finite Element Method (FEM)~\cite{Andreikiv10}—and modern computational approaches such as phase-field models~\cite{Andreikiv11}, facilitates the creation of models that not only simulate crack kinetics but also incorporate complex influences, including variable loading, thermal effects, residual stresses, and contact interactions.
+
+Despite the extensive body of research on fatigue fracture, no universally accepted method has yet emerged that is both sufficiently accurate and simple for practical assessment of structural durability under cyclic loading in aggressive environments~\cite{Andreikiv12}. This chapter presents a general energy-based approach for evaluating the residual life of structural elements subjected to cyclic loading in hydrogen-containing or corrosive-aggressive media. The approach is grounded in a mechanical analog of the first law of thermodynamics, expressing the balance of energy rate changes in a cracked body under such loading and environmental conditions. Within this framework, a mathematical model in the form of a differential equation with specified initial and terminal conditions can be constructed for any given scenario. Solving this equation provides an estimate of the residual life of a structural component containing a crack, operating under specified service conditions.
+
+
+
+\section{Energy-Based Approach in Fatigue Theory Problems}
+
+To clarify the formulation of the energy-based approach, consider a plate weakened by a straight-line crack and subjected to various external influences, including cyclic loading and corrosive or hydrogen-containing environments that lead to hydrogen accumulation in the fracture process zone near the crack tip (Fig.~\ref{AndreikivFig1}). It is assumed that the stress--strain state of the plate is symmetric with respect to the crack axis. The objective is to determine the period of subcritical crack growth—that is, the residual life of the plate.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.32\textwidth]{02_Andreikiv/AndreikivFig1.png}
+	\caption{Loading scheme of a plate with a crack.}
+	\label{AndreikivFig1}
+\end{figure}
+
+Experimental studies have shown that fatigue cracks propagate in a stepwise manner. Each increment in crack length can be viewed as an elementary act of fracture, for which the mechanical analog of the first law of thermodynamics is applied—expressed as a balance between the work of external forces $A$ and the resulting energy components in the material, namely the internal energy $W$ of the body and the fracture energy $\Gamma$:
+\begin{equation} \label{AndreikivEq1_} 
+	A = W + \Gamma.
+\end{equation} 
+%
+Here, $W$ and $\Gamma$ are functions that depend on mechanical and physicochemical factors, incorporating the cumulative influence of each. Since \eqref{AndreikivEq1_} describes an energy balance, a corresponding balance of the rates of energy change with respect to the number of loading cycles $N$ must also be satisfied:
+\[
+\frac{dA}{dN} = \frac{dW}{dN} + \frac{d\Gamma}{dN},
+\]
+which yields the differential form:
+\begin{equation} \label{AndreikivEq2_} 
+	\left( \frac{\partial \Gamma}{\partial l} - \frac{\partial A}{\partial l} + \frac{\partial W}{\partial l} \right) \frac{dl}{dN} + \frac{\partial \Gamma}{\partial N} - \frac{\partial A}{\partial N} + \frac{\partial W}{\partial N} = 0.
+\end{equation}
+
+From this, the crack growth rate can be determined as:
+\begin{equation} \label{AndreikivEq3_} 
+	V = \frac{dl}{dN} = - \dfrac{ \dfrac{\partial \Gamma}{\partial N} - \dfrac{\partial A}{\partial N} + \dfrac{\partial W}{\partial N} }{ \dfrac{\partial \Gamma}{\partial l} - \dfrac{\partial A}{\partial l} + \dfrac{\partial W}{\partial l} }.
+\end{equation}
+
+If the crack propagates in an asymmetric stress field, its direction is governed by the condition of maximum potential crack growth rate:
+\begin{equation} \label{AndreikivEq4_} 
+	\dfrac{d}{d\theta} \left\{ \dfrac{ \dfrac{\partial \Gamma}{\partial N} - \dfrac{\partial A}{\partial N} + \dfrac{\partial W}{\partial N} }{ \dfrac{\partial \Gamma}{\partial l} - \dfrac{\partial A}{\partial l} + \dfrac{\partial W}{\partial l} } \right\} = 0,
+\end{equation}
+where $\theta$ is the angle at the crack tip between the direction of instantaneous crack extension and the tangent to its propagation path, and $l$ is the crack length.
+
+To complete the formulation of the mathematical model for evaluating the period of subcritical crack growth (i.e., the residual life of the structural element), the following initial and terminal conditions are appended to \eqref{AndreikivEq3_}--\eqref{AndreikivEq4_}:
+\begin{equation} \label{AndreikivEq5_} 
+	l(0) = l_{0}; \quad l(N_{*}) = l_{*},
+\end{equation}
+where $l_0$ and $l_*$ denote the initial and critical crack lengths, respectively, and $N_{*}$ is the residual life of the plate in cycles.
+
+
+Equations~\eqref{AndreikivEq3_}--\eqref{AndreikivEq5_} constitute a general mathematical model derived from the energy-based approach for analyzing local material fracture and determining the residual life of structural elements. This framework enables the formulation of specific computational models tailored to the particular structural configuration and operating conditions. For each individual case of cyclic loading and aggressive environmental exposure, the energy terms $W$ and $\Gamma$ must be appropriately defined. In the following sections, we consider particular cases of external factor influence.
+
+
+\section{Mathematical Model of Short Fatigue Crack Propagation}
+
+Consider an elastic-plastic plate with a straight short crack of length $2l$ positioned along the $Ox$ axis (Fig.~\ref{AndreikivFig2}). Cyclic forces of intensity $p$ are applied to the plate, inducing a stress-strain state symmetric with respect to the axis $Ox$. The objective is to determine the number of loading cycles $N = N_{*}$ after which, due to fatigue fracture, the crack will grow to a critical size $l = l_{*}$, leading to failure of the plate.
+
+To solve this problem, we use the mathematical model given by \eqref{AndreikivEq3_}--\eqref{AndreikivEq5_}. The deformation energy $W$ of the body is expressed as:
+\begin{equation} \label{AndreikivEq6_}
+	W = W_{s} + W_{1}(l) - W_{2}(t),
+\end{equation}
+where $W_{s}$ is the elastic component of the energy, $W_{1}(l)$ is the portion of the work due to plastic deformations during active loading in the cycle (dependent only on crack length), and $W_{2}(t)$ is the work associated with plastic deformations during unloading and compression of the fracture process zone, generated by the body itself and dependent only on time $t$ ($N = t/T$, where $T$ is the cycle period).
+
+Substituting \eqref{AndreikivEq6_} into \eqref{AndreikivEq3_}, we obtain:
+\begin{equation} \label{AndreikivEq7}
+	\frac{dl}{dN} = \frac{ \partial W_{2} / \partial N }{ \partial / \partial l \left[ \Gamma - (A - W_{s} - W_{1}) \right] }.
+\end{equation}
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.32\textwidth]{02_Andreikiv/AndreikivFig2.png}
+	\caption{Loading diagram of the plate with a straight crack.}
+	\label{AndreikivFig2}
+\end{figure}
+
+According to~\cite{Andreikiv13}, the derivative of the expression in the denominator of \eqref{AndreikivEq7} is:
+\begin{equation} \label{AndreikivEq8}
+	\frac{\partial}{\partial l} \left[ \Gamma - (A - W_{s} - W_{1}) \right] = \gamma_{fC} - \gamma_{t},
+\end{equation}
+where $\gamma_{fC} = \delta_{fC} \sigma_{t}$ and $\gamma_{t} = \delta_{t\max} \sigma_{t}$ are the specific fracture energy and the specific plastic work in the pre-fracture zone, respectively; $\sigma_{t}$ is the average stress in the pre-fracture zone; $\delta_{t\max}$ is the maximum crack opening during the loading cycle; and $\delta_{fC}$ is the critical crack opening at the fatigue crack tip.
+
+Substituting \eqref{AndreikivEq8} into \eqref{AndreikivEq7} yields:
+\begin{equation} \label{AndreikivEq9}
+	\frac{dl}{dN} = \frac{ \partial W_{2} / \partial N }{ \gamma_{fC} - \gamma_{t} }.
+\end{equation}
+
+According to~\cite{Andreikiv14}, the energy $W_{2}(N)$ can be expressed as:
+\begin{equation} \label{AndreikivEq10}
+	W_{2}(N) = \alpha_{0} N \left( \sigma_{t} [\delta_{t\max} - \delta_{t\min}]^{2} - W_{2}^{(0)} \right),
+\end{equation}
+where $W_{2}^{(0)}$ is the per-cycle energy threshold that does not cause fatigue fracture:
+\begin{equation} \label{AndreikivEq11}
+	W_{2}^{(0)} = \sigma_{t} [\delta_{th\max} - \delta_{th\min}]^{2}.
+\end{equation}
+Here, $\delta_{th\max}$ and $\delta_{th\min}$ are the threshold values below which fatigue fracture does not occur.
+
+Substituting \eqref{AndreikivEq11} into \eqref{AndreikivEq10}, we obtain:
+\begin{equation} \label{AndreikivEq12}
+	W_{2}(N) = \alpha_{0} N \sigma_{t} \left( [\delta_{t\max} - \delta_{t\min}]^{2} - [\delta_{th\max} - \delta_{th\min}]^{2} \right).
+\end{equation}
+
+Substituting \eqref{AndreikivEq12} into \eqref{AndreikivEq9}, we derive:
+\begin{equation} \label{AndreikivEq13}
+	\frac{dl}{dN} = \frac{ \alpha_{0} (1 - R_{\delta})^{2} \big[\delta_{t\max}^{2} - \delta_{th\max}^{2}\big]^{2} }{ \delta_{fC} - \delta_{t\max} },
+\end{equation}
+where $R_{\delta} = \delta_{t\min} / \delta_{t\max}$.
+
+To close the model, we impose the following initial and terminal conditions:
+\begin{equation} \label{AndreikivEq14}
+	l(0) = l_{0};\quad  l(N_{*}) = l_{*}; \quad \delta_{t\max}(l_{*}) = \delta_{fC}.
+\end{equation}
+
+Equations~\eqref{AndreikivEq13}--\eqref{AndreikivEq14} represent the mathematical model for determining the residual life of structural elements under cyclic loading.
+
+To estimate the crack opening $\delta_{t\max}$, we apply the method of equivalent stress states~\cite{Andreikiv15}, which equates the local stress-strain state of the actual and a known problem. For short cracks in plates under symmetric loading, this allows approximating $\delta_{t}$ by the crack opening $\delta_{G}$ from the Griffith problem~\cite{Andreikiv16}:
+\begin{equation} \label{AndreikivEq15}
+	\delta_{t} \approx \frac{K_{I}^{2}}{K_{IG}^{2}} \delta_{G},
+\end{equation}
+where $K_{I}$ is the stress intensity factor for the given problem, and
+\begin{equation} \label{AndreikivEq16}
+	\delta_{G} \approx \frac{K_{IG}^{2}}{E \sigma_{t}(1 - \lambda^{2})},
+\end{equation}
+with $K_{IG}$ as the stress intensity factor for the Griffith analogue, $E$ the Young's modulus, and $\lambda = p / \sigma_{t}$.
+
+Substituting \eqref{AndreikivEq16} into \eqref{AndreikivEq15}, we obtain:
+\begin{equation} \label{AndreikivEq17}
+	\delta_{t} \approx \frac{K_{I}^{2}}{E \sigma_{t}(1 - \lambda^{2})}.
+\end{equation}
+
+Taking into account the ratio $R_{K} = K_{I\min} / K_{I\max}$, the model~\eqref{AndreikivEq13}--\eqref{AndreikivEq14} becomes:
+\begin{equation} \label{AndreikivEq18}
+	\frac{dl}{dN} = \frac{ \alpha_{0} \big(1 - R_{K}^{2}\big)^{2}\big (K_{I\max}^{4} - K_{th\max}^{4}\big) }{ E \sigma_{t} \big(1 - \lambda^{2}\big) \big(K_{fC}^{2} - K_{I\max}^{2}\big) }.
+\end{equation}
+\begin{equation} \label{AndreikivEq19}
+	l(0) = l_{0};\quad l(N_{*}) = l_{*};\quad \delta_{t\max}(l_{*}) = \delta_{fC}.
+\end{equation}
+
+Based on \eqref{AndreikivEq18}--\eqref{AndreikivEq19}, the residual life of a steel plate (10KhSND~\cite{Andreikiv17}) with a through straight fatigue crack under cyclic loading has been evaluated using: $K_{fC} = 53.5$~MPa$\cdot$m${}^{1/2}$, $E = 2 \cdot 10^{5}$~MPa, $\alpha = 0.1$, $\sigma_{t} = 781$~MPa, and $\lambda = 0.9$. Figure~\ref{AndreikivFig3} shows the calculated residual life vs. initial crack length $l_{0}/l_{*}$. Curve~1 is based on model~\eqref{AndreikivEq18}--\eqref{AndreikivEq19}; curve~2 corresponds to the conventional fracture mechanics model~\cite{Andreikiv18}. The discrepancy, particularly for small cracks, arises from neglecting the plastic zone in the conventional model. This can underestimate the risk of sudden fracture, making the proposed model more accurate for short crack growth in elastic-plastic materials.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.4\textwidth]{02_Andreikiv/AndreikivFig3.png}
+	\caption{Residual life of the plate as a function of the initial crack length:
+		\\ 
+		\textit{1}—based on~\eqref{AndreikivEq18}--\eqref{AndreikivEq19};
+		\\ \textit{2}—based on the stress intensity factor model.}
+	\label{AndreikivFig3}
+\end{figure}
+
+The validity of \eqref{AndreikivEq13} has been confirmed by experiments on circular bending of cylindrical samples with surface semi-elliptical fatigue cracks~\cite{Andreikiv19}, performed on Fe--3\%Si alloy~\cite{Andreikiv20}. Tests were conducted at six load levels: $p = 560$, 640, 720, 800, 840, and 880~MPa. Figure~\ref{AndreikivFig4a} presents kinetic diagrams of $V$--$K_{I}$, showing that the same $K_{I}$ may correspond to different crack growth rates $V$, particularly for short cracks. This confirms that $K_{I}$ is not an invariant parameter for small-crack growth.
+
+Using \eqref{AndreikivEq13}, formula~\eqref{AndreikivEq17}, and experimental data~\cite{Andreikiv19}, kinetic diagrams $V$--$\delta_{t}$ for various loads were constructed (Fig.~\ref{AndreikivFig4b}). The data lie along a single curve, which can be described by the analytical relation~\eqref{AndreikivEq13}, confirming its validity for assessing the residual life of thin-walled elements with small cracks.
+
+\begin{figure}[t]
+	\centering
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=\textwidth]{02_Andreikiv/AndreikivFig4a.png}
+		\caption{$V$–$\Delta K_{I}$ diagram}
+		\label{AndreikivFig4a}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=\textwidth]{02_Andreikiv/AndreikivFig4b.png}
+		\caption{$V$–$\delta_{t}$ diagram}
+		\label{AndreikivFig4b}
+	\end{subfigure}
+	\caption{Fatigue crack growth rate diagrams for Fe–3\%Si steel under different loading levels: \textit{1} — 560 MPa, \textit{2} — 640 MPa, \textit{3} — 720 MPa, \textit{4} — 800 MPa, \textit{5} — 840 MPa, \textit{6} — 880 MPa.}
+	\label{AndreikivFig4}
+\end{figure}
+
+
+
+\section{Calculation Model of Fatigue Crack Initiation near Stress Concentrators}
+
+To assess the durability of critical structures, it is important to consider not only the period of subcritical crack growth but also the period of crack initiation. In fatigue, the initiation phase can be the determining stage—and in some cases, it may define the entire service life of the structure. The proposed energy-based approach enables the mathematical modeling of fatigue crack initiation and the determination of its duration. This, in turn, allows for a comprehensive assessment of structural durability and the prediction of fatigue damage development at all stages.
+
+Consider a plate with an elongated cavity characterized by a curvature radius $r$ at its tip (a stress concentrator), subjected to cyclic loading. The goal is to determine the number of loading cycles $N = N_{i}$ after which a fatigue crack initiates on the surface of the concentrator.
+
+The following assumptions are used to solve this problem. The material is considered isotropic, and its internal microstructure is not explicitly modeled. Thus, microstructurally short cracks, whose dimensions are comparable to the material's structural units, are not included. It is assumed that crack initiation occurs within a plastic zone (pre-fracture zone) of length $l_{p}$, which develops under cyclic loading near the tip of the stress concentrator. The accumulation and initiation of fatigue damage within this zone are assumed to be governed entirely by the maximum amplitude of tensile strain, $\varepsilon_{\max}$. The crack is considered to initiate continuously from zero length, and its initiation rate is taken to be equal to the propagation rate, defined by $\varepsilon_{\max}$. That is, the maximum strain serves as an invariant characteristic of fatigue fracture, expressed as~\cite{Andreikiv17}:
+\begin{equation} \label{AndreikivEq20}
+	\varepsilon_{\max} = \frac{ \varepsilon_{fC} K_{I\max}^{2} l + \varepsilon_{0} K_{fC}^{2} (l_{p} - l) }{ K_{fC}^{2} l_{p} }.
+\end{equation}
+Here, $K_{I\max}$ is the maximum stress intensity factor during the loading cycle; $\varepsilon_{0}$ is the initial maximum strain near the concentrator in the absence of a crack:
+\begin{equation} \label{AndreikivEq21}
+	\varepsilon_{0} = \left( 1 + \left( \frac{r}{r_{0}} \right)^{2} \right)^{-\frac{1}{2}} \left( \frac{K_{\max}}{K_{fC}} \right)^{2} \varepsilon_{fC}, \quad
+	r_{0} = \frac{4K_{fC}^{2}}{ \pi E \sigma_{t} \varepsilon_{fC} },
+\end{equation}
+where $K_{\max}$ is the stress intensity factor at the crack tip that originates from the tip of the stress concentrator for $r = 0$ in one loading cycle.
+
+Assuming that the maximum deformation in the pre-fracture zone is proportional to the crack opening, the crack initiation rate can be written as:
+\begin{multline} \label{AndreikivEq22}
+	\frac{dl}{dt} = \frac{ \alpha_{0} \delta_{fC} (1 - R_{\delta})^{2} }{ \varepsilon_{fC}^{2} K_{fC}^{2} l_{p} }
+	\\
+	\times \frac{ \left( \varepsilon_{fC} K_{I\max}^{2} l + K_{\max}^{2} \varepsilon_{fC} (l_{p} - l) \left[ 1 + \left( \frac{1}{4} K_{fC}^{-2} r \pi E \sigma_{t} \varepsilon_{fC} \right)^{2} \right]^{-\frac{1}{2}} \right)^{2} - \varepsilon_{th}^{2} K_{fC}^{4} l_{p}^{2} }{ K_{fC}^{2} l_{p} - \left( K_{I\max}^{2} l + K_{\max}^{2} (l_{p} - l) \left[ 1 + \left( \frac{1}{4} K_{fC}^{-2} r \pi E \sigma_{t} \varepsilon_{fC} \right)^{2} \right]^{-\frac{1}{2}} \right) }.
+\end{multline}
+
+With initial and terminal conditions:
+\begin{equation} \label{AndreikivEq23}
+	l(0) = l_{0}; \quad  l(N_{i}) = l_{i}.
+\end{equation}
+
+Equations~\eqref{AndreikivEq22}--\eqref{AndreikivEq23} form a mathematical model for estimating the fatigue crack initiation period from a stress concentrator. Using this model, the initiation period was calculated for a 65G steel (analogous to AISI 1066) strip with two lateral notches~\cite{Andreikiv21}. The geometric dimensions, stress intensity factors, and material properties were taken from~\cite{Andreikiv21, Andreikiv22}. It was assumed that a crack initiates when $l_{i} = l_{p} = 0.05$~mm. The theoretical results were compared with experimental data for 65G steel~\cite{Andreikiv21} and are shown in Fig.~\ref{AndreikivFig5}.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.35\textwidth]{02_Andreikiv/AndreikivFig5.png}
+	\caption{Dependence of the fatigue crack initiation period on the load parameter: the curve is calculated from model~\eqref{AndreikivEq22}--\eqref{AndreikivEq23}; dots correspond to experimental data.}
+	\label{AndreikivFig5}
+\end{figure}
+
+\section{Computational Model for Determining the Residual Life of Structural Elements with a Corrosion-Fatigue Crack}
+
+Under the combined influence of an aggressive environment and cyclic loading, fatigue cracks can continue to propagate even with corrosion protection measures in place, complicating the prediction of structural durability. This necessitates the development of mathematical models capable of accurately describing such degradation processes. The approach developed herein allows for the construction of such a model.
+
+Consider a plate with a short straight crack of initial length $l_{0}$. The plate is exposed to a corrosive-aggressive environment (pH~$<$~5) and subjected to cyclic, uniformly distributed tensile loading $p$, applied perpendicular to the crack line. The goal is to determine the residual life of the plate.
+
+To solve this problem, we apply the energy-based approach. It is assumed that the corrosive environment continuously penetrates the crack tip, maintaining a constant mechano-chemical condition at the tip. In this case, \eqref{AndreikivEq3_} takes the form:
+\begin{equation} \label{AndreikivEq24_} 
+	\frac{dl}{dN} = \dfrac{ \dfrac{\partial W_{2}}{\partial N} - \dfrac{\partial \Gamma}{\partial N} }{ \gamma_{fCC} - \gamma_{t} },
+\end{equation}
+where $\gamma_{fCC} = \delta_{fCC} \sigma_{t}$ is the specific fracture energy in the pre-fracture zone accounting for the corrosive environment, and $\delta_{fCC}$ is the corresponding critical crack tip opening displacement.
+
+The change in deformation energy is given by:
+\begin{equation} \label{AndreikivEq25_} 
+	\frac{\partial W_{2}}{\partial N} = \alpha_{0} \sigma_{t} (1 - R_{\delta})^{2} \left( \delta_{t\max}^{2} - \delta_{scc}^{2} \right),
+\end{equation}
+where $\delta_{scc}$ is the lower threshold value of the crack tip opening displacement under corrosive conditions.
+
+When the corrosive environment comes into contact with the crack tip surface, an electrochemical reaction occurs 
+involving hydrogen depolarization. It is assumed that during crack growth, the hydrogen--mechanical fracture mechanism dominates over anodic dissolution~\cite{Andreikiv23}. Accordingly, the environmental contribution to fracture energy rate is modeled as:
+\begin{equation} \label{AndreikivEq26_} 
+	\frac{\partial \Gamma}{\partial N} = -\alpha_{1} \sigma_{t} (\delta_{t\max} - \delta_{scc}),
+\end{equation}
+where $\alpha_{1}$ is a constant experimentally determined to characterize the environmental effect.
+
+Substituting \eqref{AndreikivEq25_} and~\eqref{AndreikivEq26_} into \eqref{AndreikivEq24_} yields:
+\begin{equation} \label{AndreikivEq27_} 
+	\frac{dl}{dN} = \frac{ \alpha_{0} (\delta_{t\max} - \delta_{scc}) \left[ (1 - R_{\delta})^{2} (\delta_{t\max} + \delta_{scc}) + \eta \right] }{ \delta_{fCC} - \delta_{t\max} },\quad   \eta= \alpha_{1}/\alpha_{0} ;
+\end{equation}
+the initial and terminal conditions:
+\begin{equation} \label{AndreikivEq28_} 
+	l(0) = l_{0},\quad  l(N_{*}) = l_{*},\quad \delta_{t\max}(l_{*}) = \delta_{fCC}.
+\end{equation}
+
+
+Equations~\eqref{AndreikivEq27_}--\eqref{AndreikivEq28_} form a mathematical model for estimating the period of subcritical growth of a corrosion-fatigue crack. Using \eqref{AndreikivEq17} to express the crack opening, this model was applied to calculate the residual life of an X70 steel plate~\cite{Andreikiv24} with a straight crack of length $2l_{0}$, subjected to cyclic loading $p$ in a corrosive environment.
+
+The material parameters for X70 steel are taken as~\cite{Andreikiv24}: $\sigma_{t} = 633.5$~MPa, $\alpha_{0} = 0.18$, $R_{K} = 0.1$, $\eta = 10^{-5}$~m, $\delta_{scc} = 2 \cdot 10^{-7}$~m, $\delta_{fCC} = 8 \cdot 10^{-3}$~m, $K_{fCC} = 94$~MPa$\cdot$m$^{1/2}$, $K_{scc} = 9$~MPa$\cdot$m$^{1/2}$, $E = 2 \cdot 10^{5}$~MPa.
+
+The calculated residual life versus initial crack size is shown in Fig.~\ref{AndreikivFig6}, curve~1. For comparison, the problem was also solved using a model based on fracture mechanics parameters (stress intensity factor):
+\begin{equation} \label{AndreikivEq29_} 
+	\frac{dl}{dN} = \frac{ \alpha_{0} \big(K_{I\max}^{2} - K_{scc}^{2}\big) \left[ \big(1 - R_{K}^{2}\big)^{2} \big(K_{I\max}^{2} +  K_{scc}^{2}\big) + \eta E \sigma_{t} \right] }{ E \sigma_{t} \big(K_{fCC}^{2} - K_{I\max}^{2}\big) },
+\end{equation}
+\begin{equation} \label{AndreikivEq30_} 
+	l(0) = l_{0};\quad l(N_{*}) = l_{*};\quad K_{I\max}(l_{*}) = K_{fCC},
+\end{equation}
+where $K_{scc}$ and $K_{fCC}$ are the lower and upper threshold stress intensity factors under corrosive influence.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.35\textwidth]{02_Andreikiv/AndreikivFig6.png}
+	\caption{Dependence of residual life on initial crack size:
+		\\
+		curve~\textit{1}—from model~\eqref{AndreikivEq27_}, \eqref{AndreikivEq28_}; 
+		\\
+		curve~\textit{2}—from model~\eqref{AndreikivEq29_}, \eqref{AndreikivEq30_}.}
+	\label{AndreikivFig6}
+\end{figure}
+
+An analysis of the curves in Fig.~\ref{AndreikivFig6} reveals that using the conventional 
+model (based on stress intensity factor) for short cracks may lead to an overestimation of both the residual life 
+and the critical crack size. The model in terms of crack opening displacement parameters thus provides a more accurate prediction under conditions of corrosion-fatique interaction. 
+
+
+
+\section{Calculation Model for Evaluating the Effect of Hydrogen on Fatigue Crack Growth}
+
+\subsection{Formulation of the Mathematical Model}
+
+Consider a three-dimensional body with a flat surface crack of initial area $S_{0}$, subjected to cyclic loading and exposed to a hydrogen-containing environment with cycle period $T$ and loading amplitude characterized by the force parameter $p$. It is assumed that the crack is macroscopic and the cyclic tensile loading produces a symmetric stress-strain state with respect to the crack plane, so that the stress intensity factor $K_{I}$ fully characterizes the field near the crack tip. The objective is to determine the number of loading cycles $N = N_{H*}$ required for the hydrogen-induced fatigue crack to reach its critical size.
+
+Applying the energy-based approach, the deformation energy after crack growth by $\Delta S_{c}$ is given by:
+\begin{equation} \label{AndreikivEq31_}
+	W = W_{s} + W_{p}^{(1)}(S) + W_{p}^{(2)}(t) - W_{p}^{(3)}(t),
+\end{equation}
+where $W_{p}{}^{(1)}(S)$ is the work of plastic deformation dependent solely on the crack area $S$; $W_{p}{}^{(2)}(t)$ is the work due to plastic deformation from external forces during the incubation period $\Delta N_{c}$, and $W_{p}{}^{(3)}(t)$ is the work during unloading and compression of the pre-fracture zone, both dependent only on time $t$ ($N = t/T$).
+
+Using \eqref{AndreikivEq31_} and \eqref{AndreikivEq3_}, the crack growth rate is written as:
+\begin{equation} \label{AndreikivEq32_}
+	\frac{dS}{dN} = \frac{\Big[\dfrac{\partial W_{p}^{(3)}}{\partial N} - \dfrac{\partial \Gamma}{\partial N}\Big] \bigg|_{N = \Delta N_{c}} }{ \gamma_{f} - L^{-1} \int_{L} \sigma_{t} \delta_{t\, \max}(0,\xi)\, d\xi },
+\end{equation}
+where $\gamma_{f} = \sigma_{t} \delta_{HC}$ is the specific fracture energy under hydrogen influence, $\delta_{t\, \max}(0,\xi)$ is the maximum crack opening at point $\xi$ on the crack contour of length $L$, and $\delta_{HC}(C_{H}(t,\xi))$ is the critical crack opening under hydrogen concentration $C_{H}$.
+
+The deformation energy term is modeled as:
+\begin{equation} \label{AndreikivEq33_}
+	W_{p}^{(3)}(N) = \alpha_{H} N \left\{ \int_{L} \sigma_{t} \left[ \delta_{t\, \max}(0,\xi) - \delta_{t\, \min}(0,\xi) \right]^{2} d\xi - W_{0}^{(3)} \right\},
+\end{equation}
+where $W_{0}^{(3)} = L \sigma_{t} (\delta_{th\max} - \delta_{th\min})^{2}$ is the threshold energy per cycle for fatigue fracture in the absence of hydrogen.
+
+Based on~\cite{Andreikiv23}, the critical crack opening under hydrogen influence can be approximated as:
+\begin{equation} \label{AndreikivEq34_}
+	\delta_{HC} \approx \delta_{fC} - A_{0} C_{H0}(\xi)\, T N,
+\end{equation}
+where $C_{H0}(\xi)$ is the surface hydrogen concentration at the crack tip, and $A_{0}$ is an experimentally determined constant.
+
+The fracture energy per crack increment is then:
+\begin{equation} \label{AndreikivEq35_}
+	\Gamma \approx \alpha_{H} \sigma_{t} \int_{L} \left[ \delta_{fC} - A_{0} C_{H0}(\xi) T N \right]^{2} d\xi.
+\end{equation}
+
+Assuming the incubation time:
+\begin{equation} \label{AndreikivEq36_}
+	\Delta N_{c} = \frac{\delta_{fC} - \delta_{t\max}(0,\xi)}{A_{0} C_{H0}(\xi) T},
+\end{equation}
+the terminal equation for the hydrogen-assisted crack growth rate is:
+\begin{multline} \label{AndreikivEq37_}
+	\frac{dS}{dN} = \dfrac{\alpha_{H} L}{ \int_{L} [\delta_{fC} - \delta_{t\, \max}(0,\xi)] d\xi } 
+	\int_{L} \big\{ [\delta_{t\, \max}(0,\xi) - \delta_{t\, \min}(0,\xi)]^{2} 
+	\\
+	- (\delta_{th\max} - \delta_{th\min})^{2} + 2 A_{0} C_{H0}(\xi) T \delta_{t\max}(0,\xi) \big\} d\xi .
+\end{multline}
+
+In the case of a macrocrack with $\delta_{t} = K_{I}^{2} / (E \sigma_{t})$, this becomes:
+\begin{equation} \label{AndreikivEq38_}
+	\frac{dS}{dN} = \frac{ \alpha_{H} L \int_{L} \left\{ [K_{I\, \max}^{4}(\xi) - K_{th}^{4}] (1 - R)^{4} + B K_{I\max}^{2}(\xi) \right\} d\xi }{ 4 \sigma_{t} E \int_{L} [K_{fC}^{2} - K_{I\max}^{2}(\xi)] d\xi },
+\end{equation}
+where $B = 2 A_{0} E T \sigma_{t} C_{H0}$.
+
+It follows from \eqref{AndreikivEq37_} that $dS / dN =0$ when the sum in the curly brackets in it's numerator equals zero. Consequently, the threshold stress intensity factor under hydrogen is:
+\[
+K_{thH}^{2} = -\tfrac{1}{2} B (1 - R)^{-4} + \sqrt{\tfrac{1}{4} B^{2} (1 - R)^{-8} + K_{th}^{4}},
+\]
+and \eqref{AndreikivEq38_} becomes:
+\begin{equation} \label{AndreikivEq39_}
+	\frac{dS}{dN} = \frac{ \alpha_{H} L \int_{L} \big(K_{I\, \max}^{2}(\xi) - K_{thH}^{2}\big) \left[ \big(K_{I\, \max}^{2}(\xi) + K_{thH}^{2}\big)(1 - R)^{4} + B \right] d\xi }{ 4 \sigma_{t} E \int_{L} [K_{fC}^{2} - K_{I\max}^{2}(\xi)] d\xi },
+\end{equation}
+with the initial and terminal conditions:
+\begin{equation} \label{AndreikivEq40_}
+	S(0) = S_{0},\quad S(N_{H*}) = S_{*}.
+\end{equation}
+%
+Thus, for known parameters $\alpha_{H}$, $\sigma_{t}$, $E$, $B$, $K_{fC}$, and $K_{thH}$, the number of cycles $N_{H*}$ is determined from \eqref{AndreikivEq39_}--\eqref{AndreikivEq40_}.
+
+\subsection{Residual Life of a Gas Pipeline under Cyclic Loading by Hydrogen-Containing Gas}
+
+Consider a pipeline made of X60 steel with internal radius $r$, wall thickness $h$, and subjected to prolonged internal cyclic pressure $p$ and hydrogenation to concentration $C_{0}$. A semi-elliptical surface crack of initial area $S_{0}$, with semi-axes $a_{0}$ and $b_{0}$, is located on the inner surface (Fig.~\ref{AndreikivFig7}). The objective is to determine the number of loading cycles $N = N_{H*}$ for which the crack reaches $b(N_{H*}) = h$ and the pipeline loses its impermeability.
+
+We use the equivalent area method~\cite{Andreikiv17} to approximate the crack as semi-circular with radius $\rho = \sqrt{a b}$ and area $S$. The maximum stress intensity factor is:
+\begin{equation} \label{AndreikivEq41_}
+	K_{I} = 2p \sqrt{ \frac{h}{\pi} } f(\varepsilon), \quad
+	f(\varepsilon) = \frac{r}{h} \sqrt{\varepsilon} \big(1.01 + 0.067 \varepsilon^{3}\big) \big(1.57 - 0.57 e^{-0.21 \varepsilon^{2}}\big),
+\end{equation}
+with $\varepsilon = \rho / h$.
+
+Substituting \eqref{AndreikivEq41_} into \eqref{AndreikivEq39_}--\eqref{AndreikivEq40_}, the life prediction problem becomes:
+\begin{multline} \label{AndreikivEq42_}
+	\frac{d\varepsilon}{dN} = \Big\{ \left( 4 h \pi^{-1} p^{2} f^{2}(\varepsilon) - K_{thH}^{2} \right) 
+	\\
+	\times
+	\left[ \left( 4 h \pi^{-1} p^{2} f^{2}(\varepsilon) + K_{thH}^{2} \right)(1 - R)^{4} + B \right] \Big\} \frac{0.25\alpha_{1H} }{K_{fC}^{2} - 4 h \pi^{-1} p^{2} f^{2}(\varepsilon)}
+\end{multline}
+with
+\begin{equation} \label{AndreikivEq43_}
+	\varepsilon(0) = \varepsilon_{0}; \quad  \varepsilon(N_{H*}) = 1,
+\end{equation}
+where $\alpha_{1H} = \alpha_{H} / (\sigma_{t} E)$.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.45\textwidth]{02_Andreikiv/AndreikivFig7.png}
+	\caption{Longitudinal section of a pipe with an edge crack.}
+	\label{AndreikivFig7}
+\end{figure}
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=.35\textwidth]{02_Andreikiv/AndreikivFig8.png}
+	\caption{Residual life of the pipeline vs. initial crack size:
+		\\
+		curve~\textit{1}—with hydrogenation; 
+		\\
+		curve~\textit{2}—without hydrogenation.}
+	\label{AndreikivFig8}
+\end{figure}
+
+For X60 steel~\cite{Andreikiv25, Andreikiv26}, we take: $\alpha_{1H} = 13 \cdot 10^{-10}$~(MPa)$^{-2}$·(cycle)$^{-1}$, $\sigma_{t} = 485$~MPa, $K_{th} = 7$~MPa·m$^{1/2}$, $K_{thH} = 6.5$~MPa·m$^{1/2}$, $K_{fC} = 71$~MPa·m$^{1/2}$, $B = 79$~(MPa)$^{2}$·m. We assume: $r = 710$~mm, $h = 18.7$~mm, $p = 8$~MPa. Using solutions of \eqref{AndreikivEq42_}--\eqref{AndreikivEq43_}, Fig.~\ref{AndreikivFig8} shows the predicted residual life with (curve~1) and without (curve~2) hydrogenation. As seen, neglecting hydrogen effects significantly overestimates pipeline life and may lead to unexpected failure.
+
+\section{Conclusions}
+
+An energy-based approach has been proposed for developing mathematical models of local fatigue fracture—including both crack initiation and propagation—in structural elements subjected to cyclic loading and exposed to corrosive or hydrogen-containing environments. These models are formulated in terms of deformation parameters associated with crack opening, enabling the analysis of both short and long fatigue crack growth. They also provide a means to predict the durability (residual life) of structural elements made of quasi-plastic materials.
+
+A one-to-one correspondence has been established between the crack tip opening displacement $\delta$ and the crack propagation rate $V$, in contrast to the ambiguity observed in the relationship between $V$ and the stress intensity factor $K_{I}$.
+
+Numerical calculations of the residual life of a pipeline demonstrate that hydrogenation of its walls during operation significantly reduces its service life. This underscores the necessity of accounting for environmental effects—particularly hydrogen embrittlement—when evaluating the fatigue performance of structural components.
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{Chapter02}
+

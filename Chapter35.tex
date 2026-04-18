@@ -1,0 +1,848 @@
+% !TeX root = BookN.tex
+
+\title{Delayed Crack Initiation and Quasi-Static Propagation in Viscoelastic Plates with Stress Concentrators}
+
+\titlerunning{Crack Initiation and Propagation in Viscoelastic Plates}
+
+\author{Mikhailo Selivanov}
+
+
+\institute{Mikhailo Selivanov \at
+	\AffIMech \\
+	\email{mfs@ukr.net}}
+
+\maketitle
+
+\graphicspath{{35_Selivanov/}}
+
+\abstract{
+	This chapter presents a computational approach to modeling delayed crack initiation and quasi-static propagation in viscoelastic plates containing stress concentrators. The formulation combines a cohesive-zone description of fracture with an incremental finite element implementation of hereditary viscoelastic constitutive relations. Special attention is paid to the determination of the admissible time increment, which is obtained from a nonlinear scalar equation involving the equilibrium solution itself. The approach is first verified for the problem of propagation of a pre-existing crack under tensile loading. It is then extended to crack initiation from a diamond-shaped hole in a plane plate and to the corresponding three-dimensional problem. Numerical examples illustrate the incubation stage, the subsequent quasi-static crack growth, and the influence of material relaxation and geometric parameters on the fracture process.
+}
+
+\section{Introduction}
+
+Classical Griffith fracture mechanics for linear-elastic materials is based on the concept of a critical energy required for the formation of a new crack surface. In this framework, fracture occurs when the elastic energy released during crack extension equals the surface energy of the newly created crack faces. However, in real materials a process zone often forms near the crack tip, where nonlinear deformations, plastic yielding, or viscoelastic energy dissipation take place. In such situations the assumption of an ideal crack with infinite stresses at the tip becomes unrealistic.
+
+To overcome this difficulty, cohesive zone models were introduced in the 1960s and 1970s to describe the fracture process in a more physically realistic manner. In the pioneering work of Barenblatt~\cite{Selivanov1}, a mathematical theory of equilibrium cracks in brittle solids was developed by introducing fictitious cohesive forces acting along the crack faces. Unlike idealized cavities, a crack in this formulation may extend even under a slight increase in load, which leads to fundamentally different equilibrium conditions compared with classical elasticity problems. A similar concept was proposed by Dugdale~\cite{Selivanov2}, who developed a model for thin steel sheets containing slits and established a relation between the applied load and the length of the plastic zone at the crack tip. These cohesive-zone formulations eliminated the stress singularity at the crack front and laid the foundation for many modern computational methods of fracture mechanics.
+
+The cohesive-zone concept was further generalized for quasi-brittle materials. In particular, Hillerborg et al.~\cite{Selivanov3} proposed the fictitious crack model for concrete, assuming that residual stresses act along the faces of a partially opened crack and gradually decrease to zero as the crack opening increases. The area under the traction–separation curve corresponds to the fracture energy of the material and is consistent with experimental tensile tests. This approach successfully explained several experimentally observed effects, including the difference between the tensile and flexural strength of concrete and the scale dependence of structural strength.
+
+In viscoelastic materials such as polymers, polymer composites, and wood, fracture processes exhibit additional complexity due to the time-dependent nature of deformation~\cite{Selivanov4}. Under constant loading, cracks may grow slowly over time, a phenomenon commonly referred to as creep crack growth. One of the first theoretical descriptions of this process was proposed by Knauss~\cite{Selivanov5}, who analyzed the Griffith problem for a large linearly viscoelastic plate. His analysis led to a nonlinear differential equation describing the time evolution of crack length under constant remote stress. The solution predicted the existence of two characteristic stress thresholds: a lower limit at which crack growth requires infinitely long time and an upper limit above which rapid fracture occurs. In contrast to elastic materials, where a single Griffith criterion exists, viscoelastic fracture is therefore characterized by two limiting regimes corresponding to very slow and fast crack propagation.
+
+An important extension of this concept was developed by Schapery~\cite{Selivanov6}, who explicitly introduced a process zone near the crack tip in viscoelastic solids. In this approach a narrow region of degraded material forms ahead of the crack front, where nonlinear and rate-dependent processes occur while the bulk of the material remains linearly viscoelastic. The crack growth criterion is formulated as a local energy condition in the vicinity of the crack tip and is applicable to both steady and transient crack propagation regimes. Recently, this theory has been generalized by describing cohesive stresses as a function of crack opening rather than the spatial coordinate along the fracture zone, which leads to nonlinear integral equations for the crack opening and explicit relations between crack velocity and the stress intensity factor~\cite{Selivanov7}.
+
+Experimental studies have confirmed that the effective fracture energy of many polymeric materials depends strongly on the crack growth rate. A comprehensive review by Bradley et al.~\cite{Selivanov8} shows that this dependence arises mainly from viscoelastic dissipation within the process zone, where the energy supplied to the crack tip is distributed over time rather than released instantaneously. Additional velocity dependence may arise from changes in the mechanical properties of the process zone itself, which can lead to unstable fracture regimes such as stick–slip propagation.
+
+The extension of viscoelastic fracture theory to anisotropic and composite materials was considered, among others, by Brockway and Schapery~\cite{Selivanov9}. Using Biot's observations and Graham's correspondence principle, they derived relations for crack growth along symmetry planes in orthotropic viscoelastic bodies and obtained nonlinear integro-differential equations governing crack propagation. Later analytical studies compared several theoretical models of steady crack growth in viscoelastic solids and clarified the relationship between crack velocity, viscoelastic dissipation, and effective fracture energy~\cite{Selivanov10,Selivanov11}. Cohesive-zone models have also been applied to problems of interfacial fracture between elastic and viscoelastic materials~\cite{Selivanov12}, demonstrating that crack propagation characteristics depend strongly on the rheological properties of the viscoelastic phase.
+
+The development of these theoretical models was accompanied by the emergence of efficient numerical methods for simulating fracture in viscoelastic media. Direct use of integral constitutive relations presents significant computational difficulties due to the memory effect inherent in viscoelastic materials. Classical treatments of viscoelasticity~\cite{Selivanov4} show that this difficulty can be overcome by representing relaxation functions in the form of discrete spectra, commonly expressed as Prony–Dirichlet series. Such representations allow integral constitutive relations to be converted into recursive incremental forms suitable for numerical implementation. For example, Zocher et al.~\cite{Selivanov13} developed a three-dimensional finite element formulation for thermoviscoelastic orthotropic media based on a Prony-series decomposition of the relaxation tensor.
+
+Subsequent developments introduced differential or incremental formulations that further simplify numerical implementation. Chazal and Pitti~\cite{Selivanov14} proposed an incremental formulation for thin viscoelastic structures using generalized internal variables associated with the relaxation spectrum. A similar differential approach was later extended to three-dimensional isotropic and transversely isotropic materials and implemented in finite element software by Zobeiry et al.~\cite{Selivanov15}. These formulations eliminate the need to store the full deformation history and significantly improve computational efficiency.
+
+In fracture mechanics applications, incremental viscoelastic formulations are combined with crack initiation and propagation criteria. Chazal and Dubois~\cite{Selivanov16} introduced an incremental method for predicting crack initiation time in orthotropic viscoelastic bodies using viscoelastic stress intensity factors and modified path-independent integrals. This approach was subsequently applied to creep-driven crack growth in wood using finite element techniques~\cite{Selivanov17}. Alternative numerical approaches include enriched finite element methods for viscoelastic crack problems~\cite{Selivanov18} and incremental boundary-integral formulations for predicting crack growth paths~\cite{Selivanov19}.
+
+Despite these advances, numerical simulations of fracture using cohesive-zone models often encounter convergence difficulties, especially near the moment of crack initiation when the load–displacement curve exhibits snap-back behavior. Techniques for improving numerical stability have been proposed, for example by introducing small artificial viscosity in the cohesive law~\cite{Selivanov20}. Finite element simulations of crack growth in viscoelastic bodies have also demonstrated the existence of a stable intermediate regime of slow crack propagation prior to rapid fracture~\cite{Selivanov21}. In addition, integral energy invariants such as the $J$-, $C$-, and $A$-integrals have been generalized to describe fracture in viscoelastic and thermoviscoelastic materials~\cite{Selivanov22}.
+
+Although accounting for viscoelastic effects increases the computational complexity of fracture models, such considerations are often essential for accurately describing crack growth in polymer-based and layered structures. Comparative studies of viscoelastic models for laminated glass beams, for example, have shown that simplified elastic models may be acceptable only for slowly varying loads, while time-dependent formulations are required for more general loading conditions~\cite{Selivanov23}.
+
+In summary, modern approaches to modeling fracture in viscoelastic materials combine cohesive-zone concepts with incremental numerical formulations and energy-based crack growth criteria. These methods enable the analysis of complex fracture processes in materials with time-dependent behavior and heterogeneous structures.
+
+\medskip
+\emph{Objectives and scope of the work.}
+The objective of this study is to develop a unified computational framework for analyzing delayed fracture in viscoelastic structural elements with stress concentrators. The proposed approach combines an incremental formulation of viscoelastic constitutive relations, cohesive-zone models with arbitrary traction–separation laws, and an inverse time-stepping algorithm for determining the evolution of crack opening and crack length. The method is applicable to orthotropic and transversely isotropic materials and allows one to determine the incubation period preceding crack growth, the onset of quasi-static crack propagation, and the evolution of the cohesive zone in structures containing geometric stress concentrators.
+
+\medskip
+\emph{Structure of the chapter.}
+Section~\ref{SelivanovSecMod} presents the mathematical formulation of the problem, including the incremental representation of viscoelastic constitutive relations and the algorithm for constructing the time dependence of crack length. Section~\ref{SelivanovSecPlane} demonstrates the application of the proposed method to plates with stress concentrators of different geometries. Section~\ref{SelivanovSecSpatial} extends the approach to spatial problems and presents numerical examples for three-dimensional structural elements. The concluding section summarizes the main results and outlines directions for further research.
+
+
+\section{Development of a Modeling Method for the Stress--Strain State of Viscoelastic Structural Elements with Stress Concentrators}\label{SelivanovSecMod}
+
+This section presents the development of a computational method for modeling
+the stress--strain state of structural elements made of orthotropic or
+transversely isotropic viscoelastic materials containing geometric stress
+concentrators capable of initiating crack growth. The proposed approach
+combines an incremental implementation of Boltzmann--Volterra constitutive
+relations with cohesive crack models and an inverse solution scheme.
+
+Such a formulation makes it possible to account for the time-dependent
+evolution of stress and strain fields, to determine the incubation period of
+delayed fracture, and to construct the dependence of crack length on time.
+
+\subsection{Integration of the Finite Element Method with Models of Crack Growth in Viscoelastic Elements with Concentrators}
+
+The phenomenon of crack growth in viscoelastic materials was first analyzed
+systematically within the framework of the Barenblatt--Dugdale cohesive zone
+model. In this approach the fracture process is described by the local
+energy balance in the transformation zone:
+
+\begin{equation}
+	\int_{\lambda}^{\beta}\sigma(x_{1},t)\frac{\partial\Delta(x_{1},t)}{\partial t}dx_{1}
+	=
+	\phi\frac{d\lambda(t)}{dt},
+	\label{SelivanovEq1}
+\end{equation}
+%
+where $t$ is time, $\lambda(t)$ is the current crack length, $\sigma$ is the
+cohesive traction, $\Delta$ is the viscoelastic opening displacement along
+the cohesive zone, and $\phi$ is the fracture energy.
+
+The position of the cohesive zone tip is determined by the requirement that
+the stresses remain finite at this point. Passing to a coordinate system
+moving with the crack tip leads to the well-known criterion of critical
+cohesive work
+
+\begin{equation}
+	\int_{0}^{\Delta_{\max}}\sigma(\Delta,t)d\Delta=\phi,
+	\label{SelivanovEq2}
+\end{equation}
+%
+where $\Delta_{\max}$ is the opening at the physical crack tip.
+
+The constitutive behavior of a non-aging viscoelastic medium is described by
+the Boltzmann--Volterra integral relations
+
+\begin{equation}
+	\sigma_{i}(t)
+	=
+	\int_{-\infty}^{t}
+	C_{ik}(t-\tau)
+	\frac{\partial\epsilon_{k}(\tau)}{\partial \tau}
+	d\tau,
+	\label{SelivanovEq3}
+\end{equation}
+%
+where $C_{ik}(t)$ is the symmetric matrix of relaxation moduli. These
+functions are represented in the form of a Prony--Dirichlet series
+
+\begin{equation}
+	C_{ik}(t)
+	=
+	E_{ik}^{\infty}
+	+
+	\sum_{m}
+	E_{ik}^{(m)}
+	\exp\!\left(-\frac{t}{\rho_{ik}^{(m)}}\right).
+	\label{SelivanovEq4}
+\end{equation}
+
+For numerical implementation within the finite element method, the stresses
+at the current time step $t_n$ are written in incremental form as
+
+\begin{equation}
+	\boldsymbol{\sigma}^{(n)}
+	=
+	\boldsymbol{\sigma}^{(n-1)}
+	-
+	\tilde{\boldsymbol{\sigma}}^{(n)}
+	+
+	\hat{\boldsymbol{\sigma}}^{(n)},
+	\label{SelivanovEq5}
+\end{equation}
+%
+where $\tilde{\boldsymbol{\sigma}}^{(n)}$ represents the internal variables
+associated with viscoelastic relaxation and $\hat{\boldsymbol{\sigma}}^{(n)}$
+denotes the stress increment caused by the current deformation step.
+
+The discretized system of algebraic equations for the increments of nodal
+displacements $\Delta \mathbf{q}^{(n)}$ takes the form
+
+\begin{equation}
+	\mathbf{K}^{(n)}\Delta \mathbf{q}^{(n)}
+	=
+	\mathbf{F}^{t}
+	-
+	\mathbf{F}^{(n-1)}
+	+
+	\tilde{\mathbf{F}}^{(n)},
+	\label{SelivanovEq6}
+\end{equation}
+%
+where $\mathbf{K}^{(n)}$ is the effective stiffness matrix and
+$\tilde{\mathbf{F}}^{(n)}$ is the vector of internal forces associated with
+the viscoelastic response.
+
+Further analysis can be performed in two alternative formulations.
+
+\medskip
+\emph{Direct problem.}  
+For a given external load $p$, determine the displacement field that satisfies
+the cohesive condition
+
+\[
+\sigma^{\rm coh}=T(2u^{\rm coh}),
+\]
+%
+where $T(\cdot)$ is the traction--separation law.
+
+\medskip
+\emph{Inverse problem.}  
+For a prescribed crack opening $\Delta$, determine the external load $p$
+required to achieve this opening. This formulation is particularly useful
+when the crack opening approaches its critical value and the direct
+formulation becomes numerically unstable.
+
+\subsection{Algorithm for Constructing the Dependence of Crack Length on Time}\label{SelivanovSecAlg}
+
+The proposed algorithm distinguishes two stages of the fracture process:
+
+\begin{itemize}
+	\item the \textit{incubation period}, during which the crack length remains
+	equal to its initial value $\lambda_0$ while the crack opening increases
+	due to viscoelastic relaxation;
+	
+	\item the \textit{quasi-static propagation stage}, during which the physical
+	crack length begins to increase.
+\end{itemize}
+
+The central element of the algorithm is the function
+
+\begin{equation}
+	\Sigma(\Delta t_{n},\Delta_{n},\lambda_{n})=p,
+	\label{SelivanovEq7}
+\end{equation}
+%
+which determines the external load corresponding to a given time increment
+$\Delta t_n$, crack opening increment $\Delta_n$, and crack length
+$\lambda_n$.
+
+At each computational step the equation above is solved for the unknown time
+increment $\Delta t_n$ that produces the prescribed opening increment
+$\Delta_n$ or crack length increment $\lambda_n$ at the given load level $p$.
+
+Because the function $\Sigma$ is monotonic with respect to $\Delta t_n$, the
+solution of this equation is unique. This property also allows one to detect
+the transition to a dynamic fracture regime: when the condition
+
+\[
+\Sigma > p
+\]
+%
+is satisfied for sufficiently small $\Delta t_n$, quasi-static crack growth
+is no longer possible and the process transitions to rapid crack propagation.
+
+\subsection{Solution to the Propagation Problem of a Pre-existing Crack}
+\label{SelivanovSecPreExCr}
+
+To validate the algorithm formulated in Section~\ref{SelivanovSecAlg}, the numerical solution
+obtained for a plate of finite dimensions is compared with the analytical
+solution for an infinite plate. The latter is based on a known expression
+for the elastic crack opening and on a simplified procedure for analyzing
+quasi-static crack growth. A mode-I crack in an infinite plate is considered
+within the framework of the cohesive zone model (Fig.~\ref{SelivanovFig1}).
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.4\textwidth]{Fig1}
+	\caption{Normal-opening crack in an infinite plate and the basic parameters of its modeling.}
+	\label{SelivanovFig1}
+\end{figure}
+
+The viscoelastic crack opening is determined using the corresponding
+elastic solution and the principle of elastic--viscoelastic correspondence.
+Assuming that the external load is applied at time $t=0$, the crack opening
+at a point $x$ on the $x_1$ axis at time $t$ can be written in the form
+of the constitutive relations of the hereditary theory of elasticity:
+%
+\begin{equation}
+	\Delta(t,x)=l(t)\tilde{\Delta}[x,\lambda(0)]
+	+\int_{0}^{t}l(t-\tau)\tilde{\Delta}_{\tau}^{\prime}[x,\lambda(\tau)]\,d\tau,
+	\label{SelivanovEq8}
+\end{equation}
+%
+where $l(t)$ is the creep characteristic, $\tilde{\Delta}[x,\lambda]$
+is the instantaneous (elastic) crack opening corresponding to a crack
+half-length $\lambda$ at point $x$, and the prime denotes differentiation
+with respect to time $\tau$.
+
+During the incubation stage of fracture, which lasts until time $t=t_0$,
+the crack half-length remains constant,
+\[
+\lambda(\tau)=\lambda(t_0)=\lambda_0 .
+\]
+Therefore,
+\[
+\tilde{\Delta}[x,\lambda(0)] =
+\tilde{\Delta}[x,\lambda(t_0)] .
+\]
+
+For a propagating crack, the opening at the crack tip obtained from
+\eqref{SelivanovEq8} takes the form
+%
+\begin{equation}
+	\Delta[t,\lambda(t)] =
+	l(t)\tilde{\Delta}[\lambda(t),\lambda(t_0)]
+	+\int_{t_{0}}^{t}l(t-\tau)\tilde{\Delta}_{\tau}^{\prime}
+	[\lambda(t),\lambda(\tau)]\,d\tau .
+	\label{SelivanovEq9}
+\end{equation}
+
+The position of the crack tip is determined at discrete time instants
+$t_k = k\Delta t$, $k=1,2,\dots$. Denoting $\lambda_k=\lambda(t_k)$,
+and equating \eqref{SelivanovEq9} to the critical opening $\Delta_{\max}$,
+we obtain the equation used to determine $\lambda_k$:
+%
+\begin{equation}
+	l(t_{k})D_{0}
+	+\sum_{i=1}^{k}\Lambda_{i}(D_{i}-D_{i-1})
+	=\Delta_{\max},
+	\label{SelivanovEq10}
+\end{equation}
+%
+where
+\[
+\Lambda_{i}=\frac{1}{\Delta t}
+\int_{t_{i-1}}^{t_{i}}l(t_{k}-\tau)d\tau,
+\qquad
+D_{i}=\tilde{\Delta}(\lambda_{k},\lambda_{i}).
+\]
+
+The geometric interpretation of the quantities
+$D_i=\tilde{\Delta}(\lambda_k,\lambda_i)$ used in constructing the
+kinetic curve $\lambda_k$ is shown in Fig.~\ref{SelivanovFig2}.
+
+\begin{figure}[b]
+	\sidecaption[b]
+	\includegraphics[width=0.5\textwidth]{Fig2}
+	\caption{Geometric interpretation of the quantities
+		$D_i = \tilde{\Delta}(\lambda_k,\lambda_i)$
+		when constructing the kinetic curve $\lambda_k$.}
+	\label{SelivanovFig2}
+\end{figure}
+
+For an infinite plate, the elastic crack opening of a crack with
+half-length $\lambda$ at point $x$
+($-\beta \le x \le \beta$, where
+$\beta=\lambda \sec(\pi p/2\sigma_{\max})$)
+is determined by the relation
+%
+\begin{equation}
+	\tilde{\Delta}(x,\lambda)
+	=
+	\frac{L}{\pi}\sigma K(x),
+	\qquad
+	K(x)=K(x,\lambda)-K(x,-\lambda),
+	\label{SelivanovEq11}
+\end{equation}
+%
+where
+\[
+K(x,\xi)=(x-\xi)C(x,\xi),
+\qquad
+C(x,\xi)=
+\ln\left|
+\frac{\hat{X}(x)-\hat{X}(\xi)}
+{\hat{X}(x)+\hat{X}(\xi)}
+\right|,
+\]
+and
+\[
+\hat{X}(x)=\sqrt{\frac{x+\lambda}{\lambda-x}} .
+\]
+
+Equation \eqref{SelivanovEq10} allows the sequential determination of the points
+of the kinetic curve $\lambda_k$ describing the quasi-static crack
+growth process.
+
+The duration of the incubation stage $t_0$ is determined from the equation
+%
+\begin{equation}
+	l(t_{0})D_{0}=\Delta_{\max},
+	\qquad
+	D_{0}=\tilde{\Delta}(\lambda_{0},\lambda_{0}),
+	\label{SelivanovEq12}
+\end{equation}
+%
+where $\lambda_0$ is the initial crack half-length.
+
+If the creep characteristic $l(t)$ is represented as
+%
+\begin{equation}
+	l(t)=l_{\infty}-\sum_{r}\xi_{r}\exp(-\eta_{r}t),
+	\label{SelivanovEq13}
+\end{equation}
+%
+then in the simplest case of a single exponential term
+($r=1$) the creep function becomes
+\[
+l(t)=l_{\infty}-(l_{\infty}-1)\exp(-\eta t).
+\]
+
+In this case the duration of the incubation stage obtained from
+\eqref{SelivanovEq12} is
+%
+\begin{equation}
+	t_{0}=
+	\eta^{-1}
+	\ln
+	\frac{l_{\infty}-1}
+	{l_{\infty}-\Delta_{\max}/D_{0}}.
+	\label{SelivanovEq14}
+\end{equation}
+
+The condition for the existence of subcritical (slow) crack propagation
+is given by
+%
+\begin{equation}
+	l_{\infty}^{-1}
+	<
+	\frac{D_{0}}{\Delta_{\max}}
+	<
+	1 .
+		\label{SelivanovEq15}
+\end{equation}
+
+The inequality
+\[
+\frac{D_{0}}{\Delta_{\max}} \le l_{\infty}^{-1}
+\]
+indicates that the crack-tip opening never reaches the critical value
+during the entire observation time, and therefore slow crack growth does
+not occur. Conversely, values of $D_{0}/\Delta_{\max}$ close to unity
+correspond to an almost instantaneous transition to dynamic crack growth
+at the moment the external load is applied.
+
+\subsection{Numerical Example: Convergence Study of the Proposed Algorithm} \label{SelivanovSecConv}
+
+To investigate the convergence properties of the proposed algorithm, the
+solution obtained for a plate of finite dimensions is compared with the
+analytical solution for an infinite plate.
+
+Due to the symmetry of the problem, only one quarter of the plate is
+considered in the numerical model. Symmetry conditions are imposed on
+the boundary segments $\partial_{1}\Omega$, while a uniform surface load
+$p$ is applied along $\partial_{2}\Omega$
+(Fig.~\ref{SelivanovFig3}).
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.35\textwidth]{Fig3}
+	\caption{Boundary conditions for a quarter plate: symmetry conditions on
+		$\partial_{1}\Omega$ and a uniformly distributed load $p$ on
+		$\partial_{2}\Omega$.}
+	\label{SelivanovFig3}
+\end{figure}
+
+The calculations are performed for the following geometric parameters:
+\[
+a = 100~\text{cm}, \qquad
+b = 120~\text{cm}, \qquad
+\lambda_{0} = 1.5~\text{cm}, \qquad
+\beta = 2~\text{cm}.
+\]
+
+The viscoelastic material parameters (assumed isotropic) are
+
+\begin{equation*}
+	E^{0}=E^{\infty}+E^{1}=4~\text{GPa}, \quad
+	E^{\infty}=1~\text{GPa}, \quad
+	\nu=0.3, \quad
+	\rho=20~\text{s}.
+\end{equation*}
+
+For the given relaxation parameter $\rho$, the viscoelastic moduli
+approach their asymptotic values at approximately $t\approx 200$~s.
+
+The fracture parameters are taken as
+
+\[
+\phi = 150~\text{N/m}, \qquad
+\sigma_{\max}=E/300.
+\]
+
+For the elementary cohesive model, the internal parameter
+
+\begin{equation}
+	\Delta_{\max}=\frac{\phi}{\sigma_{\max}}
+	\label{SelivanovEq16}
+\end{equation}
+%
+defines the critical opening of the cohesive zone.
+The external load level is selected relative to the maximum stress in the
+body as
+
+\[
+p=\sigma_{\max}/5 .
+\]
+
+The minimum finite element size is related to the length of the cohesive
+zone $l_{\text{coh}}=0.5$~cm. The maximum element size is chosen as
+$h_{\max}=b/10$, and the parameter controlling the transition between
+regions of different mesh densities is set equal to 1.4.
+
+For the analysis of the incubation stage, the time increments are chosen
+such that the displacement increments at the crack tip are approximately
+one tenth of $\Delta_{\max}$.
+
+In the proposed algorithm, a dense finite element mesh is used only on a
+short segment that is guaranteed to contain the cohesive zone throughout
+the considered time interval. This introduces only minor stress
+disturbances near the end of the fictitious crack but significantly
+reduces the computational cost.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=0.8\textwidth]{Fig4}
+	\caption{Comparison of crack-growth kinetic curves for infinite and
+		finite plates. Left: analytical reference curve and numerical
+		solutions obtained with different mesh densities.
+		Right: deviation of numerical solutions from the analytical curve
+		(in percent).}
+	\label{SelivanovFig4}
+\end{figure}
+
+Figure~\ref{SelivanovFig4} demonstrates the convergence of the
+numerical solution toward the reference analytical curve as the mesh is
+refined along the crack path. It was observed that the error in the
+crack-tip opening tends to accumulate with increasing time.
+Refinement of the mesh along the crack line reduces the deviation of the
+kinetic curve from approximately $2.4\%$ to about $0.6\%$.
+
+Next, the influence of the traction–separation law (TSL) parameters on
+crack propagation is investigated. Cohesive tractions are described by a
+smoothed trapezoidal TSL in dimensionless form:
+
+\begin{equation}
+	\bar{T}(\bar{\Delta}) =
+	\begin{cases}
+		a_{1}^{-1}\bar{\Delta}(2-a_{1}^{-1}\bar{\Delta}),
+		& \bar{\Delta}\in[0,a_{1}), \\[4pt]
+		1, & \bar{\Delta}\in[a_{1},a_{2}], \\[4pt]
+		(1-\bar{\Delta})^{2}(1+2\bar{\Delta}-3a_{2})(1-a_{2})^{-3},
+		& \bar{\Delta}\in(a_{2},1],
+	\end{cases}
+	\label{SelivanovEq17}
+\end{equation}
+%
+where $\bar{\Delta}=\Delta/\Delta_{\max}$ is the normalized crack opening
+and $a_{1}$ and $a_{2}$ are parameters that control the shape of the
+traction–separation curve.
+
+The quantity
+
+\begin{equation}
+	\omega=\int_{0}^{1}\bar{T}(\bar{\Delta})\,d\bar{\Delta}
+	=\frac{3-2a_{1}+3a_{2}}{6}
+	\label{SelivanovEq18}
+\end{equation}
+%
+allows the internal model parameter to be expressed as
+
+\[
+\Delta_{\max}=\frac{\phi}{\omega\sigma_{\max}} .
+\]
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.6\textwidth]{Fig5}
+	\caption{Influence of the shape parameter $a_{2}$ of the trapezoidal
+		traction–separation law on the crack propagation kinetics.}
+	\label{SelivanovFig5}
+\end{figure}
+
+The parameter $a_{2}$ determines the beginning of the softening region:
+$a_{2}=0$ corresponds to a triangular TSL, while $a_{2}=1$ corresponds to
+a rectangular law (the Dugdale model).
+
+The results shown in Fig.~\ref{SelivanovFig5} demonstrate that
+increasing the length of the softening zone (i.e., decreasing $a_{2}$)
+leads to a shorter incubation period and a longer overall crack
+propagation time.
+
+\section{Analysis of Delayed Fracture in a Plate with a Diamond Hole}\label{SelivanovSecPlane}
+
+Unlike the case of a circular hole, a diamond cavity produces a stress
+singularity at the vertex of the angle. Consequently, similarly to the
+problem of a plate containing an initial crack, the cohesive zone must
+be introduced even for arbitrarily small levels of external loading.
+This subsection considers a configuration identical to that studied in
+Section~\ref{SelivanovSecConv}, but with the geometry of the stress concentrator
+modified to a diamond hole (Fig.~\ref{SelivanovFig6}).
+
+The delayed fracture process is simulated using the numerical algorithm
+described in Section~\ref{SelivanovSecAlg}. In this approach the viscoelastic
+behavior of the material is represented by the Boltzmann--Volterra
+integral relations \eqref{SelivanovEq3}, while the relaxation functions are
+approximated by the Prony--Dirichlet series \eqref{SelivanovEq4}. For the finite
+element implementation the constitutive relations are written in
+incremental form according to \eqref{SelivanovEq5}, which leads to a system of
+algebraic equations for the nodal displacement increments.
+
+In the plane formulation adopted here, the stress and strain vectors are
+written as
+\[
+\boldsymbol{\sigma}=\{\sigma_{11},\sigma_{22},\sigma_{12}\}^{T},\qquad
+\boldsymbol{\epsilon}=\{\epsilon_{11},\epsilon_{22},\epsilon_{12}\}^{T},
+\]
+The components of the relaxation modulus matrix $C_{ik}(t)$ are
+determined from the instantaneous orthotropic elastic characteristics
+according to the relations
+\[
+C_{11}=\frac{E_{11}}{1-\nu_{12}\nu_{21}},\qquad
+C_{12}=\frac{\nu_{12}E_{22}}{1-\nu_{12}\nu_{21}},\qquad
+C_{22}=\frac{E_{22}}{1-\nu_{12}\nu_{21}},\qquad
+C_{33}=G_{12},
+\]
+with the additional orthotropic condition $\nu_{12}E_{22}=\nu_{21}E_{11}$.
+
+Substituting the Prony representation \eqref{SelivanovEq4} into the constitutive
+relations and assuming a single relaxation term with a common relaxation
+time $\rho$, one obtains closed-form expressions for the time-dependent
+components of the effective constitutive matrix $D_{ij}(t)$ used in the
+finite element formulation. 
+\begin{align*}
+	D_{11}(t) &= \frac{E^{\infty}_1 E^{\infty}_2}{E^{\infty}_{\alpha}} + \frac{E^1_1 E^1_2}{E^1_{\alpha}} \exp\left(-\frac{t}{\rho}\right) - \frac{\alpha (E^0_2 E^{\infty}_1 - E^1_1 E^{\infty}_2)^2}{E^{\infty}_{\alpha} E^1_{\alpha} E^0_{\alpha}} \exp\left(-\frac{E^{\infty}_{\alpha}}{E^0_{\alpha}} \frac{t}{\rho}\right), 
+	\\
+	D_{22}(t) &= \frac{(E^{\infty}_2)^2}{E^{\infty}_{\alpha}} + \frac{(E^1_2)^2}{E^1_{\alpha}} \exp\left(-\frac{t}{\rho}\right) - \frac{\alpha^2 (E^0_2 E^{\infty}_1 - E^1_1 E^{\infty}_2)^2}{E^{\infty}_{\alpha} E^1_{\alpha} E^0_{\alpha}} \exp\left(-\frac{E^{\infty}_{\alpha}}{E^0_{\alpha}} \frac{t}{\rho}\right), 
+	\\
+	D_{12}(t) &= \nu_{21} D_{11}(t), \quad D_{33}(t) = G_{12}(t),
+\end{align*}
+%
+where
+\begin{align*}
+	E^0_{\alpha} &= E^0_2 - \alpha E^0_1, \quad E^{\infty}_{\alpha} = E^{\infty}_2 - \alpha E^{\infty}_1, \quad E^1_{\alpha} = E^1_2 - \alpha E^1_1, \quad \alpha = \nu^2_{21}, 
+	 \\
+	E^0_1 &= E^{\infty}_1 + E^1_1, \quad E^0_2 = E^{\infty}_2 + E^1_2.
+\end{align*}
+These expressions are employed directly in
+the numerical implementation of the plane viscoelastic problem.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\textwidth]{Fig6}
+	\caption{Plate with a diamond hole: geometry and applied load.}
+	\label{SelivanovFig6}
+\end{figure}
+
+Numerical simulations are performed for a rhombus with a circumscribed
+circle radius $R=1.5$~cm, corresponding to the same geometric scale used
+in the problem with the initial crack considered in
+Section~\ref{SelivanovSecPreExCr}. For the isotropic material the same mechanical
+parameters and fracture toughness characteristics are adopted.
+
+For the orthotropic material the following viscoelastic parameters are
+assumed:
+\begin{align*}
+	E_{22}^{0}=4.0\;\mathrm{GPa},\qquad &
+	E_{22}^{\infty}=1.0\;\mathrm{GPa},\\
+	E_{11}^{0}=4.2\;\mathrm{GPa},\qquad &
+	E_{11}^{\infty}=1.0\;\mathrm{GPa},\\
+	G_{12}^{0}=2.0\;\mathrm{GPa},\qquad &
+	G_{12}^{\infty}=0.5\;\mathrm{GPa},\\
+	\nu_{21}=0.3,\qquad &
+	\rho=20~\mathrm{s}.
+\end{align*}
+
+Figure~\ref{SelivanovFig7} illustrates the evolution of the crack
+opening in the cohesive zone at successive time instants obtained with
+the proposed algorithm. The results are presented for both isotropic and
+orthotropic materials.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.6\textwidth]{Fig7}
+	\caption{Evolution of the opening in the cohesive zone and crack
+		propagation trajectory for isotropic and orthotropic materials.}
+	\label{SelivanovFig7}
+\end{figure}
+
+For the orthotropic material, the increased stiffness in the direction
+of crack propagation and the higher shear modulus lead to an increase in
+the duration of the incubation stage as well as an extension of the
+quasi-static crack propagation phase. Thus, delayed fracture in the
+presence of a diamond cavity is primarily governed by quasi-static crack
+growth, exhibiting behavior similar to that observed in the problem with
+an initial crack (Section~\ref{SelivanovSecConv}).
+
+Figure~\ref{SelivanovFig8} presents the distribution of the
+normalized stress field at two characteristic moments in time:
+(i) the beginning of the incubation stage of delayed fracture, and
+(ii) the instant when the crack opening at the concentrator reaches the
+critical value.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\textwidth]{Fig8}
+	\caption{Normalized stress field near the diamond hole at two
+		characteristic moments in time.}
+	\label{SelivanovFig8}
+\end{figure}
+
+The use of a triangular traction--separation law results in the formation
+of a relatively wide zone of cohesive stress degradation near the vertex
+of the rhombus. The line along which cohesive tractions act and the
+extent of the cohesive zone are indicated in the figure by the gray
+region.
+
+Since the proposed algorithm employs identical integration points for
+the evolution of the internal viscoelastic variables, adaptive mesh
+refinement becomes difficult to implement. Therefore, the mesh must be
+refined in advance along the anticipated crack propagation path.
+
+For visualization of the stress fields, a deformation scaling factor of
+20 is used. The total number of degrees of freedom in the numerical
+model is 4160.
+
+\section{Investigation of Delayed Fracture in the Spatial Problem}\label{SelivanovSecSpatial}
+
+This section extends the previously developed planar formulation to a fully
+three-dimensional analysis. Based on the three-dimensional constitutive
+relations of linear viscoelasticity, the compliance matrix for an orthotropic
+material is constructed and incorporated into the finite element
+implementation. Using this formulation, delayed fracture processes are
+investigated for structural elements with stress concentrators in a spatial
+setting.
+
+\subsection{Solution of the Spatial Delayed Fracture Problem}
+
+Consider the problem formulated in the previous section, but now in a fully
+three-dimensional formulation. For a linear non-aging viscoelastic material,
+the constitutive relation between the components of the stress and strain
+tensors can be written in the integral form
+
+\begin{equation}
+	\sigma_{i}(t) = \int_{-\infty}^{t} C_{ik}(t - \tau)\, d\epsilon_{k}(\tau),
+	\label{SelivanovEq19}
+\end{equation}
+%
+where $\sigma_{i}$ and $\epsilon_{k}$ are the components of the stress and
+strain vectors
+
+\begin{equation}
+	\boldsymbol{\sigma}
+	=
+	\{\sigma_{11},\sigma_{22},\sigma_{33},\sigma_{23},\sigma_{31},\sigma_{12}\}^{T},
+	\qquad
+	\boldsymbol{\epsilon}
+	=
+	\{\epsilon_{11},\epsilon_{22},\epsilon_{33},\epsilon_{23},\epsilon_{31},\epsilon_{12}\}^{T}.
+	\label{SelivanovEq4.2}
+\end{equation}
+
+The implementation of viscoelastic properties within the finite element
+framework follows the same approach as that described earlier for the planar
+problem. To construct the time-dependent stiffness matrix $D(t)$, it is
+assumed that both the instantaneous and the long-term elastic moduli are
+described by exponential relaxation kernels with the same characteristic
+relaxation time. In particular, the viscoelastic moduli are represented as
+
+\begin{equation}
+	E_{33}(t) = E_{33}^{\infty} + E_{33}^{1} e^{-t/\rho}, \quad
+	E_{22}(t) = E_{22}^{\infty} + E_{22}^{1} e^{-t/\rho}, \quad
+	G_{23}(t) = G_{23}^{\infty} + G_{23}^{1} e^{-t/\rho},
+	\label{SelivanovEq4.3}
+\end{equation}
+%
+where $\rho$ is the relaxation time. The Poisson ratios $\nu_{21}$ and
+$\nu_{32}$ are assumed to remain constant.
+
+To obtain the time-dependent components of the compliance matrix, the
+Laplace--Carson transform is applied to the constitutive relations
+followed by the inverse transform. This procedure yields the explicit
+time dependence of all elements of the compliance matrix required for the
+numerical implementation.
+
+\subsection{Numerical Example: Delayed Fracture of a Plate with a Stress Concentrator}
+
+Numerical simulations were carried out for an isotropic viscoelastic material
+characterized by the following parameters:
+
+\begin{equation*}
+	E_{22}^{0} = E_{33}^{0} = 4~\text{GPa}, \qquad
+	E_{22}^{\infty} = E_{33}^{\infty} = 1~\text{GPa}, \qquad
+	\nu = 0.3, \qquad
+	\rho = 20~\text{s}.
+\end{equation*}
+
+Due to the geometric symmetry of the problem, only one-eighth of the plate
+was considered in the numerical model (Fig.~\ref{SelivanovEq9}). The plate has half-length and
+half-width $a = 10$~cm, while the diamond stress concentrator is characterized
+by a half-diagonal $R = 1.5$~cm.
+
+\begin{figure}[b]
+	\centering
+	\begin{subfigure}[t]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Fig9a}
+		\caption{Geometry of the plate with a diamond stress concentrator.}
+		\label{SelivanovFig9a}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}[t]{0.65\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Fig9b}
+		\caption{Geometry of one-eighth of the plate and the finite element mesh with local refinement along the crack propagation line.}
+		\label{SelivanovFig9b}
+	\end{subfigure}
+	\caption{Spatial formulation of the delayed fracture problem.}
+	\label{SelivanovFig9}
+\end{figure}
+
+The parameters of the traction--separation law were chosen as
+
+\[
+\phi = 150~\text{N/m}, \qquad
+\sigma_{\max} = \frac{E_{33}}{1000}, \qquad
+a_1 = a_2 = 0.001 .
+\]
+
+The external load level was taken as
+
+\[
+p = 0.45\,\sigma_{\max}.
+\]
+
+Figure~\ref{SelivanoFig10} illustrates the evolution of the relative crack
+opening along the potential propagation line as well as the corresponding
+kinetic curve of crack growth $\lambda(t)$. The blue curves correspond to the
+incubation stage of delayed fracture, while the red curves describe the stage
+of quasi-static crack propagation.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\textwidth]{Fig10}
+	\caption{Relative crack opening along the potential propagation line
+		(left) and the kinetic curve of crack growth (right).}
+	\label{SelivanoFig10}
+\end{figure}
+
+The temporal evolution of the stress field and deformation patterns at
+several characteristic moments is presented in
+Fig.~\ref{SelivanovFig11}. The obtained results demonstrate that the
+spatial formulation reproduces the main qualitative features previously
+observed in the two-dimensional analysis.
+
+\begin{figure}[t]
+	\sidecaption[t]
+	\includegraphics[width=0.64\textwidth]{Fig11}
+	\caption{Evolution of the stress field and deformation of the plate at
+		selected moments in time during the delayed fracture process.}
+	\label{SelivanovFig11}
+\end{figure}
+
+In particular, the numerical simulations confirm the existence of two
+distinct stages of the fracture process: an incubation period associated
+with viscoelastic stress relaxation near the concentrator, followed by
+quasi-static crack growth governed by the cohesive zone model.
+The good qualitative agreement with the planar results demonstrates the
+consistency and robustness of the proposed algorithm for the simulation
+of delayed fracture in spatial problems.
+
+\section{Conclusions}
+
+A computational method for modeling delayed fracture in viscoelastic structural elements containing stress concentrators has been developed. The proposed approach integrates an incremental formulation for determining the time evolution of the stress–strain state with cohesive-zone models of crack development in viscoelastic media. This formulation makes it possible to consistently account for both the hereditary properties of the material and the nonlinear behavior of the cohesive zone.
+
+The proposed method has been verified by comparison with a canonical problem for which an analytical solution exists within the Dugdale cohesive-zone model. In addition, numerical simulations were carried out for structural elements containing stress concentrators of different geometries. The obtained results demonstrate the ability of the method to describe the temporal evolution of the crack opening, the incubation stage preceding crack growth, and the subsequent quasi-static propagation stage.
+
+The analysis focused on slow crack growth caused by the hereditary viscoelastic properties of the material. Characteristic moments corresponding to the attainment of critical crack opening in the vicinity of the stress concentrator were identified, as well as the time at which the transition from quasi-static crack growth to a dynamic fracture regime occurs.
+
+For plates containing a diamond hole, it was established that delayed fracture is largely governed by the quasi-static propagation stage of the crack. The overall kinetics of crack development in this configuration follow trends similar to those observed for bodies containing an initial crack. The presence of the angular stress singularity at the vertex of the diamond cavity leads to the formation of a cohesive zone even at relatively small load levels and significantly influences the evolution of the stress and displacement fields near the concentrator.
+
+The developed approach was also extended to a spatial formulation. Numerical simulations confirmed that the three-dimensional model reproduces the principal qualitative features observed in the planar analysis, including the incubation period associated with viscoelastic stress relaxation and the subsequent stage of quasi-static crack propagation governed by the cohesive-zone model.
+
+Overall, the results demonstrate that the proposed computational framework provides an effective tool for analyzing delayed fracture processes in viscoelastic structural elements with complex stress concentrators. The method can be applied to both planar and spatial problems and allows investigation of the influence of material anisotropy, geometric factors, and cohesive-zone parameters on the kinetics of crack growth in viscoelastic systems.
+
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{Chapter35}

@@ -1,0 +1,1558 @@
+% !TeX root = BookN.tex
+
+\title{Application of Semianalytical Finite Element Method for Stability Analysis of Laminated Plates with Delamination in Three-Dimensional Formulation}
+\titlerunning{Stability Analysis of Laminated Plates with Delamination}
+\author{Alexandr Grigorenko, Alexandr Marchuk, Wolfgang M\"uller, and Svetlana Sperkach}
+
+\institute{%
+	Alexandr~Grigorenko \at \AffIMech \\
+	\email{ayagrigorenko1991@gmail.com}
+	\and
+	Alexandr~Marchuk \at \AffTransport \\
+	\email{mksmntu386@gmail.com}
+	\and
+	Wolfgang~M\"uller \at \AffTUBerlin \\
+	\email{whmueeler1000@gmail.com}
+	\and
+	Svetlana~Sperkach \at \AffTechCenterNASU \\
+	\email{svetlana@nasu.kiev.ua}
+}
+
+\maketitle
+
+
+\graphicspath{{12_Grigorenko/}}
+
+\abstract{
+	Two complementary variants of the semi-analytical finite element method (SAFEM) are developed for the three-dimensional stability analysis of laminated composite plates containing delaminations. Both formulations employ a finite element discretization along the $x$-direction and a trigonometric representation along the $y$-direction, while treating the through-thickness behavior using different strategies.
+	\newline
+	The first variant is based on a shear- and compression-inclusive plate model with a polynomial approximation through the thickness. A distinctive feature of this formulation is the assignment of unknown functions to the outer surfaces of the layers, enabling systematic subdivision of layers into thinner sublayers and controlled convergence of the thickness representation. The second variant determines the through-thickness distributions analytically by solving the corresponding first-order differential system, providing an independent reference solution.
+	\newline
+	The agreement between the two approaches confirms the reliability and numerical robustness of the proposed formulations. Numerical investigations of three-layer orthotropic and isotropic laminates with varying delamination lengths demonstrate rapid convergence, high accuracy, and the capability of the method to capture the transition from global buckling to localized sublaminate instability. The results highlight the importance of consistent three-dimensional modeling for accurate prediction of critical stability parameters in delaminated composite structures.
+}
+
+\section{Introduction}
+
+The stability analysis of laminated plates and shells is fundamentally
+based on the three-dimensional equations of elasticity.
+A rigorous spatial formulation of stability problems for layered
+structures was systematically developed in the works of
+Grigorenko and co-authors
+\cite{Grigorenko2, Grigorenko14, Grigorenko15, Grigorenko18, Grigorenko23, Grigorenko32}.
+These studies established the theoretical foundations of the
+three-dimensional theory of stability for deformable bodies
+and provided exact and asymptotic solutions for a wide range of
+compressed composite structures.
+The stability of semi-bounded and layered media in the framework of
+incremental elasticity was also considered in classical works,
+notably by Biot~\cite{Grigorenko3},
+and further extended to layered half-spaces and surface instability
+problems~\cite{Grigorenko11, Grigorenko23}.
+
+Particular attention has been devoted to structures with imperfect
+interlayer contact and interfacial defects.
+Exact and semi-analytical solutions were obtained for compressed
+bodies containing interface cracks and sliding zones
+\cite{Grigorenko6, Grigorenko17},
+as well as for multilayered systems exhibiting delamination
+and related instability mechanisms
+\cite{Grigorenko4, Grigorenko16, Grigorenko19, Grigorenko22, Grigorenko24, Grigorenko31, Grigorenko35}.
+These investigations clarified the influence of interfacial defects
+on load-carrying capacity and identified the principal instability
+modes arising in layered composite systems.
+
+In parallel with the development of rigorous three-dimensional
+formulations, significant efforts have been directed toward
+computational approaches capable of efficiently capturing
+complex stability phenomena in laminated structures.
+Analytical and semi-analytical models for delaminated composite panels
+have demonstrated the substantial reduction of critical loads
+caused by internal separations
+\cite{Grigorenko1, Grigorenko7, Grigorenko33, Grigorenko36}.
+Further applied methodologies for composite failure and buckling
+analysis are presented in
+\cite{Grigorenko10, Grigorenko12, Grigorenko13, Grigorenko19, Grigorenko21, Grigorenko27, Grigorenko28, Grigorenko29, Grigorenko34}.
+In particular, the semi-analytical finite element method (SAFEM)
+was successfully applied to stability problems of laminated
+structures with delamination, including cases involving
+an elastic half-subspace~\cite{Grigorenko25}.
+
+The semi-analytical finite element method provides an efficient
+compromise between full three-dimensional elasticity solutions
+and simplified two-dimensional plate models.
+Its central idea is to approximate the variation of displacement
+through the thickness analytically, while discretizing the in-plane
+domain using finite element interpolation and, when convenient,
+trigonometric expansions.
+Early developments by Carrera and Brischetto~\cite{Carrera2005}
+demonstrated that polynomial thickness expansions enable accurate
+representation of membrane and bending effects in multilayered shells
+without introducing ad hoc shear correction factors.
+Kapuria and Achary~\cite{Kapuria2012}
+extended this concept to laminated conical shells and vibration
+problems, illustrating its applicability to complex geometries.
+Subsequent investigations further refined thickness approximations
+for laminated plates and shells~\cite{LeClezio2016}
+and highlighted the computational efficiency of SAFEM
+for buckling and vibration analyses compared with full 3D models
+\cite{Filippi2021}.
+More recently, the method has been adapted to nonlinear and damage
+problems in composite laminates~\cite{Liu2023}.
+
+These developments establish SAFEM as a robust and flexible framework
+for bridging rigorous three-dimensional stability theory and
+practical numerical implementation.
+Building upon this foundation, the present work develops specific
+variants of SAFEM based on polynomial thickness approximations
+and analytical through-thickness distributions
+for the stability analysis of laminated plates.
+The proposed formulations retain the three-dimensional
+character of the stress–strain state while ensuring
+computational efficiency suitable for engineering applications.
+
+\section{Problem Formulation}
+
+We consider the Eulerian stability of multilayered composite plates
+within a fully three-dimensional spatial formulation.
+The initial equilibrium configuration is assumed to be flat and
+linearly stressed in the plate plane~\cite{Grigorenko29}.
+The governing stability equations are derived using an energy-based
+approach, as developed in
+\cite{Grigorenko29, Grigorenko34}
+and systematically presented in~\cite{Grigorenko30}.
+
+The present study develops two complementary variants of the
+semi-analytical finite element method (SAFEM)
+for the analysis of Eulerian stability of layered composite plates
+containing delaminations.
+The proposed formulations extend the methodology introduced
+in~\cite{Grigorenko25}, where the stability of laminated plates
+under cylindrical bending was examined,
+and further build upon~\cite{Grigorenko26},
+which applied SAFEM to the free vibration analysis
+of composite plates in a general three-dimensional setting.
+
+\medskip
+\emph{Methodological Variants.}
+The two variants are not alternative competing approaches;
+rather, they are designed to complement one another
+and to provide cross-verification of computational results
+for representative stability problems.
+
+\begin{itemize}
+	\item \emph{Variant I.}
+	This formulation employs finite element discretization
+	along one in-plane coordinate and a trigonometric expansion
+	along the other.
+	The variation through the thickness is approximated
+	by polynomial functions consistent with refined plate and shell theories,
+	allowing an adequate representation of transverse shear
+	and thickness compression effects.
+	A distinctive feature of this variant is the assignment
+	of unknown functions to the outer surfaces of each layer.
+	This enables the subdivision of layers into thinner sublayers,
+	thereby improving the accuracy of the stress–strain description
+	and enhancing numerical convergence.
+
+	\item \emph{Variant II.}
+	In this formulation, the through-thickness distribution
+	of the unknown functions is determined by solving
+	the corresponding system of ordinary differential equations.
+	This approach provides an exact analytical representation
+	of the thickness dependence within each layer,
+	while retaining finite element discretization in the in-plane directions.
+\end{itemize}
+
+\paragraph{Coordinate System and Kinematics.}
+The stability equations for the $k$-th layer
+are formulated in a Cartesian coordinate system.
+The axes $x$ ($1$) and $y$ ($2$) lie in the mid-plane of the plate,
+while the $z$-axis ($3$) is directed downward.
+The coordinates $z_k$ and $z_{k+1}$ denote
+the lower and upper bounding surfaces of the $k$-th layer,
+respectively.
+Throughout the formulation,
+a comma in a subscript denotes partial differentiation
+with respect to the corresponding spatial coordinate.
+
+\section{Variant I: Semi-Analytical Finite Element Method with Polynomial Thickness Approximation}
+
+Let the displacement field of the $k$-th layer be represented
+in the following separated form~\cite{Grigorenko23}:
+
+\begin{equation}
+	\label{GrigorenkoEq1}
+	\begin{aligned}
+		U_{i}^{(k)}(x,y,z)
+		&=
+		\sum_{l=1}^{3}
+		U_{i l}^{(k)}(x,y)\,
+		f_{i l}^{(k)}(z)
+		\qquad (i=1,2),
+		\\
+		U_{3}^{(k)}(x,y,z)
+		&=
+		\sum_{p=1}^{3}
+		W_{p}^{(k)}(x,y)\,
+		\beta_{p}^{(k)}(z).
+	\end{aligned}
+\end{equation}
+%
+Here,
+\begin{itemize}
+	\item $U_{i}{}^{(k)}$ ($i=1,2$) denote the tangential displacement components
+	in the $x$- and $y$-directions, respectively,
+	while $U_{3}{}^{(k)}$ is the transverse displacement component;
+
+	\item $U_{i1}{}^{(k)}(x,y)$ and $U_{i2}{}^{(k)}(x,y)$ represent
+	the tangential displacements assigned to the lower and upper
+	surfaces of the $k$-th layer;
+
+	\item $U_{i3}{}^{(k)}(x,y)$ describe transverse shear deformation
+	functions in the $x$- and $y$-directions;
+
+	\item $W_{1}{}^{(k)}(x,y)$ and $W_{2}{}^{(k)}(x,y)$ denote
+	the normal displacements of the lower and upper
+	surfaces of the $k$-th layer;
+
+	\item $W_{3}{}^{(k)}(x,y)$ represent the thickness reduction
+	(or transverse compression) functions;
+
+	\item $f_{i1}{}^{(k)}(z)$ and $f_{i2}{}^{(k)}(z)$,
+	as well as $\beta_{1}{}^{(k)}(z)$ and $\beta_{2}{}^{(k)}(z)$,
+	are prescribed first-degree polynomials in the thickness coordinate $z$;
+
+	\item $\beta_{3}{}^{(k)}(z)$ are prescribed second-degree polynomials;
+
+	\item $f_{i3}{}^{(k)}(z)$ are prescribed third-degree polynomials.
+\end{itemize}
+%
+No summation is performed over the index $i$.
+The indices $l=1,2,3$ and $p=1,2,3$ enumerate
+the adopted polynomial thickness approximation functions.
+The layer index $(k)$ serves only to identify the layer
+and is not subject to summation.
+
+Using the adopted thickness approximation~\eqref{GrigorenkoEq1},
+together with a linear finite element interpolation along the $x$-axis
+and a trigonometric approximation along the $y$-axis,
+and introducing the parameter
+\[
+\gamma = \frac{\pi n}{b},
+\]
+the displacement components of the $k$-th layer can be written as
+
+\begin{equation}
+	\label{GrigorenkoEq2}
+	\begin{aligned}
+		U_{1}^{(k)}(x,y,z)
+		&=
+		\sum_{j=1}^{2}
+		\sum_{l=1}^{3}
+		U_{1 j l}^{(k)}
+		\,\varphi_{j}(x)\,
+		f_{1 l}^{(k)}(z)\,
+		\sin(\gamma y),
+		\\
+		U_{2}^{(k)}(x,y,z)
+		&=
+		\sum_{j=1}^{2}
+		\sum_{l=1}^{3}
+		U_{2 j l}^{(k)}
+		\,\varphi_{j}(x)\,
+		f_{2 l}^{(k)}(z)\,
+		\cos(\gamma y),
+		\\
+		U_{3}^{(k)}(x,y,z)
+		&=
+		\sum_{j=1}^{2}
+		\sum_{p=1}^{3}
+		W_{3 j p}^{(k)}
+		\,\varphi_{j}(x)\,
+		\beta_{p}^{(k)}(z)\,
+		\sin(\gamma y).
+	\end{aligned}
+\end{equation}
+%
+Here,
+\begin{itemize}
+	\item $\varphi_{1}(x) = 1 - {x}/{a}$,
+	$\varphi_{2}(x) = {x}/{a}$
+	are the linear finite element shape functions
+	along the $x$-axis;
+
+	\item $j=1,2$ enumerates the local finite element nodes
+	in the $x$-direction;
+
+	\item $l=1,2,3$ and $p=1,2,3$ enumerate
+	the adopted polynomial thickness functions;
+
+	\item $\gamma = {\pi n}/{b}$ is the prescribed wave parameter
+	associated with the trigonometric approximation along $y$;
+
+	\item the integer $n$ is fixed for a given buckling mode,
+	and no summation over $n$ is performed.
+\end{itemize}
+
+The strain components within the $k$-th layer are introduced
+as follows:
+
+\begin{equation}
+	\label{GrigorenkoEq3}
+	\begin{aligned}
+		\varepsilon_{11}^{(k)} &= e_{11}^{(k)} + \bar e_{11}^{(k)},
+		\qquad &
+		\varepsilon_{22}^{(k)} &= e_{22}^{(k)} + \bar e_{22}^{(k)},
+		\\
+		\varepsilon_{12}^{(k)} &= e_{12}^{(k)},
+		\qquad &
+		\varepsilon_{33}^{(k)} &= e_{33}^{(k)},
+		\\
+		\varepsilon_{13}^{(k)} &= e_{13}^{(k)},
+		\qquad &
+		\varepsilon_{23}^{(k)} &= e_{23}^{(k)}.
+	\end{aligned}
+\end{equation}
+Here, $\varepsilon_{ij}{}^{(k)}$ are the components of the
+Green--Lagrange strain tensor in the $k$-th layer.
+The quantities $e_{ij}{}^{(k)}$ denote the linear strain components
+obtained from the first-order displacement gradients,
+whereas $\bar e_{ij}{}^{(k)}$ represent the nonlinear
+(quadratic) strain contributions arising from geometric effects.
+
+In the present formulation, the nonlinear terms are retained
+only for the normal in-plane strains
+$\varepsilon_{11}{}^{(k)}$ and $\varepsilon_{22}{}^{(k)}$.
+The shear and transverse strain components are approximated
+by their linear parts.
+
+Applying the displacement approximation~\eqref{GrigorenkoEq2} and,
+for brevity, omitting the explicit dependence of the basis functions
+on the spatial coordinates, the linear strain components in the $k$-th layer
+can be written as
+\begin{equation}
+	\label{GrigorenkoEq4}
+	\begin{aligned}
+		e_{11}^{(k)} &= \sum_{j=1}^{2}\sum_{l=1}^{3}
+		U_{1jl}^{(k)}\,\varphi_{j,1}\,f_{1l}^{(k)}\,\sin(\gamma y),\\
+		e_{22}^{(k)} &= -\sum_{j=1}^{2}\sum_{l=1}^{3}
+		U_{2jl}^{(k)}\,\varphi_{j}\,f_{2l}^{(k)}\,\gamma\,\sin(\gamma y),\\
+		e_{33}^{(k)} &= \sum_{j=1}^{2}\sum_{p=1}^{3}
+		W_{3jp}^{(k)}\,\varphi_{j}\,\beta_{p,3}^{(k)}\,\sin(\gamma y),\\
+		2e_{12}^{(k)} &= \Bigg[
+		\sum_{j=1}^{2}\sum_{l=1}^{3}
+		U_{1jl}^{(k)}\,\varphi_{j}\,f_{1l}^{(k)}\,\gamma
+		+
+		\sum_{j=1}^{2}\sum_{l=1}^{3}
+		U_{2jl}^{(k)}\,\varphi_{j,1}\,f_{2l}^{(k)}
+		\Bigg]\cos(\gamma y),\\
+		2e_{13}^{(k)} &= \Bigg[
+		\sum_{j=1}^{2}\sum_{l=1}^{3}
+		U_{1jl}^{(k)}\,\varphi_{j}\,f_{1l,3}^{(k)}
+		+
+		\sum_{j=1}^{2}\sum_{p=1}^{3}
+		W_{3jp}^{(k)}\,\varphi_{j,1}\,\beta_{p}^{(k)}
+		\Bigg]\sin(\gamma y),\\
+		2e_{23}^{(k)} &= \Bigg[
+		\sum_{j=1}^{2}\sum_{l=1}^{3}
+		U_{2jl}^{(k)}\,\varphi_{j}\,f_{2l,3}^{(k)}
+		+
+		\sum_{j=1}^{2}\sum_{p=1}^{3}
+		W_{3jp}^{(k)}\,\varphi_{j}\,\beta_{p}^{(k)}\,\gamma
+		\Bigg]\cos(\gamma y).
+	\end{aligned}
+\end{equation}
+
+The nonlinear (quadratic) strain contributions retained in the present
+stability formulation are
+\begin{equation*}
+	\label{GrigorenkoEq4b}
+	\begin{aligned}
+		\bar e_{11}^{(k)} &=
+		\frac{1}{2}\left[
+		\left(U_{1,1}^{(k)}\right)^2
+		+
+		\left(U_{2,1}^{(k)}\right)^2
+		+
+		\left(U_{3,1}^{(k)}\right)^2
+		\right],
+		\\[1ex]
+		\bar e_{22}^{(k)} &=
+		\frac{1}{2}\left[
+		\left(U_{1,2}^{(k)}\right)^2
+		+
+		\left(U_{2,2}^{(k)}\right)^2
+		+
+		\left(U_{3,2}^{(k)}\right)^2
+		\right].
+	\end{aligned}
+\end{equation*}
+
+Using the displacement approximation~\eqref{GrigorenkoEq2}, the required
+derivatives are
+\begin{align*}
+	U_{1,1}^{(k)}
+	&=
+	\sum_{j=1}^{2}\sum_{l=1}^{3}
+	U_{1jl}^{(k)}\,\varphi_{j,1}\,f_{1l}^{(k)}\,\sin(\gamma y),
+	&
+	U_{1,2}^{(k)}
+	&=
+	\sum_{j=1}^{2}\sum_{l=1}^{3}
+	U_{1jl}^{(k)}\,\varphi_{j}\,f_{1l}^{(k)}\,\gamma\,\cos(\gamma y),
+	\\
+	U_{2,1}^{(k)}
+	&=
+	\sum_{j=1}^{2}\sum_{l=1}^{3}
+	U_{2jl}^{(k)}\,\varphi_{j,1}\,f_{2l}^{(k)}\,\cos(\gamma y),
+	&
+	U_{2,2}^{(k)}
+	&=
+	-\sum_{j=1}^{2}\sum_{l=1}^{3}
+	U_{2jl}^{(k)}\,\varphi_{j}\,f_{2l}^{(k)}\,\gamma\,\sin(\gamma y),
+	\\
+	U_{3,1}^{(k)}
+	&=
+	\sum_{j=1}^{2}\sum_{p=1}^{3}
+	W_{3jp}^{(k)}\,\varphi_{j,1}\,\beta_{p}^{(k)}\,\sin(\gamma y),
+	&
+	U_{3,2}^{(k)}
+	&=
+	\sum_{j=1}^{2}\sum_{p=1}^{3}
+	W_{3jp}^{(k)}\,\varphi_{j}\,\beta_{p}^{(k)}\,\gamma\,\cos(\gamma y).
+\end{align*}
+Here $\varphi_{j,1}=d\varphi_j/dx$ and $\beta_{p,3}^{(k)}=d\beta_p^{(k)}/dz$,
+while $\gamma=\pi n/b$ is the prescribed wave parameter.
+The integer $n$ is fixed for a given buckling mode (no summation over $n$).
+
+The stress–strain relations for the $k$-th orthotropic layer are written as
+\begin{equation}
+	\label{GrigorenkoEq5}
+	\begin{aligned}
+		\sigma_{11}^{(k)} &=
+		C_{11}^{(k)} \varepsilon_{11}^{(k)}
+		+ C_{12}^{(k)} \varepsilon_{22}^{(k)}
+		+ C_{13}^{(k)} \varepsilon_{33}^{(k)},
+		\\
+		\sigma_{22}^{(k)} &=
+		C_{21}^{(k)} \varepsilon_{11}^{(k)}
+		+ C_{22}^{(k)} \varepsilon_{22}^{(k)}
+		+ C_{23}^{(k)} \varepsilon_{33}^{(k)},
+		\\
+		\sigma_{33}^{(k)} &=
+		C_{31}^{(k)} \varepsilon_{11}^{(k)}
+		+ C_{32}^{(k)} \varepsilon_{22}^{(k)}
+		+ C_{33}^{(k)} \varepsilon_{33}^{(k)},
+		\\
+		\sigma_{12}^{(k)} &= 2G_{12}^{(k)} e_{12}^{(k)},
+		\qquad
+		\sigma_{13}^{(k)} = 2G_{13}^{(k)} e_{13}^{(k)},
+		\qquad
+		\sigma_{23}^{(k)} = 2G_{23}^{(k)} e_{23}^{(k)}.
+	\end{aligned}
+\end{equation}
+Here $C_{ij}{}^{(k)}$ are the transformed elastic stiffness coefficients
+of the $k$-th orthotropic layer,
+and $G_{12}{}^{(k)}, G_{13}{}^{(k)}, G_{23}{}^{(k)}$
+are the corresponding shear moduli.
+The normal stresses are expressed in terms of the total strain components
+$\varepsilon_{ij}{}^{(k)}$,
+whereas the shear stresses are related to the linear shear strains
+$e_{ij}{}^{(k)}$.
+This is consistent with the adopted stability formulation,
+in which geometric nonlinearity is retained only in the normal
+in-plane strain components.
+
+
+Subcritical (pre-buckling) stresses in the $k$-th layer are assumed
+in the form
+\begin{equation}
+	\label{GrigorenkoEq6}
+	\begin{aligned}
+		\sigma_{11}^{0(k)} &=
+		\varepsilon^{0}
+		\left(
+		B_{11}^{(k)} \lambda_{11}^{(k)}
+		+
+		B_{12}^{(k)} \lambda_{22}^{(k)}
+		\right),
+		\\
+		\sigma_{22}^{0(k)} &=
+		\varepsilon^{0}
+		\left(
+		B_{21}^{(k)} \lambda_{11}^{(k)}
+		+
+		B_{22}^{(k)} \lambda_{22}^{(k)}
+		\right).
+	\end{aligned}
+\end{equation}
+Here $\varepsilon^{0}$ is a scalar loading parameter
+characterizing the intensity of the initial in-plane deformation,
+$B_{ij}{}^{(k)}$ are stiffness-related coefficients of the $k$-th layer,
+and $\lambda_{11}{}^{(k)}, \lambda_{22}{}^{(k)}$
+describe the prescribed distribution of the initial stresses
+in the principal in-plane directions.
+
+In the present formulation, only the normal in-plane
+subcritical stresses $\sigma_{11}{}^{0(k)}$ and $\sigma_{22}{}^{0(k)}$
+are retained.
+The in-plane shear stress $\sigma_{12}{}^{0(k)}$
+is assumed to be zero,
+which is consistent with the adopted loading scheme
+and classical Euler-type stability analysis.
+
+The stability equations for the $k$-th layer element
+are obtained from the principle of virtual work
+\cite{Grigorenko29,Grigorenko30,Grigorenko34}
+after substituting the displacement field
+\eqref{GrigorenkoEq2} and the corresponding
+strain--stress relations.
+The weak form can be written as
+
+\begin{subequations}\label{GrigorenkoEq7}
+	\begin{align}
+		%
+		%-------------------- (7a) --------------------
+		\int\limits_{0}^{a}\!\!\int\limits_{0}^{b}\!\!\int\limits_{z_{k-1}}^{z_k}
+		\bigg\{&
+		\Big[
+		C_{11}^{(k)} U_{1jl}^{(k)} \varphi_{j,1} f_{1l}^{(k)}
+		-
+		C_{12}^{(k)} U_{2jl}^{(k)} \varphi_{j} f_{2l}^{(k)} \gamma
+		\nonumber\\
+		&\hspace{8em}+
+		C_{13}^{(k)} W_{3jp}^{(k)} \varphi_{j} \beta_{p}^{(k)}
+		\Big]
+		\varphi_{\bar j,1} f_{1\bar l}^{(k)} \sin^{2}(\gamma y)
+		\nonumber\\
+		&+
+		G_{12}^{(k)}
+		\Big(
+		U_{1jl}^{(k)} \varphi_j f_{1l}^{(k)} \gamma
+		+
+		U_{2jl}^{(k)} \varphi_{j,1} f_{2l}^{(k)}
+		\Big)
+		\varphi_{\bar j,1} f_{1\bar l}^{(k)} \gamma \cos^{2}(\gamma y)
+		\nonumber\\
+		&+
+		G_{13}^{(k)}
+		\Big(
+		U_{1jl}^{(k)} \varphi_j f_{1l,3}^{(k)}
+		+
+		W_{3jp}^{(k)} \varphi_{j,1} \beta_{p}^{(k)}
+		\Big)
+		\varphi_{\bar j} f_{1\bar l,3}^{(k)} \sin^{2}(\gamma y)
+		\nonumber\\
+		&-
+		\varepsilon^{0}
+		\Big[
+		\big(
+		B_{11}^{(k)} \lambda_{11}^{(k)}
+		+
+		B_{12}^{(k)} \lambda_{22}^{(k)}
+		\big)
+		U_{1jl}^{(k)}
+		\varphi_{j,1} f_{1l}^{(k)}
+		\varphi_{\bar j,1} f_{1\bar l}^{(k)}
+		\sin^{2}(\gamma y)
+		\nonumber\\
+		&+
+		\big(
+		B_{21}^{(k)} \lambda_{11}^{(k)}
+		+
+		B_{22}^{(k)} \lambda_{22}^{(k)}
+		\big)
+		\gamma^{2}
+		U_{1jl}^{(k)}
+		\varphi_{j} f_{1l}^{(k)}
+		\varphi_{\bar j} f_{1\bar l}^{(k)}
+		\cos^{2}(\gamma y)
+		\Big]
+		\bigg\}
+		\,dz\,dx\,dy
+		=0 ,
+		\label{GrigorenkoEq7a}
+		\\
+		%
+		%-------------------- (7b) --------------------
+		\int\limits_{0}^{a}\!\!\int\limits_{0}^{b}\!\!\int\limits_{z_{k-1}}^{z_k}
+		\bigg\{&
+		\Big[
+		C_{21}^{(k)} U_{1jl}^{(k)} \varphi_{j,1} f_{1l}^{(k)}
+		-
+		C_{22}^{(k)} U_{2jl}^{(k)} \varphi_{j} f_{2l}^{(k)} \gamma
+		\nonumber\\
+		&\hspace{8em}+
+		C_{23}^{(k)} W_{3jp}^{(k)} \varphi_{j} \beta_{p}^{(k)}
+		\Big]
+		(-\gamma)\,\varphi_{\bar j} f_{2\bar l}^{(k)} \sin^{2}(\gamma y)
+		\nonumber\\
+		&+
+		G_{12}^{(k)}
+		\Big(
+		U_{1jl}^{(k)} \varphi_j f_{1l}^{(k)} \gamma
+		+
+		U_{2jl}^{(k)} \varphi_{j,1} f_{2l}^{(k)}
+		\Big)
+		\varphi_{\bar j} f_{2\bar l}^{(k)} \cos^{2}(\gamma y)
+		\nonumber\\
+		&+
+		G_{23}^{(k)}
+		\Big(
+		U_{2jl}^{(k)} \varphi_{j} f_{2l,3}^{(k)}
+		+
+		W_{3jp}^{(k)} \varphi_{j} \beta_{p}^{(k)} \gamma
+		\Big)
+		\varphi_{\bar j} f_{2\bar l,3}^{(k)} \cos^{2}(\gamma y)
+		\nonumber\\
+		&-
+		\varepsilon^{0}
+		\Big[
+		\big(
+		B_{11}^{(k)} \lambda_{11}^{(k)}
+		+
+		B_{12}^{(k)} \lambda_{22}^{(k)}
+		\big)
+		U_{2jl}^{(k)}
+		\varphi_{j,1} f_{2l}^{(k)}
+		\varphi_{\bar j,1} f_{2\bar l}^{(k)}
+		\cos^{2}(\gamma y)
+		\nonumber\\
+		&+
+		\big(
+		B_{21}^{(k)} \lambda_{11}^{(k)}
+		+
+		B_{22}^{(k)} \lambda_{22}^{(k)}
+		\big)
+		\gamma^{2}
+		U_{2jl}^{(k)}
+		\varphi_{j} f_{2l}^{(k)}
+		\varphi_{\bar j} f_{2\bar l}^{(k)}
+		\sin^{2}(\gamma y)
+		\Big]
+		\bigg\}
+		\,dz\,dx\,dy
+		=0 ,
+		\label{GrigorenkoEq7b}
+		\\
+		%
+		%-------------------- (7c) --------------------
+		\int\limits_{0}^{a}\!\!\int\limits_{0}^{b}\!\!\int\limits_{z_{k-1}}^{z_k}
+		\bigg\{&
+		\Big[
+		C_{31}^{(k)} U_{1jl}^{(k)} \varphi_{j,1} f_{1l}^{(k)}
+		-
+		C_{32}^{(k)} U_{2jl}^{(k)} \varphi_{j} f_{2l}^{(k)} \gamma
+		\nonumber\\
+		&\hspace{8em}+
+		C_{33}^{(k)} W_{3jp}^{(k)} \varphi_{j} \beta_{p}^{(k)}
+		\Big]
+		\varphi_{\bar j} \beta_{\bar p}^{(k)} \sin^{2}(\gamma y)
+		\nonumber\\
+		&+
+		G_{13}^{(k)}
+		\Big(
+		U_{1jl}^{(k)} \varphi_{j} f_{1l,3}^{(k)}
+		+
+		W_{3jp}^{(k)} \varphi_{j,1} \beta_{p}^{(k)}
+		\Big)
+		\varphi_{\bar j,1} \beta_{\bar p}^{(k)} \sin^{2}(\gamma y)
+		\nonumber\\
+		&+
+		G_{23}^{(k)}
+		\Big(
+		U_{2jl}^{(k)} \varphi_{j} f_{2l,3}^{(k)}
+		+
+		W_{3jp}^{(k)} \varphi_{j} \beta_{p}^{(k)} \gamma
+		\Big)
+		\varphi_{\bar j} \beta_{\bar p}^{(k)} \gamma \cos^{2}(\gamma y)
+		\nonumber\\
+		&-
+		\varepsilon^{0}
+		\Big[
+		\big(
+		B_{11}^{(k)} \lambda_{11}^{(k)}
+		+
+		B_{12}^{(k)} \lambda_{22}^{(k)}
+		\big)
+		W_{3jp}^{(k)}
+		\varphi_{j,1} \beta_{p}^{(k)}
+		\varphi_{\bar j,1} \beta_{\bar p}^{(k)}
+		\sin^{2}(\gamma y)
+		\nonumber\\
+		&+
+		\big(
+		B_{21}^{(k)} \lambda_{11}^{(k)}
+		+
+		B_{22}^{(k)} \lambda_{22}^{(k)}
+		\big)
+		\gamma^{2}
+		W_{3jp}^{(k)}
+		\varphi_{j} \beta_{p}^{(k)}
+		\varphi_{\bar j} \beta_{\bar p}^{(k)}
+		\cos^{2}(\gamma y)
+		\Big]
+		\bigg\}
+		\,dz\,dx\,dy
+		=0 .
+		\label{GrigorenkoEq7c}
+		%
+	\end{align}
+\end{subequations}
+Here repeated indices $j,l,p,\bar j,\bar l,\bar p$
+are summed over their admissible ranges,
+while the wave number $n$ (and therefore $\gamma=\pi n/b$)
+is fixed for each buckling mode (no summation over $n$).
+
+After analytical integration with respect to $y$
+and numerical integration over $x$ and $z$,
+the element equations take the generalized eigenvalue form
+\begin{equation*}
+	\label{GrigorenkoMatrix}
+	\left(
+	\mathbf{K}^{(k)}-\varepsilon^{0}\mathbf{G}^{(k)}
+	\right)\mathbf{q}^{(k)}=\mathbf{0},
+\end{equation*}
+where $\mathbf{K}^{(k)}$ is the material stiffness matrix,
+$\mathbf{G}^{(k)}$ is the geometric stiffness matrix generated by the
+subcritical stresses, and $\mathbf{q}^{(k)}$ is the vector of nodal amplitudes
+of the $k$-th layer element.
+
+
+\section{Semi-analytical finite element formulation for layered plates}
+
+In this section, a version of the semi-analytical finite element method is developed 
+for the analysis of stability problems of layered plates. The formulation is based 
+on the representation of the displacement and stress fields in a separated form, 
+where the in-plane behavior is approximated within the finite element framework, 
+while the variation through the thickness is determined analytically from the 
+solution of the corresponding system of differential equations.
+
+Such an approach makes it possible to accurately capture the through-thickness 
+distribution of field variables without introducing additional discretization 
+in this direction, which is especially important for layered structures with 
+strong material inhomogeneity.
+
+The displacement and stress components within the $k$-th layer are represented 
+in a separated form as follows:
+\begin{equation}
+	\begin{aligned}
+		U_1^{(k)}(x,y,z) &= \varphi_j(x)\,u_{1j}^{(k)}(z)\,\sin(\gamma y), \\
+		U_2^{(k)}(x,y,z) &= \varphi_j(x)\,u_{2j}^{(k)}(z)\,\cos(\gamma y), \\
+		U_3^{(k)}(x,y,z) &= \varphi_j(x)\,w_{j}^{(k)}(z)\,\sin(\gamma y), \\
+		\sigma_{13}^{(k)}(x,y,z) &= \varphi_j(x)\,\tau_{1j}^{(k)}(z)\,\sin(\gamma y), \\
+		\sigma_{23}^{(k)}(x,y,z) &= \varphi_j(x)\,\tau_{2j}^{(k)}(z)\,\cos(\gamma y), \\
+		\sigma_{33}^{(k)}(x,y,z) &= \varphi_j(x)\,\sigma_{j}^{(k)}(z)\,\sin(\gamma y).
+	\end{aligned}
+	\label{GrigorenkoEq8}
+\end{equation}
+%
+Here, $U_i{}^{(k)}$ ($i=1,2,3$) are the displacement components in the $k$-th layer, 
+and $\sigma_{ij}{}^{(k)}$ are the corresponding stress components. The functions 
+$\varphi_j(x)$ are the finite element shape functions defined along the $x$-direction, 
+and $u_{1j}{}^{(k)}(z)$, $u_{2j}{}^{(k)}(z)$, $w_{j}{}^{(k)}(z)$, $\tau_{1j}{}^{(k)}(z)$, 
+$\tau_{2j}{}^{(k)}(z)$, and $\sigma_{j}{}^{(k)}(z)$ describe the variation of the 
+corresponding field quantities through the thickness coordinate $z$.
+
+The parameter $n$ denotes the number of half-waves in the $y$-direction, and $b$ 
+is the characteristic dimension of the plate in this direction.
+
+
+Substituting the approximations \eqref{GrigorenkoEq8}
+into the Cauchy strain--displacement relations,
+the linear and retained nonlinear strain components
+of the $k$-th layer take the form
+%
+\begin{equation}
+	\label{GrigorenkoEq9}
+	\begin{aligned}
+		e_{11}^{(k)} &= \varphi_{j,1}\, u_{1j}^{(k)} \sin(\gamma y), \\
+		e_{22}^{(k)} &= -\,\varphi_{j}\, u_{2j}^{(k)}\, \gamma \sin(\gamma y), \\
+		e_{33}^{(k)} &= \varphi_{j}\, w_{j,3}^{(k)} \sin(\gamma y), \\
+		2e_{12}^{(k)} &= \big( \varphi_{j}\, u_{1j}^{(k)}\, \gamma
+		+ \varphi_{j,1}\, u_{2j}^{(k)} \big) \cos(\gamma y), \\
+		2e_{13}^{(k)} &= \big( \varphi_{j}\, u_{1j,3}^{(k)}
+		+ \varphi_{j,1}\, w_{j}^{(k)} \big) \sin(\gamma y), \\
+		2e_{23}^{(k)} &= \big( \varphi_{j}\, u_{2j,3}^{(k)}
+		+ \varphi_{j}\, w_{j}^{(k)}\, \gamma \big) \cos(\gamma y),
+		\\
+		\bar e_{11}^{(k)} &= 
+		\begin{multlined}[t]
+			\frac{1}{2}
+		\Big[
+		\big( \varphi_{j,1}\, u_{1j}^{(k)} \sin(\gamma y) \big)^2
+		+
+		\big( \varphi_{j,1}\, u_{2j}^{(k)} \cos(\gamma y) \big)^2
+		\\
+		+
+		\big( \varphi_{j,1}\, w_{j}^{(k)} \sin(\gamma y) \big)^2
+		\Big], 
+		\end{multlined}
+		\\
+		\bar e_{22}^{(k)} &= 
+		\begin{multlined}[t]
+			\frac{1}{2}
+		\Big[
+		\big( \varphi_{j}\, u_{1j}^{(k)}\, \gamma \cos(\gamma y) \big)^2
+		+
+		\big( \varphi_{j}\, u_{2j}^{(k)}\, \gamma \sin(\gamma y) \big)^2
+		\\
+		+
+		\big( \varphi_{j}\, w_{j}^{(k)}\, \gamma \cos(\gamma y) \big)^2
+		\Big].
+		\end{multlined}
+	\end{aligned}
+\end{equation}
+Here $e_{ij}{}^{(k)}$ denote the linear strain components,
+while $\bar e_{ij}{}^{(k)}$ represent the retained quadratic
+terms of the Green--Lagrange strain tensor,
+which are responsible for geometric stiffness effects.
+
+The in-plane (longitudinal) stress components
+$\sigma_{11}{}^{(k)}$, $\sigma_{22}{}^{(k)}$, and $\sigma_{12}{}^{(k)}$
+are related to the strain components \eqref{GrigorenkoEq9}
+through the constitutive relations
+\begin{equation}
+	\label{GrigorenkoEq10}
+	\begin{aligned}
+		\sigma_{11}^{(k)} &=
+		B_{11}^{(k)} \varepsilon_{11}^{(k)}
+		+
+		B_{12}^{(k)} \varepsilon_{22}^{(k)}
+		+
+		B_{13}^{(k)} \varepsilon_{33}^{(k)}, \\
+		\sigma_{22}^{(k)} &=
+		B_{21}^{(k)} \varepsilon_{11}^{(k)}
+		+
+		B_{22}^{(k)} \varepsilon_{22}^{(k)}
+		+
+		B_{23}^{(k)} \varepsilon_{33}^{(k)}, \\
+		\sigma_{12}^{(k)} &= 2 G_{12}^{(k)} e_{12}^{(k)}.
+	\end{aligned}
+\end{equation}
+
+For compactness, we introduce the surface integral operators
+\[
+\langle f \rangle_{\sin} =
+\iint_{S} f(x,y)\,\sin^{2}(\gamma y)\,dS,
+\qquad
+\langle f \rangle_{\cos} =
+\iint_{S} f(x,y)\,\cos^{2}(\gamma y)\,dS .
+\]
+
+Using the constitutive relations \eqref{GrigorenkoEq10} together with the
+subcritical stresses \eqref{GrigorenkoEq6}, and applying the Reissner
+variational principle, we obtain for the $k$-th layer a resolving
+system of equations in the thickness coordinate $z$ after
+in-plane finite element discretization.
+
+\begin{subequations}\label{GrigorenkoEq11}
+	\begin{align}
+		u_{1j,3}^{(k)} \langle \varphi_j \varphi_{\bar j} \rangle_{\sin}
+		&=
+		- w_{j}^{(k)} \langle \varphi_{j,1} \varphi_{\bar j} \rangle_{\sin}
+		+ \frac{\tau_{1j}^{(k)}}{G_{13}^{(k)}}
+		\langle \varphi_j \varphi_{\bar j} \rangle_{\sin},
+		\label{GrigorenkoEq11a}
+		\\
+		%
+		u_{2j,3}^{(k)} \langle \varphi_j \varphi_{\bar j} \rangle_{\cos}
+		&=
+		- \gamma w_{j}^{(k)} \langle \varphi_j \varphi_{\bar j} \rangle_{\cos}
+		+ \frac{\tau_{2j}^{(k)}}{G_{23}^{(k)}}
+		\langle \varphi_j \varphi_{\bar j} \rangle_{\cos},
+		\label{GrigorenkoEq11b}
+		\\[6pt]
+		%
+		w_{j,3}^{(k)} \langle \varphi_j \varphi_{\bar j} \rangle_{\sin}
+		&=
+		- u_{1j}^{(k)} \langle B_{13}^{(k)} \varphi_{j,1} \varphi_{\bar j} \rangle_{\sin}
+		+ \gamma u_{2j}^{(k)} \langle B_{23}^{(k)} \varphi_j \varphi_{\bar j} \rangle_{\sin}
+		\nonumber\\
+		&\quad
+		+ \sigma_{j}^{(k)}
+		\langle B_{33}^{(k)} \varphi_j \varphi_{\bar j} \rangle_{\sin},
+		\label{GrigorenkoEq11c}
+		\\[6pt]
+		%
+		\tau_{1j,3}^{(k)} \langle \varphi_j \varphi_{\bar j} \rangle_{\sin}
+		&=
+		u_{1j}^{(k)}
+		\Big(
+		\langle B_{11}^{(k)} \varphi_{j,1} \varphi_{\bar j,1} \rangle_{\sin}
+		+ \gamma^{2} \langle G_{12}^{(k)} \varphi_j \varphi_{\bar j} \rangle_{\sin}
+		\nonumber\\
+		&\qquad
+		- \langle \sigma_{11}^{0(k)} \varphi_{j,1} \varphi_{\bar j,1} \rangle_{\sin}
+		- \gamma^{2} \langle \sigma_{22}^{0(k)} \varphi_j \varphi_{\bar j} \rangle_{\cos}
+		\Big)
+		\nonumber\\
+		&\quad
+		+ \gamma u_{2j}^{(k)}
+		\Big(
+		\langle B_{12}^{(k)} \varphi_j \varphi_{\bar j,1} \rangle_{\sin}
+		+ \langle G_{12}^{(k)} \varphi_{j,1} \varphi_{\bar j} \rangle_{\sin}
+		\Big)
+		\nonumber\\
+		&\quad
+		+ \sigma_{j}^{(k)}
+		\langle B_{13}^{(k)} \varphi_j \varphi_{\bar j,1} \rangle_{\sin},
+		\label{GrigorenkoEq11d}
+		\\[6pt]
+		%
+		\tau_{2j,3}^{(k)} \langle \varphi_j \varphi_{\bar j} \rangle_{\cos}
+		&=
+		\gamma u_{1j}^{(k)}
+		\Big(
+		- \langle B_{21}^{(k)} \varphi_{j,1} \varphi_{\bar j} \rangle_{\cos}
+		+ \langle G_{12}^{(k)} \varphi_j \varphi_{\bar j,1} \rangle_{\cos}
+		\Big)
+		\nonumber\\
+		&\quad
+		+ u_{2j}^{(k)}
+		\Big(
+		\gamma^{2} \langle B_{22}^{(k)} \varphi_j \varphi_{\bar j} \rangle_{\cos}
+		+ \langle G_{12}^{(k)} \varphi_{j,1} \varphi_{\bar j,1} \rangle_{\cos}
+		\nonumber\\
+		&\qquad
+		- \langle \sigma_{11}^{0(k)} \varphi_{j,1} \varphi_{\bar j,1} \rangle_{\cos}
+		- \gamma^{2} \langle \sigma_{22}^{0(k)} \varphi_j \varphi_{\bar j} \rangle_{\sin}
+		\Big)
+		\nonumber\\
+		&\quad
+		- \gamma \sigma_{j}^{(k)}
+		\langle B_{23}^{(k)} \varphi_j \varphi_{\bar j} \rangle_{\cos},
+		\label{GrigorenkoEq11e}
+		\\[6pt]
+		%
+		\sigma_{j,3}^{(k)} \langle \varphi_j \varphi_{\bar j} \rangle_{\sin}
+		&=
+		- w_{j}^{(k)}
+		\Big(
+		\langle \sigma_{11}^{0(k)} \varphi_{j,1} \varphi_{\bar j,1} \rangle_{\sin}
+		+ \gamma^{2} \langle \sigma_{22}^{0(k)} \varphi_j \varphi_{\bar j} \rangle_{\cos}
+		\Big)
+		\nonumber\\
+		&\quad
+		+ \tau_{1j}^{(k)} \langle \varphi_j \varphi_{\bar j,1} \rangle_{\sin}
+		+ \gamma \tau_{2j}^{(k)} \langle \varphi_j \varphi_{\bar j} \rangle_{\sin}.
+		\label{GrigorenkoEq11f}
+	\end{align}
+\end{subequations}
+
+\medskip
+\emph{Remark (matrix form).}
+For a fixed wave number $n$ (hence fixed $\gamma=\pi n/b$), the system
+\eqref{GrigorenkoEq11} can be written in a compact first-order form with
+respect to the thickness coordinate $z$ as
+\begin{equation*}
+	\label{GrigorenkoEq11mat}
+	\mathbf{A}^{(k)}\,\frac{d}{dz}\mathbf{q}^{(k)}(z)
+	=
+	\mathbf{B}^{(k)}(\varepsilon^{0})\,\mathbf{q}^{(k)}(z),
+\end{equation*}
+where the vector of unknown thickness-dependent amplitudes is
+\[
+\mathbf{q}^{(k)}(z)=
+\big[u_{1j}^{(k)},\,u_{2j}^{(k)},\,w_{j}^{(k)},\,
+\tau_{1j}^{(k)},\,\tau_{2j}^{(k)},\,\sigma_{j}^{(k)}\big]^{\mathrm T}.
+\]
+The coefficient matrices $\mathbf{A}^{(k)}$ and $\mathbf{B}^{(k)}$
+are formed by the surface integrals appearing in \eqref{GrigorenkoEq11}
+and depend on the elastic parameters of the $k$-th layer, the in-plane
+basis functions $\varphi_j$, and the wave parameter $\gamma$.
+The dependence of $\mathbf{B}^{(k)}$ on $\varepsilon^{0}$ enters through the
+subcritical stresses $\sigma_{11}{}^{0(k)}$ and $\sigma_{22}{}^{0(k)}$.
+
+After the above transformations, the stability equations of the
+one-dimensional (two-node) finite element take the matrix form
+\begin{subequations}\label{GrigorenkoEq12}
+	\begin{align}
+		[d_{00}]\,\{u_{1,3}^{(k)}\}
+		&=
+		-[d_{01}]\,\{w^{(k)}\}
+		+\frac{1}{G_{13}^{(k)}}[d_{00}]\,\{\tau_{1}^{(k)}\},
+		\label{GrigorenkoEq12a}
+		\\[4pt]
+		[d_{00}]\,\{u_{2,3}^{(k)}\}
+		&=
+		-\gamma[d_{00}]\,\{w^{(k)}\}
+		+\frac{1}{G_{23}^{(k)}}[d_{00}]\,\{\tau_{2}^{(k)}\},
+		\label{GrigorenkoEq12b}
+		\\[4pt]
+		[d_{00}]\,\{w_{,3}^{(k)}\}
+		&=
+		-B_{13}^{(k)}[d_{01}]\,\{u_{1}^{(k)}\}
+		+B_{23}^{(k)}\gamma[d_{00}]\,\{u_{2}^{(k)}\}
+		+B_{33}^{(k)}[d_{00}]\,\{\sigma^{(k)}\},
+		\label{GrigorenkoEq12c}
+		\\[4pt]
+		[d_{00}]\,\{\tau_{1,3}^{(k)}\}
+		&=
+		\Big(B_{11}^{(k)}[d_{11}]+\gamma^{2}G_{12}^{(k)}[d_{00}]
+		-\varepsilon^{0}\,\mathbf{G}^{(k)}\Big)\{u_{1}^{(k)}\}
+		\nonumber\\
+		&\quad
+		+\gamma\big(G_{12}^{(k)}[d_{01}]-B_{12}^{(k)}[d_{10}]\big)\{u_{2}^{(k)}\}
+		+B_{13}^{(k)}[d_{10}]\,\{\sigma^{(k)}\},
+		\label{GrigorenkoEq12d}
+		\\[4pt]
+		[d_{00}]\,\{\tau_{2,3}^{(k)}\}
+		&=
+		\gamma\big(G_{12}^{(k)}[d_{10}]-B_{12}^{(k)}[d_{01}]\big)\{u_{1}^{(k)}\}
+		\nonumber\\
+		&\quad
+		+\Big(\gamma^{2}B_{22}^{(k)}[d_{00}]+G_{12}^{(k)}[d_{11}]
+		-\varepsilon^{0}\,\mathbf{G}^{(k)}\Big)\{u_{2}^{(k)}\}
+		\nonumber\\
+		&\quad
+		-\gamma B_{23}^{(k)}[d_{00}]\,\{\sigma^{(k)}\},
+		\label{GrigorenkoEq12e}
+		\\[4pt]
+		[d_{00}]\,\{\sigma_{,3}^{(k)}\}
+		&=
+		-\varepsilon^{0}\,\mathbf{G}^{(k)}\,\{w^{(k)}\}
+		+[d_{10}]\,\{\tau_{1}^{(k)}\}
+		+\gamma[d_{00}]\,\{\tau_{2}^{(k)}\},
+		\label{GrigorenkoEq12f}
+	\end{align}
+\end{subequations}
+%
+where we have introduced the geometric operator
+\begin{equation*}
+	\label{GrigorenkoEq12g}
+	\mathbf{G}^{(k)}=
+	\big(B_{11}^{(k)}\lambda_{11}^{(k)}+B_{12}^{(k)}\lambda_{22}^{(k)}\big)[d_{11}]
+	+\big(B_{21}^{(k)}\lambda_{11}^{(k)}+B_{22}^{(k)}\lambda_{22}^{(k)}\big)\gamma^{2}[d_{00}] .
+\end{equation*}
+%
+Here the standard two-node element matrices are
+
+\[
+[d_{00}] =
+\begin{bmatrix}
+	\ell/3 & \ell/6\\
+	\ell/6 & \ell/3
+\end{bmatrix},\;
+[d_{10}] =
+\begin{bmatrix}
+	-1/2 & -1/2\\
+	\phantom{-}1/2 & \phantom{-}1/2
+\end{bmatrix},\;
+[d_{11}] =
+\begin{bmatrix}
+	1/\ell & -1/\ell\\
+	-1/\ell & 1/\ell
+\end{bmatrix},
+\;
+[d_{01}]=[d_{10}]^{\mathrm T}.
+\]
+
+The nodal vectors (functions of $z$) are
+\[
+\{u_{1}^{(k)}\}=
+\begin{bmatrix}
+	u_{11}^{(k)}(z)\\
+	u_{12}^{(k)}(z)
+\end{bmatrix},\quad
+\{u_{2}^{(k)}\}=
+\begin{bmatrix}
+	u_{21}^{(k)}(z)\\
+	u_{22}^{(k)}(z)
+\end{bmatrix},\quad
+\{w^{(k)}\}=
+\begin{bmatrix}
+	w_{1}^{(k)}(z)\\
+	w_{2}^{(k)}(z)
+\end{bmatrix},
+\]
+\[
+\{\tau_{1}^{(k)}\}=
+\begin{bmatrix}
+	\tau_{11}^{(k)}(z)\\
+	\tau_{12}^{(k)}(z)
+\end{bmatrix},\quad
+\{\tau_{2}^{(k)}\}=
+\begin{bmatrix}
+	\tau_{21}^{(k)}(z)\\
+	\tau_{22}^{(k)}(z)
+\end{bmatrix},\quad
+\{\sigma^{(k)}\}=
+\begin{bmatrix}
+	\sigma_{1}^{(k)}(z)\\
+	\sigma_{2}^{(k)}(z)
+\end{bmatrix}.
+\]
+
+Using \eqref{GrigorenkoEq12}, and assembling the element
+contributions over the in-plane discretization,
+we obtain for the $k$-th layer the global system of
+differential equations in the thickness coordinate $z$:
+\begin{subequations}\label{GrigorenkoEq13}
+	\begin{align}
+		[D_{00}]\,\{\tilde u_{1,3}^{(k)}\}
+		&=
+		-[D_{01}]\,\{\tilde w^{(k)}\}
+		+\frac{1}{G_{13}^{(k)}}[D_{00}]\,\{\tilde\tau_{1}^{(k)}\},
+		\label{GrigorenkoEq13a}
+		\\
+		[D_{00}]\,\{\tilde u_{2,3}^{(k)}\}
+		&=
+		-\gamma[D_{00}]\,\{\tilde w^{(k)}\}
+		+\frac{1}{G_{23}^{(k)}}[D_{00}]\,\{\tilde\tau_{2}^{(k)}\},
+		\label{GrigorenkoEq13b}
+		\\
+		[D_{00}]\,\{\tilde w_{,3}^{(k)}\}
+		&=
+		\begin{multlined}[t]
+		-B_{13}^{(k)}[D_{01}]\,\{\tilde u_{1}^{(k)}\}
+		+B_{23}^{(k)}\gamma[D_{00}]\,\{\tilde u_{2}^{(k)}\}
+		\\
+		+B_{33}^{(k)}[D_{00}]\,\{\tilde\sigma^{(k)}\},
+		\end{multlined}
+		\label{GrigorenkoEq13c}
+		\\
+		[D_{00}]\,\{\tilde\tau_{1,3}^{(k)}\}
+		&=
+		\begin{multlined}[t]
+		\Big(B_{11}^{(k)}[D_{11}]
+		+\gamma^{2}G_{12}^{(k)}[D_{00}]
+		-\varepsilon^{0}\,\mathbf{G}^{(k)}\Big)
+		\{\tilde u_{1}^{(k)}\}
+		\\
+		+\gamma\big(G_{12}^{(k)}[D_{01}]
+		-B_{12}^{(k)}[D_{10}]\big)\{\tilde u_{2}^{(k)}\}
+		\\
+		+B_{13}^{(k)}[D_{10}]\,\{\tilde\sigma^{(k)}\},
+	   \end{multlined}
+		\label{GrigorenkoEq13d}
+		\\
+		[D_{00}]\,\{\tilde\tau_{2,3}^{(k)}\}
+		&=
+		\begin{multlined}[t]
+		\gamma\big(G_{12}^{(k)}[D_{10}]
+		-B_{12}^{(k)}[D_{01}]\big)\{\tilde u_{1}^{(k)}\}
+		\\
+		+\Big(\gamma^{2}B_{22}^{(k)}[D_{00}]
+		+G_{12}^{(k)}[D_{11}]
+		-\varepsilon^{0}\,\mathbf{G}^{(k)}\Big)
+		\{\tilde u_{2}^{(k)}\}
+		\\
+		-\gamma B_{23}^{(k)}[D_{00}]\,\{\tilde\sigma^{(k)}\},
+		\end{multlined}
+		\label{GrigorenkoEq13e}
+		\\
+		[D_{00}]\,\{\tilde\sigma_{,3}^{(k)}\}
+		&=
+		-\varepsilon^{0}\,\mathbf{G}^{(k)}\,\{\tilde w^{(k)}\}
+		+[D_{10}]\,\{\tilde\tau_{1}^{(k)}\}
+		+\gamma[D_{00}]\,\{\tilde\tau_{2}^{(k)}\}.
+		\label{GrigorenkoEq13f}
+	\end{align}
+\end{subequations}
+Here $[D_{rs}]$ denote the global matrices obtained by
+assembling the element matrices $[d_{rs}]$
+over the in-plane finite element mesh.
+The vectors with tildes represent the global nodal
+unknowns of the $k$-th layer,
+including the imposed kinematic boundary conditions.
+The geometric operator $\mathbf{G}^{(k)}$
+is defined by \eqref{GrigorenkoEq12g}.
+
+\medskip
+\emph{Compact matrix form.}
+The assembled system \eqref{GrigorenkoEq13}
+can be written in the compact first-order form
+\begin{equation*}
+	\label{GrigorenkoEq13mat}
+	\mathbf{A}^{(k)}\,
+	\frac{d}{dz}\tilde{\mathbf{q}}^{(k)}(z)
+	=
+	\mathbf{B}^{(k)}(\varepsilon^{0})\,
+	\tilde{\mathbf{q}}^{(k)}(z),
+\end{equation*}
+where the global state vector is
+\[
+\tilde{\mathbf{q}}^{(k)}(z)
+=
+\big[
+\tilde{\mathbf{u}}_{1}^{(k)},
+\tilde{\mathbf{u}}_{2}^{(k)},
+\tilde{\mathbf{w}}^{(k)},
+\tilde{\boldsymbol{\tau}}_{1}^{(k)},
+\tilde{\boldsymbol{\tau}}_{2}^{(k)},
+\tilde{\boldsymbol{\sigma}}^{(k)}
+\big]^{\mathrm T}.
+\]
+
+The matrix $\mathbf{A}^{(k)}$ is block-diagonal and
+formed by the assembled matrices $[D_{00}]$,
+\[
+\mathbf{A}^{(k)}
+=
+\mathrm{diag}\big(
+[D_{00}],\,
+[D_{00}],\,
+[D_{00}],\,
+[D_{00}],\,
+[D_{00}],\,
+[D_{00}]
+\big),
+\]
+while $\mathbf{B}^{(k)}(\varepsilon^{0})$
+contains the elastic stiffness and geometric
+(stress-dependent) contributions,
+\[
+\mathbf{B}^{(k)}(\varepsilon^{0})
+=
+\mathbf{B}_{\mathrm{el}}^{(k)}
+-
+\varepsilon^{0}\,
+\mathbf{B}_{\mathrm{g}}^{(k)}.
+\]
+Here $\mathbf{B}_{\mathrm{el}}^{(k)}$ collects the material stiffness
+terms, whereas $\mathbf{B}_{\mathrm{g}}^{(k)}$
+represents the geometric stiffness induced by the
+subcritical stresses.
+
+The first-order system \eqref{GrigorenkoEq13} is solved analytically
+within each layer, following the procedure described in
+\cite{Grigorenko25, Grigorenko26}.
+The general solution is expressed in terms of integration constants
+$C_{i}^{(k)}$ for the $k$-th layer.
+
+A global algebraic system for these constants is obtained by imposing
+the interlayer continuity (or compliance) conditions at the interfaces
+and the prescribed boundary conditions on the outer surfaces of the
+laminate package.
+Non-trivial solutions exist only if the determinant of the resulting
+algebraic system vanishes. Accordingly, the stability parameter
+$\varepsilon^{0}$ is determined from the condition
+\[
+\det \mathbf{R}\big(\varepsilon^{0}\big) = 0,
+\]
+where $\mathbf{R}\big(\varepsilon^{0}\big)$ is the resolving matrix of the
+assembled boundary-value problem.
+
+\section{Calculation Results}
+
+The accuracy and robustness of the proposed semi-analytical finite element
+variants were first verified by comparing the computed stability parameter
+$\varepsilon^{0}$ for layered plates without delamination against available
+analytical solutions \cite{Grigorenko23, Grigorenko24}.
+Even with a relatively coarse in-plane discretization (20 finite elements),
+both variants reproduce the reference solutions with practically exact
+accuracy. This confirms that the adopted separation of variables and
+thickness approximations do not introduce noticeable numerical error.
+For brevity, these baseline validation results are not reproduced here.
+
+Having established the reliability of the formulation, we now investigate
+laminated plates containing delamination, where three-dimensional stress
+redistribution and interlayer interaction play a decisive role in stability.
+
+\medskip
+\noindent
+\textbf{Example 1: Orthotropic three-layer laminate.}
+
+The physical and mechanical properties of the layers are chosen to represent
+a strongly orthotropic composite material and are defined as
+\begin{equation*}
+	\begin{aligned}
+		E_{1}^{(1)} / E_{2}^{(1)} &= 30, \qquad
+		E_{3}^{(1)} = E_{1}^{(1)} = \bar{E}, \\
+		G_{12}^{(1)} / E_{1}^{(1)} &= G_{13}^{(1)} / E_{1}^{(1)} = 0.6, \qquad
+		G_{23}^{(1)} / E_{1}^{(1)} = 0.3, \\
+		\nu_{12}^{(1)} &= \nu_{13}^{(1)} = \nu_{32}^{(1)} = 0.25
+		\qquad
+		\left({\nu_{21}}/{E_{2}}={\nu_{12}}/{E_{1}}\right), \\
+		h^{(1)} &= {h}/{4}, \qquad
+		h^{(2)} = {h}/{2}, \qquad
+		h^{(3)} = {h}/{4}, \\
+		\lambda_{11}^{(k)} &= \lambda_{22}^{(k)} = 1.
+	\end{aligned}
+\end{equation*}
+
+The laminate stacking sequence is $0^\circ/90^\circ/0^\circ$.
+The plate is square ($L=a=b$) with a slenderness ratio $L/h=10$,
+corresponding to a moderately thin structural configuration.
+All edges are simply supported, and perfect (rigid) interlayer bonding
+is assumed outside the delaminated region.
+
+This configuration is selected deliberately:
+\begin{itemize}
+	\item The strong orthotropy introduces significant coupling between in-plane and transverse responses.
+	\item The symmetric lay-up eliminates global bending–extension coupling,
+	allowing the influence of delamination to be isolated.
+	\item The ratio $L/h=10$ ensures that transverse shear and normal stresses
+	may influence the stability response, providing a meaningful test
+	for the different modeling variants.
+\end{itemize}
+
+A delamination is located between the first and second layers.
+In the $y$-direction the defect extends across the entire plate width,
+whereas in the $x$-direction its length is varied as
+$l_d = 0.25L$, $0.5L$, and $0.75L$.
+This configuration models a strip-type interfacial separation,
+which significantly reduces bending stiffness in the affected region
+and modifies the stress transfer between layers.
+
+The calculations were performed using the following models:
+
+\begin{itemize}
+	\item \textbf{V1:} Semi-analytical finite element formulation with polynomial
+	approximation through thickness.
+	Each physical layer was first modeled as a single sublayer and then
+	subdivided into up to 64 sublayers to verify convergence of the
+	through-thickness representation.
+
+	\item \textbf{V2:} Semi-analytical finite element method with analytical determination of the through-thickness distribution of field variables.
+
+	\item \textbf{V1$_{\rm 1s}$:} Simplified V1 neglecting transverse compression,
+	intended to evaluate the influence of normal stresses.
+
+	\item \textbf{V1$_{\rm 1t}$:} Further reduction neglecting both transverse
+	shear and compression, corresponding to a Timoshenko-type approximation.
+\end{itemize}
+
+For comparison, the approach proposed in \cite{Grigorenko6},
+where the delaminated region is treated separately with rigid edge
+clamping, was also evaluated.
+The corresponding numerical results for the stability parameter
+$\varepsilon^{0}$ are summarized in Table~\ref{GrigorenkoTable1}.
+
+\begin{table}[!h]
+	\centering
+	\caption{Stability parameter $\varepsilon^{0}$ of a three-layer orthotropic plate obtained using different approaches.}
+	\label{GrigorenkoTable1}
+	\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} lccccccccc @{}}
+		\toprule
+		\multirow{3}{*}{$l_{d}$} & \multicolumn{9}{c}{$\varepsilon^{0}$} \\ \cmidrule{2-10}
+		& \multicolumn{2}{c}{V1$_{1}$} & \multicolumn{2}{c}{V1$_{64}$} & \multicolumn{2}{c}{V2} & V1$_{\rm 1s}$ & V1$_{\rm 1t}$ & \cite{Grigorenko6} \\
+		\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-8} \cmidrule(lr){9-9} \cmidrule(lr){10-10}
+		& 20 f.e. & 100 f.e. & 20 f.e. & 100 f.e. & 20 f.e. & 100 f.e. & 100 f.e. & 100 f.e. & 100 f.e. \\ \midrule
+		$0.25L$ & 5.4686 & 5.4568 & 5.4027 & 5.3873 & 5.3970 & 5.3883 & 5.4611 & 5.4794 & 11.056 \\
+		$0.5L$  & 3.9808 & 3.8785 & 3.9447 & 3.8254 & 3.8837 & 3.8244 & 4.0072 & 4.1884 & 5.4349 \\
+		$0.75L$ & 2.2836 & 2.2252 & 2.2715 & 2.2041 & 2.1862 & 2.2043 & 2.2959 & 2.3810 & 2.9569 \\ \bottomrule
+	\end{tabular*}
+\end{table}
+
+
+
+\begin{figure}[b]
+	\centering
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{GrigorenkoFig1a.png}
+		\caption{$l_{d} = 0.25L$}
+		\label{GrigorenkoFig1a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{GrigorenkoFig1b.png}
+		\caption{$l_{d} = 0.5L$}
+		\label{GrigorenkoFig1b}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{GrigorenkoFig1c.png}
+		\caption{$l_{d} = 0.75L$}
+		\label{GrigorenkoFig1c}
+	\end{subfigure}
+	\caption{Stability loss shapes of a three-layer composite plate at different delamination lengths.}
+	\label{GrigorenkoFig1}
+\end{figure}
+
+Figure~\ref{GrigorenkoFig1} presents the buckling mode shapes
+for increasing delamination length.
+A clear evolution of the instability mechanism is observed.
+
+For $l_d = 0.25L$, the deformation remains largely global,
+with moderate perturbation in the delaminated region.
+The plate retains significant interlayer interaction,
+and the instability resembles classical bending.
+
+For $l_d = 0.5L$, the deformation becomes strongly localized
+within the delaminated zone.
+The upper layer partially loses bending support from the substrate,
+resulting in noticeable mode asymmetry.
+
+For $l_d = 0.75L$, the instability is dominated by local buckling
+of the separated layer.
+The effective bending stiffness of the laminate is drastically reduced,
+and the response approaches that of a nearly free sublaminate.
+This explains the substantial decrease of the critical
+stability parameter observed in Table~\ref{GrigorenkoTable1}.
+
+
+
+Table~\ref{GrigorenkoTable1} summarizes the computed values of the
+stability parameter $\varepsilon^{0}$ for different delamination lengths
+and modeling variants.
+
+Several important observations can be drawn.
+
+First, both proposed approaches (V1 and V2) demonstrate excellent mutual
+consistency. When each physical layer is subdivided into 64 sublayers
+(V1$_{64}$), the difference between V1 and V2 does not exceed
+$0.3\%$ for any value of $l_d$. This confirms that the polynomial
+approximation through the thickness converges to the analytical solution.
+
+Second, even the coarse discretization (20 finite elements in-plane)
+produces highly accurate results. Increasing the mesh to 100 elements
+changes $\varepsilon^{0}$ by less than $1.5\%$,
+indicating rapid convergence of the in-plane discretization.
+
+Third, neglecting transverse compression (V1$_{\rm 1s}$) leads to only minor
+deviations from the full three-dimensional model.
+For the orthotropic laminate considered here,
+the influence of normal stresses $\sigma_{33}$ on global stability
+is relatively small.
+This explains why modeling each layer as a single sublayer,
+without accounting for transverse compression,
+already yields sufficiently accurate results.
+
+Even the reduced Timoshenko-type model (V1$_{\rm 1t}$),
+which neglects both transverse shear and compression,
+provides acceptable first approximations.
+The deviation from the refined V2 solution
+remains within a few percent for all delamination lengths.
+However, as $l_d$ increases, the importance of interlayer shear transfer
+becomes more pronounced, and the simplified model
+tends to slightly overestimate the critical parameter.
+
+A clear physical trend is observed as the delamination length increases:
+$\varepsilon^{0}$ decreases monotonically.
+When $l_d$ increases from $0.25L$ to $0.75L$,
+the stability parameter reduces by approximately $60\%$.
+This reflects the progressive loss of bending stiffness
+and the transition from global plate buckling
+to localized sublaminate instability,
+as illustrated in Fig.~\ref{GrigorenkoFig1}.
+
+In contrast, the method of \cite{Grigorenko6}
+significantly overestimates the stability parameter,
+especially for short delaminations ($l_d=0.25L$).
+For this case, the predicted value is nearly twice the refined result.
+This discrepancy arises from the simplified treatment of the
+delaminated region with rigid edge clamping,
+which artificially increases the effective stiffness
+and suppresses realistic interlayer interaction.
+The error decreases for larger delaminations,
+but remains non-negligible.
+
+\medskip
+\noindent
+\textbf{Example 2: Isotropic three-layer plate.}
+
+As a second example, a three-layer isotropic plate with a soft
+middle layer is considered. The outer layers are significantly stiffer
+($E^{(1)}=E^{(2)}=1000\bar{E}$) than the core
+($E^{(3)}=\bar{E}$), modeling a sandwich-type configuration.
+
+\[
+\begin{array}{l}
+		E^{(1)} = 1000\bar{E}, \quad E^{(2)} = 1000\bar{E}, \quad E^{(3)} = \bar{E}, \quad \bar{E} = 1,
+		\\
+		\nu^{(1)} = \nu^{(2)} = \nu^{(3)} = 0.3,
+		\\
+		h^{(1)} = h/4, \quad h^{(2)} = h/2, \quad h^{(3)} = h/4, \\
+		L/h = \{10,\, 5, \, 3\}, \quad L = a = b, \quad l_{d} = 0.5L,
+		\\
+		\lambda_{11}^{(1)} = \lambda_{22}^{(1)} = \lambda_{11}^{(2)} = \lambda_{22}^{(2)} = \lambda_{11}^{(3)} = \lambda_{22}^{(3)} = 1.
+\end{array}
+\]
+
+The results presented in Table~\ref{GrigorenkoTable2}
+confirm the consistency of the two proposed approaches.
+The difference between V1$_{64}$ and V2 remains below $0.2\%$
+for all slenderness ratios.
+
+
+\begin{table}[!h]
+	\centering
+	\caption{Stability parameter $\varepsilon^{0}$ of a three-layer isotropic plate with a soft middle layer obtained using different approaches.}
+	\label{GrigorenkoTable2}
+	\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} lccccc @{}}
+		\toprule
+		\multirow{2}{*}{$L/h$} & \multicolumn{5}{c}{$\varepsilon^{0} \times 10^{-3}$} \\ \cmidrule{2-6}
+		& V1$_1$ & V1$_{64}$ & V2 & V1$_{\rm 1s}$ & V1$_{\rm 1t}$ \\ \midrule
+		10 & 1.1203 & 1.1116 & 1.1098 & 1.1251 & 1.1264 \\
+		5  & 3.4861 & 3.4719 & 3.4697 & 3.5005 & 3.5090 \\
+		3  & 8.7710 & 8.7520 & 8.7500 & 8.8020 & 8.8020 \\ \bottomrule
+	\end{tabular*}
+\end{table}
+
+In this configuration, even the simplified Timoshenko-type model
+(V1$_1t$) yields highly accurate results.
+The deviation from the refined solutions does not exceed $1\%$,
+even for relatively thick plates ($L/h=3$).
+This behavior can be explained by the dominance of bending
+in the global stability response, while transverse normal stresses
+play a secondary role due to the symmetric lay-up and material isotropy.
+
+As the plate becomes thicker (smaller $L/h$),
+the stability parameter increases significantly,
+reflecting the enhanced bending stiffness.
+Nevertheless, the relative agreement between models
+remains stable, demonstrating the robustness of the proposed formulation.
+
+
+
+
+\section{Conclusions}
+
+Two complementary variants of the semi-analytical finite element method
+(SAFEM) have been developed for the three-dimensional stability analysis
+of layered composite plates with delamination.
+Both formulations employ a finite element discretization along the
+$x$-direction and a trigonometric representation along the $y$-direction,
+while treating the through-thickness behavior using different strategies.
+
+The first variant (V1) is based on a polynomial approximation
+through the thickness and explicitly accounts for transverse shear
+and transverse normal deformation.
+A distinctive feature of this formulation is the assignment of the
+unknown functions to the outer surfaces of the layers.
+This allows systematic subdivision of each physical layer into thinner
+sublayers, providing controlled convergence of the thickness
+approximation without the numerical difficulties typical of
+conventional shear-deformation models.
+
+The second variant (V2) determines the through-thickness distributions
+analytically by solving the corresponding first-order differential
+system.
+This provides an independent reference solution and serves as a
+benchmark for validating the polynomial approximation.
+
+The numerical investigations demonstrate:
+
+\begin{itemize}
+	\item Excellent agreement between V1 and V2, with discrepancies below
+	$0.3\%$ after moderate thickness refinement.
+	\item Rapid convergence with respect to in-plane discretization,
+	as 20 finite elements are sufficient for accurate results.
+	\item Limited influence of transverse compression on global stability
+	for the considered configurations.
+	\item Acceptable accuracy of reduced Timoshenko-type models for
+	preliminary engineering estimates, particularly for symmetric
+	laminates.
+	\item Significant reduction of the stability parameter with increasing
+	delamination length, reflecting the transition from global
+	buckling to localized sublaminate instability.
+\end{itemize}
+
+The comparison with the method of \cite{Grigorenko6} shows that simplified
+separate treatment of the delaminated region may substantially
+overestimate the critical load, especially for short delaminations.
+This highlights the importance of consistent three-dimensional modeling
+of interlayer interaction.
+
+The presented results provide reliable benchmark data for the stability
+analysis of delaminated composite structures and confirm that SAFEM
+offers a robust and computationally efficient framework for solving
+complex three-dimensional stability problems in layered media.
+
+\bibliographystyle{unsrtnat}
+\bibliography{Chapter12}
